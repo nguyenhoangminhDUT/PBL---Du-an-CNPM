@@ -1,0 +1,185 @@
+-- ====================================================================
+-- PBL3: AI-POWERED EXAM & QUIZ PLATFORM
+-- DATABASE SCHEMA: PostgreSQL 14+
+-- Clean Architecture Relational Model (3NF)
+-- ====================================================================
+
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- Drop existing tables in reverse order of dependencies
+DROP TABLE IF EXISTS student_answers CASCADE;
+DROP TABLE IF EXISTS quiz_results CASCADE;
+DROP TABLE IF EXISTS question_options CASCADE;
+DROP TABLE IF EXISTS questions CASCADE;
+DROP TABLE IF EXISTS quizzes CASCADE;
+DROP TABLE IF EXISTS topics CASCADE;
+DROP TABLE IF EXISTS subjects CASCADE;
+DROP TABLE IF EXISTS ai_generation_logs CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS roles CASCADE;
+
+-- 1. Roles Table
+CREATE TABLE roles (
+    id VARCHAR(20) PRIMARY KEY,
+    name VARCHAR(50) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Insert standard roles for PBL
+INSERT INTO roles (id, name, description) VALUES
+('admin', 'Administrator', 'Quản trị viên hệ thống có toàn quyền'),
+('teacher', 'Teacher', 'Giảng viên quản lý môn học, ngân hàng câu hỏi, tạo đề thi và xem thống kê'),
+('student', 'Student', 'Sinh viên tham gia làm bài kiểm tra và xem lịch sử kết quả');
+
+-- 2. Users Table
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'student' REFERENCES roles(id) ON UPDATE CASCADE,
+    avatar VARCHAR(255) DEFAULT '',
+    status VARCHAR(20) NOT NULL DEFAULT 'active',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_role ON users(role);
+
+-- 3. Subjects Table (Quản lý Môn học)
+CREATE TABLE subjects (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    code VARCHAR(50) UNIQUE NOT NULL,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 4. Topics Table (Chương / Chủ đề thuộc môn học)
+CREATE TABLE topics (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    subject_id UUID NOT NULL REFERENCES subjects(id) ON DELETE CASCADE,
+    name VARCHAR(150) NOT NULL,
+    description TEXT,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_topics_subject_id ON topics(subject_id);
+
+-- 5. Quizzes / Exams Table (Bộ đề thi & bài trắc nghiệm)
+CREATE TABLE quizzes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    title VARCHAR(200) NOT NULL,
+    description TEXT DEFAULT '',
+    category VARCHAR(100) DEFAULT 'General',
+    difficulty VARCHAR(20) NOT NULL DEFAULT 'medium' CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    subject_id UUID REFERENCES subjects(id) ON DELETE SET NULL,
+    topic_id UUID REFERENCES topics(id) ON DELETE SET NULL,
+    created_by UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    is_published BOOLEAN NOT NULL DEFAULT true,
+    total_attempts INT NOT NULL DEFAULT 0,
+    average_score NUMERIC(5,2) NOT NULL DEFAULT 0.00,
+    time_limit_minutes INT DEFAULT 0, -- 0 means untimed overall
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_quizzes_created_by ON quizzes(created_by);
+CREATE INDEX idx_quizzes_category ON quizzes(category);
+CREATE INDEX idx_quizzes_difficulty ON quizzes(difficulty);
+CREATE INDEX idx_quizzes_is_published ON quizzes(is_published);
+
+-- 6. Questions Table (Ngân hàng câu hỏi trắc nghiệm)
+CREATE TABLE questions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    quiz_id UUID REFERENCES quizzes(id) ON DELETE CASCADE,
+    topic_id UUID REFERENCES topics(id) ON DELETE SET NULL,
+    question_text TEXT NOT NULL,
+    correct_answer_index INT NOT NULL DEFAULT 0,
+    explanation TEXT DEFAULT '',
+    time_limit_seconds INT NOT NULL DEFAULT 30,
+    difficulty VARCHAR(20) DEFAULT 'medium' CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    status VARCHAR(30) DEFAULT 'APPROVED' CHECK (status IN ('DRAFT', 'PENDING_REVIEW', 'APPROVED', 'REJECTED')),
+    question_order INT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_questions_quiz_id ON questions(quiz_id);
+CREATE INDEX idx_questions_topic_id ON questions(topic_id);
+
+-- 7. Question Options Table (Các lựa chọn A, B, C, D của câu hỏi)
+CREATE TABLE question_options (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    question_id UUID NOT NULL REFERENCES questions(id) ON DELETE CASCADE,
+    option_index INT NOT NULL, -- 0, 1, 2, 3...
+    option_text TEXT NOT NULL,
+    is_correct BOOLEAN NOT NULL DEFAULT false,
+    CONSTRAINT uq_question_option UNIQUE (question_id, option_index)
+);
+
+CREATE INDEX idx_question_options_question_id ON question_options(question_id);
+
+-- 8. Quiz Results / Exam Attempts Table (Kết quả nộp bài thi)
+CREATE TABLE quiz_results (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    quiz_id UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+    student_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    score INT NOT NULL DEFAULT 0,
+    total_questions INT NOT NULL DEFAULT 0,
+    percentage INT NOT NULL DEFAULT 0,
+    time_taken_seconds INT NOT NULL DEFAULT 0,
+    completed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_quiz_results_quiz_id ON quiz_results(quiz_id);
+CREATE INDEX idx_quiz_results_student_id ON quiz_results(student_id);
+
+-- 9. Student Answers Table (Chi tiết lựa chọn của sinh viên từng câu)
+CREATE TABLE student_answers (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    result_id UUID NOT NULL REFERENCES quiz_results(id) ON DELETE CASCADE,
+    question_id UUID REFERENCES questions(id) ON DELETE SET NULL,
+    question_index INT NOT NULL,
+    selected_answer_index INT NOT NULL, -- -1 if skipped
+    is_correct BOOLEAN NOT NULL DEFAULT false,
+    time_taken_seconds INT DEFAULT 0
+);
+
+CREATE INDEX idx_student_answers_result_id ON student_answers(result_id);
+
+-- 10. AI Generation Logs Table (Nhật ký sinh câu hỏi AI)
+CREATE TABLE ai_generation_logs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    teacher_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    topic VARCHAR(255) NOT NULL,
+    count INT NOT NULL DEFAULT 5,
+    difficulty VARCHAR(20) NOT NULL DEFAULT 'medium',
+    prompt TEXT,
+    response_json JSONB,
+    status VARCHAR(50) DEFAULT 'SUCCESS',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_ai_logs_teacher_id ON ai_generation_logs(teacher_id);
+
+-- Trigger function to automatically update `updated_at` timestamps
+CREATE OR REPLACE FUNCTION update_timestamp()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = CURRENT_TIMESTAMP;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_users_updated_at BEFORE UPDATE ON users FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+CREATE TRIGGER trg_subjects_updated_at BEFORE UPDATE ON subjects FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+CREATE TRIGGER trg_topics_updated_at BEFORE UPDATE ON topics FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+CREATE TRIGGER trg_quizzes_updated_at BEFORE UPDATE ON quizzes FOR EACH ROW EXECUTE FUNCTION update_timestamp();
+CREATE TRIGGER trg_questions_updated_at BEFORE UPDATE ON questions FOR EACH ROW EXECUTE FUNCTION update_timestamp();

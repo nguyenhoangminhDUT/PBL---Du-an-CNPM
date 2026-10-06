@@ -1,0 +1,655 @@
+import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useParams, useNavigate } from 'react-router-dom'
+import api from '../api'
+import KeyboardHelpModal from '../components/KeyboardHelpModal'
+import {
+  Loader2,
+  AlertCircle,
+  ChevronRight,
+  ChevronLeft,
+  Send,
+  Clock,
+  Flag,
+  Maximize2,
+  Minimize2,
+  HelpCircle,
+  CheckCircle2,
+  LayoutGrid,
+  Sparkles,
+  ArrowRight,
+  Coffee
+} from 'lucide-react'
+
+function ProgressBar({ current, total, answeredCount }) {
+  const progressPct = ((current + 1) / total) * 100
+  const completionPct = Math.round((answeredCount / total) * 100)
+
+  return (
+    <div className="w-full">
+      <div className="flex items-center justify-between text-xs text-white/50 mb-1.5 font-medium">
+        <span>Tiến độ câu: <strong className="text-white font-mono">{current + 1}/{total}</strong></span>
+        <span>Đã hoàn thành: <strong className="text-emerald-400 font-mono">{completionPct}%</strong> ({answeredCount}/{total} câu)</span>
+      </div>
+      <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden relative">
+        <div
+          className="h-full bg-gradient-to-r from-brand-600 via-brand-500 to-emerald-400 rounded-full transition-all duration-300"
+          style={{ width: `${progressPct}%` }}
+        />
+      </div>
+    </div>
+  )
+}
+
+function TimerRing({ seconds, max = 30 }) {
+  const pct = Math.max(0, Math.min(1, seconds / max))
+  const r = 22
+  const circ = 2 * Math.PI * r
+  const dash = circ * pct
+  const isUrgent = seconds <= 5
+  const isWarning = seconds <= 10 && !isUrgent
+  const color = isUrgent ? '#ef4444' : isWarning ? '#f59e0b' : '#6272f5'
+
+  return (
+    <div className="relative w-14 h-14 flex items-center justify-center flex-shrink-0">
+      <svg className="-rotate-90 absolute inset-0" width="56" height="56" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r={r} fill="none" stroke="currentColor" className="text-slate-200 dark:text-white/10" strokeWidth="3.5" />
+        <circle
+          cx="28"
+          cy="28"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="3.5"
+          strokeDasharray={`${dash} ${circ}`}
+          strokeLinecap="round"
+          style={{ transition: 'stroke-dasharray 1s linear, stroke 0.3s' }}
+        />
+      </svg>
+      <div className="text-center z-10 flex flex-col items-center">
+        <span className={`font-mono font-bold text-base leading-none ${isUrgent ? 'text-red-500 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
+          {seconds}
+        </span>
+        <span className="text-[9px] text-slate-500 dark:text-white/40 uppercase tracking-tighter mt-0.5 font-medium">giây</span>
+      </div>
+    </div>
+  )
+}
+
+export default function PlayQuiz() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+
+  const [quiz, setQuiz] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+
+  // State bài làm
+  const [currentIdx, setCurrentIdx] = useState(0)
+  const [answers, setAnswers] = useState([]) // mảng lưu index đáp án
+  const [flags, setFlags] = useState([]) // mảng lưu boolean câu nào được gắn cờ (Prospective Memory)
+  const [timeLeft, setTimeLeft] = useState(30)
+  const [submitting, setSubmitting] = useState(false)
+  const [startTime] = useState(Date.now())
+
+  // Tùy chọn giao diện & trợ giúp
+  const [isFocusMode, setIsFocusMode] = useState(false) // Zen / Focus Mode (Alternative Views)
+  const [showPalette, setShowPalette] = useState(true) // Closable Panels
+  const [showHelpModal, setShowHelpModal] = useState(false) // Keyboard Help
+  const [showReviewModal, setShowReviewModal] = useState(false) // Safe Exploration
+  const [microbreakMessage, setMicrobreakMessage] = useState(null) // Microbreaks encouragement
+
+  useEffect(() => {
+    api.get(`/quizzes/${id}`)
+      .then(r => {
+        const qData = r.data.quiz
+        setQuiz(qData)
+        const qCount = qData.questions?.length || 0
+        setAnswers(new Array(qCount).fill(-1))
+        setFlags(new Array(qCount).fill(false))
+      })
+      .catch(e => setError(e.message))
+      .finally(() => setLoading(false))
+  }, [id])
+
+  const questions = quiz?.questions || []
+  const totalQuestions = questions.length
+  const currentQ = questions[currentIdx]
+  const questionTimeLimit = currentQ?.timeLimitSeconds || currentQ?.timeLimit || 30
+
+  // Đếm số câu đã hoàn thành
+  const answeredCount = useMemo(() => {
+    return answers.filter(a => a !== -1).length
+  }, [answers])
+
+  const flaggedCount = useMemo(() => {
+    return flags.filter(Boolean).length
+  }, [flags])
+
+  // Reset timer khi chuyển câu
+  useEffect(() => {
+    if (!quiz || submitting) return
+    setTimeLeft(questionTimeLimit)
+  }, [currentIdx, quiz, questionTimeLimit, submitting])
+
+  // Countdown timer
+  useEffect(() => {
+    if (!quiz || submitting || timeLeft <= 0) return
+
+    const timer = setInterval(() => {
+      setTimeLeft(t => Math.max(0, t - 1))
+    }, 1000)
+
+    return () => clearInterval(timer)
+  }, [timeLeft, quiz, submitting])
+
+  // Chọn phương án
+  const selectOption = useCallback((optionIdx) => {
+    setAnswers(prev => {
+      const next = [...prev]
+      next[currentIdx] = optionIdx
+      return next
+    })
+  }, [currentIdx])
+
+  // Gắn cờ câu hỏi hiện tại (Prospective Memory)
+  const toggleFlag = useCallback(() => {
+    setFlags(prev => {
+      const next = [...prev]
+      next[currentIdx] = !next[currentIdx]
+      return next
+    })
+  }, [currentIdx])
+
+  // Kiểm tra Microbreak khi chạm mốc 50%
+  const checkMicrobreak = useCallback((nextIdx) => {
+    const halfMark = Math.floor(totalQuestions / 2)
+    if (nextIdx === halfMark && totalQuestions >= 6) {
+      setMicrobreakMessage('🌿 Bạn đã hoàn thành nửa chặng đường! Thả lỏng mắt và hít thở sâu 5 giây nhé.')
+      setTimeout(() => setMicrobreakMessage(null), 6000)
+    }
+  }, [totalQuestions])
+
+  // Chuyển câu kế tiếp
+  const goNext = useCallback(() => {
+    if (currentIdx + 1 < totalQuestions) {
+      const nextIdx = currentIdx + 1
+      checkMicrobreak(nextIdx)
+      setCurrentIdx(nextIdx)
+    }
+  }, [currentIdx, totalQuestions, checkMicrobreak])
+
+  // Quay lại câu trước
+  const goPrev = useCallback(() => {
+    if (currentIdx > 0) {
+      setCurrentIdx(i => i - 1)
+    }
+  }, [currentIdx])
+
+  // Nhảy cóc đến câu bất kỳ (Spatial Memory & Deferred Choices)
+  const jumpToQuestion = useCallback((idx) => {
+    if (idx >= 0 && idx < totalQuestions) {
+      setCurrentIdx(idx)
+    }
+  }, [totalQuestions])
+
+  // Nộp bài thi chính thức
+  const doSubmitQuiz = useCallback(async () => {
+    setSubmitting(true)
+    setShowReviewModal(false)
+    try {
+      const timeTaken = Math.round((Date.now() - startTime) / 1000)
+      const res = await api.post('/results/submit', {
+        quizId: id,
+        answers,
+        timeTaken
+      })
+      const resultId = res.data.result._id || res.data.result.id
+      navigate(`/quiz/results/${resultId}`, {
+        state: {
+          result: res.data.result,
+          quizTitle: quiz.title,
+          quizCategory: quiz.category
+        }
+      })
+    } catch (e) {
+      setError(e.message || 'Lỗi khi nộp bài thi')
+      setSubmitting(false)
+    }
+  }, [id, answers, startTime, navigate, quiz])
+
+  // Mở modal xác nhận an toàn (Safe Exploration)
+  const handleOpenReview = useCallback(() => {
+    setShowReviewModal(true)
+  }, [])
+
+  // KEYBOARD ONLY: Lắng nghe phím tắt toàn màn hình
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      // Bỏ qua nếu đang gõ trong input/textarea hoặc đang mở modal trợ giúp
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return
+
+      const key = e.key.toLowerCase()
+
+      // 1, 2, 3, 4 hoặc a, b, c, d để chọn phương án
+      if (['1', '2', '3', '4'].includes(e.key)) {
+        e.preventDefault()
+        const optIdx = parseInt(e.key, 10) - 1
+        if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
+          selectOption(optIdx)
+        }
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        e.preventDefault()
+        const optIdx = key.charCodeAt(0) - 97
+        if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
+          selectOption(optIdx)
+        }
+      } else if (e.key === 'ArrowRight' || key === 'k' || key === 'n') {
+        e.preventDefault()
+        goNext()
+      } else if (e.key === 'ArrowLeft' || key === 'j' || key === 'p') {
+        e.preventDefault()
+        goPrev()
+      } else if (key === 'f') {
+        e.preventDefault()
+        toggleFlag()
+      } else if (key === 'm') {
+        e.preventDefault()
+        setShowPalette(p => !p)
+      } else if (key === 'z') {
+        e.preventDefault()
+        setIsFocusMode(f => !f)
+      } else if (e.key === '?') {
+        e.preventDefault()
+        setShowHelpModal(h => !h)
+      } else if (e.key === 'Enter') {
+        e.preventDefault()
+        handleOpenReview()
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [currentQ, selectOption, goNext, goPrev, toggleFlag, handleOpenReview])
+
+  if (loading) {
+    return (
+      <div className="flex flex-col justify-center items-center min-h-[70vh] gap-3">
+        <Loader2 size={32} className="animate-spin text-brand-400" />
+        <p className="text-white/50 text-sm">Đang tải câu hỏi và thiết lập phòng thi…</p>
+      </div>
+    )
+  }
+
+  if (error || !quiz) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16">
+        <div className="card text-red-400 flex items-center gap-3 border border-red-500/20">
+          <AlertCircle size={20} className="flex-shrink-0" />
+          <div>
+            <p className="font-semibold text-white">Không thể tải đề thi</p>
+            <p className="text-xs text-white/60 mt-0.5">{error || 'Đề thi không tồn tại hoặc đã bị gỡ bỏ.'}</p>
+          </div>
+        </div>
+        <button
+          onClick={() => navigate('/dashboard')}
+          className="btn-primary mt-4 text-sm"
+        >
+          Quay lại Bảng điều khiển
+        </button>
+      </div>
+    )
+  }
+
+  const selectedAnswerForCurrent = answers[currentIdx]
+  const isCurrentFlagged = flags[currentIdx]
+  const isLastQuestion = currentIdx === totalQuestions - 1
+
+  return (
+    <div className={`min-h-[calc(100vh-4rem)] transition-all duration-300 ${isFocusMode ? 'dark:bg-[#060609] bg-slate-100 py-4' : 'py-8'}`}>
+      <div className="max-w-7xl mx-auto px-4">
+
+        {/* Microbreak Toast (Tâm lý MICROBREAKS) */}
+        {microbreakMessage && (
+          <div className="fixed top-20 left-1/2 -translate-x-1/2 z-40 dark:bg-emerald-950/90 bg-emerald-100 border dark:border-emerald-500/30 border-emerald-300 dark:text-emerald-200 text-emerald-800 px-5 py-3 rounded-2xl shadow-2xl backdrop-blur-md flex items-center gap-3 text-sm animate-bounce">
+            <Coffee size={18} className="text-emerald-500" />
+            <span>{microbreakMessage}</span>
+          </div>
+        )}
+
+        {/* Diagonal Balance Top Bar: Quiz Info + Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b dark:border-white/8 border-slate-200">
+          <div>
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="badge bg-brand-500/15 text-brand-500 dark:text-brand-400 text-xs border border-brand-500/25">
+                {quiz.category || 'Trắc nghiệm'}
+              </span>
+              <h1 className="font-display font-bold dark:text-white text-slate-900 text-xl sm:text-2xl">
+                {quiz.title}
+              </h1>
+            </div>
+            <p className="dark:text-white/40 text-slate-500 text-xs mt-1">
+              Phòng thi trực tuyến · Nhấn <kbd className="kbd">?</kbd> để xem danh sách phím tắt
+            </p>
+          </div>
+
+          {/* Quick Action Buttons */}
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setIsFocusMode(f => !f)}
+              className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                isFocusMode
+                  ? 'bg-brand-600 text-white border-brand-500 shadow-md shadow-brand-500/20'
+                  : 'dark:bg-white/5 dark:border-white/10 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+              }`}
+              title="Chế độ tập trung Zen Mode (Phím Z)"
+            >
+              {isFocusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+              <span className="hidden sm:inline">{isFocusMode ? 'Thoát toàn màn hình' : 'Tập trung (Z)'}</span>
+            </button>
+
+            <button
+              onClick={() => setShowPalette(p => !p)}
+              className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                showPalette
+                  ? 'bg-slate-200 dark:bg-white/10 text-slate-900 dark:text-white border-slate-300 dark:border-white/20'
+                  : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+              }`}
+              title="Bật/Tắt lưới câu hỏi (Phím M)"
+            >
+              <LayoutGrid size={15} />
+              <span className="hidden sm:inline">Bảng câu hỏi (M)</span>
+            </button>
+
+            <button
+              onClick={() => setShowHelpModal(true)}
+              className="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors"
+              title="Hướng dẫn phím tắt (Phím ?)"
+            >
+              <HelpCircle size={16} />
+            </button>
+
+            <TimerRing seconds={timeLeft} max={questionTimeLimit} />
+          </div>
+        </div>
+
+        {/* Global Progress Bar */}
+        <div className="mb-6">
+          <ProgressBar current={currentIdx} total={totalQuestions} answeredCount={answeredCount} />
+        </div>
+
+        {/* Two-Panel Selector Structure */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+          {/* CENTER STAGE: Vùng trọng tâm hiển thị câu hỏi hiện tại */}
+          <div className={`${showPalette ? 'lg:col-span-8 xl:col-span-9' : 'lg:col-span-12'} transition-all duration-300`}>
+            <div className="center-stage-card">
+
+              {/* Question Header */}
+              <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/8">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400 font-bold font-display text-sm flex items-center justify-center border border-brand-500/30">
+                    {currentIdx + 1}
+                  </span>
+                  <div>
+                    <span className="text-xs text-slate-500 dark:text-white/40 font-medium uppercase tracking-wider">
+                      Câu hỏi {currentIdx + 1} / {totalQuestions}
+                    </span>
+                    {currentQ?.difficulty && (
+                      <span className="ml-2 text-[11px] text-slate-400 dark:text-white/30 capitalize">· {currentQ.difficulty}</span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Flag Button (Prospective Memory) */}
+                <button
+                  type="button"
+                  onClick={toggleFlag}
+                  className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                    isCurrentFlagged
+                      ? 'bg-amber-50 dark:bg-amber-500/20 border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 shadow-sm'
+                      : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-white/20'
+                  }`}
+                  title="Gắn cờ câu hỏi để xem lại sau (Phím F)"
+                >
+                  <Flag size={13} fill={isCurrentFlagged ? 'currentColor' : 'none'} />
+                  <span>{isCurrentFlagged ? 'Đã gắn cờ xem lại' : 'Gắn cờ (F)'}</span>
+                </button>
+              </div>
+
+              {/* Question Content (Center Stage Focus) */}
+              <div className="mb-8">
+                <p className="text-slate-900 dark:text-white font-medium text-lg sm:text-xl leading-relaxed tracking-normal font-sans">
+                  {currentQ?.questionText || currentQ?.question}
+                </p>
+              </div>
+
+              {/* Options Stack (Instant Gratification & Keyboard-Only Hints) */}
+              <div className="space-y-3.5 mb-8">
+                {currentQ?.options?.map((opt, oi) => {
+                  const optText = typeof opt === 'string' ? opt : opt.text || opt.optionText
+                  const isSelected = selectedAnswerForCurrent === oi
+                  const optionChar = String.fromCharCode(65 + oi)
+
+                  return (
+                    <button
+                      key={oi}
+                      type="button"
+                      onClick={() => selectOption(oi)}
+                      className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${
+                        isSelected
+                          ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-500/15 text-slate-900 dark:text-white shadow-md shadow-brand-500/10 scale-[1.008]'
+                          : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-brand-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+                      }`}
+                    >
+                      {/* Key badge indicator */}
+                      <span className={`w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${
+                        isSelected
+                          ? 'border-brand-500 bg-brand-600 text-white shadow'
+                          : 'border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 group-hover:border-brand-300 dark:group-hover:border-white/30 group-hover:text-brand-600 dark:group-hover:text-white'
+                      }`}>
+                        {optionChar}
+                      </span>
+
+                      <span className="text-sm sm:text-base font-normal flex-1 leading-snug">
+                        {optText}
+                      </span>
+
+                      {/* Keyboard shortcut hint */}
+                      <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
+                        Phím {oi + 1} / {optionChar}
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Bottom Visual Navigation (Right/Left Alignment) */}
+              <div className="flex items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-white/8">
+                {/* Back Button (Left Aligned) */}
+                <button
+                  type="button"
+                  onClick={goPrev}
+                  disabled={currentIdx === 0 || submitting}
+                  className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4 disabled:opacity-25"
+                >
+                  <ChevronLeft size={16} />
+                  <span>Câu trước <kbd className="kbd ml-1">←</kbd></span>
+                </button>
+
+                {/* Center Help Hint */}
+                <span className="hidden sm:inline text-xs text-slate-500 dark:text-white/30">
+                  Phím <kbd className="kbd">F</kbd> gắn cờ · Phím <kbd className="kbd">Enter</kbd> nộp bài
+                </span>
+
+                {/* Next / Submit Button (Right Aligned) */}
+                {isLastQuestion ? (
+                  <button
+                    type="button"
+                    onClick={handleOpenReview}
+                    disabled={submitting}
+                    className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6 bg-emerald-600 hover:bg-emerald-500"
+                  >
+                    <Send size={15} />
+                    <span>Xem lại & Nộp bài <kbd className="kbd ml-1 text-white/80">Enter</kbd></span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    disabled={submitting}
+                    className="btn-primary flex items-center gap-2 text-sm py-2.5 px-5"
+                  >
+                    <span>Câu kế tiếp <kbd className="kbd ml-1 text-white/80">→</kbd></span>
+                    <ChevronRight size={16} />
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* SECOND PANEL: QUESTION PALETTE (Spatial Memory & Closable Panel) */}
+          {showPalette && (
+            <div className="lg:col-span-4 xl:col-span-3 panel-sidebar sticky top-20">
+              <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/10">
+                <div className="flex items-center gap-2">
+                  <LayoutGrid size={16} className="text-brand-600 dark:text-brand-400" />
+                  <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Bảng Lưới Câu Hỏi</h3>
+                </div>
+                <span className="text-xs text-slate-500 dark:text-white/40 font-mono font-medium">
+                  {answeredCount}/{totalQuestions} đã làm
+                </span>
+              </div>
+
+              {/* Status Legend */}
+              <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-white/50 mb-4 pb-3 border-b border-slate-200 dark:border-white/5">
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đã chọn
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Đã gắn cờ
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Đang làm
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/20"></span> Chưa làm
+                </span>
+              </div>
+
+              {/* Spatial Grid: Nút bấm trực quan các câu 1..N */}
+              <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[48vh] overflow-y-auto pr-1">
+                {questions.map((_, qIdx) => {
+                  const isAnswered = answers[qIdx] !== -1
+                  const isFlagged = flags[qIdx]
+                  const isCurrent = currentIdx === qIdx
+
+                  let btnStyle = 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/40 hover:border-slate-300 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white'
+                  if (isCurrent) {
+                    btnStyle = 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
+                  } else if (isFlagged) {
+                    btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
+                  } else if (isAnswered) {
+                    btnStyle = 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+                  }
+
+                  return (
+                    <button
+                      key={qIdx}
+                      type="button"
+                      onClick={() => jumpToQuestion(qIdx)}
+                      className={`h-9 rounded-xl border text-xs font-mono transition-all flex items-center justify-center relative ${btnStyle}`}
+                      title={`Câu ${qIdx + 1}${isFlagged ? ' (Đã gắn cờ)' : isAnswered ? ' (Đã trả lời)' : ''}`}
+                    >
+                      {qIdx + 1}
+                      {isFlagged && (
+                        <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 ring-2 ring-black" />
+                      )}
+                    </button>
+                  )
+                })}
+              </div>
+
+              {/* Submit CTA in Sidebar */}
+              <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={handleOpenReview}
+                  disabled={submitting}
+                  className="w-full btn-primary text-xs py-2.5 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500"
+                >
+                  <Send size={14} />
+                  <span>Nộp Bài Thi Ngay</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* SAFE EXPLORATION: Review & Submit Confirmation Modal */}
+      {showReviewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div
+            className="modal-card max-w-lg w-full relative"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="text-center pb-4 border-b border-slate-200 dark:border-white/10 mb-4">
+              <div className="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-600 dark:text-brand-400 mx-auto flex items-center justify-center mb-3">
+                <CheckCircle2 size={24} />
+              </div>
+              <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white">Kiểm Tra Lại Trước Khi Nộp Bài</h3>
+              <p className="text-slate-500 dark:text-white/40 text-xs mt-1">Đảm bảo bạn đã hoàn thành trọn vẹn bài kiểm tra</p>
+            </div>
+
+            {/* Summary Property Sheet */}
+            <div className="grid grid-cols-3 gap-3 my-4">
+              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-center">
+                <p className="font-mono font-bold text-xl text-emerald-600 dark:text-emerald-400">{answeredCount}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium mt-0.5">Đã trả lời</p>
+              </div>
+              <div className="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-center">
+                <p className="font-mono font-bold text-xl text-amber-600 dark:text-amber-400">{flaggedCount}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium mt-0.5">Gắn cờ xem lại</p>
+              </div>
+              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 text-center">
+                <p className="font-mono font-bold text-xl text-red-600 dark:text-red-400">{totalQuestions - answeredCount}</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 font-medium mt-0.5">Chưa làm</p>
+              </div>
+            </div>
+
+            {totalQuestions - answeredCount > 0 && (
+              <div className="rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-800 dark:text-amber-300 text-xs flex items-start gap-2 p-3 mb-4">
+                <AlertCircle size={15} className="flex-shrink-0 mt-0.5" />
+                <span>
+                  Bạn vẫn còn <strong>{totalQuestions - answeredCount} câu chưa chọn đáp án</strong>. Các câu chưa làm sẽ không được tính điểm.
+                </span>
+              </div>
+            )}
+
+            <div className="flex gap-3 mt-6">
+              <button
+                type="button"
+                onClick={() => setShowReviewModal(false)}
+                className="btn-secondary flex-1 text-sm py-2.5"
+              >
+                Tiếp tục làm bài
+              </button>
+              <button
+                type="button"
+                onClick={doSubmitQuiz}
+                disabled={submitting}
+                className="btn-primary flex-1 text-sm py-2.5 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500"
+              >
+                {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
+                <span>Xác nhận Nộp Bài</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Keyboard Shortcuts Discovery Modal */}
+      <KeyboardHelpModal isOpen={showHelpModal} onClose={() => setShowHelpModal(false)} />
+    </div>
+  )
+}

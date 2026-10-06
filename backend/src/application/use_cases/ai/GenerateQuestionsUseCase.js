@@ -1,0 +1,54 @@
+const { ValidationError } = require('../../../domain/errors/DomainError');
+
+class GenerateQuestionsUseCase {
+  constructor({ aiService }) {
+    this.aiService = aiService;
+  }
+
+  async execute({ topic, count = 5, difficulty = 'medium' }) {
+    if (!topic || typeof topic !== 'string' || !topic.trim()) {
+      throw new ValidationError('Topic is required for AI question generation');
+    }
+
+    const questionCount = Math.min(Math.max(parseInt(count, 10) || 5, 1), 20);
+    const validDifficulties = ['easy', 'medium', 'hard'];
+    const chosenDifficulty = validDifficulties.includes(difficulty?.toLowerCase()) ? difficulty.toLowerCase() : 'medium';
+
+    const rawQuestions = await this.aiService.generateQuestions({
+      topic: topic.trim(),
+      count: questionCount,
+      difficulty: chosenDifficulty
+    });
+
+    if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
+      throw new ValidationError('AI generated an empty or invalid question set');
+    }
+
+    const validated = rawQuestions.map((q, idx) => {
+      if (!q.question || !Array.isArray(q.options) || q.correctAnswer === undefined) {
+        throw new ValidationError(`AI question at index ${idx} is missing required fields`);
+      }
+
+      const correctAnswerIndex = Number(q.correctAnswer);
+      if (isNaN(correctAnswerIndex) || correctAnswerIndex < 0 || correctAnswerIndex >= q.options.length) {
+        throw new ValidationError(`AI question at index ${idx} has an invalid correct answer index`);
+      }
+
+      return {
+        question: String(q.question).trim(),
+        options: q.options.map(opt => String(opt).trim()),
+        correctAnswer: correctAnswerIndex,
+        explanation: q.explanation ? String(q.explanation).trim() : '',
+        difficulty: chosenDifficulty,
+        timeLimit: 30
+      };
+    });
+
+    return {
+      questions: validated,
+      message: `Successfully generated ${validated.length} questions for "${topic}"`
+    };
+  }
+}
+
+module.exports = GenerateQuestionsUseCase;

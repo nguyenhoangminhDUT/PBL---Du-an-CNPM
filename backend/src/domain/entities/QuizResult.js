@@ -1,0 +1,60 @@
+class QuizResult {
+  constructor({
+    id,
+    quizId,
+    studentId,
+    score = 0,
+    totalQuestions = 0,
+    percentage = 0,
+    timeTakenSeconds = 0,
+    completedAt = new Date(),
+    createdAt = new Date(),
+    quiz = null,
+    student = null,
+    answers = [],
+    review = []
+  }) {
+    this.id = id;
+    this.quizId = quizId;
+    this.studentId = studentId;
+    this.score = score;
+    this.totalQuestions = totalQuestions;
+    this.percentage = percentage;
+    this.timeTakenSeconds = timeTakenSeconds;
+    this.completedAt = completedAt;
+    this.createdAt = createdAt;
+    this.quiz = quiz;
+    this.student = student;
+    this.answers = answers;
+    this.review = review;
+  }
+
+  toJSON() {
+    return {
+      _id: this.id,
+      id: this.id,
+      quiz: this.quiz ? {
+        _id: this.quiz.id || this.quizId,
+        id: this.quiz.id || this.quizId,
+        title: this.quiz.title,
+        category: this.quiz.category,
+        difficulty: this.quiz.difficulty
+      } : this.quizId,
+      student: this.student ? {
+        _id: this.student.id || this.studentId,
+        id: this.student.id || this.studentId,
+        name: this.student.name,
+        email: this.student.email
+      } : this.studentId,
+      score: this.score,
+      totalQuestions: this.totalQuestions,
+      percentage: this.percentage,
+      timeTaken: this.timeTakenSeconds,
+      completedAt: this.completedAt,
+      createdAt: this.createdAt,
+      review: this.review
+    };
+  }
+}
+
+module.exports = QuizResult;

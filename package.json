@@ -1,0 +1,19 @@
+{
+  "name": "pbl-ai-exam-quiz-platform",
+  "version": "1.0.0",
+  "description": "PBL3 - Hệ thống Quản lý Ngân hàng Câu hỏi & Tự động Sinh Đề thi bằng AI (Clean Architecture + PostgreSQL)",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "db:up": "docker compose up -d postgres adminer",
+    "db:down": "docker compose down",
+    "db:migrate": "cd backend && npm run db:migrate",
+    "db:seed": "cd backend && npm run db:seed",
+    "db:reset": "docker compose down -v && docker compose up -d postgres adminer"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

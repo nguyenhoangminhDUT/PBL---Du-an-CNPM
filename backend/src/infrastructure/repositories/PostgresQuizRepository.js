@@ -1,0 +1,352 @@
+const IQuizRepository = require('../../domain/repositories/IQuizRepository');
+const Quiz = require('../../domain/entities/Quiz');
+const Question = require('../../domain/entities/Question');
+const QuestionOption = require('../../domain/entities/QuestionOption');
+const { query, getClient } = require('../database/postgres');
+
+class PostgresQuizRepository extends IQuizRepository {
+  async _loadQuestionsForQuiz(quizId, client = null) {
+    const qRunner = client ? client.query.bind(client) : query;
+    const questionsRes = await qRunner(
+      'SELECT * FROM questions WHERE quiz_id = $1 ORDER BY question_order ASC, created_at ASC',
+      [quizId]
+    );
+
+    if (questionsRes.rows.length === 0) return [];
+
+    const questionIds = questionsRes.rows.map(q => q.id);
+    const optionsRes = await qRunner(
+      'SELECT * FROM question_options WHERE question_id = ANY($1) ORDER BY option_index ASC',
+      [questionIds]
+    );
+
+    const optionsByQuestionId = {};
+    for (const opt of optionsRes.rows) {
+      if (!optionsByQuestionId[opt.question_id]) {
+        optionsByQuestionId[opt.question_id] = [];
+      }
+      optionsByQuestionId[opt.question_id].push(
+        new QuestionOption({
+          id: opt.id,
+          questionId: opt.question_id,
+          optionIndex: opt.option_index,
+          optionText: opt.option_text,
+          isCorrect: opt.is_correct
+        })
+      );
+    }
+
+    return questionsRes.rows.map(qRow => {
+      const qOptions = optionsByQuestionId[qRow.id] || [];
+      return new Question({
+        id: qRow.id,
+        quizId: qRow.quiz_id,
+        topicId: qRow.topic_id,
+        questionText: qRow.question_text,
+        options: qOptions,
+        correctAnswerIndex: qRow.correct_answer_index,
+        explanation: qRow.explanation,
+        timeLimitSeconds: qRow.time_limit_seconds,
+        difficulty: qRow.difficulty,
+        status: qRow.status,
+        questionOrder: qRow.question_order,
+        createdAt: qRow.created_at
+      });
+    });
+  }
+
+  _mapRowToEntity(row, questions = []) {
+    if (!row) return null;
+    return new Quiz({
+      id: row.id,
+      title: row.title,
+      description: row.description,
+      category: row.category,
+      difficulty: row.difficulty,
+      subjectId: row.subject_id,
+      topicId: row.topic_id,
+      createdBy: row.created_by,
+      creatorName: row.creator_name,
+      questions,
+      isPublished: row.is_published,
+      totalAttempts: row.total_attempts,
+      averageScore: Number(row.average_score),
+      timeLimitMinutes: row.time_limit_minutes,
+      createdAt: row.created_at,
+      updatedAt: row.updated_at
+    });
+  }
+
+  async findAll({ category, difficulty, search, isPublished = true } = {}) {
+    let sql = `
+      SELECT q.*, u.name as creator_name
+      FROM quizzes q
+      LEFT JOIN users u ON q.created_by = u.id
+      WHERE 1=1
+    `;
+    const params = [];
+    let idx = 1;
+
+    if (isPublished !== undefined && isPublished !== null) {
+      sql += ` AND q.is_published = $${idx++}`;
+      params.push(isPublished);
+    }
+
+    if (category) {
+      sql += ` AND LOWER(q.category) = LOWER($${idx++})`;
+      params.push(category);
+    }
+
+    if (difficulty) {
+      sql += ` AND q.difficulty = $${idx++}`;
+      params.push(difficulty);
+    }
+
+    if (search) {
+      sql += ` AND (q.title ILIKE $${idx} OR q.description ILIKE $${idx})`;
+      params.push(`%${search}%`);
+      idx++;
+    }
+
+    sql += ' ORDER BY q.created_at DESC';
+
+    const res = await query(sql, params);
+    const quizzes = [];
+
+    for (const row of res.rows) {
+      const questions = await this._loadQuestionsForQuiz(row.id);
+      quizzes.push(this._mapRowToEntity(row, questions));
+    }
+
+    return quizzes;
+  }
+
+  async findByTeacherId(teacherId) {
+    const sql = `
+      SELECT q.*, u.name as creator_name
+      FROM quizzes q
+      LEFT JOIN users u ON q.created_by = u.id
+      WHERE q.created_by = $1
+      ORDER BY q.created_at DESC
+    `;
+    const res = await query(sql, [teacherId]);
+    const quizzes = [];
+
+    for (const row of res.rows) {
+      const questions = await this._loadQuestionsForQuiz(row.id);
+      quizzes.push(this._mapRowToEntity(row, questions));
+    }
+
+    return quizzes;
+  }
+
+  async findById(id) {
+    const sql = `
+      SELECT q.*, u.name as creator_name
+      FROM quizzes q
+      LEFT JOIN users u ON q.created_by = u.id
+      WHERE q.id = $1
+    `;
+    const res = await query(sql, [id]);
+    if (res.rows.length === 0) return null;
+
+    const questions = await this._loadQuestionsForQuiz(id);
+    return this._mapRowToEntity(res.rows[0], questions);
+  }
+
+  async create(quizEntity) {
+    const client = await getClient();
+    try {
+      await client.query('BEGIN');
+
+      const quizSql = `
+        INSERT INTO quizzes (title, description, category, difficulty, subject_id, topic_id, created_by, is_published, time_limit_minutes)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        RETURNING *
+      `;
+      const quizParams = [
+        quizEntity.title,
+        quizEntity.description,
+        quizEntity.category,
+        quizEntity.difficulty,
+        quizEntity.subjectId,
+        quizEntity.topicId,
+        quizEntity.createdBy,
+        quizEntity.isPublished,
+        quizEntity.timeLimitMinutes
+      ];
+
+      const quizRes = await client.query(quizSql, quizParams);
+      const savedQuizRow = quizRes.rows[0];
+
+      // Insert questions and options
+      const savedQuestions = [];
+      for (let i = 0; i < quizEntity.questions.length; i++) {
+        const q = quizEntity.questions[i];
+        const qSql = `
+          INSERT INTO questions (quiz_id, topic_id, question_text, correct_answer_index, explanation, time_limit_seconds, difficulty, status, question_order)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+          RETURNING *
+        `;
+        const qParams = [
+          savedQuizRow.id,
+          q.topicId || quizEntity.topicId,
+          q.questionText,
+          q.correctAnswerIndex,
+          q.explanation,
+          q.timeLimitSeconds,
+          q.difficulty || quizEntity.difficulty,
+          q.status || 'APPROVED',
+          i + 1
+        ];
+
+        const qRes = await client.query(qSql, qParams);
+        const savedQRow = qRes.rows[0];
+
+        // Insert options
+        const savedOptions = [];
+        const optionsList = Array.isArray(q.options) ? q.options : [];
+        for (let optIdx = 0; optIdx < optionsList.length; optIdx++) {
+          const opt = optionsList[optIdx];
+          const optText = typeof opt === 'string' ? opt : opt.optionText;
+          const isCorrect = optIdx === q.correctAnswerIndex;
+
+          const optSql = `
+            INSERT INTO question_options (question_id, option_index, option_text, is_correct)
+            VALUES ($1, $2, $3, $4)
+            RETURNING *
+          `;
+          const optRes = await client.query(optSql, [savedQRow.id, optIdx, optText, isCorrect]);
+          savedOptions.push(new QuestionOption({
+            id: optRes.rows[0].id,
+            questionId: savedQRow.id,
+            optionIndex: optIdx,
+            optionText: optText,
+            isCorrect
+          }));
+        }
+
+        savedQuestions.push(new Question({
+          id: savedQRow.id,
+          quizId: savedQuizRow.id,
+          topicId: savedQRow.topic_id,
+          questionText: savedQRow.question_text,
+          options: savedOptions,
+          correctAnswerIndex: savedQRow.correct_answer_index,
+          explanation: savedQRow.explanation,
+          timeLimitSeconds: savedQRow.time_limit_seconds,
+          difficulty: savedQRow.difficulty,
+          status: savedQRow.status,
+          questionOrder: savedQRow.question_order,
+          createdAt: savedQRow.created_at
+        }));
+      }
+
+      await client.query('COMMIT');
+      return this._mapRowToEntity(savedQuizRow, savedQuestions);
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async update(id, updateData) {
+    const client = await getClient();
+    try {
+      await client.query('BEGIN');
+
+      const fields = [];
+      const values = [];
+      let idx = 1;
+
+      if (updateData.title !== undefined) {
+        fields.push(`title = $${idx++}`);
+        values.push(updateData.title);
+      }
+      if (updateData.description !== undefined) {
+        fields.push(`description = $${idx++}`);
+        values.push(updateData.description);
+      }
+      if (updateData.category !== undefined) {
+        fields.push(`category = $${idx++}`);
+        values.push(updateData.category);
+      }
+      if (updateData.difficulty !== undefined) {
+        fields.push(`difficulty = $${idx++}`);
+        values.push(updateData.difficulty);
+      }
+      if (updateData.isPublished !== undefined) {
+        fields.push(`is_published = $${idx++}`);
+        values.push(updateData.isPublished);
+      }
+
+      if (fields.length > 0) {
+        values.push(id);
+        const sql = `UPDATE quizzes SET ${fields.join(', ')} WHERE id = $${idx} RETURNING *`;
+        await client.query(sql, values);
+      }
+
+      // If new questions array is provided, replace old questions
+      if (Array.isArray(updateData.questions) && updateData.questions.length > 0) {
+        await client.query('DELETE FROM questions WHERE quiz_id = $1', [id]);
+
+        for (let i = 0; i < updateData.questions.length; i++) {
+          const q = updateData.questions[i];
+          const qSql = `
+            INSERT INTO questions (quiz_id, question_text, correct_answer_index, explanation, time_limit_seconds, difficulty, status, question_order)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            RETURNING id
+          `;
+          const qParams = [
+            id,
+            q.question || q.questionText,
+            q.correctAnswer ?? q.correctAnswerIndex ?? 0,
+            q.explanation || '',
+            q.timeLimit || q.timeLimitSeconds || 30,
+            q.difficulty || updateData.difficulty || 'medium',
+            q.status || 'APPROVED',
+            i + 1
+          ];
+          const qRes = await client.query(qSql, qParams);
+          const newQId = qRes.rows[0].id;
+
+          const optionsList = Array.isArray(q.options) ? q.options : [];
+          for (let optIdx = 0; optIdx < optionsList.length; optIdx++) {
+            const opt = optionsList[optIdx];
+            const optText = typeof opt === 'string' ? opt : opt.optionText;
+            const isCorrect = optIdx === (q.correctAnswer ?? q.correctAnswerIndex ?? 0);
+
+            await client.query(
+              'INSERT INTO question_options (question_id, option_index, option_text, is_correct) VALUES ($1, $2, $3, $4)',
+              [newQId, optIdx, optText, isCorrect]
+            );
+          }
+        }
+      }
+
+      await client.query('COMMIT');
+      return await this.findById(id);
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
+    } finally {
+      client.release();
+    }
+  }
+
+  async delete(id) {
+    await query('DELETE FROM quizzes WHERE id = $1', [id]);
+    return true;
+  }
+
+  async updateStats(quizId, { totalAttempts, averageScore }) {
+    await query(
+      'UPDATE quizzes SET total_attempts = $1, average_score = $2 WHERE id = $3',
+      [totalAttempts, averageScore, quizId]
+    );
+  }
+}
+
+module.exports = PostgresQuizRepository;

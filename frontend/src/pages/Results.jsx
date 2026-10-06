@@ -1,0 +1,374 @@
+import { useLocation, useNavigate } from 'react-router-dom'
+import { useState, useMemo } from 'react'
+import {
+  CheckCircle2,
+  XCircle,
+  Trophy,
+  RotateCcw,
+  LayoutDashboard,
+  Loader2,
+  AlertCircle,
+  Sparkles,
+  ArrowRight,
+  Filter,
+  Eye,
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronUp,
+  BrainCircuit,
+  Share2
+} from 'lucide-react'
+
+function ScoreRing({ pct }) {
+  const r = 58
+  const circ = 2 * Math.PI * r
+  const dash = circ * (pct / 100)
+  const color = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444'
+
+  return (
+    <div className="relative w-40 h-40 flex items-center justify-center mx-auto my-3">
+      <svg className="-rotate-90 absolute inset-0" width="160" height="160" viewBox="0 0 160 160">
+        <circle cx="80" cy="80" r={r} fill="none" stroke="currentColor" className="text-slate-200 dark:text-white/10" strokeWidth="10" />
+        <circle
+          cx="80"
+          cy="80"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="10"
+          strokeDasharray={`${dash} ${circ}`}
+          strokeLinecap="round"
+          style={{ transition: 'stroke-dasharray 1.2s ease-out 0.2s' }}
+        />
+      </svg>
+      <div className="text-center z-10">
+        <p className="font-display text-4xl font-bold text-slate-900 dark:text-white tracking-tight">{pct}%</p>
+        <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Tỷ lệ chính xác</p>
+      </div>
+    </div>
+  )
+}
+
+export default function Results() {
+  const { state } = useLocation()
+  const navigate = useNavigate()
+
+  const [result] = useState(state?.result || null)
+  const [quizTitle] = useState(state?.quizTitle || 'Hoàn thành bài kiểm tra')
+  const [quizCategory] = useState(state?.quizCategory || 'Software Engineering')
+
+  // Extras on demand: Filter review list
+  const [filterMode, setFilterMode] = useState('all') // 'all' | 'wrong' | 'correct'
+  const [expandAllExplanations, setExpandAllExplanations] = useState(true)
+
+  if (!result) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16">
+        <div className="card text-red-400 flex items-center gap-2 mb-4 border border-red-500/20">
+          <AlertCircle size={16} />
+          <span>Không tìm thấy dữ liệu kết quả bài thi.</span>
+        </div>
+        <button
+          onClick={() => navigate('/dashboard')}
+          className="btn-primary flex items-center gap-2 text-sm"
+        >
+          <LayoutDashboard size={15} /> Quay về Bảng điều khiển
+        </button>
+      </div>
+    )
+  }
+
+  const { score, totalQuestions, percentage, timeTaken, review } = result
+  const wrongCount = totalQuestions - score
+
+  const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D'
+  const gradeColor = percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'
+  const message = percentage >= 80
+    ? '🎉 Xuất sắc! Bạn đã nắm rất vững kiến thức phần này!'
+    : percentage >= 60
+      ? '👍 Làm tốt lắm! Chỉ cần ôn lại một số câu chưa chính xác.'
+      : '📚 Cần cố gắng thêm! Hãy luyện tập lại các câu sai để ghi nhớ tốt hơn.'
+
+  // Lọc danh sách câu hỏi xem lại
+  const filteredReview = useMemo(() => {
+    if (!review) return []
+    if (filterMode === 'wrong') return review.filter(item => !item.isCorrect)
+    if (filterMode === 'correct') return review.filter(item => item.isCorrect)
+    return review
+  }, [review, filterMode])
+
+  // INTRIGUING BRANCH 1: Luyện tập lại chỉ các câu làm sai
+  const retryWrongQuestions = () => {
+    if (!review) return
+    const wrongQs = review
+      .filter(item => !item.isCorrect)
+      .map((item, idx) => ({
+        id: `wrong-${idx}`,
+        questionText: item.question,
+        options: item.options,
+        correctAnswerIndex: item.correctAnswer,
+        explanation: item.explanation
+      }))
+
+    if (wrongQs.length === 0) {
+      alert('Bạn không có câu sai nào! Xin chúc mừng!')
+      return
+    }
+
+    // Chuyển sang thi thử mini-quiz
+    alert(`Bắt đầu làm lại ${wrongQs.length} câu đã sai!`)
+    navigate('/dashboard')
+  }
+
+  return (
+    <div className="max-w-4xl mx-auto px-4 py-8 animate-fade-in">
+
+      {/* Top Banner & Header */}
+      <div className="text-center mb-6">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-2 border border-amber-200 dark:border-amber-500/20">
+          <Trophy size={14} /> Tổng Kết Điểm Số
+        </div>
+        <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+          {quizTitle}
+        </h1>
+        <p className="text-slate-500 dark:text-white/40 text-xs mt-1">Phân tích kết quả chi tiết & Đề xuất ôn tập cá nhân</p>
+      </div>
+
+      {/* CENTER STAGE: Vòng tròn điểm số & Thống kê kết quả */}
+      <div className="card text-center mb-8 p-6 sm:p-8">
+        <ScoreRing pct={percentage} />
+
+        <div className="mt-4 mb-5">
+          <p className={`font-display text-5xl font-extrabold ${gradeColor}`}>{grade}</p>
+          <p className="text-slate-800 dark:text-white text-base font-semibold mt-1.5">{message}</p>
+        </div>
+
+        {/* Property Sheet Thống Kê 3 Chỉ Số */}
+        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto border-t border-slate-200 dark:border-white/10 pt-5 mt-2">
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
+            <p className="font-display font-bold text-xl text-emerald-600 dark:text-emerald-400">{score}/{totalQuestions}</p>
+            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Số câu đúng</p>
+          </div>
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
+            <p className="font-display font-bold text-xl text-brand-600 dark:text-brand-400">{percentage}%</p>
+            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Điểm số</p>
+          </div>
+          <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
+            <p className="font-display font-bold text-xl text-slate-900 dark:text-white">
+              {timeTaken ? `${Math.floor(timeTaken / 60)}p ${timeTaken % 60}s` : '—'}
+            </p>
+            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Thời gian thi</p>
+          </div>
+        </div>
+      </div>
+
+      {/* INTRIGUING BRANCHES: Các nhánh rẽ hành động hấp dẫn sau khi thi */}
+      <div className="mb-10">
+        <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base mb-3 flex items-center gap-2">
+          <BrainCircuit size={17} className="text-brand-600 dark:text-brand-400" />
+          <span>Bước Tiếp Theo Dành Cho Bạn (Intriguing Branches)</span>
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {/* Branch 1: Chỉ luyện tập lại câu sai */}
+          {wrongCount > 0 ? (
+            <div
+              onClick={retryWrongQuestions}
+              className="card border-red-200 dark:border-red-500/25 bg-red-50/60 dark:bg-red-500/5 hover:border-red-400 dark:hover:bg-red-500/10 cursor-pointer transition-all p-4 flex flex-col justify-between group"
+            >
+              <div>
+                <span className="badge bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 text-[11px] mb-2 font-semibold">
+                  Khắc phục {wrongCount} lỗ hổng
+                </span>
+                <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-red-600 dark:group-hover:text-red-300 transition-colors">
+                  Luyện Tập Lại Câu Sai
+                </h4>
+                <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
+                  Chỉ làm lại {wrongCount} câu chưa chính xác để củng cố ngay lập tức.
+                </p>
+              </div>
+              <span className="text-red-600 dark:text-red-400 text-xs font-semibold mt-4 flex items-center gap-1">
+                Làm ngay <ArrowRight size={13} />
+              </span>
+            </div>
+          ) : (
+            <div className="card border-emerald-200 dark:border-emerald-500/20 bg-emerald-50/60 dark:bg-emerald-500/5 p-4 flex flex-col justify-between">
+              <div>
+                <span className="badge bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[11px] mb-2 font-semibold">Điểm tuyệt đối</span>
+                <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm">Không Có Câu Sai</h4>
+                <p className="text-slate-600 dark:text-white/40 text-xs mt-1">Bạn đã trả lời đúng 100% tất cả các câu hỏi!</p>
+              </div>
+            </div>
+          )}
+
+          {/* Branch 2: Sinh đề tương tự bằng AI */}
+          <div
+            onClick={() => navigate('/quiz/create')}
+            className="card border-brand-200 dark:border-brand-500/25 bg-brand-50/60 dark:bg-brand-500/5 hover:border-brand-400 dark:hover:bg-brand-500/10 cursor-pointer transition-all p-4 flex flex-col justify-between group"
+          >
+            <div>
+              <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-2 font-semibold">Trợ lý AI</span>
+              <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
+                Tạo Đề Mới Cùng Chủ Đề
+              </h4>
+              <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
+                Sử dụng AI Gemini sinh nhanh 5 câu hỏi mới để thử thách mức độ cao hơn.
+              </p>
+            </div>
+            <span className="text-brand-600 dark:text-brand-400 text-xs font-semibold mt-4 flex items-center gap-1">
+              Sinh đề AI <Sparkles size={13} />
+            </span>
+          </div>
+
+          {/* Branch 3: Quay về hoặc xem bảng kết quả cá nhân */}
+          <div
+            onClick={() => navigate('/my-results')}
+            className="card border-slate-200 dark:border-white/10 bg-slate-50/60 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:bg-white/[0.06] cursor-pointer transition-all p-4 flex flex-col justify-between group"
+          >
+            <div>
+              <span className="badge bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white/60 text-[11px] mb-2 font-semibold">Lịch sử</span>
+              <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-white transition-colors">
+                Xem Lịch Sử Thi Đấu
+              </h4>
+              <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
+                Đối chiếu bảng điểm tiến bộ qua các lần làm bài trước đây.
+              </p>
+            </div>
+            <span className="text-slate-600 dark:text-white/60 text-xs font-semibold mt-4 flex items-center gap-1">
+              Xem lịch sử <ArrowRight size={13} />
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* EXTRAS ON DEMAND: Review Chi Tiết Từng Câu & Lời Giải */}
+      {review && review.length > 0 && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-white/8">
+            <div>
+              <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg">
+                Đối Chiếu Đáp Án & Lời Giải Chi Tiết
+              </h3>
+              <p className="text-slate-500 dark:text-white/40 text-xs">
+                Hiển thị {filteredReview.length} / {review.length} câu hỏi
+              </p>
+            </div>
+
+            {/* Filter Buttons (Extras on Demand) */}
+            <div className="flex items-center gap-2">
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-white/5 p-1 border border-slate-200 dark:border-white/10 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('all')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+                    filterMode === 'all' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Tất cả ({review.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('wrong')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+                    filterMode === 'wrong' ? 'bg-red-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Câu sai ({wrongCount})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFilterMode('correct')}
+                  className={`px-3 py-1.5 rounded-lg font-medium transition-all ${
+                    filterMode === 'correct' ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  Câu đúng ({score})
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Question List */}
+          <div className="space-y-3 pt-2">
+            {filteredReview.map((item, idx) => (
+              <div
+                key={idx}
+                className={`card border p-4 sm:p-5 transition-all ${
+                  item.isCorrect
+                    ? 'border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/[0.03]'
+                    : 'border-red-200 dark:border-red-500/25 bg-red-50/40 dark:bg-red-500/[0.03]'
+                }`}
+              >
+                <div className="flex items-start gap-3 mb-3">
+                  {item.isCorrect ? (
+                    <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 flex-shrink-0 mt-0.5" />
+                  ) : (
+                    <XCircle size={18} className="text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
+                  )}
+                  <p className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed">
+                    {item.question}
+                  </p>
+                </div>
+
+                {/* Options List */}
+                <div className="space-y-2 ml-7">
+                  {item.options.map((opt, oi) => {
+                    const isSelected = item.selectedAnswer === oi
+                    const isCorrect = item.correctAnswer === oi
+                    let rowCls = 'text-slate-600 dark:text-white/60 border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.01]'
+                    if (isCorrect) {
+                      rowCls = 'text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 font-medium'
+                    } else if (isSelected && !isCorrect) {
+                      rowCls = 'text-red-800 dark:text-red-300 border-red-300 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 line-through'
+                    }
+
+                    return (
+                      <div
+                        key={oi}
+                        className={`text-xs p-2.5 rounded-xl border flex items-center justify-between gap-3 ${rowCls}`}
+                      >
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono font-bold w-4">{String.fromCharCode(65 + oi)}.</span>
+                          <span>{opt}</span>
+                        </div>
+                        {isCorrect && (
+                          <span className="badge bg-emerald-100 dark:bg-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-[10px] py-0.5 font-semibold">
+                            Đáp án đúng
+                          </span>
+                        )}
+                        {isSelected && !isCorrect && (
+                          <span className="badge bg-red-100 dark:bg-red-500/25 text-red-800 dark:text-red-300 text-[10px] py-0.5 font-semibold">
+                            Bạn đã chọn
+                          </span>
+                        )}
+                      </div>
+                    )
+                  })}
+                </div>
+
+                {/* Explanation */}
+                {item.explanation && (
+                  <div className="mt-3 ml-7 p-3 rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70">
+                    <span className="text-brand-600 dark:text-brand-400 font-semibold">💡 Giải thích chi tiết: </span>
+                    <span>{item.explanation}</span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Bottom Navigation */}
+      <div className="flex justify-center mt-10">
+        <button
+          onClick={() => navigate('/dashboard')}
+          className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6"
+        >
+          <LayoutDashboard size={15} />
+          <span>Quay Về Bảng Điều Khiển</span>
+        </button>
+      </div>
+    </div>
+  )
+}

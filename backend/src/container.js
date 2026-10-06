@@ -1,0 +1,128 @@
+// ====================================================================
+// DEPENDENCY INJECTION (IoC) CONTAINER & FACTORY PATTERN
+// Wires together Domain, Application, Infrastructure, and Presentation
+// ====================================================================
+
+// 1. Infrastructure Services & Database
+const postgres = require('./infrastructure/database/postgres');
+const PostgresUserRepository = require('./infrastructure/repositories/PostgresUserRepository');
+const PostgresQuizRepository = require('./infrastructure/repositories/PostgresQuizRepository');
+const PostgresResultRepository = require('./infrastructure/repositories/PostgresResultRepository');
+const PostgresSubjectRepository = require('./infrastructure/repositories/PostgresSubjectRepository');
+
+const BcryptPasswordHasher = require('./infrastructure/services/BcryptPasswordHasher');
+const JwtTokenService = require('./infrastructure/services/JwtTokenService');
+const GeminiAIService = require('./infrastructure/services/GeminiAIService');
+
+// 2. Application Use Cases
+const RegisterUserUseCase = require('./application/use_cases/auth/RegisterUserUseCase');
+const LoginUserUseCase = require('./application/use_cases/auth/LoginUserUseCase');
+const GetCurrentUserUseCase = require('./application/use_cases/auth/GetCurrentUserUseCase');
+
+const CreateQuizUseCase = require('./application/use_cases/quiz/CreateQuizUseCase');
+const GetQuizzesUseCase = require('./application/use_cases/quiz/GetQuizzesUseCase');
+const GetQuizByIdUseCase = require('./application/use_cases/quiz/GetQuizByIdUseCase');
+const GetTeacherQuizzesUseCase = require('./application/use_cases/quiz/GetTeacherQuizzesUseCase');
+const UpdateQuizUseCase = require('./application/use_cases/quiz/UpdateQuizUseCase');
+const DeleteQuizUseCase = require('./application/use_cases/quiz/DeleteQuizUseCase');
+
+const SubmitQuizUseCase = require('./application/use_cases/result/SubmitQuizUseCase');
+const GetStudentResultsUseCase = require('./application/use_cases/result/GetStudentResultsUseCase');
+const GetQuizResultsUseCase = require('./application/use_cases/result/GetQuizResultsUseCase');
+
+const GenerateQuestionsUseCase = require('./application/use_cases/ai/GenerateQuestionsUseCase');
+
+const { GetSubjectsUseCase, CreateSubjectUseCase } = require('./application/use_cases/subject/GetSubjectsUseCase');
+
+// 3. Presentation Controllers & Middlewares
+const createAuthMiddleware = require('./presentation/middlewares/authMiddleware');
+const AuthController = require('./presentation/controllers/AuthController');
+const QuizController = require('./presentation/controllers/QuizController');
+const ResultController = require('./presentation/controllers/ResultController');
+const AIController = require('./presentation/controllers/AIController');
+const SubjectController = require('./presentation/controllers/SubjectController');
+
+function createContainer() {
+  // --- Infrastructure Layer ---
+  const userRepository = new PostgresUserRepository();
+  const quizRepository = new PostgresQuizRepository();
+  const resultRepository = new PostgresResultRepository();
+  const subjectRepository = new PostgresSubjectRepository();
+
+  const passwordHasher = new BcryptPasswordHasher(12);
+  const tokenService = new JwtTokenService();
+  const aiService = new GeminiAIService();
+
+  // --- Application Layer (Use Cases) ---
+  const registerUserUseCase = new RegisterUserUseCase({ userRepository, passwordHasher, tokenService });
+  const loginUserUseCase = new LoginUserUseCase({ userRepository, passwordHasher, tokenService });
+  const getCurrentUserUseCase = new GetCurrentUserUseCase({ userRepository });
+
+  const createQuizUseCase = new CreateQuizUseCase({ quizRepository });
+  const getQuizzesUseCase = new GetQuizzesUseCase({ quizRepository });
+  const getQuizByIdUseCase = new GetQuizByIdUseCase({ quizRepository });
+  const getTeacherQuizzesUseCase = new GetTeacherQuizzesUseCase({ quizRepository });
+  const updateQuizUseCase = new UpdateQuizUseCase({ quizRepository });
+  const deleteQuizUseCase = new DeleteQuizUseCase({ quizRepository });
+
+  const submitQuizUseCase = new SubmitQuizUseCase({ quizRepository, resultRepository });
+  const getStudentResultsUseCase = new GetStudentResultsUseCase({ resultRepository });
+  const getQuizResultsUseCase = new GetQuizResultsUseCase({ quizRepository, resultRepository });
+
+  const generateQuestionsUseCase = new GenerateQuestionsUseCase({ aiService });
+
+  const getSubjectsUseCase = new GetSubjectsUseCase({ subjectRepository });
+  const createSubjectUseCase = new CreateSubjectUseCase({ subjectRepository });
+
+  // --- Presentation Layer (Controllers & Middlewares) ---
+  const authMiddleware = createAuthMiddleware({ userRepository, tokenService });
+
+  const authController = new AuthController({
+    registerUserUseCase,
+    loginUserUseCase,
+    getCurrentUserUseCase
+  });
+
+  const quizController = new QuizController({
+    getQuizzesUseCase,
+    getTeacherQuizzesUseCase,
+    getQuizByIdUseCase,
+    createQuizUseCase,
+    updateQuizUseCase,
+    deleteQuizUseCase
+  });
+
+  const resultController = new ResultController({
+    submitQuizUseCase,
+    getStudentResultsUseCase,
+    getQuizResultsUseCase
+  });
+
+  const aiController = new AIController({
+    generateQuestionsUseCase
+  });
+
+  const subjectController = new SubjectController({
+    getSubjectsUseCase,
+    createSubjectUseCase
+  });
+
+  return {
+    postgres,
+    userRepository,
+    quizRepository,
+    resultRepository,
+    subjectRepository,
+    passwordHasher,
+    tokenService,
+    aiService,
+    authMiddleware,
+    authController,
+    quizController,
+    resultController,
+    aiController,
+    subjectController
+  };
+}
+
+module.exports = createContainer;

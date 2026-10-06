@@ -1,0 +1,88 @@
+const { ValidationError } = require('../errors/DomainError');
+
+class Quiz {
+  constructor({
+    id,
+    title,
+    description = '',
+    category = 'General',
+    difficulty = 'medium',
+    subjectId = null,
+    topicId = null,
+    createdBy, // user ID or populated user object
+    creatorName = null,
+    questions = [],
+    isPublished = true,
+    totalAttempts = 0,
+    averageScore = 0,
+    timeLimitMinutes = 0,
+    createdAt = new Date(),
+    updatedAt = new Date()
+  }) {
+    this.id = id;
+    this.title = title?.trim();
+    this.description = description?.trim() || '';
+    this.category = category?.trim() || 'General';
+    this.difficulty = difficulty;
+    this.subjectId = subjectId;
+    this.topicId = topicId;
+    this.createdBy = createdBy;
+    this.creatorName = creatorName;
+    this.questions = questions;
+    this.isPublished = Boolean(isPublished);
+    this.totalAttempts = Number(totalAttempts) || 0;
+    this.averageScore = Number(averageScore) || 0;
+    this.timeLimitMinutes = Number(timeLimitMinutes) || 0;
+    this.createdAt = createdAt;
+    this.updatedAt = updatedAt;
+
+    this.validate();
+  }
+
+  validate() {
+    if (!this.title) {
+      throw new ValidationError('Quiz title is required');
+    }
+  }
+
+  get questionCount() {
+    return this.questions.length;
+  }
+
+  toJSON(includeCorrectAnswers = true) {
+    const populatedCreatedBy = typeof this.createdBy === 'object' && this.createdBy !== null
+      ? { _id: this.createdBy.id || this.createdBy._id, id: this.createdBy.id, name: this.createdBy.name }
+      : { _id: this.createdBy, id: this.createdBy, name: this.creatorName || 'Unknown Teacher' };
+
+    return {
+      id: this.id,
+      _id: this.id,
+      title: this.title,
+      description: this.description,
+      category: this.category,
+      difficulty: this.difficulty,
+      subjectId: this.subjectId,
+      topicId: this.topicId,
+      createdBy: populatedCreatedBy,
+      questions: this.questions.map(q => {
+        if (typeof q?.toJSON === 'function') {
+          return q.toJSON(includeCorrectAnswers);
+        }
+        if (!includeCorrectAnswers && q && typeof q === 'object') {
+          const { correctAnswer, correctAnswerIndex, explanation, ...safeQ } = q;
+          return safeQ;
+        }
+        return q;
+      }),
+      questionCount: this.questions.length,
+      isPublished: this.isPublished,
+      totalAttempts: this.totalAttempts,
+      averageScore: this.averageScore,
+      timeLimitMinutes: this.timeLimitMinutes,
+      createdAt: this.createdAt,
+      updatedAt: this.updatedAt
+    };
+  }
+}
+
+module.exports = Quiz;

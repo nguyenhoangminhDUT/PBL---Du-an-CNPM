@@ -1,0 +1,20 @@
+const express = require('express');
+const { ACTIONS } = require('../../domain/services/AccessPolicy');
+
+function createResultRoutes({ resultController, authMiddleware }) {
+  const router = express.Router();
+  const { protect, requirePermission } = authMiddleware;
+
+  // Sinh viên nộp bài (ABAC trong use case: đề phải đã phát hành)
+  router.post('/submit', protect, requirePermission(ACTIONS.QUIZ_SUBMIT), resultController.submit);
+
+  // Sinh viên xem lịch sử của chính mình
+  router.get('/my', protect, requirePermission(ACTIONS.RESULT_READ_OWN), resultController.getMy);
+
+  // Bảng điểm của đề (ABAC trong use case: chỉ người tạo đề / admin)
+  router.get('/quiz/:quizId', protect, requirePermission(ACTIONS.QUIZ_VIEW_RESULTS), resultController.getByQuiz);
+
+  return router;
+}
+
+module.exports = createResultRoutes;
