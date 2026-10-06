@@ -180,7 +180,7 @@ export default function Dashboard() {
               </span>
             )}
           </div>
-          <p className="text-slate-500 dark:text-white/40 text-xs sm:text-sm mt-1">
+          <p className="text-slate-600 dark:text-white/60 text-xs sm:text-sm mt-1">
             {isAdmin
               ? 'Toàn quyền kiểm duyệt, quản lý tất cả đề thi và số liệu toàn hệ thống'
               : isTeacher
@@ -197,7 +197,7 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => setActiveTab('main')}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
-                  activeTab === 'main' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
+                  activeTab === 'main' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <BookOpen size={13} />
@@ -207,7 +207,7 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => setActiveTab('browse')}
                 className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
-                  activeTab === 'browse' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white'
+                  activeTab === 'browse' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <Compass size={13} />
@@ -233,7 +233,7 @@ export default function Dashboard() {
                 <BookOpen size={20} />
               </div>
               <div>
-                <p className="text-slate-500 dark:text-white/40 text-xs font-semibold uppercase tracking-wider">
+                <p className="text-slate-600 dark:text-white/60 text-xs font-semibold uppercase tracking-wider">
                   {isAdmin ? 'Tổng Số Đề Hệ Thống' : 'Đề Thi Bạn Đã Tạo'}
                 </p>
                 <p className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">{quizzes.length}</p>
@@ -247,7 +247,7 @@ export default function Dashboard() {
                 <Users size={20} />
               </div>
               <div>
-                <p className="text-slate-500 dark:text-white/40 text-xs font-semibold uppercase tracking-wider">Lượt Thí Sinh Làm Bài</p>
+                <p className="text-slate-600 dark:text-white/60 text-xs font-semibold uppercase tracking-wider">Lượt Thí Sinh Làm Bài</p>
                 <p className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">{totalAttempts}</p>
               </div>
             </div>
@@ -259,7 +259,7 @@ export default function Dashboard() {
                 <BarChart2 size={20} />
               </div>
               <div>
-                <p className="text-slate-500 dark:text-white/40 text-xs font-semibold uppercase tracking-wider">Điểm Trung Bình</p>
+                <p className="text-slate-600 dark:text-white/60 text-xs font-semibold uppercase tracking-wider">Điểm Trung Bình</p>
                 <p className="text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">{avgSystemScore}%</p>
               </div>
             </div>
@@ -289,7 +289,7 @@ export default function Dashboard() {
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <DifficultyBadge level={quiz.difficulty} />
-                      <span className="text-[11px] text-slate-500 dark:text-white/40 flex items-center gap-1 font-mono font-medium">
+                      <span className="text-[11px] text-slate-600 dark:text-white/50 flex items-center gap-1 font-mono font-medium">
                         <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
                       </span>
                     </div>
@@ -297,12 +297,12 @@ export default function Dashboard() {
                       {quiz.title}
                     </h4>
                     {quiz.description && (
-                      <p className="text-slate-500 dark:text-white/40 text-xs mt-1 line-clamp-2">{quiz.description}</p>
+                      <p className="text-slate-600 dark:text-white/60 text-xs mt-1 line-clamp-2">{quiz.description}</p>
                     )}
                   </div>
 
                   <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-white/5 text-xs">
-                    <span className="text-slate-500 dark:text-white/40 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
+                    <span className="text-slate-600 dark:text-white/50 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
                     <Link
                       to={`/quiz/play/${qId}`}
                       onClick={e => e.stopPropagation()}

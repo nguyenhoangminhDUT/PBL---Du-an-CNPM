@@ -68,16 +68,19 @@
     @apply rounded-2xl p-6 transition-all duration-200;
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
+    color: var(--text-primary);
   }
   .center-stage-card {
     @apply rounded-2xl p-6 sm:p-8 relative transition-all duration-200;
     background-color: var(--card-bg);
     border: 1px solid var(--card-border);
+    color: var(--text-primary);
   }
   .panel-sidebar {
     @apply rounded-2xl p-4 transition-all duration-200;
     background-color: var(--panel-bg);
     border: 1px solid var(--card-border);
+    color: var(--text-primary);
   }
   .modal-card {
     @apply rounded-2xl p-6 transition-all duration-200 shadow-2xl;
@@ -132,7 +135,48 @@ html.dark .modal-card {
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
-/* Light Mode Background Overrides for Legacy Dark Palette Utilities */
+/* Light Mode Background & Text Overrides */
+html:not(.dark) {
+  color: #0f172a;
+}
+
+html:not(.dark) .card,
+html:not(.dark) .center-stage-card,
+html:not(.dark) .panel-sidebar,
+html:not(.dark) .modal-card {
+  background-color: #ffffff;
+  color: #0f172a;
+  border-color: #e2e8f0;
+}
+
+html:not(.dark) h1:not(.bg-clip-text),
+html:not(.dark) h2:not(.bg-clip-text),
+html:not(.dark) h3:not(.bg-clip-text),
+html:not(.dark) h4:not(.bg-clip-text) {
+  color: #0f172a;
+}
+
+/* Dark Mode Headings & Cards Guarantee */
+html.dark {
+  color: #f8fafc;
+}
+
+html.dark .card,
+html.dark .center-stage-card,
+html.dark .panel-sidebar,
+html.dark .modal-card {
+  background-color: var(--card-bg);
+  color: #f8fafc;
+  border-color: var(--card-border);
+}
+
+html.dark h1:not(.bg-clip-text),
+html.dark h2:not(.bg-clip-text),
+html.dark h3:not(.bg-clip-text),
+html.dark h4:not(.bg-clip-text) {
+  color: #f8fafc;
+}
+
 html:not(.dark) .bg-\[\#12121a\],
 html:not(.dark) .bg-\[\#0a0a0f\],
 html:not(.dark) .bg-\[\#060609\],
@@ -140,6 +184,7 @@ html:not(.dark) .bg-\[\#101322\],
 html:not(.dark) .bg-\[\#141724\] {
   background-color: #ffffff !important;
   border-color: #e2e8f0 !important;
+  color: #0f172a !important;
 }
 
 /* Light mode grid background */
