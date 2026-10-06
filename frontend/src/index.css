@@ -110,6 +110,20 @@
     border-color: var(--card-border);
     color: var(--text-secondary);
   }
+  .btn-primary .kbd,
+  .btn-danger .kbd,
+  .bg-brand-600 .kbd,
+  .bg-emerald-600 .kbd {
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    color: #ffffff !important;
+  }
+}
+
+html:not(.dark) .kbd {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
 }
 
 /* Light / Dark Mode Box Shadows */

@@ -55,7 +55,9 @@ const ROLE_PERMISSIONS = Object.freeze({
     ACTIONS.QUIZ_READ_ANSWERS,
     ACTIONS.QUIZ_UPDATE,
     ACTIONS.QUIZ_DELETE,
+    ACTIONS.QUIZ_SUBMIT,
     ACTIONS.QUIZ_VIEW_RESULTS,
+    ACTIONS.RESULT_READ_OWN,
     ACTIONS.AI_GENERATE,
     ACTIONS.SUBJECT_READ
   ],
@@ -109,8 +111,10 @@ const ABAC_RULES = Object.freeze({
   [ACTIONS.QUIZ_READ]: ({ user, resource }) =>
     resource?.isPublished || isOwner(user, resource) ? null : 'Đề thi chưa được phát hành.',
 
-  [ACTIONS.QUIZ_SUBMIT]: ({ resource }) => {
-    if (!resource?.isPublished) return 'Đề thi chưa được phát hành, không thể nộp bài.';
+  [ACTIONS.QUIZ_SUBMIT]: ({ user, resource }) => {
+    if (!resource?.isPublished && !isOwner(user, resource) && user?.role !== ROLES.ADMIN) {
+      return 'Đề thi chưa được phát hành, không thể nộp bài.';
+    }
     if (getQuestionCount(resource) === 0) return 'Đề thi chưa có câu hỏi nào.';
     return null;
   }

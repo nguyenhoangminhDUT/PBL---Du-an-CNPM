@@ -406,21 +406,21 @@ export default function CreateQuiz() {
       {currentStep === 2 && (
         <div className="animate-fade-in">
           {/* Action Ribbon: Quick Add & AI Trigger */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 rounded-2xl bg-white/[0.03] border border-white/8">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/8">
             <div className="flex items-center gap-2">
-              <span className="font-display font-semibold text-white text-sm">
+              <span className="font-display font-semibold text-slate-900 dark:text-white text-sm">
                 Tổng cộng {questions.length} câu hỏi
               </span>
-              <span className="text-white/30 text-xs">· Đang chỉnh sửa câu {activeQIndex + 1}</span>
+              <span className="text-slate-500 dark:text-white/40 text-xs">· Đang chỉnh sửa câu {activeQIndex + 1}</span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={() => setShowAiModal(true)}
-                className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 border-brand-500/30 text-brand-300 hover:bg-brand-500/10"
+                className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 border-brand-500/30 text-brand-600 dark:text-brand-300 hover:bg-brand-500/10"
               >
-                <Sparkles size={14} className="text-brand-400" />
+                <Sparkles size={14} className="text-brand-500 dark:text-brand-400" />
                 <span>Sinh thêm bằng AI Gemini</span>
               </button>
 
@@ -656,42 +656,42 @@ export default function CreateQuiz() {
         <div className="space-y-6 max-w-3xl animate-fade-in">
           {/* Property Sheet Summary */}
           <div className="card space-y-4">
-            <h2 className="font-display font-bold text-white text-xl">Tổng Quan & Xem Trước Đề Thi</h2>
+            <h2 className="font-display font-bold text-slate-900 dark:text-white text-xl">Tổng Quan & Xem Trước Đề Thi</h2>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-white/10 text-xs">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-3 border-y border-slate-200 dark:border-white/10 text-xs">
               <div>
-                <p className="text-white/40">Tiêu đề đề thi</p>
-                <p className="text-white font-semibold text-sm mt-0.5 truncate">{meta.title}</p>
+                <p className="text-slate-500 dark:text-white/40">Tiêu đề đề thi</p>
+                <p className="text-slate-900 dark:text-white font-semibold text-sm mt-0.5 truncate">{meta.title}</p>
               </div>
               <div>
-                <p className="text-white/40">Tổng số câu hỏi</p>
-                <p className="text-brand-400 font-semibold text-sm mt-0.5">{questions.length} câu</p>
+                <p className="text-slate-500 dark:text-white/40">Tổng số câu hỏi</p>
+                <p className="text-brand-600 dark:text-brand-400 font-semibold text-sm mt-0.5">{questions.length} câu</p>
               </div>
               <div>
-                <p className="text-white/40">Độ khó</p>
-                <p className="text-white font-semibold text-sm mt-0.5 capitalize">{meta.difficulty}</p>
+                <p className="text-slate-500 dark:text-white/40">Độ khó</p>
+                <p className="text-slate-900 dark:text-white font-semibold text-sm mt-0.5 capitalize">{meta.difficulty}</p>
               </div>
               <div>
-                <p className="text-white/40">Thời lượng</p>
-                <p className="text-white font-semibold text-sm mt-0.5">{meta.timeLimitMinutes || 'Tự do'} phút</p>
+                <p className="text-slate-500 dark:text-white/40">Thời lượng</p>
+                <p className="text-slate-900 dark:text-white font-semibold text-sm mt-0.5">{meta.timeLimitMinutes || 'Tự do'} phút</p>
               </div>
             </div>
 
             {/* Questions Preview Accordion */}
             <div className="space-y-3 mt-4">
-              <h3 className="font-display font-semibold text-white text-sm">Danh Sách Câu Hỏi ({questions.length})</h3>
+              <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Danh Sách Câu Hỏi ({questions.length})</h3>
               <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
                 {questions.map((q, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-white/[0.03] border border-white/5 text-xs">
-                    <p className="font-medium text-white">Câu {idx + 1}: {q.question}</p>
+                  <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs">
+                    <p className="font-medium text-slate-900 dark:text-white">Câu {idx + 1}: {q.question}</p>
                     <div className="grid grid-cols-2 gap-2 mt-2">
                       {q.options.map((opt, oi) => (
                         <span
                           key={oi}
                           className={`p-1.5 rounded-lg text-[11px] ${
                             q.correctAnswer === oi
-                              ? 'bg-emerald-500/20 text-emerald-300 font-semibold border border-emerald-500/30'
-                              : 'text-white/50'
+                              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30'
+                              : 'text-slate-600 dark:text-white/50'
                           }`}
                         >
                           {String.fromCharCode(65 + oi)}. {opt}

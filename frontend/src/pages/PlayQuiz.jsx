@@ -26,13 +26,13 @@ function ProgressBar({ current, total, answeredCount }) {
 
   return (
     <div className="w-full">
-      <div className="flex items-center justify-between text-xs text-white/50 mb-1.5 font-medium">
-        <span>Tiến độ câu: <strong className="text-white font-mono">{current + 1}/{total}</strong></span>
-        <span>Đã hoàn thành: <strong className="text-emerald-400 font-mono">{completionPct}%</strong> ({answeredCount}/{total} câu)</span>
+      <div className="flex items-center justify-between text-xs text-slate-700 dark:text-white/70 mb-1.5 font-medium">
+        <span>Tiến độ câu: <strong className="text-slate-900 dark:text-white font-mono font-bold">{current + 1}/{total}</strong></span>
+        <span>Đã hoàn thành: <strong className="text-emerald-600 dark:text-emerald-400 font-mono font-bold">{completionPct}%</strong> ({answeredCount}/{total} câu)</span>
       </div>
-      <div className="w-full bg-white/10 rounded-full h-2 overflow-hidden relative">
+      <div className="w-full bg-slate-200/90 dark:bg-white/10 rounded-full h-2.5 overflow-hidden relative shadow-inner">
         <div
-          className="h-full bg-gradient-to-r from-brand-600 via-brand-500 to-emerald-400 rounded-full transition-all duration-300"
+          className="h-full bg-gradient-to-r from-brand-600 via-brand-500 to-emerald-500 rounded-full transition-all duration-300"
           style={{ width: `${progressPct}%` }}
         />
       </div>
@@ -50,26 +50,29 @@ function TimerRing({ seconds, max = 30 }) {
   const color = isUrgent ? '#ef4444' : isWarning ? '#f59e0b' : '#6272f5'
 
   return (
-    <div className="relative w-14 h-14 flex items-center justify-center flex-shrink-0">
-      <svg className="-rotate-90 absolute inset-0" width="56" height="56" viewBox="0 0 56 56">
-        <circle cx="28" cy="28" r={r} fill="none" stroke="currentColor" className="text-slate-200 dark:text-white/10" strokeWidth="3.5" />
+    <div
+      className="relative w-14 h-14 flex items-center justify-center flex-shrink-0 rounded-2xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm"
+      title={`Thời gian còn lại: ${seconds}s`}
+    >
+      <svg className="-rotate-90 absolute inset-0 m-auto" width="48" height="48" viewBox="0 0 56 56">
+        <circle cx="28" cy="28" r={r} fill="none" stroke="currentColor" className="text-slate-200 dark:text-white/10" strokeWidth="4" />
         <circle
           cx="28"
           cy="28"
           r={r}
           fill="none"
           stroke={color}
-          strokeWidth="3.5"
+          strokeWidth="4"
           strokeDasharray={`${dash} ${circ}`}
           strokeLinecap="round"
           style={{ transition: 'stroke-dasharray 1s linear, stroke 0.3s' }}
         />
       </svg>
       <div className="text-center z-10 flex flex-col items-center">
-        <span className={`font-mono font-bold text-base leading-none ${isUrgent ? 'text-red-500 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
+        <span className={`font-mono font-bold text-base leading-none ${isUrgent ? 'text-red-600 dark:text-red-400 animate-pulse' : 'text-slate-900 dark:text-white'}`}>
           {seconds}
         </span>
-        <span className="text-[9px] text-slate-500 dark:text-white/40 uppercase tracking-tighter mt-0.5 font-medium">giây</span>
+        <span className="text-[9px] text-slate-500 dark:text-white/50 uppercase tracking-tighter mt-0.5 font-bold">giây</span>
       </div>
     </div>
   )
@@ -82,6 +85,7 @@ export default function PlayQuiz() {
   const [quiz, setQuiz] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [submitError, setSubmitError] = useState('')
 
   // State bài làm
   const [currentIdx, setCurrentIdx] = useState(0)
@@ -195,7 +199,7 @@ export default function PlayQuiz() {
   // Nộp bài thi chính thức
   const doSubmitQuiz = useCallback(async () => {
     setSubmitting(true)
-    setShowReviewModal(false)
+    setSubmitError('')
     try {
       const timeTaken = Math.round((Date.now() - startTime) / 1000)
       const res = await api.post('/results/submit', {
@@ -212,8 +216,9 @@ export default function PlayQuiz() {
         }
       })
     } catch (e) {
-      setError(e.message || 'Lỗi khi nộp bài thi')
+      setSubmitError(e.message || 'Lỗi khi nộp bài thi. Vui lòng thử lại!')
       setSubmitting(false)
+      setShowReviewModal(true)
     }
   }, [id, answers, startTime, navigate, quiz])
 
@@ -274,8 +279,8 @@ export default function PlayQuiz() {
   if (loading) {
     return (
       <div className="flex flex-col justify-center items-center min-h-[70vh] gap-3">
-        <Loader2 size={32} className="animate-spin text-brand-400" />
-        <p className="text-white/50 text-sm">Đang tải câu hỏi và thiết lập phòng thi…</p>
+        <Loader2 size={32} className="animate-spin text-brand-600 dark:text-brand-400" />
+        <p className="text-slate-600 dark:text-white/60 text-sm font-medium">Đang tải câu hỏi và thiết lập phòng thi…</p>
       </div>
     )
   }
@@ -283,11 +288,11 @@ export default function PlayQuiz() {
   if (error || !quiz) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16">
-        <div className="card text-red-400 flex items-center gap-3 border border-red-500/20">
-          <AlertCircle size={20} className="flex-shrink-0" />
+        <div className="card flex items-center gap-3 border border-red-200 dark:border-red-500/20 bg-red-50/60 dark:bg-red-500/10">
+          <AlertCircle size={22} className="flex-shrink-0 text-red-600 dark:text-red-400" />
           <div>
-            <p className="font-semibold text-white">Không thể tải đề thi</p>
-            <p className="text-xs text-white/60 mt-0.5">{error || 'Đề thi không tồn tại hoặc đã bị gỡ bỏ.'}</p>
+            <p className="font-semibold text-slate-900 dark:text-white text-base">Không thể tải đề thi</p>
+            <p className="text-xs text-slate-600 dark:text-white/60 mt-0.5">{error || 'Đề thi không tồn tại hoặc đã bị gỡ bỏ.'}</p>
           </div>
         </div>
         <button
@@ -320,7 +325,7 @@ export default function PlayQuiz() {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b dark:border-white/8 border-slate-200">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="badge bg-brand-500/15 text-brand-500 dark:text-brand-400 text-xs border border-brand-500/25">
+              <span className="badge bg-brand-500/15 text-brand-600 dark:text-brand-400 text-xs border border-brand-500/25">
                 {quiz.category || 'Trắc nghiệm'}
               </span>
               <h1 className="font-display font-bold dark:text-white text-slate-900 text-xl sm:text-2xl">
@@ -367,6 +372,17 @@ export default function PlayQuiz() {
             >
               <HelpCircle size={16} />
             </button>
+
+            {/* Prominent High-Contrast Countdown Pill */}
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm">
+              <Clock size={16} className={timeLeft <= 5 ? 'text-red-500 animate-pulse' : 'text-brand-500'} />
+              <div className="flex flex-col text-left">
+                <span className="text-[10px] text-slate-500 dark:text-white/50 uppercase font-semibold leading-none">Thời gian</span>
+                <span className={`font-mono font-bold text-sm leading-none mt-0.5 ${timeLeft <= 5 ? 'text-red-600 dark:text-red-400 font-extrabold' : 'text-slate-900 dark:text-white'}`}>
+                  {timeLeft}s
+                </span>
+              </div>
+            </div>
 
             <TimerRing seconds={timeLeft} max={questionTimeLimit} />
           </div>
@@ -623,6 +639,16 @@ export default function PlayQuiz() {
                 <span>
                   Bạn vẫn còn <strong>{totalQuestions - answeredCount} câu chưa chọn đáp án</strong>. Các câu chưa làm sẽ không được tính điểm.
                 </span>
+              </div>
+            )}
+
+            {submitError && (
+              <div className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-red-700 dark:text-red-300 text-xs flex items-start gap-2.5 p-3.5 mb-4 shadow-sm">
+                <AlertCircle size={18} className="flex-shrink-0 mt-0.5 text-red-600 dark:text-red-400" />
+                <div>
+                  <p className="font-bold text-red-800 dark:text-red-200">Không thể nộp bài thi:</p>
+                  <p className="mt-0.5 text-red-700 dark:text-red-300">{submitError}</p>
+                </div>
               </div>
             )}
 

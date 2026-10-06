@@ -123,6 +123,12 @@ describe('AccessPolicy — Combined RBAC + ABAC Engine Tests', () => {
       expect(AccessPolicy.can(teacherA, ACTIONS.QUIZ_READ, draftQuizOfTeacherA)).toBe(true);
       expect(AccessPolicy.can(teacherB, ACTIONS.QUIZ_READ, draftQuizOfTeacherA)).toBe(false);
     });
+
+    it('should allow teacher to submit answers to published quizzes and own draft quizzes', () => {
+      expect(AccessPolicy.can(teacherA, ACTIONS.QUIZ_SUBMIT, quizOfTeacherA)).toBe(true);
+      expect(AccessPolicy.can(teacherA, ACTIONS.QUIZ_SUBMIT, draftQuizOfTeacherA)).toBe(true);
+      expect(AccessPolicy.can(teacherA, ACTIONS.RESULT_READ_OWN)).toBe(true);
+    });
   });
 
   describe('4. Student Access Control (RBAC + ABAC)', () => {
