@@ -362,13 +362,13 @@ export default function Dashboard() {
 
           {/* Alternative Views Switch: Grid vs Table */}
           <div className="flex items-center gap-1.5 self-end sm:self-auto">
-            <span className="text-slate-500 dark:text-white/40 text-xs mr-1 hidden sm:inline font-medium">Hiển thị:</span>
+            <span className="text-slate-600 dark:text-white/60 text-xs mr-1 hidden sm:inline font-medium">Hiển thị:</span>
             <div className="inline-flex rounded-xl bg-white dark:bg-white/5 p-1 border border-slate-200 dark:border-white/10 text-xs">
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'grid' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'
+                  viewMode === 'grid' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
                 }`}
                 title="Dạng thẻ lưới (Grid View)"
               >
@@ -378,7 +378,7 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => setViewMode('table')}
                 className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'table' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'
+                  viewMode === 'table' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
                 }`}
                 title="Dạng danh sách bảng (Table List View)"
               >
@@ -441,10 +441,10 @@ export default function Dashboard() {
                       </div>
 
                       {quiz.description && (
-                        <p className="text-slate-500 dark:text-white/40 text-xs mb-3 line-clamp-2 flex-1">{quiz.description}</p>
+                        <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 flex-1">{quiz.description}</p>
                       )}
 
-                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/40 mb-3 pt-2.5 border-t border-slate-200 dark:border-white/5 flex-wrap">
+                      <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-200 dark:border-white/5 flex-wrap">
                         <span className="flex items-center gap-1 font-medium">
                           <BookOpen size={11} /> {quiz.questions?.length || quiz.questionCount || 0} câu
                         </span>
@@ -452,13 +452,13 @@ export default function Dashboard() {
                           <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
                         </span>
                         {quiz.category && (
-                          <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-700 dark:text-white/50 border border-slate-200 dark:border-white/5 font-medium">
+                          <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-700 dark:text-white/60 border border-slate-200 dark:border-white/5 font-medium">
                             {quiz.category}
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-white/40 pt-2 border-t border-slate-200 dark:border-white/5 mt-auto">
+                      <div className="flex items-center justify-between text-xs text-slate-600 dark:text-white/50 pt-2 border-t border-slate-200 dark:border-white/5 mt-auto">
                         <span className="truncate max-w-[120px] font-medium">Bởi: {creatorName}</span>
 
                         <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
@@ -500,7 +500,7 @@ export default function Dashboard() {
               <div className="card p-0 overflow-hidden">
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-500 dark:text-white/40 uppercase tracking-wider font-semibold">
+                    <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/50 uppercase tracking-wider font-semibold">
                       <tr>
                         <th className="py-3 px-4">Tiêu đề đề thi</th>
                         <th className="py-3 px-4">Độ khó</th>
@@ -525,7 +525,7 @@ export default function Dashboard() {
                           >
                             <td className="py-3.5 px-4">
                               <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
-                              <p className="text-slate-500 dark:text-white/40 text-[11px] truncate max-w-xs">{quiz.description}</p>
+                              <p className="text-slate-600 dark:text-white/50 text-[11px] truncate max-w-xs">{quiz.description}</p>
                             </td>
                             <td className="py-3.5 px-4">
                               <DifficultyBadge level={quiz.difficulty} />
@@ -536,7 +536,7 @@ export default function Dashboard() {
                             <td className="py-3.5 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
                               {quiz.totalAttempts || 0}
                             </td>
-                            <td className="py-3.5 px-4 text-slate-600 dark:text-white/50 font-medium">
+                            <td className="py-3.5 px-4 text-slate-700 dark:text-white/60 font-medium">
                               {creatorName}
                             </td>
                             <td className="py-3.5 px-4 text-right" onClick={e => e.stopPropagation()}>
@@ -544,7 +544,7 @@ export default function Dashboard() {
                                 {canEdit && (
                                   <Link
                                     to={`/quiz/edit/${qId}`}
-                                    className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
+                                    className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
                                     title="Chỉnh sửa"
                                   >
                                     <Edit2 size={13} />
@@ -554,7 +554,7 @@ export default function Dashboard() {
                                   <button
                                     onClick={() => deleteQuiz(qId, quiz.title)}
                                     disabled={deletingId === qId}
-                                    className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
+                                    className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
                                     title="Xóa"
                                   >
                                     {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
@@ -605,26 +605,26 @@ export default function Dashboard() {
               {/* Property Sheet */}
               <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-slate-200 dark:border-white/5">
                 <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-500 dark:text-white/40 text-[10px] uppercase tracking-wider font-semibold">Độ khó</p>
+                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Độ khó</p>
                   <p className="text-slate-900 dark:text-white font-semibold mt-0.5 capitalize">{inspectQuiz.difficulty || 'Trung bình'}</p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-500 dark:text-white/40 text-[10px] uppercase tracking-wider font-semibold">Số câu hỏi</p>
+                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Số câu hỏi</p>
                   <p className="text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">
                     {inspectQuiz.questions?.length || inspectQuiz.questionCount || 0} câu
                   </p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-500 dark:text-white/40 text-[10px] uppercase tracking-wider font-semibold">Lượt thi</p>
+                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Lượt thi</p>
                   <p className="text-slate-900 dark:text-white font-semibold font-mono mt-0.5">{inspectQuiz.totalAttempts || 0}</p>
                 </div>
                 <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-500 dark:text-white/40 text-[10px] uppercase tracking-wider font-semibold">Điểm trung bình</p>
+                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Điểm trung bình</p>
                   <p className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono mt-0.5">{inspectQuiz.averageScore || 0}%</p>
                 </div>
               </div>
 
-              <div className="text-xs text-slate-500 dark:text-white/40 font-medium">
+              <div className="text-xs text-slate-600 dark:text-white/60 font-medium">
                 <span>Người tạo: </span>
                 <span className="text-slate-900 dark:text-white font-semibold">
                   {inspectQuiz.createdBy?.name || inspectQuiz.creatorName || 'Giảng viên'}
