@@ -141,6 +141,43 @@ class PostgresResultRepository extends IResultRepository {
     if (res.rows.length === 0) return null;
 
     const row = res.rows[0];
+
+    // Load detailed student answers and question options to rebuild review
+    const answersSql = `
+      SELECT sa.*,
+             q.question_text, q.correct_answer_index, q.explanation
+      FROM student_answers sa
+      LEFT JOIN questions q ON sa.question_id = q.id
+      WHERE sa.result_id = $1
+      ORDER BY sa.question_index ASC
+    `;
+    const answersRes = await query(answersSql, [id]);
+
+    let optionsMap = {};
+    const questionIds = answersRes.rows.map(r => r.question_id).filter(Boolean);
+    if (questionIds.length > 0) {
+      const optSql = `
+        SELECT question_id, option_index, option_text
+        FROM question_options
+        WHERE question_id = ANY($1::uuid[])
+        ORDER BY option_index ASC
+      `;
+      const optRes = await query(optSql, [questionIds]);
+      for (const opt of optRes.rows) {
+        if (!optionsMap[opt.question_id]) optionsMap[opt.question_id] = [];
+        optionsMap[opt.question_id].push(opt.option_text);
+      }
+    }
+
+    const review = answersRes.rows.map(ans => ({
+      question: ans.question_text || `Câu hỏi ${ans.question_index + 1}`,
+      options: optionsMap[ans.question_id] || [],
+      correctAnswer: ans.correct_answer_index,
+      selectedAnswer: ans.selected_answer_index,
+      isCorrect: ans.is_correct,
+      explanation: ans.explanation || ''
+    }));
+
     return new QuizResult({
       id: row.id,
       quizId: row.quiz_id,
@@ -151,6 +188,7 @@ class PostgresResultRepository extends IResultRepository {
       timeTakenSeconds: row.time_taken_seconds,
       completedAt: row.completed_at,
       createdAt: row.created_at,
+      review,
       quiz: {
         id: row.quiz_id,
         _id: row.quiz_id,

@@ -5,11 +5,13 @@ const createQuizRoutes = require('./quizRoutes');
 const createResultRoutes = require('./resultRoutes');
 const createAIRoutes = require('./aiRoutes');
 const createSubjectRoutes = require('./subjectRoutes');
+const createUserRoutes = require('./userRoutes');
 
 function createApiRouter(container) {
   const router = express.Router();
 
   router.use('/auth', createAuthRoutes(container));
+  router.use('/users', createUserRoutes(container));
   router.use('/quizzes', createQuizRoutes(container));
   router.use('/results', createResultRoutes(container));
   router.use('/ai', createAIRoutes(container));

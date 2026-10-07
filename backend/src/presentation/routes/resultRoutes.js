@@ -14,6 +14,9 @@ function createResultRoutes({ resultController, authMiddleware }) {
   // Bảng điểm của đề (ABAC trong use case: chỉ người tạo đề / admin)
   router.get('/quiz/:quizId', protect, requirePermission(ACTIONS.QUIZ_VIEW_RESULTS), resultController.getByQuiz);
 
+  // Xem chi tiết kết quả bài thi theo ID (có phân quyền sinh viên sở hữu / người tạo đề / admin)
+  router.get('/:id', protect, requirePermission(ACTIONS.RESULT_READ_OWN), resultController.getById);
+
   return router;
 }
 

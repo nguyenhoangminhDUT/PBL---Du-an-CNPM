@@ -2,14 +2,16 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useState } from 'react'
 import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from './KeyboardHelpModal'
+import ChangePasswordModal from './ChangePasswordModal'
 import ThemeToggle from './ThemeToggle'
-import { LogOut, LayoutDashboard, Plus, Trophy, Zap, Keyboard } from 'lucide-react'
+import { LogOut, LayoutDashboard, Plus, Trophy, Zap, Keyboard, Users, KeyRound } from 'lucide-react'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const [showHelp, setShowHelp] = useState(false)
+  const [showPasswordModal, setShowPasswordModal] = useState(false)
 
   const handleLogout = () => { logout(); navigate('/') }
 
@@ -48,6 +50,20 @@ export default function Navbar() {
               <LayoutDashboard size={14} />
               Bảng Điều Khiển
             </Link>
+
+            {user.role === 'admin' && (
+              <Link
+                to="/admin/users"
+                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                  isActive('/admin/users')
+                    ? 'dark:bg-white/10 bg-slate-100 dark:text-white text-slate-900 font-semibold'
+                    : 'dark:text-white/60 text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
+                }`}
+              >
+                <Users size={14} />
+                Quản Trị Người Dùng
+              </Link>
+            )}
 
             {(user.role === 'teacher' || user.role === 'admin') && (
               <Link
@@ -98,9 +114,20 @@ export default function Navbar() {
                 <p className="text-xs font-semibold dark:text-white text-slate-900 leading-none">{user.name}</p>
                 <p className="text-[11px] dark:text-white/40 text-slate-500 mt-0.5">{roleText[user.role] || user.role}</p>
               </div>
+
+              {/* Change password button */}
+              <button
+                onClick={() => setShowPasswordModal(true)}
+                className="p-1.5 rounded-lg dark:text-white/40 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors ml-1"
+                title="Đổi mật khẩu"
+              >
+                <KeyRound size={14} />
+              </button>
+
+              {/* Logout button */}
               <button
                 onClick={handleLogout}
-                className="p-1.5 rounded-lg dark:text-white/40 text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition-colors ml-1"
+                className="p-1.5 rounded-lg dark:text-white/40 text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition-colors"
                 title="Đăng xuất"
               >
                 <LogOut size={14} />
@@ -117,6 +144,7 @@ export default function Navbar() {
       </div>
 
       <KeyboardHelpModal isOpen={showHelp} onClose={() => setShowHelp(false)} />
+      <ChangePasswordModal isOpen={showPasswordModal} onClose={() => setShowPasswordModal(false)} />
     </nav>
   )
 }

@@ -42,6 +42,15 @@ class User {
     }
   }
 
+  static isValidRole(role) {
+    return Object.values(User.ROLES).includes(role);
+  }
+
+  static canSelfRegister(role) {
+    // Only student and teacher can be self-registered; admin MUST NOT be self-registered
+    return role === User.ROLES.STUDENT || role === User.ROLES.TEACHER;
+  }
+
   isTeacher() {
     return this.role === User.ROLES.TEACHER || this.role === User.ROLES.ADMIN;
   }

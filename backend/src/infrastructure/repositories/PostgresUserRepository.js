@@ -63,6 +63,14 @@ class PostgresUserRepository extends IUserRepository {
       fields.push(`status = $${idx++}`);
       values.push(updates.status);
     }
+    if (updates.role !== undefined) {
+      fields.push(`role = $${idx++}`);
+      values.push(updates.role);
+    }
+    if (updates.passwordHash !== undefined) {
+      fields.push(`password_hash = $${idx++}`);
+      values.push(updates.passwordHash);
+    }
 
     if (fields.length === 0) return this.findById(id);
 
@@ -75,6 +83,63 @@ class PostgresUserRepository extends IUserRepository {
   async delete(id) {
     await query('DELETE FROM users WHERE id = $1', [id]);
     return true;
+  }
+
+  async findAll({ role, status, search, limit = 50, offset = 0 } = {}) {
+    const conditions = [];
+    const values = [];
+    let idx = 1;
+
+    if (role) {
+      conditions.push(`role = $${idx++}`);
+      values.push(role);
+    }
+    if (status) {
+      conditions.push(`status = $${idx++}`);
+      values.push(status);
+    }
+    if (search && search.trim()) {
+      conditions.push(`(name ILIKE $${idx} OR email ILIKE $${idx})`);
+      values.push(`%${search.trim()}%`);
+      idx++;
+    }
+
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    values.push(limit, offset);
+    const sql = `
+      SELECT * FROM users
+      ${whereClause}
+      ORDER BY created_at DESC
+      LIMIT $${idx++} OFFSET $${idx++}
+    `;
+
+    const res = await query(sql, values);
+    return res.rows.map(row => this._mapRowToEntity(row));
+  }
+
+  async countAll({ role, status, search } = {}) {
+    const conditions = [];
+    const values = [];
+    let idx = 1;
+
+    if (role) {
+      conditions.push(`role = $${idx++}`);
+      values.push(role);
+    }
+    if (status) {
+      conditions.push(`status = $${idx++}`);
+      values.push(status);
+    }
+    if (search && search.trim()) {
+      conditions.push(`(name ILIKE $${idx} OR email ILIKE $${idx})`);
+      values.push(`%${search.trim()}%`);
+      idx++;
+    }
+
+    const whereClause = conditions.length > 0 ? `WHERE ${conditions.join(' AND ')}` : '';
+    const sql = `SELECT COUNT(*) as total FROM users ${whereClause}`;
+    const res = await query(sql, values);
+    return parseInt(res.rows[0]?.total || 0, 10);
   }
 }
 

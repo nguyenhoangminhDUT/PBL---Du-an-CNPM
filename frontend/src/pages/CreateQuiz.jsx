@@ -81,6 +81,12 @@ export default function CreateQuiz() {
   const [aiError, setAiError] = useState('')
   const [aiSuccess, setAiSuccess] = useState('')
 
+  // Ma trận đề thi (FR-05 & FR-06 Matrix Generator)
+  const [useMatrix, setUseMatrix] = useState(false)
+  const [matrixEasy, setMatrixEasy] = useState(2)
+  const [matrixMedium, setMatrixMedium] = useState(2)
+  const [matrixHard, setMatrixHard] = useState(1)
+
   // UI state
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false) // Extras on Demand
   const [saving, setSaving] = useState(false)
@@ -139,7 +145,7 @@ export default function CreateQuiz() {
     setActiveQIndex(prev => Math.max(0, prev - 1))
   }
 
-  // Sinh câu hỏi bằng AI Gemini (Instant Gratification)
+  // Sinh câu hỏi bằng AI Gemini (Hỗ trợ cấu hình Ma trận đề thi FR-05)
   const generateAI = async () => {
     if (!aiTopic.trim()) {
       setAiError('Vui lòng nhập chủ đề câu hỏi')
@@ -149,19 +155,49 @@ export default function CreateQuiz() {
     setAiError('')
     setAiSuccess('')
     try {
-      const res = await api.post('/ai/generate', {
-        topic: aiTopic,
-        count: aiCount,
-        difficulty: meta.difficulty
-      })
-      const generated = res.data.questions.map((q, idx) => ({
-        _id: Math.random().toString(36).slice(2),
-        question: q.question,
-        options: q.options || ['', '', '', ''],
-        correctAnswer: q.correctAnswer || 0,
-        explanation: q.explanation || '',
-        timeLimitSeconds: 30
-      }))
+      let generated = []
+
+      if (useMatrix) {
+        const tasks = []
+        if (matrixEasy > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixEasy, difficulty: 'easy' }))
+        if (matrixMedium > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixMedium, difficulty: 'medium' }))
+        if (matrixHard > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixHard, difficulty: 'hard' }))
+
+        if (tasks.length === 0) {
+          setAiError('Vui lòng chọn số lượng ít nhất cho 1 mức độ ma trận')
+          setAiLoading(false)
+          return
+        }
+
+        const responses = await Promise.all(tasks)
+        for (const res of responses) {
+          const qs = (res.data.questions || []).map(q => ({
+            _id: Math.random().toString(36).slice(2),
+            question: q.question,
+            options: q.options || ['', '', '', ''],
+            correctAnswer: q.correctAnswer || 0,
+            explanation: q.explanation || '',
+            difficulty: q.difficulty || 'medium',
+            timeLimitSeconds: 30
+          }))
+          generated = [...generated, ...qs]
+        }
+      } else {
+        const res = await api.post('/ai/generate', {
+          topic: aiTopic,
+          count: aiCount,
+          difficulty: meta.difficulty
+        })
+        generated = (res.data.questions || []).map(q => ({
+          _id: Math.random().toString(36).slice(2),
+          question: q.question,
+          options: q.options || ['', '', '', ''],
+          correctAnswer: q.correctAnswer || 0,
+          explanation: q.explanation || '',
+          difficulty: q.difficulty || meta.difficulty,
+          timeLimitSeconds: 30
+        }))
+      }
 
       setQuestions(prev => {
         const clean = prev.filter(q => q.question.trim().length > 0)
@@ -169,7 +205,7 @@ export default function CreateQuiz() {
       })
 
       if (!meta.title) setMet('title', `Đề kiểm tra trắc nghiệm: ${aiTopic}`)
-      setAiSuccess(`Đã sinh tự động ${generated.length} câu hỏi thành công!`)
+      setAiSuccess(`Đã sinh tự động ${generated.length} câu hỏi ${useMatrix ? 'theo ma trận phân bổ ' : ''}thành công!`)
       setShowAiModal(false)
       setActiveQIndex(0)
     } catch (e) {
@@ -756,25 +792,104 @@ export default function CreateQuiz() {
                 />
               </div>
 
+              {/* Mode switch: Regular vs Matrix */}
               <div>
-                <label className="label text-xs">Số lượng câu hỏi muốn sinh</label>
-                <div className="grid grid-cols-4 gap-2">
-                  {[3, 5, 8, 10].map(cnt => (
-                    <button
-                      key={cnt}
-                      type="button"
-                      onClick={() => setAiCount(cnt)}
-                      className={`py-2 rounded-xl text-xs font-semibold border transition-all ${
-                        aiCount === cnt
-                          ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
-                          : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {cnt} câu
-                    </button>
-                  ))}
+                <label className="label text-xs">Chế độ phân bổ câu hỏi</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setUseMatrix(false)}
+                    className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                      !useMatrix
+                        ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
+                        : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60'
+                    }`}
+                  >
+                    Đơn cấp độ ({meta.difficulty})
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setUseMatrix(true)}
+                    className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all flex items-center justify-center gap-1.5 ${
+                      useMatrix
+                        ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
+                        : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60'
+                    }`}
+                  >
+                    <Layers size={13} />
+                    <span>Theo Ma Trận Đề</span>
+                  </button>
                 </div>
               </div>
+
+              {!useMatrix ? (
+                <div>
+                  <label className="label text-xs">Số lượng câu hỏi muốn sinh</label>
+                  <div className="grid grid-cols-4 gap-2">
+                    {[3, 5, 8, 10].map(cnt => (
+                      <button
+                        key={cnt}
+                        type="button"
+                        onClick={() => setAiCount(cnt)}
+                        className={`py-2 rounded-xl text-xs font-semibold border transition-all ${
+                          aiCount === cnt
+                            ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
+                            : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {cnt} câu
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-semibold text-slate-700 dark:text-white/70">Cấu hình tỷ lệ ma trận:</span>
+                    <span className="font-mono text-brand-600 dark:text-brand-400 font-bold">
+                      Tổng: {matrixEasy + matrixMedium + matrixHard} câu
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-emerald-500/30">
+                      <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Dễ (Easy)</p>
+                      <input
+                        type="number"
+                        min="0"
+                        max="10"
+                        value={matrixEasy}
+                        onChange={e => setMatrixEasy(Math.max(0, parseInt(e.target.value) || 0))}
+                        className="input text-center text-xs py-1 w-full"
+                      />
+                    </div>
+
+                    <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-amber-500/30">
+                      <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mb-1">TB (Medium)</p>
+                      <input
+                        type="number"
+                        min="0"
+                        max="10"
+                        value={matrixMedium}
+                        onChange={e => setMatrixMedium(Math.max(0, parseInt(e.target.value) || 0))}
+                        className="input text-center text-xs py-1 w-full"
+                      />
+                    </div>
+
+                    <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-red-500/30">
+                      <p className="text-[11px] text-red-600 dark:text-red-400 font-semibold mb-1">Khó (Hard)</p>
+                      <input
+                        type="number"
+                        min="0"
+                        max="10"
+                        value={matrixHard}
+                        onChange={e => setMatrixHard(Math.max(0, parseInt(e.target.value) || 0))}
+                        className="input text-center text-xs py-1 w-full"
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {aiError && (
                 <p className="text-red-600 dark:text-red-400 text-xs flex items-center gap-1.5 font-medium">

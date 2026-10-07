@@ -10,6 +10,7 @@ import EditQuiz from './pages/EditQuiz'
 import PlayQuiz from './pages/PlayQuiz'
 import Results from './pages/Results'
 import MyResults from './pages/MyResults'
+import AdminUsers from './pages/AdminUsers'
 
 function PrivateRoute({ children, allowedRoles, role }) {
   const { user, loading } = useAuth()
@@ -38,6 +39,7 @@ export default function App() {
         <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
         <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
         <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+        <Route path="/admin/users" element={<PrivateRoute allowedRoles={['admin']}><AdminUsers /></PrivateRoute>} />
         <Route path="/quiz/create" element={<PrivateRoute allowedRoles={['teacher', 'admin']}><CreateQuiz /></PrivateRoute>} />
         <Route path="/quiz/edit/:id" element={<PrivateRoute allowedRoles={['teacher', 'admin']}><EditQuiz /></PrivateRoute>} />
         <Route path="/quiz/play/:id" element={<PrivateRoute><PlayQuiz /></PrivateRoute>} />

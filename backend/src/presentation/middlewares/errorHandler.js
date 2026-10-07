@@ -22,9 +22,11 @@ function errorHandler(err, req, res, _next) {
   }
 
   // Fallback 500 error
+  const isProd = process.env.NODE_ENV === 'production';
   return res.status(500).json({
     success: false,
-    message: err.message || 'Internal Server Error'
+    error: 'InternalServerError',
+    message: isProd ? 'Đã xảy ra lỗi máy chủ nội bộ. Vui lòng thử lại sau.' : (err.message || 'Internal Server Error')
   });
 }
 

@@ -18,6 +18,11 @@ const GeminiAIService = require('./infrastructure/services/GeminiAIService');
 const RegisterUserUseCase = require('./application/use_cases/auth/RegisterUserUseCase');
 const LoginUserUseCase = require('./application/use_cases/auth/LoginUserUseCase');
 const GetCurrentUserUseCase = require('./application/use_cases/auth/GetCurrentUserUseCase');
+const ChangePasswordUseCase = require('./application/use_cases/auth/ChangePasswordUseCase');
+
+const GetUsersUseCase = require('./application/use_cases/user/GetUsersUseCase');
+const UpdateUserStatusUseCase = require('./application/use_cases/user/UpdateUserStatusUseCase');
+const UpdateUserRoleUseCase = require('./application/use_cases/user/UpdateUserRoleUseCase');
 
 const CreateQuizUseCase = require('./application/use_cases/quiz/CreateQuizUseCase');
 const GetQuizzesUseCase = require('./application/use_cases/quiz/GetQuizzesUseCase');
@@ -29,6 +34,7 @@ const DeleteQuizUseCase = require('./application/use_cases/quiz/DeleteQuizUseCas
 const SubmitQuizUseCase = require('./application/use_cases/result/SubmitQuizUseCase');
 const GetStudentResultsUseCase = require('./application/use_cases/result/GetStudentResultsUseCase');
 const GetQuizResultsUseCase = require('./application/use_cases/result/GetQuizResultsUseCase');
+const GetResultByIdUseCase = require('./application/use_cases/result/GetResultByIdUseCase');
 
 const GenerateQuestionsUseCase = require('./application/use_cases/ai/GenerateQuestionsUseCase');
 
@@ -37,6 +43,7 @@ const { GetSubjectsUseCase, CreateSubjectUseCase } = require('./application/use_
 // 3. Presentation Controllers & Middlewares
 const createAuthMiddleware = require('./presentation/middlewares/authMiddleware');
 const AuthController = require('./presentation/controllers/AuthController');
+const UserController = require('./presentation/controllers/UserController');
 const QuizController = require('./presentation/controllers/QuizController');
 const ResultController = require('./presentation/controllers/ResultController');
 const AIController = require('./presentation/controllers/AIController');
@@ -57,6 +64,11 @@ function createContainer() {
   const registerUserUseCase = new RegisterUserUseCase({ userRepository, passwordHasher, tokenService });
   const loginUserUseCase = new LoginUserUseCase({ userRepository, passwordHasher, tokenService });
   const getCurrentUserUseCase = new GetCurrentUserUseCase({ userRepository });
+  const changePasswordUseCase = new ChangePasswordUseCase({ userRepository, passwordHasher });
+
+  const getUsersUseCase = new GetUsersUseCase({ userRepository });
+  const updateUserStatusUseCase = new UpdateUserStatusUseCase({ userRepository });
+  const updateUserRoleUseCase = new UpdateUserRoleUseCase({ userRepository });
 
   const createQuizUseCase = new CreateQuizUseCase({ quizRepository });
   const getQuizzesUseCase = new GetQuizzesUseCase({ quizRepository });
@@ -68,6 +80,7 @@ function createContainer() {
   const submitQuizUseCase = new SubmitQuizUseCase({ quizRepository, resultRepository });
   const getStudentResultsUseCase = new GetStudentResultsUseCase({ resultRepository });
   const getQuizResultsUseCase = new GetQuizResultsUseCase({ quizRepository, resultRepository });
+  const getResultByIdUseCase = new GetResultByIdUseCase({ resultRepository, quizRepository });
 
   const generateQuestionsUseCase = new GenerateQuestionsUseCase({ aiService });
 
@@ -80,7 +93,14 @@ function createContainer() {
   const authController = new AuthController({
     registerUserUseCase,
     loginUserUseCase,
-    getCurrentUserUseCase
+    getCurrentUserUseCase,
+    changePasswordUseCase
+  });
+
+  const userController = new UserController({
+    getUsersUseCase,
+    updateUserStatusUseCase,
+    updateUserRoleUseCase
   });
 
   const quizController = new QuizController({
@@ -95,7 +115,8 @@ function createContainer() {
   const resultController = new ResultController({
     submitQuizUseCase,
     getStudentResultsUseCase,
-    getQuizResultsUseCase
+    getQuizResultsUseCase,
+    getResultByIdUseCase
   });
 
   const aiController = new AIController({
@@ -118,6 +139,7 @@ function createContainer() {
     aiService,
     authMiddleware,
     authController,
+    userController,
     quizController,
     resultController,
     aiController,

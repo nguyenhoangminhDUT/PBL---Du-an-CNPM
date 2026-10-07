@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
+import QuizSubmissionsModal from '../components/QuizSubmissionsModal'
 import {
   Plus,
   Play,
@@ -62,6 +63,9 @@ export default function Dashboard() {
 
   // Quick Inspector Panel (Two-Panel / One-Window Drilldown)
   const [inspectQuiz, setInspectQuiz] = useState(null)
+
+  // Gradebook / Submissions Modal (FR-12)
+  const [submissionsQuiz, setSubmissionsQuiz] = useState(null)
 
   const isAdmin = user?.role === 'admin'
   const isTeacher = user?.role === 'teacher'
@@ -473,6 +477,15 @@ export default function Dashboard() {
                           )}
                           {canEdit && (
                             <button
+                              onClick={() => setSubmissionsQuiz(quiz)}
+                              className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                              title="Xem bảng điểm & kết quả làm bài"
+                            >
+                              <Award size={13} />
+                            </button>
+                          )}
+                          {canEdit && (
+                            <button
                               onClick={() => deleteQuiz(qId, quiz.title)}
                               disabled={deletingId === qId}
                               className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
@@ -549,6 +562,15 @@ export default function Dashboard() {
                                   >
                                     <Edit2 size={13} />
                                   </Link>
+                                )}
+                                {canEdit && (
+                                  <button
+                                    onClick={() => setSubmissionsQuiz(quiz)}
+                                    className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                                    title="Xem bảng điểm & kết quả nộp bài"
+                                  >
+                                    <Award size={13} />
+                                  </button>
                                 )}
                                 {canEdit && (
                                   <button
@@ -641,19 +663,37 @@ export default function Dashboard() {
                 </Link>
 
                 {(isAdmin || (user && String(inspectQuiz.createdBy?.id || inspectQuiz.createdBy) === String(user.id))) && (
-                  <Link
-                    to={`/quiz/edit/${inspectQuiz._id || inspectQuiz.id}`}
-                    className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center"
-                    title="Chỉnh sửa"
-                  >
-                    <Edit2 size={13} />
-                  </Link>
+                  <>
+                    <button
+                      onClick={() => setSubmissionsQuiz(inspectQuiz)}
+                      className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
+                      title="Xem bảng điểm & kết quả nộp bài"
+                    >
+                      <Award size={13} />
+                      <span>Bảng điểm</span>
+                    </button>
+                    <Link
+                      to={`/quiz/edit/${inspectQuiz._id || inspectQuiz.id}`}
+                      className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center"
+                      title="Chỉnh sửa"
+                    >
+                      <Edit2 size={13} />
+                    </Link>
+                  </>
                 )}
               </div>
             </div>
           )}
         </div>
       </div>
+
+      {/* Modal Bảng Điểm Thí Sinh (FR-12) */}
+      {submissionsQuiz && (
+        <QuizSubmissionsModal
+          quiz={submissionsQuiz}
+          onClose={() => setSubmissionsQuiz(null)}
+        />
+      )}
     </div>
   )
 }

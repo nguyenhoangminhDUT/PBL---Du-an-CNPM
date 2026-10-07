@@ -5,13 +5,22 @@ const api = axios.create({
   headers: { 'Content-Type': 'application/json' }
 })
 
-// Response interceptor - unwrap errors
+// Response interceptor - unwrap errors and handle expired auth
 api.interceptors.response.use(
   res => res,
   err => {
-    const message = err.response?.data?.message || err.message || 'Something went wrong'
-    return Promise.reject(new Error(message))
+    if (err.response?.status === 401) {
+      localStorage.removeItem('wg_token');
+      delete api.defaults.headers.common['Authorization'];
+      const path = window.location.pathname;
+      if (path !== '/login' && path !== '/register' && path !== '/') {
+        window.location.href = '/login?expired=1';
+      }
+    }
+    const message = err.response?.data?.message || err.message || 'Đã xảy ra lỗi kết nối';
+    return Promise.reject(new Error(message));
   }
 )
 
 export default api
+

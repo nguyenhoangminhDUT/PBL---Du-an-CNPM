@@ -1,5 +1,5 @@
 const User = require('../../../domain/entities/User');
-const { ConflictError, ValidationError } = require('../../../domain/errors/DomainError');
+const { ConflictError, ValidationError, ForbiddenError } = require('../../../domain/errors/DomainError');
 
 class RegisterUserUseCase {
   constructor({ userRepository, passwordHasher, tokenService }) {
@@ -11,6 +11,16 @@ class RegisterUserUseCase {
   async execute({ name, email, password, role = 'student' }) {
     if (!name || !email || !password) {
       throw new ValidationError('Name, email, and password are required');
+    }
+
+    // Security Gate: Disallow unauthorized self-registration of privileged roles
+    const targetRole = role ? role.toLowerCase().trim() : User.ROLES.STUDENT;
+    if (targetRole === User.ROLES.ADMIN) {
+      throw new ForbiddenError('Không thể tự đăng ký tài khoản Quản trị viên (Admin)');
+    }
+
+    if (!User.isValidRole(targetRole) || !User.canSelfRegister(targetRole)) {
+      throw new ValidationError('Vai trò đăng ký không hợp lệ');
     }
 
     User.validateEmail(email);
@@ -27,7 +37,7 @@ class RegisterUserUseCase {
       name: name.trim(),
       email: email.trim(),
       passwordHash,
-      role: role || User.ROLES.STUDENT
+      role: targetRole
     });
 
     const savedUser = await this.userRepository.create(newUser);

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api'
-import { Trophy, BookOpen, Clock, Loader2, AlertCircle, TrendingUp } from 'lucide-react'
+import { Trophy, BookOpen, Clock, Loader2, AlertCircle, TrendingUp, ChevronRight } from 'lucide-react'
 
 export default function MyResults() {
   const [results, setResults] = useState([])
@@ -79,8 +79,18 @@ export default function MyResults() {
                   )}
                 </div>
               </div>
-              <div className="text-xs text-slate-500 dark:text-white/40 flex-shrink-0 text-right font-medium">
-                {new Date(result.completedAt).toLocaleDateString('vi-VN', { month: '2-digit', day: '2-digit', year: 'numeric' })}
+              <div className="flex items-center gap-3 flex-shrink-0">
+                <div className="text-xs text-slate-500 dark:text-white/40 text-right font-medium hidden sm:block">
+                  {new Date(result.completedAt).toLocaleDateString('vi-VN', { month: '2-digit', day: '2-digit', year: 'numeric' })}
+                </div>
+                <Link
+                  to={`/quiz/results/${result._id || result.id}`}
+                  className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                  title="Xem lại chi tiết bài làm & đáp án"
+                >
+                  <span>Xem lại</span>
+                  <ChevronRight size={14} />
+                </Link>
               </div>
             </div>
           )

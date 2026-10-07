@@ -24,4 +24,8 @@ const env = {
   }
 };
 
+if (env.nodeEnv === 'production' && (!process.env.JWT_SECRET || process.env.JWT_SECRET === 'fallback_secret_key_pbl3_2026')) {
+  console.error('[SECURITY WARNING] In production, JWT_SECRET must be explicitly configured in .env!');
+}
+
 module.exports = env;

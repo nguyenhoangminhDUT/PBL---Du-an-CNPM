@@ -21,6 +21,14 @@ class IUserRepository {
   async delete(id) {
     throw new Error('Method not implemented');
   }
+
+  async findAll(filters) {
+    throw new Error('Method not implemented');
+  }
+
+  async countAll(filters) {
+    throw new Error('Method not implemented');
+  }
 }
 
 module.exports = IUserRepository;

@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import api from '../api'
+import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from '../components/KeyboardHelpModal'
 import {
   Loader2,
@@ -81,11 +82,13 @@ function TimerRing({ seconds, max = 30 }) {
 export default function PlayQuiz() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [quiz, setQuiz] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [submitError, setSubmitError] = useState('')
+  const [restoredDraft, setRestoredDraft] = useState(false)
 
   // State bài làm
   const [currentIdx, setCurrentIdx] = useState(0)
@@ -102,18 +105,61 @@ export default function PlayQuiz() {
   const [showReviewModal, setShowReviewModal] = useState(false) // Safe Exploration
   const [microbreakMessage, setMicrobreakMessage] = useState(null) // Microbreaks encouragement
 
+  // Khởi tạo và nạp bài thi (kèm kiểm tra bản lưu nháp tự động từ localStorage)
   useEffect(() => {
+    const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
     api.get(`/quizzes/${id}`)
       .then(r => {
         const qData = r.data.quiz
         setQuiz(qData)
         const qCount = qData.questions?.length || 0
-        setAnswers(new Array(qCount).fill(-1))
-        setFlags(new Array(qCount).fill(false))
+        let initAnswers = new Array(qCount).fill(-1)
+        let initFlags = new Array(qCount).fill(false)
+        let initIdx = 0
+
+        try {
+          const saved = localStorage.getItem(draftKey)
+          if (saved) {
+            const parsed = JSON.parse(saved)
+            if (Array.isArray(parsed.answers) && parsed.answers.length === qCount) {
+              initAnswers = parsed.answers
+              if (Array.isArray(parsed.flags) && parsed.flags.length === qCount) {
+                initFlags = parsed.flags
+              }
+              if (typeof parsed.currentIdx === 'number' && parsed.currentIdx >= 0 && parsed.currentIdx < qCount) {
+                initIdx = parsed.currentIdx
+              }
+              setRestoredDraft(true)
+            }
+          }
+        } catch (err) {
+          console.warn('Không thể nạp bản lưu nháp:', err)
+        }
+
+        setAnswers(initAnswers)
+        setFlags(initFlags)
+        setCurrentIdx(initIdx)
       })
       .catch(e => setError(e.message))
       .finally(() => setLoading(false))
-  }, [id])
+  }, [id, user?.id])
+
+  // Tự động lưu tiến độ vào localStorage mỗi khi thay đổi đáp án hoặc câu hỏi
+  useEffect(() => {
+    if (!quiz || loading || submitting) return
+    const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
+    try {
+      localStorage.setItem(draftKey, JSON.stringify({
+        quizId: id,
+        answers,
+        flags,
+        currentIdx,
+        updatedAt: Date.now()
+      }))
+    } catch (err) {
+      console.warn('Lỗi autosave localStorage:', err)
+    }
+  }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting])
 
   const questions = quiz?.questions || []
   const totalQuestions = questions.length
@@ -207,6 +253,11 @@ export default function PlayQuiz() {
         answers,
         timeTaken
       })
+
+      // Nộp thành công -> dọn dẹp nháp trong localStorage
+      const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
+      localStorage.removeItem(draftKey)
+
       const resultId = res.data.result._id || res.data.result.id
       navigate(`/quiz/results/${resultId}`, {
         state: {
@@ -220,7 +271,19 @@ export default function PlayQuiz() {
       setSubmitting(false)
       setShowReviewModal(true)
     }
-  }, [id, answers, startTime, navigate, quiz])
+  }, [id, answers, startTime, navigate, quiz, user?.id])
+
+  // Tự động chuyển câu hoặc tự động nộp bài khi hết thời gian (timeLeft === 0)
+  useEffect(() => {
+    if (!quiz || submitting || loading) return
+    if (timeLeft === 0) {
+      if (currentIdx + 1 < totalQuestions) {
+        goNext()
+      } else if (currentIdx === totalQuestions - 1 && totalQuestions > 0) {
+        doSubmitQuiz()
+      }
+    }
+  }, [timeLeft, currentIdx, totalQuestions, goNext, doSubmitQuiz, quiz, submitting, loading])
 
   // Mở modal xác nhận an toàn (Safe Exploration)
   const handleOpenReview = useCallback(() => {
@@ -312,6 +375,22 @@ export default function PlayQuiz() {
   return (
     <div className={`min-h-[calc(100vh-4rem)] transition-all duration-300 ${isFocusMode ? 'dark:bg-[#060609] bg-slate-100 py-4' : 'py-8'}`}>
       <div className="max-w-7xl mx-auto px-4">
+
+        {/* Khôi phục bản nháp tự động thành công (Deferred Choices & Safe Exploration) */}
+        {restoredDraft && (
+          <div className="mb-4 px-4 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-xs flex items-center justify-between shadow-sm animate-fadeIn">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 size={16} className="text-emerald-500 flex-shrink-0" />
+              <span>Hệ thống đã tự động khôi phục các đáp án bạn đã chọn từ phiên làm bài trước đó!</span>
+            </div>
+            <button
+              onClick={() => setRestoredDraft(false)}
+              className="font-semibold text-emerald-600 dark:text-emerald-400 hover:underline ml-3"
+            >
+              Đóng
+            </button>
+          </div>
+        )}
 
         {/* Microbreak Toast (Tâm lý MICROBREAKS) */}
         {microbreakMessage && (

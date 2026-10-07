@@ -1,12 +1,26 @@
 class ResultController {
-  constructor({ submitQuizUseCase, getStudentResultsUseCase, getQuizResultsUseCase }) {
+  constructor({ submitQuizUseCase, getStudentResultsUseCase, getQuizResultsUseCase, getResultByIdUseCase }) {
     this.submitQuizUseCase = submitQuizUseCase;
     this.getStudentResultsUseCase = getStudentResultsUseCase;
     this.getQuizResultsUseCase = getQuizResultsUseCase;
+    this.getResultByIdUseCase = getResultByIdUseCase;
 
     this.submit = this.submit.bind(this);
     this.getMy = this.getMy.bind(this);
     this.getByQuiz = this.getByQuiz.bind(this);
+    this.getById = this.getById.bind(this);
+  }
+
+  async getById(req, res, next) {
+    try {
+      const result = await this.getResultByIdUseCase.execute(req.params.id, req.user);
+      res.json({
+        success: true,
+        result
+      });
+    } catch (error) {
+      next(error);
+    }
   }
 
   async submit(req, res, next) {

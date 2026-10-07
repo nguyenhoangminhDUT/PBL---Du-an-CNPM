@@ -1,5 +1,6 @@
-import { useLocation, useNavigate } from 'react-router-dom'
-import { useState, useMemo } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
+import { useState, useEffect, useMemo } from 'react'
+import api from '../api'
 import {
   CheckCircle2,
   XCircle,
@@ -51,22 +52,57 @@ function ScoreRing({ pct }) {
 
 export default function Results() {
   const { state } = useLocation()
+  const { resultId } = useParams()
   const navigate = useNavigate()
 
-  const [result] = useState(state?.result || null)
-  const [quizTitle] = useState(state?.quizTitle || 'Hoàn thành bài kiểm tra')
-  const [quizCategory] = useState(state?.quizCategory || 'Software Engineering')
+  const [result, setResult] = useState(state?.result || null)
+  const [loading, setLoading] = useState(!state?.result)
+  const [error, setError] = useState('')
+  const [quizTitle, setQuizTitle] = useState(state?.quizTitle || '')
+  const [quizCategory, setQuizCategory] = useState(state?.quizCategory || '')
 
   // Extras on demand: Filter review list
   const [filterMode, setFilterMode] = useState('all') // 'all' | 'wrong' | 'correct'
   const [expandAllExplanations, setExpandAllExplanations] = useState(true)
 
-  if (!result) {
+  useEffect(() => {
+    if (!result && resultId) {
+      setLoading(true)
+      api.get(`/results/${resultId}`)
+        .then(res => {
+          const r = res.data.result
+          setResult(r)
+          setQuizTitle(r.quiz?.title || 'Hoàn thành bài kiểm tra')
+          setQuizCategory(r.quiz?.category || 'Software Engineering')
+        })
+        .catch(err => {
+          setError(err.message || 'Không thể tải kết quả bài thi')
+        })
+        .finally(() => setLoading(false))
+    } else if (result) {
+      setQuizTitle(state?.quizTitle || result.quiz?.title || 'Hoàn thành bài kiểm tra')
+      setQuizCategory(state?.quizCategory || result.quiz?.category || 'Software Engineering')
+    }
+  }, [resultId])
+
+  if (loading) {
+    return (
+      <div className="flex flex-col justify-center items-center min-h-[60vh] gap-3">
+        <Loader2 size={36} className="animate-spin text-brand-600 dark:text-brand-400" />
+        <p className="text-slate-600 dark:text-white/60 text-sm font-medium">Đang tải kết quả bài thi…</p>
+      </div>
+    )
+  }
+
+  if (error || !result) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16">
-        <div className="card text-red-400 flex items-center gap-2 mb-4 border border-red-500/20">
-          <AlertCircle size={16} />
-          <span>Không tìm thấy dữ liệu kết quả bài thi.</span>
+        <div className="card text-red-600 dark:text-red-400 flex items-center gap-3 mb-4 border border-red-200 dark:border-red-500/20 bg-red-50/60 dark:bg-red-500/10">
+          <AlertCircle size={20} className="flex-shrink-0" />
+          <div>
+            <p className="font-semibold text-slate-900 dark:text-white">Không thể tải dữ liệu kết quả</p>
+            <p className="text-xs text-slate-600 dark:text-white/60 mt-0.5">{error || 'Kết quả không tồn tại hoặc bạn không có quyền truy cập.'}</p>
+          </div>
         </div>
         <button
           onClick={() => navigate('/dashboard')}

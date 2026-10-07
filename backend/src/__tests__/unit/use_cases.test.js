@@ -1,14 +1,19 @@
 const RegisterUserUseCase = require('../../application/use_cases/auth/RegisterUserUseCase');
+const ChangePasswordUseCase = require('../../application/use_cases/auth/ChangePasswordUseCase');
+const GetUsersUseCase = require('../../application/use_cases/user/GetUsersUseCase');
+const UpdateUserStatusUseCase = require('../../application/use_cases/user/UpdateUserStatusUseCase');
+const UpdateUserRoleUseCase = require('../../application/use_cases/user/UpdateUserRoleUseCase');
 const CreateQuizUseCase = require('../../application/use_cases/quiz/CreateQuizUseCase');
 const UpdateQuizUseCase = require('../../application/use_cases/quiz/UpdateQuizUseCase');
 const DeleteQuizUseCase = require('../../application/use_cases/quiz/DeleteQuizUseCase');
 const GetQuizByIdUseCase = require('../../application/use_cases/quiz/GetQuizByIdUseCase');
 const GetTeacherQuizzesUseCase = require('../../application/use_cases/quiz/GetTeacherQuizzesUseCase');
 const SubmitQuizUseCase = require('../../application/use_cases/result/SubmitQuizUseCase');
+const GetResultByIdUseCase = require('../../application/use_cases/result/GetResultByIdUseCase');
 const User = require('../../domain/entities/User');
 const Quiz = require('../../domain/entities/Quiz');
 const QuizResult = require('../../domain/entities/QuizResult');
-const { ConflictError, ValidationError, ForbiddenError } = require('../../domain/errors/DomainError');
+const { ConflictError, ValidationError, ForbiddenError, NotFoundError, UnauthorizedError } = require('../../domain/errors/DomainError');
 
 describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', () => {
   let mockUserRepository;
@@ -17,16 +22,30 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
   let mockPasswordHasher;
   let mockTokenService;
   let inMemoryQuizzes;
+  let inMemoryUsers;
 
   beforeEach(() => {
-    const inMemoryUsers = [];
+    inMemoryUsers = [];
     mockUserRepository = {
       findByEmail: jest.fn(async (email) => inMemoryUsers.find(u => u.email === email) || null),
+      findById: jest.fn(async (id) => inMemoryUsers.find(u => u.id === id) || null),
       create: jest.fn(async (userEntity) => {
-        userEntity.id = 'user-uuid-123';
+        userEntity.id = userEntity.id || 'user-uuid-123';
         inMemoryUsers.push(userEntity);
         return userEntity;
-      })
+      }),
+      update: jest.fn(async (id, updates) => {
+        const u = inMemoryUsers.find(x => x.id === id);
+        if (u) {
+          if (updates.passwordHash !== undefined) u.passwordHash = updates.passwordHash;
+          if (updates.status !== undefined) u.status = updates.status;
+          if (updates.role !== undefined) u.role = updates.role;
+          if (updates.name !== undefined) u.name = updates.name;
+        }
+        return u;
+      }),
+      findAll: jest.fn(async () => [...inMemoryUsers]),
+      countAll: jest.fn(async () => inMemoryUsers.length)
     };
 
     mockPasswordHasher = {
@@ -114,6 +133,36 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
         email: 'duplicate@test.com',
         password: 'password123'
       })).rejects.toThrow(ConflictError);
+    });
+
+    it('should throw ForbiddenError if attempting to self-register as admin', async () => {
+      const useCase = new RegisterUserUseCase({
+        userRepository: mockUserRepository,
+        passwordHasher: mockPasswordHasher,
+        tokenService: mockTokenService
+      });
+
+      await expect(useCase.execute({
+        name: 'Attacker Admin',
+        email: 'attacker@test.com',
+        password: 'password123',
+        role: 'admin'
+      })).rejects.toThrow(ForbiddenError);
+    });
+
+    it('should throw ValidationError if role is invalid', async () => {
+      const useCase = new RegisterUserUseCase({
+        userRepository: mockUserRepository,
+        passwordHasher: mockPasswordHasher,
+        tokenService: mockTokenService
+      });
+
+      await expect(useCase.execute({
+        name: 'Invalid Role User',
+        email: 'invalid@test.com',
+        password: 'password123',
+        role: 'super_hacker'
+      })).rejects.toThrow(ValidationError);
     });
   });
 
@@ -325,4 +374,180 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
       expect(result.review[1].isCorrect).toBe(false);
     });
   });
+
+  describe('GetResultByIdUseCase', () => {
+    it('should allow student who took the test to view their own result', async () => {
+      const mockResult = new QuizResult({
+        id: 'res-1',
+        quizId: 'quiz-1',
+        studentId: 'student-1',
+        score: 80,
+        totalQuestions: 10,
+        percentage: 80,
+        review: [{ question: 'Q1', isCorrect: true }]
+      });
+
+      mockResultRepository.findById = jest.fn(async (id) => id === 'res-1' ? mockResult : null);
+
+      const useCase = new GetResultByIdUseCase({
+        resultRepository: mockResultRepository,
+        quizRepository: mockQuizRepository
+      });
+
+      const res = await useCase.execute('res-1', { id: 'student-1', role: 'student', status: 'active' });
+      expect(res.id).toBe('res-1');
+      expect(res.score).toBe(80);
+    });
+
+    it('should DENY another student from viewing someone else result', async () => {
+      const mockResult = new QuizResult({
+        id: 'res-1',
+        quizId: 'quiz-1',
+        studentId: 'student-1',
+        score: 80
+      });
+
+      mockResultRepository.findById = jest.fn(async () => mockResult);
+
+      const useCase = new GetResultByIdUseCase({
+        resultRepository: mockResultRepository,
+        quizRepository: mockQuizRepository
+      });
+
+      await expect(useCase.execute('res-1', { id: 'student-impostor', role: 'student', status: 'active' }))
+        .rejects.toThrow(ForbiddenError);
+    });
+
+    it('should allow Admin to view any student result', async () => {
+      const mockResult = new QuizResult({
+        id: 'res-1',
+        quizId: 'quiz-1',
+        studentId: 'student-1',
+        score: 80
+      });
+
+      mockResultRepository.findById = jest.fn(async () => mockResult);
+
+      const useCase = new GetResultByIdUseCase({
+        resultRepository: mockResultRepository,
+        quizRepository: mockQuizRepository
+      });
+
+      const res = await useCase.execute('res-1', { id: 'admin-1', role: 'admin', status: 'active' });
+      expect(res.id).toBe('res-1');
+    });
+
+    it('should throw NotFoundError if result ID does not exist', async () => {
+      mockResultRepository.findById = jest.fn(async () => null);
+
+      const useCase = new GetResultByIdUseCase({
+        resultRepository: mockResultRepository,
+        quizRepository: mockQuizRepository
+      });
+
+      await expect(useCase.execute('non-existent', { id: 'student-1', role: 'student', status: 'active' }))
+        .rejects.toThrow(NotFoundError);
+    });
+  });
+
+  describe('ChangePasswordUseCase', () => {
+    it('should change password successfully when current password matches', async () => {
+      const user = new User({ id: 'u-1', email: 'u1@test.com', passwordHash: 'hashed_oldPass123' });
+      await mockUserRepository.create(user);
+
+      const useCase = new ChangePasswordUseCase({
+        userRepository: mockUserRepository,
+        passwordHasher: mockPasswordHasher
+      });
+
+      const res = await useCase.execute({
+        userId: 'u-1',
+        currentPassword: 'oldPass123',
+        newPassword: 'newSecretPassword123'
+      });
+
+      expect(res.success).toBe(true);
+      expect(mockPasswordHasher.hash).toHaveBeenCalledWith('newSecretPassword123');
+      const updatedUser = await mockUserRepository.findById('u-1');
+      expect(updatedUser.passwordHash).toBe('hashed_newSecretPassword123');
+    });
+
+    it('should throw UnauthorizedError when current password is wrong', async () => {
+      const user = new User({ id: 'u-2', email: 'u2@test.com', passwordHash: 'hashed_correctPass' });
+      await mockUserRepository.create(user);
+
+      const useCase = new ChangePasswordUseCase({
+        userRepository: mockUserRepository,
+        passwordHasher: mockPasswordHasher
+      });
+
+      await expect(useCase.execute({
+        userId: 'u-2',
+        currentPassword: 'wrongPass',
+        newPassword: 'newPassword123'
+      })).rejects.toThrow(UnauthorizedError);
+    });
+
+    it('should throw ValidationError if new password is too short (< 6)', async () => {
+      const useCase = new ChangePasswordUseCase({
+        userRepository: mockUserRepository,
+        passwordHasher: mockPasswordHasher
+      });
+
+      await expect(useCase.execute({
+        userId: 'u-1',
+        currentPassword: 'oldPass123',
+        newPassword: '123'
+      })).rejects.toThrow(ValidationError);
+    });
+  });
+
+  describe('Admin User Management Use Cases', () => {
+    const adminUser = { id: 'admin-99', role: 'admin', status: 'active' };
+    const teacherUser = { id: 'teacher-1', role: 'teacher', status: 'active' };
+
+    it('should allow Admin to list users and sanitize passwordHash', async () => {
+      await mockUserRepository.create(new User({ id: 'u-a', name: 'Alice', email: 'a@test.com', role: 'student', passwordHash: 'secret' }));
+      await mockUserRepository.create(new User({ id: 'u-b', name: 'Bob', email: 'b@test.com', role: 'teacher', passwordHash: 'secret' }));
+
+      const useCase = new GetUsersUseCase({ userRepository: mockUserRepository });
+      const result = await useCase.execute({ currentUser: adminUser });
+
+      expect(result.users.length).toBeGreaterThanOrEqual(2);
+      expect(result.users[0].passwordHash).toBeUndefined();
+      expect(result.total).toBeGreaterThanOrEqual(2);
+    });
+
+    it('should DENY non-admin from listing users', async () => {
+      const useCase = new GetUsersUseCase({ userRepository: mockUserRepository });
+      await expect(useCase.execute({ currentUser: teacherUser })).rejects.toThrow(ForbiddenError);
+    });
+
+    it('should allow Admin to suspend a user, but NOT suspend themselves', async () => {
+      await mockUserRepository.create(new User({ id: 'u-target', name: 'Bad Actor', email: 'bad@test.com', role: 'student', status: 'active' }));
+
+      const useCase = new UpdateUserStatusUseCase({ userRepository: mockUserRepository });
+      const res = await useCase.execute({ userId: 'u-target', status: 'suspended', currentUser: adminUser });
+
+      expect(res.status).toBe('suspended');
+
+      // Admin self-suspension attempt must be rejected
+      await expect(useCase.execute({ userId: 'admin-99', status: 'suspended', currentUser: adminUser }))
+        .rejects.toThrow(ForbiddenError);
+    });
+
+    it('should allow Admin to update role, but NOT demote themselves', async () => {
+      await mockUserRepository.create(new User({ id: 'u-promo', name: 'Good Teacher', email: 'teach@test.com', role: 'teacher', status: 'active' }));
+
+      const useCase = new UpdateUserRoleUseCase({ userRepository: mockUserRepository });
+      const res = await useCase.execute({ userId: 'u-promo', role: 'admin', currentUser: adminUser });
+
+      expect(res.role).toBe('admin');
+
+      // Admin self-demotion attempt must be rejected
+      await expect(useCase.execute({ userId: 'admin-99', role: 'student', currentUser: adminUser }))
+        .rejects.toThrow(ForbiddenError);
+    });
+  });
 });
+

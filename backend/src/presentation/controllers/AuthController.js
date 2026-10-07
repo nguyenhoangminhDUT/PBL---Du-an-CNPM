@@ -1,12 +1,14 @@
 class AuthController {
-  constructor({ registerUserUseCase, loginUserUseCase, getCurrentUserUseCase }) {
+  constructor({ registerUserUseCase, loginUserUseCase, getCurrentUserUseCase, changePasswordUseCase }) {
     this.registerUserUseCase = registerUserUseCase;
     this.loginUserUseCase = loginUserUseCase;
     this.getCurrentUserUseCase = getCurrentUserUseCase;
+    this.changePasswordUseCase = changePasswordUseCase;
 
     this.register = this.register.bind(this);
     this.login = this.login.bind(this);
     this.me = this.me.bind(this);
+    this.changePassword = this.changePassword.bind(this);
   }
 
   async register(req, res, next) {
@@ -44,6 +46,20 @@ class AuthController {
         success: true,
         user
       });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async changePassword(req, res, next) {
+    try {
+      const { currentPassword, newPassword } = req.body;
+      const result = await this.changePasswordUseCase.execute({
+        userId: req.user.id,
+        currentPassword,
+        newPassword
+      });
+      res.json(result);
     } catch (error) {
       next(error);
     }
