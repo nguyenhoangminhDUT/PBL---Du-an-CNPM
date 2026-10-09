@@ -10,6 +10,7 @@ const GetQuizByIdUseCase = require('../../application/use_cases/quiz/GetQuizById
 const GetTeacherQuizzesUseCase = require('../../application/use_cases/quiz/GetTeacherQuizzesUseCase');
 const SubmitQuizUseCase = require('../../application/use_cases/result/SubmitQuizUseCase');
 const GetResultByIdUseCase = require('../../application/use_cases/result/GetResultByIdUseCase');
+const GetTeacherSubmissionsUseCase = require('../../application/use_cases/result/GetTeacherSubmissionsUseCase');
 const User = require('../../domain/entities/User');
 const Quiz = require('../../domain/entities/Quiz');
 const QuizResult = require('../../domain/entities/QuizResult');
@@ -599,5 +600,44 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
         .rejects.toThrow(ForbiddenError);
     });
   });
+
+  describe('GetTeacherSubmissionsUseCase (Gradebook & Anti-Cheat Feed)', () => {
+    const adminUser = { id: 'admin-99', role: 'admin', status: 'active' };
+    const teacherUser = { id: 'teacher-1', role: 'teacher', status: 'active' };
+    const studentUser = { id: 'student-1', role: 'student', status: 'active' };
+
+    it('should allow teacher to retrieve submissions with anti-cheat records', async () => {
+      mockResultRepository.findTeacherSubmissions = jest.fn(async (teacherId, { limit }) => [
+        new QuizResult({
+          id: 'res-1',
+          quizId: 'q-1',
+          studentId: 'student-1',
+          score: 8,
+          totalQuestions: 10,
+          percentage: 80,
+          tabSwitchCount: 2
+        })
+      ]);
+
+      const useCase = new GetTeacherSubmissionsUseCase({ resultRepository: mockResultRepository });
+      const results = await useCase.execute(teacherUser, { limit: 50 });
+      expect(results.length).toBe(1);
+      expect(results[0].tabSwitchCount).toBe(2);
+      expect(mockResultRepository.findTeacherSubmissions).toHaveBeenCalledWith(teacherUser.id, { limit: 50 });
+    });
+
+    it('should pass teacherId as null for Admin to view system-wide submissions', async () => {
+      mockResultRepository.findTeacherSubmissions = jest.fn(async (teacherId, { limit }) => []);
+      const useCase = new GetTeacherSubmissionsUseCase({ resultRepository: mockResultRepository });
+      await useCase.execute(adminUser, { limit: 100 });
+      expect(mockResultRepository.findTeacherSubmissions).toHaveBeenCalledWith(null, { limit: 100 });
+    });
+
+    it('should DENY students from accessing teacher submissions', async () => {
+      const useCase = new GetTeacherSubmissionsUseCase({ resultRepository: mockResultRepository });
+      await expect(useCase.execute(studentUser)).rejects.toThrow(ForbiddenError);
+    });
+  });
 });
+
 

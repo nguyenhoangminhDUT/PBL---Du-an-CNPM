@@ -14,6 +14,7 @@ import {
   Loader2,
   AlertCircle,
   ShieldCheck,
+  ShieldAlert,
   Compass,
   CheckCircle2,
   LayoutGrid,
@@ -26,7 +27,12 @@ import {
   ArrowRight,
   X,
   Clock,
-  Eye
+  Eye,
+  Download,
+  Filter,
+  RotateCcw,
+  ExternalLink,
+  Check
 } from 'lucide-react'
 
 function DifficultyBadge({ level }) {
@@ -39,27 +45,43 @@ function DifficultyBadge({ level }) {
   return <span className={`badge ${badge.cls}`}>{badge.text}</span>
 }
 
+function formatDuration(seconds) {
+  if (!seconds || isNaN(seconds)) return '0s'
+  const m = Math.floor(seconds / 60)
+  const s = Math.floor(seconds % 60)
+  if (m === 0) return `${s}s`
+  return `${m}p ${s < 10 ? '0' : ''}${s}s`
+}
+
 export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
 
-  // Tab switch
-  const [activeTab, setActiveTab] = useState('main') // 'main' | 'browse'
+  // Tab switch: 'main' (quizzes) | 'submissions' (gradebook & proctoring) | 'browse' (catalog)
+  const [activeTab, setActiveTab] = useState('main')
 
-  // Alternative Views: Grid View vs Table List View
-  const [viewMode, setViewMode] = useState('grid') // 'grid' | 'table'
+  // Alternative Views: Grid View vs Table List View (for quizzes)
+  const [viewMode, setViewMode] = useState('grid')
 
   // Data states
   const [quizzes, setQuizzes] = useState([])
   const [browseQuizzes, setBrowseQuizzes] = useState([])
+  const [submissions, setSubmissions] = useState([])
+  const [loadingSubmissions, setLoadingSubmissions] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [deletingId, setDeletingId] = useState(null)
 
-  // Filters & Search (Satisficing)
+  // Filters & Search for Quizzes
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
+
+  // Filters & Search for Submissions Gradebook
+  const [submissionSearch, setSubmissionSearch] = useState('')
+  const [submissionQuizFilter, setSubmissionQuizFilter] = useState('')
+  const [submissionViolationFilter, setSubmissionViolationFilter] = useState('all') // 'all' | 'violations_only' | 'clean_only'
+  const [submissionSortBy, setSubmissionSortBy] = useState('newest') // 'newest' | 'score_desc' | 'score_asc' | 'violations_desc' | 'name'
 
   // Quick Inspector Panel (Two-Panel / One-Window Drilldown)
   const [inspectQuiz, setInspectQuiz] = useState(null)
@@ -88,12 +110,23 @@ export default function Dashboard() {
       .catch(() => {})
   }
 
+  // Fetch all submissions for teacher/admin (Live Gradebook & Proctoring Feed)
+  const fetchTeacherSubmissions = () => {
+    if (!canManage) return
+    setLoadingSubmissions(true)
+    api.get('/results/teacher/submissions')
+      .then(r => setSubmissions(r.data.results || []))
+      .catch(() => {})
+      .finally(() => setLoadingSubmissions(false))
+  }
+
   useEffect(() => {
     if (canManage) {
       fetchMyQuizzes()
       fetchPublicQuizzes()
+      fetchTeacherSubmissions()
     } else {
-      // Student: only fetch public
+      // Student: only fetch public catalog
       setLoading(true)
       api.get('/quizzes')
         .then(r => setQuizzes(r.data.quizzes || []))
@@ -123,7 +156,7 @@ export default function Dashboard() {
     }
   }
 
-  // Lọc danh sách tức thì (Instant Gratification & Satisficing)
+  // Lọc danh sách đề thi tức thì
   const displayedList = activeTab === 'browse' ? browseQuizzes : quizzes
 
   const filteredQuizzes = useMemo(() => {
@@ -144,7 +177,7 @@ export default function Dashboard() {
     return Array.from(cats)
   }, [displayedList])
 
-  // Personal Recommendations & Social Proof (Other People's Advice)
+  // Personal Recommendations & Social Proof
   const popularQuizzes = useMemo(() => {
     return [...displayedList]
       .filter(q => (q.totalAttempts || 0) > 0 || q.isPublished)
@@ -152,11 +185,107 @@ export default function Dashboard() {
       .slice(0, 3)
   }, [displayedList])
 
+  // Lọc và sắp xếp bảng điểm bài nộp (Gradebook & Proctoring)
+  const filteredSubmissions = useMemo(() => {
+    let list = [...submissions]
+
+    if (submissionSearch.trim()) {
+      const term = submissionSearch.toLowerCase()
+      list = list.filter(s =>
+        (s.student?.name || '').toLowerCase().includes(term) ||
+        (s.student?.email || '').toLowerCase().includes(term) ||
+        (s.quiz?.title || '').toLowerCase().includes(term)
+      )
+    }
+
+    if (submissionQuizFilter) {
+      list = list.filter(s => String(s.quizId || s.quiz?.id || s.quiz?._id) === String(submissionQuizFilter))
+    }
+
+    if (submissionViolationFilter === 'violations_only') {
+      list = list.filter(s => (Number(s.tabSwitchCount) || 0) > 0)
+    } else if (submissionViolationFilter === 'clean_only') {
+      list = list.filter(s => (Number(s.tabSwitchCount) || 0) === 0)
+    }
+
+    if (submissionSortBy === 'newest') {
+      list.sort((a, b) => new Date(b.completedAt || b.createdAt) - new Date(a.completedAt || a.createdAt))
+    } else if (submissionSortBy === 'score_desc') {
+      list.sort((a, b) => (Number(b.percentage) || 0) - (Number(a.percentage) || 0))
+    } else if (submissionSortBy === 'score_asc') {
+      list.sort((a, b) => (Number(a.percentage) || 0) - (Number(b.percentage) || 0))
+    } else if (submissionSortBy === 'violations_desc') {
+      list.sort((a, b) => (Number(b.tabSwitchCount) || 0) - (Number(a.tabSwitchCount) || 0))
+    } else if (submissionSortBy === 'name') {
+      list.sort((a, b) => (a.student?.name || '').localeCompare(b.student?.name || ''))
+    }
+
+    return list
+  }, [submissions, submissionSearch, submissionQuizFilter, submissionViolationFilter, submissionSortBy])
+
+  // Xuất file CSV bảng điểm và giám sát (UTF-8 BOM hỗ trợ chuẩn tiếng Việt)
+  const handleExportAllCSV = () => {
+    if (!filteredSubmissions.length) return
+
+    const headers = [
+      'STT',
+      'Họ và tên thí sinh',
+      'Email',
+      'Đề thi',
+      'Điểm số',
+      'Tổng câu',
+      'Tỷ lệ (%)',
+      'Giám sát (Lần rời tab)',
+      'Thời gian làm (giây)',
+      'Ngày nộp bài'
+    ]
+    const rows = filteredSubmissions.map((r, idx) => [
+      idx + 1,
+      `"${(r.student?.name || 'Vô danh').replace(/"/g, '""')}"`,
+      `"${(r.student?.email || '').replace(/"/g, '""')}"`,
+      `"${(r.quiz?.title || 'Đề thi').replace(/"/g, '""')}"`,
+      r.score,
+      r.totalQuestions,
+      `${r.percentage}%`,
+      r.tabSwitchCount || 0,
+      r.timeTakenSeconds || 0,
+      `"${new Date(r.completedAt || r.createdAt).toLocaleString('vi-VN')}"`
+    ])
+
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.setAttribute('href', url)
+    link.setAttribute('download', `Bang_Diem_Giam_Sat_${new Date().toISOString().slice(0, 10)}.csv`)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
   // Summary Metrics
-  const totalAttempts = quizzes.reduce((sum, q) => sum + (q.totalAttempts || 0), 0)
-  const avgSystemScore = quizzes.length > 0
-    ? Math.round(quizzes.reduce((sum, q) => sum + (q.averageScore || 0), 0) / quizzes.length)
-    : 0
+  const totalAttempts = canManage
+    ? (submissions.length > 0 ? submissions.length : quizzes.reduce((sum, q) => sum + (q.totalAttempts || 0), 0))
+    : quizzes.reduce((sum, q) => sum + (q.totalAttempts || 0), 0)
+
+  const avgSystemScore = useMemo(() => {
+    if (canManage && submissions.length > 0) {
+      return Math.round(submissions.reduce((sum, s) => sum + (Number(s.percentage) || 0), 0) / submissions.length)
+    }
+    return quizzes.length > 0
+      ? Math.round(quizzes.reduce((sum, q) => sum + (q.averageScore || 0), 0) / quizzes.length)
+      : 0
+  }, [canManage, submissions, quizzes])
+
+  const totalViolationsCount = useMemo(() => {
+    return submissions.filter(s => (Number(s.tabSwitchCount) || 0) > 0).length
+  }, [submissions])
+
+  const complianceRate = useMemo(() => {
+    if (!submissions.length) return 100
+    const cleanCount = submissions.filter(s => (Number(s.tabSwitchCount) || 0) === 0).length
+    return Math.round((cleanCount / submissions.length) * 100)
+  }, [submissions])
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
@@ -186,9 +315,9 @@ export default function Dashboard() {
           </div>
           <p className="text-slate-600 dark:text-white/60 text-xs sm:text-sm mt-1">
             {isAdmin
-              ? 'Toàn quyền kiểm duyệt, quản lý tất cả đề thi và số liệu toàn hệ thống'
+              ? 'Toàn quyền kiểm duyệt, quản lý tất cả đề thi, bảng điểm thí sinh và phát hiện vi phạm phòng thi'
               : isTeacher
-                ? 'Hệ thống biên soạn và thống kê kết quả làm bài của sinh viên'
+                ? 'Hệ thống biên soạn đề thi, theo dõi điểm số chi tiết và giám sát gian lận chuyển tab của sinh viên'
                 : 'Khám phá các bài trắc nghiệm kiến thức và nâng cao kỹ năng'}
           </p>
         </div>
@@ -206,6 +335,27 @@ export default function Dashboard() {
               >
                 <BookOpen size={13} />
                 <span>{isAdmin ? 'Quản Lý Tất Cả Đề' : 'Đề Thi Của Tôi'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('submissions')}
+                className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
+                  activeTab === 'submissions' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-700 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Award size={13} />
+                <span>Bảng Điểm & Giám Sát Vi Phạm</span>
+                {submissions.length > 0 && (
+                  <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                    activeTab === 'submissions'
+                      ? 'bg-white/20 text-white'
+                      : totalViolationsCount > 0
+                        ? 'bg-red-500 text-white animate-pulse'
+                        : 'bg-brand-500/20 text-brand-600 dark:text-brand-300'
+                  }`}>
+                    {submissions.length}
+                  </span>
+                )}
               </button>
               <button
                 type="button"
@@ -228,10 +378,14 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* METRIC PROPERTY SHEETS (FOR TEACHER / ADMIN) */}
-      {canManage && activeTab === 'main' && (
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-          <div className="card p-4">
+      {/* METRIC PROPERTY SHEETS (TÂM LÝ NGƯỜI DÙNG: 4 THẺ KPI TRỰC QUAN CHO GIẢNG VIÊN / ADMIN) */}
+      {canManage && (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+          {/* Metric 1: Quizzes */}
+          <div
+            onClick={() => setActiveTab('main')}
+            className="card p-4 hover:border-brand-500/40 cursor-pointer transition-all"
+          >
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400">
                 <BookOpen size={20} />
@@ -245,7 +399,11 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="card p-4">
+          {/* Metric 2: Total Attempts */}
+          <div
+            onClick={() => setActiveTab('submissions')}
+            className="card p-4 hover:border-emerald-500/40 cursor-pointer transition-all"
+          >
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">
                 <Users size={20} />
@@ -257,6 +415,7 @@ export default function Dashboard() {
             </div>
           </div>
 
+          {/* Metric 3: Average Score */}
           <div className="card p-4">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-amber-500/20 text-amber-600 dark:text-amber-400">
@@ -268,426 +427,832 @@ export default function Dashboard() {
               </div>
             </div>
           </div>
-        </div>
-      )}
 
-      {/* TITLED SECTION: PERSONAL RECOMMENDATIONS & OTHER PEOPLE'S ADVICE */}
-      {popularQuizzes.length > 0 && (
-        <div className="mb-8">
-          <div className="flex items-center gap-2 mb-3">
-            <Flame size={16} className="text-amber-500" />
-            <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base">
-              Đề Thi Nổi Bật & Được Quan Tâm Nhất (Social Proof & Recommendations)
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {popularQuizzes.map(quiz => {
-              const qId = quiz._id || quiz.id
-              return (
-                <div
-                  key={qId}
-                  onClick={() => setInspectQuiz(quiz)}
-                  className="card hover:border-brand-500/40 p-4 cursor-pointer transition-all flex flex-col justify-between group"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <DifficultyBadge level={quiz.difficulty} />
-                      <span className="text-[11px] text-slate-600 dark:text-white/50 flex items-center gap-1 font-mono font-medium">
-                        <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
-                      </span>
-                    </div>
-                    <h4 className="font-display font-semibold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors line-clamp-1">
-                      {quiz.title}
-                    </h4>
-                    {quiz.description && (
-                      <p className="text-slate-600 dark:text-white/60 text-xs mt-1 line-clamp-2">{quiz.description}</p>
-                    )}
-                  </div>
-
-                  <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-white/5 text-xs">
-                    <span className="text-slate-600 dark:text-white/50 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
-                    <Link
-                      to={`/quiz/play/${qId}`}
-                      onClick={e => e.stopPropagation()}
-                      className="text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1 font-semibold"
-                    >
-                      <span>Vào thi</span> <ArrowRight size={12} />
-                    </Link>
-                  </div>
+          {/* Metric 4: Anti-Cheat Violations (Proctoring Alert) */}
+          <div
+            onClick={() => {
+              setActiveTab('submissions')
+              setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all')
+            }}
+            className={`card p-4 cursor-pointer transition-all ${
+              totalViolationsCount > 0
+                ? 'border-red-500/30 bg-red-50/40 dark:bg-red-500/[0.05] hover:border-red-500/60'
+                : 'border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-500/[0.05] hover:border-emerald-500/60'
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <div className={`p-2.5 rounded-xl ${
+                totalViolationsCount > 0
+                  ? 'bg-red-500/20 text-red-600 dark:text-red-400'
+                  : 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400'
+              }`}>
+                {totalViolationsCount > 0 ? <ShieldAlert size={20} /> : <ShieldCheck size={20} />}
+              </div>
+              <div>
+                <p className="text-slate-600 dark:text-white/60 text-xs font-semibold uppercase tracking-wider">
+                  Cảnh Báo Rời Tab (Anti-Cheat)
+                </p>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <p className={`text-2xl font-bold font-display ${
+                    totalViolationsCount > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'
+                  }`}>
+                    {totalViolationsCount}
+                  </p>
+                  <span className="text-[11px] text-slate-500 dark:text-white/50">
+                    {totalViolationsCount > 0 ? 'ca nghi vấn' : 'tuân thủ 100%'}
+                  </span>
                 </div>
-              )
-            })}
+              </div>
+            </div>
           </div>
         </div>
       )}
 
-      {/* TITLED SECTION: ALL QUIZZES WITH FILTERS & ALTERNATIVE VIEWS */}
-      <div>
-        {/* Ribbon: Filter Controls + Search + Grid/Table Toggle */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/8">
-          <div className="flex items-center gap-3 flex-1 flex-wrap">
-            {/* Search Input */}
-            <div className="relative min-w-48 flex-1 max-w-xs">
-              <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40" />
-              <input
-                type="text"
-                className="input text-xs py-2 pl-9"
-                placeholder="Tìm kiếm theo tiêu đề, danh mục…"
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-              />
+      {/* ========================================================================= */}
+      {/* TAB 1: BẢNG ĐIỂM & GIÁM SÁT VI PHẠM PHÒNG THI (DEDICATED GRADEBOOK & PROCTORING FEED) */}
+      {/* ========================================================================= */}
+      {canManage && activeTab === 'submissions' && (
+        <div className="space-y-6">
+          {/* Section Header */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-gradient-to-r from-brand-500/10 via-purple-500/10 to-transparent border border-brand-500/20">
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="p-1.5 rounded-lg bg-brand-500 text-white">
+                  <Award size={18} />
+                </span>
+                <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white">
+                  Bảng Điểm Thí Sinh & Nhật Ký Giám Sát Phòng Thi
+                </h2>
+              </div>
+              <p className="text-slate-600 dark:text-white/60 text-xs sm:text-sm mt-1.5 max-w-2xl">
+                Theo dõi kết quả làm bài của từng thí sinh trong thời gian thực, phát hiện ngay các trường hợp chuyển tab mở Google / ChatGPT và tra cứu bài làm chi tiết.
+              </p>
             </div>
 
-            {/* Difficulty Filter */}
-            <select
-              className="input text-xs py-2 max-w-36 cursor-pointer"
-              value={selectedDifficulty}
-              onChange={e => setSelectedDifficulty(e.target.value)}
-            >
-              <option value="">Tất cả độ khó</option>
-              <option value="easy">Dễ (Easy)</option>
-              <option value="medium">Trung bình</option>
-              <option value="hard">Khó (Hard)</option>
-            </select>
+            {/* Quick Metrics Chips */}
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="badge bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-xs py-1 px-2.5">
+                Độ trung thực: {complianceRate}%
+              </span>
+              <button
+                type="button"
+                onClick={fetchTeacherSubmissions}
+                disabled={loadingSubmissions}
+                className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5"
+                title="Tải lại dữ liệu mới nhất"
+              >
+                <RotateCcw size={13} className={loadingSubmissions ? 'animate-spin' : ''} />
+                <span>Làm mới</span>
+              </button>
+            </div>
+          </div>
 
-            {/* Category Filter */}
-            {categories.length > 0 && (
+          {/* Ribbon Controls: Search + Filter by Quiz + Filter by Violation + Sort + CSV Export */}
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/8">
+            <div className="flex items-center gap-3 flex-1 flex-wrap">
+              {/* Search input */}
+              <div className="relative min-w-56 flex-1 max-w-sm">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40" />
+                <input
+                  type="text"
+                  className="input text-xs py-2 pl-9 w-full"
+                  placeholder="Tìm thí sinh, email, đề thi…"
+                  value={submissionSearch}
+                  onChange={e => setSubmissionSearch(e.target.value)}
+                />
+              </div>
+
+              {/* Filter by Quiz */}
               <select
-                className="input text-xs py-2 max-w-40 cursor-pointer"
-                value={selectedCategory}
-                onChange={e => setSelectedCategory(e.target.value)}
+                className="input text-xs py-2 max-w-48 cursor-pointer"
+                value={submissionQuizFilter}
+                onChange={e => setSubmissionQuizFilter(e.target.value)}
               >
-                <option value="">Tất cả danh mục</option>
-                {categories.map(c => <option key={c} value={c}>{c}</option>)}
+                <option value="">Tất cả đề thi ({quizzes.length})</option>
+                {quizzes.map(q => (
+                  <option key={q._id || q.id} value={q._id || q.id}>
+                    {q.title}
+                  </option>
+                ))}
               </select>
-            )}
-          </div>
 
-          {/* Alternative Views Switch: Grid vs Table */}
-          <div className="flex items-center gap-1.5 self-end sm:self-auto">
-            <span className="text-slate-600 dark:text-white/60 text-xs mr-1 hidden sm:inline font-medium">Hiển thị:</span>
-            <div className="inline-flex rounded-xl bg-white dark:bg-white/5 p-1 border border-slate-200 dark:border-white/10 text-xs">
+              {/* Filter by Anti-Cheat Violation */}
+              <select
+                className="input text-xs py-2 max-w-56 cursor-pointer font-medium"
+                value={submissionViolationFilter}
+                onChange={e => setSubmissionViolationFilter(e.target.value)}
+              >
+                <option value="all">Tất cả bài thi ({submissions.length})</option>
+                <option value="violations_only">⚠️ Có vi phạm rời tab ({totalViolationsCount})</option>
+                <option value="clean_only">✓ Nghiêm túc (0 vi phạm)</option>
+              </select>
+
+              {/* Sort by */}
+              <select
+                className="input text-xs py-2 max-w-48 cursor-pointer"
+                value={submissionSortBy}
+                onChange={e => setSubmissionSortBy(e.target.value)}
+              >
+                <option value="newest">Mới nộp nhất trước</option>
+                <option value="violations_desc">⚠️ Nhiều vi phạm nhất trước</option>
+                <option value="score_desc">Điểm cao nhất</option>
+                <option value="score_asc">Điểm thấp nhất</option>
+                <option value="name">Tên thí sinh (A-Z)</option>
+              </select>
+            </div>
+
+            {/* Export CSV CTA */}
+            <div className="flex items-center gap-2 self-end lg:self-auto">
               <button
                 type="button"
-                onClick={() => setViewMode('grid')}
-                className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'grid' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-                }`}
-                title="Dạng thẻ lưới (Grid View)"
+                onClick={handleExportAllCSV}
+                disabled={filteredSubmissions.length === 0}
+                className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 whitespace-nowrap shadow-sm disabled:opacity-50"
+                title="Xuất bảng điểm và danh sách vi phạm ra file CSV để mở bằng Excel"
               >
-                <LayoutGrid size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('table')}
-                className={`p-1.5 rounded-lg transition-colors ${
-                  viewMode === 'table' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-                }`}
-                title="Dạng danh sách bảng (Table List View)"
-              >
-                <List size={14} />
+                <Download size={14} />
+                <span>Xuất File CSV</span>
               </button>
             </div>
           </div>
+
+          {/* Loading state */}
+          {loadingSubmissions && (
+            <div className="flex flex-col items-center justify-center py-16 gap-3">
+              <Loader2 size={32} className="animate-spin text-brand-500" />
+              <p className="text-slate-600 dark:text-white/60 text-xs">Đang tải bảng điểm và nhật ký giám sát…</p>
+            </div>
+          )}
+
+          {/* Empty state */}
+          {!loadingSubmissions && filteredSubmissions.length === 0 && (
+            <div className="card text-center py-16 border-dashed">
+              <ShieldAlert size={40} className="text-slate-300 dark:text-white/20 mx-auto mb-3" />
+              <p className="text-slate-800 dark:text-white/80 font-bold text-base">Không có dữ liệu bài nộp phù hợp</p>
+              <p className="text-slate-500 dark:text-white/40 text-xs mt-1 max-w-md mx-auto">
+                {submissionSearch || submissionQuizFilter || submissionViolationFilter !== 'all'
+                  ? 'Không tìm thấy thí sinh nào khớp với bộ lọc hiện tại. Thử chọn "Tất cả bài thi" hoặc xóa từ khóa tìm kiếm.'
+                  : 'Chưa có thí sinh nào làm và nộp bài thi nào của bạn.'}
+              </p>
+              {(submissionSearch || submissionQuizFilter || submissionViolationFilter !== 'all') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSubmissionSearch('')
+                    setSubmissionQuizFilter('')
+                    setSubmissionViolationFilter('all')
+                    setSubmissionSortBy('newest')
+                  }}
+                  className="btn-secondary text-xs mt-4 py-1.5 px-3 inline-flex items-center gap-1.5"
+                >
+                  <RotateCcw size={13} /> Đặt lại bộ lọc
+                </button>
+              )}
+            </div>
+          )}
+
+          {/* Submissions & Anti-Cheat Audit Table */}
+          {!loadingSubmissions && filteredSubmissions.length > 0 && (
+            <div className="card p-0 overflow-hidden border border-slate-200 dark:border-white/10 shadow-sm">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 font-semibold uppercase tracking-wider">
+                    <tr>
+                      <th className="py-3.5 px-4 text-center w-12">#</th>
+                      <th className="py-3.5 px-4 min-w-[200px]">Thí sinh</th>
+                      <th className="py-3.5 px-4 min-w-[200px]">Đề thi</th>
+                      <th className="py-3.5 px-4 text-center">Điểm số</th>
+                      <th className="py-3.5 px-4 text-center">Tỷ lệ</th>
+                      <th className="py-3.5 px-4 text-center min-w-[170px]">Giám sát (Anti-Cheat)</th>
+                      <th className="py-3.5 px-4 text-center">Thời gian</th>
+                      <th className="py-3.5 px-4">Thời điểm nộp</th>
+                      <th className="py-3.5 px-4 text-right">Chi tiết</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-white/5">
+                    {filteredSubmissions.map((sub, idx) => {
+                      const subId = sub.id || sub._id
+                      const pct = Number(sub.percentage) || 0
+                      const pctColor = pct >= 80
+                        ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/25'
+                        : pct >= 50
+                          ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/25'
+                          : 'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/25'
+
+                      const violations = Number(sub.tabSwitchCount) || 0
+                      const studentName = sub.student?.name || 'Thí sinh ẩn danh'
+                      const initial = studentName.charAt(0).toUpperCase()
+
+                      return (
+                        <tr
+                          key={subId}
+                          className="hover:bg-slate-50/80 dark:hover:bg-white/[0.03] transition-colors"
+                        >
+                          {/* STT */}
+                          <td className="py-3 px-4 text-center text-slate-400 dark:text-white/40 font-mono font-medium">
+                            {idx + 1}
+                          </td>
+
+                          {/* Student Info with Avatar */}
+                          <td className="py-3 px-4">
+                            <div className="flex items-center gap-2.5">
+                              <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs bg-brand-500/15 text-brand-600 dark:text-brand-400 border border-brand-500/20 shrink-0">
+                                {initial}
+                              </div>
+                              <div className="min-w-0">
+                                <p className="font-semibold text-slate-900 dark:text-white truncate">
+                                  {studentName}
+                                </p>
+                                <p className="text-[11px] text-slate-500 dark:text-white/40 font-mono truncate">
+                                  {sub.student?.email || 'Chưa cung cấp email'}
+                                </p>
+                              </div>
+                            </div>
+                          </td>
+
+                          {/* Quiz Title */}
+                          <td className="py-3 px-4">
+                            <p className="font-semibold text-slate-900 dark:text-white line-clamp-1">
+                              {sub.quiz?.title || 'Đề thi trắc nghiệm'}
+                            </p>
+                            <div className="flex items-center gap-1.5 mt-0.5">
+                              {sub.quiz?.category && (
+                                <span className="text-[10px] bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60 px-1.5 py-0.2 rounded font-medium">
+                                  {sub.quiz.category}
+                                </span>
+                              )}
+                              {sub.quiz?.difficulty && (
+                                <DifficultyBadge level={sub.quiz.difficulty} />
+                              )}
+                            </div>
+                          </td>
+
+                          {/* Score */}
+                          <td className="py-3 px-4 text-center font-mono font-bold text-slate-900 dark:text-white">
+                            {sub.score}/{sub.totalQuestions}
+                          </td>
+
+                          {/* Percentage Badge */}
+                          <td className="py-3 px-4 text-center">
+                            <span className={`inline-block px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] border ${pctColor}`}>
+                              {pct}%
+                            </span>
+                          </td>
+
+                          {/* Anti-Cheat Proctoring Badge */}
+                          <td className="py-3 px-4 text-center">
+                            {violations > 0 ? (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/30 animate-pulse">
+                                <AlertCircle size={12} />
+                                <span>{violations} lần rời tab</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-semibold text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
+                                <Check size={12} />
+                                <span>Nghiêm túc (0)</span>
+                              </span>
+                            )}
+                          </td>
+
+                          {/* Duration */}
+                          <td className="py-3 px-4 text-center font-mono text-slate-600 dark:text-white/60">
+                            {formatDuration(sub.timeTakenSeconds)}
+                          </td>
+
+                          {/* Completed At */}
+                          <td className="py-3 px-4 text-slate-600 dark:text-white/60">
+                            {sub.completedAt || sub.createdAt
+                              ? new Date(sub.completedAt || sub.createdAt).toLocaleString('vi-VN', {
+                                  day: '2-digit',
+                                  month: '2-digit',
+                                  year: 'numeric',
+                                  hour: '2-digit',
+                                  minute: '2-digit'
+                                })
+                              : '—'}
+                          </td>
+
+                          {/* Action Button: View Full Test Review */}
+                          <td className="py-3 px-4 text-right">
+                            <Link
+                              to={`/quiz/results/${subId}`}
+                              className="btn-secondary text-xs py-1.5 px-2.5 inline-flex items-center gap-1 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+                              title="Xem chi tiết từng câu hỏi và đáp án của thí sinh"
+                            >
+                              <Eye size={13} />
+                              <span className="hidden sm:inline">Xem bài</span>
+                            </Link>
+                          </td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Table Footer Count */}
+              <div className="p-3 bg-slate-50 dark:bg-white/[0.02] border-t border-slate-200 dark:border-white/5 flex items-center justify-between text-xs text-slate-500 dark:text-white/40">
+                <span>Hiển thị <strong>{filteredSubmissions.length}</strong> / <strong>{submissions.length}</strong> bài làm</span>
+                <span>Tự động đồng bộ từ cơ sở dữ liệu</span>
+              </div>
+            </div>
+          )}
         </div>
+      )}
 
-        {loading && (
-          <div className="flex justify-center py-16">
-            <Loader2 size={28} className="animate-spin text-brand-500" />
-          </div>
-        )}
+      {/* ========================================================================= */}
+      {/* TAB 2 & 3: MAIN LIST (QUẢN LÝ ĐỀ THI / KHÁM PHÁ) */}
+      {/* ========================================================================= */}
+      {activeTab !== 'submissions' && (
+        <>
+          {/* LIVE RECENT SUBMISSIONS FEED BANNER (TÂM LÝ NGƯỜI DÙNG: CẬP NHẬT TỨC THÌ TRÊN TRANG CHỦ) */}
+          {canManage && activeTab === 'main' && submissions.length > 0 && (
+            <div className="mb-8 p-4 rounded-2xl bg-slate-100/70 dark:bg-white/[0.02] border border-slate-200 dark:border-white/8">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                  </span>
+                  <h2 className="font-display font-semibold text-slate-900 dark:text-white text-sm">
+                    Thí Sinh Nộp Bài Gần Nhất & Giám Sát Rời Tab
+                  </h2>
+                </div>
+                <button
+                  onClick={() => setActiveTab('submissions')}
+                  className="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline flex items-center gap-1"
+                >
+                  <span>Xem toàn bộ bảng điểm ({submissions.length})</span>
+                  <ArrowRight size={13} />
+                </button>
+              </div>
 
-        {error && (
-          <div className="card text-red-600 dark:text-red-400 flex items-center gap-2 mb-6 border border-red-200 dark:border-red-500/20">
-            <AlertCircle size={16} /> <span>{error}</span>
-          </div>
-        )}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {submissions.slice(0, 3).map(sub => {
+                  const subId = sub.id || sub._id
+                  const violations = Number(sub.tabSwitchCount) || 0
+                  const pct = Number(sub.percentage) || 0
+                  return (
+                    <div
+                      key={subId}
+                      className="p-3 rounded-xl bg-white dark:bg-white/5 border border-slate-200/80 dark:border-white/5 flex items-center justify-between gap-3 text-xs shadow-xs"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold text-slate-900 dark:text-white truncate">
+                          {sub.student?.name || 'Thí sinh'}
+                        </p>
+                        <p className="text-[11px] text-slate-500 dark:text-white/50 truncate">
+                          {sub.quiz?.title || 'Đề thi'}
+                        </p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <span className="font-mono font-bold text-slate-700 dark:text-white/80">
+                            {sub.score}/{sub.totalQuestions} ({pct}%)
+                          </span>
+                          {violations > 0 ? (
+                            <span className="text-[10px] text-red-600 dark:text-red-400 font-bold bg-red-500/10 px-1.5 py-0.2 rounded border border-red-500/20">
+                              ⚠️ {violations} lần rời tab
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-500/10 px-1.5 py-0.2 rounded border border-emerald-500/20">
+                              ✓ Nghiêm túc
+                            </span>
+                          )}
+                        </div>
+                      </div>
 
-        {!loading && filteredQuizzes.length === 0 && (
-          <div className="card text-center py-16">
-            <BookOpen size={36} className="text-slate-300 dark:text-white/20 mx-auto mb-3" />
-            <p className="text-slate-800 dark:text-white/70 font-semibold">Chưa có đề thi nào phù hợp</p>
-            <p className="text-slate-500 dark:text-white/30 text-xs mt-1">
-              Thử thay đổi từ khóa tìm kiếm hoặc bấm nút Tạo đề thi mới.
-            </p>
-          </div>
-        )}
+                      <Link
+                        to={`/quiz/results/${subId}`}
+                        className="p-1.5 rounded-lg text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-brand-500/10 shrink-0"
+                        title="Xem chi tiết kết quả"
+                      >
+                        <Eye size={15} />
+                      </Link>
+                    </div>
+                  )
+                })}
+              </div>
+            </div>
+          )}
 
-        {/* TWO-PANEL / ONE-WINDOW DRILLDOWN: MAIN LIST + QUICK INSPECTOR */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className={`${inspectQuiz ? 'lg:col-span-8' : 'lg:col-span-12'} transition-all duration-300`}>
+          {/* TITLED SECTION: PERSONAL RECOMMENDATIONS & OTHER PEOPLE'S ADVICE */}
+          {popularQuizzes.length > 0 && (
+            <div className="mb-8">
+              <div className="flex items-center gap-2 mb-3">
+                <Flame size={16} className="text-amber-500" />
+                <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base">
+                  Đề Thi Nổi Bật & Được Quan Tâm Nhất (Social Proof & Recommendations)
+                </h2>
+              </div>
 
-            {/* VIEW MODE 1: CARD GRID VIEW */}
-            {viewMode === 'grid' && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredQuizzes.map(quiz => {
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {popularQuizzes.map(quiz => {
                   const qId = quiz._id || quiz.id
-                  const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
-                  const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
-                  const canEdit = isAdmin || isOwner
-
                   return (
                     <div
                       key={qId}
                       onClick={() => setInspectQuiz(quiz)}
-                      className={`card hover:border-brand-500/40 transition-all cursor-pointer flex flex-col ${
-                        inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
-                          ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/[0.06] shadow-lg shadow-brand-500/10'
-                          : ''
-                      }`}
+                      className="card hover:border-brand-500/40 p-4 cursor-pointer transition-all flex flex-col justify-between group"
                     >
-                      <div className="flex items-start justify-between gap-2 mb-2">
-                        <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug line-clamp-1">
-                          {quiz.title}
-                        </h3>
-                        <DifficultyBadge level={quiz.difficulty} />
-                      </div>
-
-                      {quiz.description && (
-                        <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 flex-1">{quiz.description}</p>
-                      )}
-
-                      <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-200 dark:border-white/5 flex-wrap">
-                        <span className="flex items-center gap-1 font-medium">
-                          <BookOpen size={11} /> {quiz.questions?.length || quiz.questionCount || 0} câu
-                        </span>
-                        <span className="flex items-center gap-1 font-medium">
-                          <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
-                        </span>
-                        {quiz.category && (
-                          <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-700 dark:text-white/60 border border-slate-200 dark:border-white/5 font-medium">
-                            {quiz.category}
+                      <div>
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <DifficultyBadge level={quiz.difficulty} />
+                          <span className="text-[11px] text-slate-600 dark:text-white/50 flex items-center gap-1 font-mono font-medium">
+                            <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
                           </span>
+                        </div>
+                        <h4 className="font-display font-semibold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors line-clamp-1">
+                          {quiz.title}
+                        </h4>
+                        {quiz.description && (
+                          <p className="text-slate-600 dark:text-white/60 text-xs mt-1 line-clamp-2">{quiz.description}</p>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-xs text-slate-600 dark:text-white/50 pt-2 border-t border-slate-200 dark:border-white/5 mt-auto">
-                        <span className="truncate max-w-[120px] font-medium">Bởi: {creatorName}</span>
-
-                        <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
-                          {canEdit && (
-                            <Link
-                              to={`/quiz/edit/${qId}`}
-                              className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                              title="Chỉnh sửa đề thi"
-                            >
-                              <Edit2 size={13} />
-                            </Link>
-                          )}
-                          {canEdit && (
-                            <button
-                              onClick={() => setSubmissionsQuiz(quiz)}
-                              className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
-                              title="Xem bảng điểm & kết quả làm bài"
-                            >
-                              <Award size={13} />
-                            </button>
-                          )}
-                          {canEdit && (
-                            <button
-                              onClick={() => deleteQuiz(qId, quiz.title)}
-                              disabled={deletingId === qId}
-                              className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
-                              title="Xóa đề thi"
-                            >
-                              {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
-                            </button>
-                          )}
-                          <Link
-                            to={`/quiz/play/${qId}`}
-                            className="btn-primary text-xs py-1 px-3 ml-1 flex items-center gap-1"
-                          >
-                            <Play size={10} fill="currentColor" /> Thi
-                          </Link>
-                        </div>
+                      <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-white/5 text-xs">
+                        <span className="text-slate-600 dark:text-white/50 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
+                        <Link
+                          to={`/quiz/play/${qId}`}
+                          onClick={e => e.stopPropagation()}
+                          className="text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1 font-semibold"
+                        >
+                          <span>Vào thi</span> <ArrowRight size={12} />
+                        </Link>
                       </div>
                     </div>
                   )
                 })}
               </div>
-            )}
-
-            {/* VIEW MODE 2: TABLE LIST VIEW (Alternative Views) */}
-            {viewMode === 'table' && (
-              <div className="card p-0 overflow-hidden">
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/50 uppercase tracking-wider font-semibold">
-                      <tr>
-                        <th className="py-3 px-4">Tiêu đề đề thi</th>
-                        <th className="py-3 px-4">Độ khó</th>
-                        <th className="py-3 px-4">Số câu</th>
-                        <th className="py-3 px-4">Lượt thi</th>
-                        <th className="py-3 px-4">Người tạo</th>
-                        <th className="py-3 px-4 text-right">Thao tác</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200 dark:divide-white/5">
-                      {filteredQuizzes.map(quiz => {
-                        const qId = quiz._id || quiz.id
-                        const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
-                        const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
-                        const canEdit = isAdmin || isOwner
-
-                        return (
-                          <tr
-                            key={qId}
-                            onClick={() => setInspectQuiz(quiz)}
-                            className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
-                          >
-                            <td className="py-3.5 px-4">
-                              <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
-                              <p className="text-slate-600 dark:text-white/50 text-[11px] truncate max-w-xs">{quiz.description}</p>
-                            </td>
-                            <td className="py-3.5 px-4">
-                              <DifficultyBadge level={quiz.difficulty} />
-                            </td>
-                            <td className="py-3.5 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
-                              {quiz.questions?.length || quiz.questionCount || 0}
-                            </td>
-                            <td className="py-3.5 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
-                              {quiz.totalAttempts || 0}
-                            </td>
-                            <td className="py-3.5 px-4 text-slate-700 dark:text-white/60 font-medium">
-                              {creatorName}
-                            </td>
-                            <td className="py-3.5 px-4 text-right" onClick={e => e.stopPropagation()}>
-                              <div className="flex items-center justify-end gap-1.5">
-                                {canEdit && (
-                                  <Link
-                                    to={`/quiz/edit/${qId}`}
-                                    className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
-                                    title="Chỉnh sửa"
-                                  >
-                                    <Edit2 size={13} />
-                                  </Link>
-                                )}
-                                {canEdit && (
-                                  <button
-                                    onClick={() => setSubmissionsQuiz(quiz)}
-                                    className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
-                                    title="Xem bảng điểm & kết quả nộp bài"
-                                  >
-                                    <Award size={13} />
-                                  </button>
-                                )}
-                                {canEdit && (
-                                  <button
-                                    onClick={() => deleteQuiz(qId, quiz.title)}
-                                    disabled={deletingId === qId}
-                                    className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
-                                    title="Xóa"
-                                  >
-                                    {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
-                                  </button>
-                                )}
-                                <Link
-                                  to={`/quiz/play/${qId}`}
-                                  className="btn-primary text-xs py-1 px-3 ml-1"
-                                >
-                                  Thi
-                                </Link>
-                              </div>
-                            </td>
-                          </tr>
-                        )
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-            )}
-          </div>
-
-          {/* TWO-PANEL QUICK INSPECTOR DRAWER (One-Window Drilldown & Property Sheet) */}
-          {inspectQuiz && (
-            <div className="lg:col-span-4 panel-sidebar sticky top-20 animate-fade-in space-y-4">
-              <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-white/10">
-                <div>
-                  <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-1 font-semibold">Chi tiết đề thi</span>
-                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug">
-                    {inspectQuiz.title}
-                  </h3>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => setInspectQuiz(null)}
-                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                  title="Đóng bảng chi tiết"
-                >
-                  <X size={16} />
-                </button>
-              </div>
-
-              {inspectQuiz.description && (
-                <p className="text-slate-600 dark:text-white/60 text-xs leading-relaxed">{inspectQuiz.description}</p>
-              )}
-
-              {/* Property Sheet */}
-              <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-slate-200 dark:border-white/5">
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Độ khó</p>
-                  <p className="text-slate-900 dark:text-white font-semibold mt-0.5 capitalize">{inspectQuiz.difficulty || 'Trung bình'}</p>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Số câu hỏi</p>
-                  <p className="text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">
-                    {inspectQuiz.questions?.length || inspectQuiz.questionCount || 0} câu
-                  </p>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Lượt thi</p>
-                  <p className="text-slate-900 dark:text-white font-semibold font-mono mt-0.5">{inspectQuiz.totalAttempts || 0}</p>
-                </div>
-                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-                  <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Điểm trung bình</p>
-                  <p className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono mt-0.5">{inspectQuiz.averageScore || 0}%</p>
-                </div>
-              </div>
-
-              <div className="text-xs text-slate-600 dark:text-white/60 font-medium">
-                <span>Người tạo: </span>
-                <span className="text-slate-900 dark:text-white font-semibold">
-                  {inspectQuiz.createdBy?.name || inspectQuiz.creatorName || 'Giảng viên'}
-                </span>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex gap-2">
-                <Link
-                  to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
-                  className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5"
-                >
-                  <Play size={13} fill="currentColor" /> Bắt Đầu Làm Bài
-                </Link>
-
-                {(isAdmin || (user && String(inspectQuiz.createdBy?.id || inspectQuiz.createdBy) === String(user.id))) && (
-                  <>
-                    <button
-                      onClick={() => setSubmissionsQuiz(inspectQuiz)}
-                      className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
-                      title="Xem bảng điểm & kết quả nộp bài"
-                    >
-                      <Award size={13} />
-                      <span>Bảng điểm</span>
-                    </button>
-                    <Link
-                      to={`/quiz/edit/${inspectQuiz._id || inspectQuiz.id}`}
-                      className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center"
-                      title="Chỉnh sửa"
-                    >
-                      <Edit2 size={13} />
-                    </Link>
-                  </>
-                )}
-              </div>
             </div>
           )}
-        </div>
-      </div>
 
-      {/* Modal Bảng Điểm Thí Sinh (FR-12) */}
+          {/* TITLED SECTION: ALL QUIZZES WITH FILTERS & ALTERNATIVE VIEWS */}
+          <div>
+            {/* Ribbon: Filter Controls + Search + Grid/Table Toggle */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/8">
+              <div className="flex items-center gap-3 flex-1 flex-wrap">
+                {/* Search Input */}
+                <div className="relative min-w-48 flex-1 max-w-xs">
+                  <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40" />
+                  <input
+                    type="text"
+                    className="input text-xs py-2 pl-9"
+                    placeholder="Tìm kiếm theo tiêu đề, danh mục…"
+                    value={searchTerm}
+                    onChange={e => setSearchTerm(e.target.value)}
+                  />
+                </div>
+
+                {/* Difficulty Filter */}
+                <select
+                  className="input text-xs py-2 max-w-36 cursor-pointer"
+                  value={selectedDifficulty}
+                  onChange={e => setSelectedDifficulty(e.target.value)}
+                >
+                  <option value="">Tất cả độ khó</option>
+                  <option value="easy">Dễ (Easy)</option>
+                  <option value="medium">Trung bình</option>
+                  <option value="hard">Khó (Hard)</option>
+                </select>
+
+                {/* Category Filter */}
+                {categories.length > 0 && (
+                  <select
+                    className="input text-xs py-2 max-w-40 cursor-pointer"
+                    value={selectedCategory}
+                    onChange={e => setSelectedCategory(e.target.value)}
+                  >
+                    <option value="">Tất cả danh mục</option>
+                    {categories.map(c => <option key={c} value={c}>{c}</option>)}
+                  </select>
+                )}
+              </div>
+
+              {/* Alternative Views Switch: Grid vs Table */}
+              <div className="flex items-center gap-1.5 self-end sm:self-auto">
+                <span className="text-slate-600 dark:text-white/60 text-xs mr-1 hidden sm:inline font-medium">Hiển thị:</span>
+                <div className="inline-flex rounded-xl bg-white dark:bg-white/5 p-1 border border-slate-200 dark:border-white/10 text-xs">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('grid')}
+                    className={`p-1.5 rounded-lg transition-colors ${
+                      viewMode === 'grid' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                    title="Dạng thẻ lưới (Grid View)"
+                  >
+                    <LayoutGrid size={14} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('table')}
+                    className={`p-1.5 rounded-lg transition-colors ${
+                      viewMode === 'table' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                    title="Dạng danh sách bảng (Table List View)"
+                  >
+                    <List size={14} />
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {loading && (
+              <div className="flex justify-center py-16">
+                <Loader2 size={28} className="animate-spin text-brand-500" />
+              </div>
+            )}
+
+            {error && (
+              <div className="card text-red-600 dark:text-red-400 flex items-center gap-2 mb-6 border border-red-200 dark:border-red-500/20">
+                <AlertCircle size={16} /> <span>{error}</span>
+              </div>
+            )}
+
+            {!loading && filteredQuizzes.length === 0 && (
+              <div className="card text-center py-16">
+                <BookOpen size={36} className="text-slate-300 dark:text-white/20 mx-auto mb-3" />
+                <p className="text-slate-800 dark:text-white/70 font-semibold">Chưa có đề thi nào phù hợp</p>
+                <p className="text-slate-500 dark:text-white/30 text-xs mt-1">
+                  Thử thay đổi từ khóa tìm kiếm hoặc bấm nút Tạo đề thi mới.
+                </p>
+              </div>
+            )}
+
+            {/* TWO-PANEL / ONE-WINDOW DRILLDOWN: MAIN LIST + QUICK INSPECTOR */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className={`${inspectQuiz ? 'lg:col-span-8' : 'lg:col-span-12'} transition-all duration-300`}>
+
+                {/* VIEW MODE 1: CARD GRID VIEW */}
+                {viewMode === 'grid' && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {filteredQuizzes.map(quiz => {
+                      const qId = quiz._id || quiz.id
+                      const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                      const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                      const canEdit = isAdmin || isOwner
+
+                      return (
+                        <div
+                          key={qId}
+                          onClick={() => setInspectQuiz(quiz)}
+                          className={`card hover:border-brand-500/40 transition-all cursor-pointer flex flex-col ${
+                            inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
+                              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/[0.06] shadow-lg shadow-brand-500/10'
+                              : ''
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug line-clamp-1">
+                              {quiz.title}
+                            </h3>
+                            <DifficultyBadge level={quiz.difficulty} />
+                          </div>
+
+                          {quiz.description && (
+                            <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 flex-1">{quiz.description}</p>
+                          )}
+
+                          <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-200 dark:border-white/5 flex-wrap">
+                            <span className="flex items-center gap-1 font-medium">
+                              <BookOpen size={11} /> {quiz.questions?.length || quiz.questionCount || 0} câu
+                            </span>
+                            <span className="flex items-center gap-1 font-medium">
+                              <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
+                            </span>
+                            {quiz.category && (
+                              <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-700 dark:text-white/60 border border-slate-200 dark:border-white/5 font-medium">
+                                {quiz.category}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-white/50 pt-2 border-t border-slate-200 dark:border-white/5 mt-auto">
+                            <span className="truncate max-w-[120px] font-medium">Bởi: {creatorName}</span>
+
+                            <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
+                              {canEdit && (
+                                <Link
+                                  to={`/quiz/edit/${qId}`}
+                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                                  title="Chỉnh sửa đề thi"
+                                >
+                                  <Edit2 size={13} />
+                                </Link>
+                              )}
+                              {canEdit && (
+                                <button
+                                  onClick={() => setSubmissionsQuiz(quiz)}
+                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                                  title="Xem bảng điểm & kết quả làm bài"
+                                >
+                                  <Award size={13} />
+                                </button>
+                              )}
+                              {canEdit && (
+                                <button
+                                  onClick={() => deleteQuiz(qId, quiz.title)}
+                                  disabled={deletingId === qId}
+                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                                  title="Xóa đề thi"
+                                >
+                                  {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
+                                </button>
+                              )}
+                              <Link
+                                to={`/quiz/play/${qId}`}
+                                className="btn-primary text-xs py-1 px-3 ml-1 flex items-center gap-1"
+                              >
+                                <Play size={10} fill="currentColor" /> Thi
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+
+                {/* VIEW MODE 2: TABLE LIST VIEW (Alternative Views) */}
+                {viewMode === 'table' && (
+                  <div className="card p-0 overflow-hidden">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/50 uppercase tracking-wider font-semibold">
+                          <tr>
+                            <th className="py-3 px-4">Tiêu đề đề thi</th>
+                            <th className="py-3 px-4">Độ khó</th>
+                            <th className="py-3 px-4">Số câu</th>
+                            <th className="py-3 px-4">Lượt thi</th>
+                            <th className="py-3 px-4">Người tạo</th>
+                            <th className="py-3 px-4 text-right">Thao tác</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-200 dark:divide-white/5">
+                          {filteredQuizzes.map(quiz => {
+                            const qId = quiz._id || quiz.id
+                            const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                            const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                            const canEdit = isAdmin || isOwner
+
+                            return (
+                              <tr
+                                key={qId}
+                                onClick={() => setInspectQuiz(quiz)}
+                                className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
+                              >
+                                <td className="py-3.5 px-4">
+                                  <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
+                                  <p className="text-slate-600 dark:text-white/50 text-[11px] truncate max-w-xs">{quiz.description}</p>
+                                </td>
+                                <td className="py-3.5 px-4">
+                                  <DifficultyBadge level={quiz.difficulty} />
+                                </td>
+                                <td className="py-3.5 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.questions?.length || quiz.questionCount || 0}
+                                </td>
+                                <td className="py-3.5 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.totalAttempts || 0}
+                                </td>
+                                <td className="py-3.5 px-4 text-slate-700 dark:text-white/60 font-medium">
+                                  {creatorName}
+                                </td>
+                                <td className="py-3.5 px-4 text-right" onClick={e => e.stopPropagation()}>
+                                  <div className="flex items-center justify-end gap-1.5">
+                                    {canEdit && (
+                                      <Link
+                                        to={`/quiz/edit/${qId}`}
+                                        className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
+                                        title="Chỉnh sửa"
+                                      >
+                                        <Edit2 size={13} />
+                                      </Link>
+                                    )}
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => setSubmissionsQuiz(quiz)}
+                                        className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                                        title="Xem bảng điểm & kết quả nộp bài"
+                                      >
+                                        <Award size={13} />
+                                      </button>
+                                    )}
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => deleteQuiz(qId, quiz.title)}
+                                        disabled={deletingId === qId}
+                                        className="p-1.5 rounded-lg text-slate-600 dark:text-white/50 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
+                                        title="Xóa"
+                                      >
+                                        {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
+                                      </button>
+                                    )}
+                                    <Link
+                                      to={`/quiz/play/${qId}`}
+                                      className="btn-primary text-xs py-1 px-3 ml-1"
+                                    >
+                                      Thi
+                                    </Link>
+                                  </div>
+                                </td>
+                              </tr>
+                            )
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* TWO-PANEL QUICK INSPECTOR DRAWER (One-Window Drilldown & Property Sheet) */}
+              {inspectQuiz && (
+                <div className="lg:col-span-4 panel-sidebar sticky top-20 animate-fade-in space-y-4">
+                  <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-white/10">
+                    <div>
+                      <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-1 font-semibold">Chi tiết đề thi</span>
+                      <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug">
+                        {inspectQuiz.title}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setInspectQuiz(null)}
+                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                      title="Đóng bảng chi tiết"
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+
+                  {inspectQuiz.description && (
+                    <p className="text-slate-600 dark:text-white/60 text-xs leading-relaxed">{inspectQuiz.description}</p>
+                  )}
+
+                  {/* Property Sheet */}
+                  <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-slate-200 dark:border-white/5">
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Độ khó</p>
+                      <p className="text-slate-900 dark:text-white font-semibold mt-0.5 capitalize">{inspectQuiz.difficulty || 'Trung bình'}</p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Số câu hỏi</p>
+                      <p className="text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">
+                        {inspectQuiz.questions?.length || inspectQuiz.questionCount || 0} câu
+                      </p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Lượt thi</p>
+                      <p className="text-slate-900 dark:text-white font-semibold font-mono mt-0.5">{inspectQuiz.totalAttempts || 0}</p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Điểm trung bình</p>
+                      <p className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono mt-0.5">{inspectQuiz.averageScore || 0}%</p>
+                    </div>
+                  </div>
+
+                  <div className="text-xs text-slate-600 dark:text-white/60 font-medium">
+                    <span>Người tạo: </span>
+                    <span className="text-slate-900 dark:text-white font-semibold">
+                      {inspectQuiz.createdBy?.name || inspectQuiz.creatorName || 'Giảng viên'}
+                    </span>
+                  </div>
+
+                  {/* Action Buttons */}
+                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex gap-2">
+                    <Link
+                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
+                      className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5"
+                    >
+                      <Play size={13} fill="currentColor" /> Bắt Đầu Làm Bài
+                    </Link>
+
+                    {(isAdmin || (user && String(inspectQuiz.createdBy?.id || inspectQuiz.createdBy) === String(user.id))) && (
+                      <>
+                        <button
+                          onClick={() => setSubmissionsQuiz(inspectQuiz)}
+                          className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
+                          title="Xem bảng điểm & kết quả nộp bài"
+                        >
+                          <Award size={13} />
+                          <span>Bảng điểm</span>
+                        </button>
+                        <Link
+                          to={`/quiz/edit/${inspectQuiz._id || inspectQuiz.id}`}
+                          className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center"
+                          title="Chỉnh sửa"
+                        >
+                          <Edit2 size={13} />
+                        </Link>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Modal Bảng Điểm Thí Sinh (FR-12 Single Quiz Drilldown) */}
       {submissionsQuiz && (
         <QuizSubmissionsModal
           quiz={submissionsQuiz}
@@ -697,3 +1262,4 @@ export default function Dashboard() {
     </div>
   )
 }
+

@@ -35,6 +35,7 @@ const SubmitQuizUseCase = require('./application/use_cases/result/SubmitQuizUseC
 const GetStudentResultsUseCase = require('./application/use_cases/result/GetStudentResultsUseCase');
 const GetQuizResultsUseCase = require('./application/use_cases/result/GetQuizResultsUseCase');
 const GetResultByIdUseCase = require('./application/use_cases/result/GetResultByIdUseCase');
+const GetTeacherSubmissionsUseCase = require('./application/use_cases/result/GetTeacherSubmissionsUseCase');
 
 const GenerateQuestionsUseCase = require('./application/use_cases/ai/GenerateQuestionsUseCase');
 
@@ -81,6 +82,7 @@ function createContainer() {
   const getStudentResultsUseCase = new GetStudentResultsUseCase({ resultRepository });
   const getQuizResultsUseCase = new GetQuizResultsUseCase({ quizRepository, resultRepository });
   const getResultByIdUseCase = new GetResultByIdUseCase({ resultRepository, quizRepository });
+  const getTeacherSubmissionsUseCase = new GetTeacherSubmissionsUseCase({ resultRepository });
 
   const generateQuestionsUseCase = new GenerateQuestionsUseCase({ aiService });
 
@@ -117,7 +119,8 @@ function createContainer() {
     submitQuizUseCase,
     getStudentResultsUseCase,
     getQuizResultsUseCase,
-    getResultByIdUseCase
+    getResultByIdUseCase,
+    getTeacherSubmissionsUseCase
   });
 
   const aiController = new AIController({

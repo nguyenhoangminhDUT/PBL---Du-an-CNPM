@@ -209,6 +209,51 @@ class PostgresResultRepository extends IResultRepository {
       }
     });
   }
+
+  async findTeacherSubmissions(teacherId, { limit = 100 } = {}) {
+    let sql = `
+      SELECT r.*,
+             q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty,
+             u.name as student_name, u.email as student_email
+      FROM quiz_results r
+      JOIN quizzes q ON r.quiz_id = q.id
+      JOIN users u ON r.student_id = u.id
+    `;
+    const params = [];
+    if (teacherId) {
+      sql += ` WHERE q.created_by = $1`;
+      params.push(teacherId);
+    }
+    sql += ` ORDER BY r.completed_at DESC LIMIT $${params.length + 1}`;
+    params.push(limit);
+
+    const res = await query(sql, params);
+    return res.rows.map(row => new QuizResult({
+      id: row.id,
+      quizId: row.quiz_id,
+      studentId: row.student_id,
+      score: row.score,
+      totalQuestions: row.total_questions,
+      percentage: row.percentage,
+      timeTakenSeconds: row.time_taken_seconds,
+      tabSwitchCount: row.tab_switch_count || 0,
+      completedAt: row.completed_at,
+      createdAt: row.created_at,
+      quiz: {
+        id: row.quiz_id,
+        _id: row.quiz_id,
+        title: row.quiz_title,
+        category: row.quiz_category,
+        difficulty: row.quiz_difficulty
+      },
+      student: {
+        id: row.student_id,
+        _id: row.student_id,
+        name: row.student_name,
+        email: row.student_email
+      }
+    }));
+  }
 }
 
 module.exports = PostgresResultRepository;

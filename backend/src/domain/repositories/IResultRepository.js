@@ -17,6 +17,10 @@ class IResultRepository {
   async findById(id) {
     throw new Error('Method not implemented');
   }
+
+  async findTeacherSubmissions(teacherId, options = {}) {
+    throw new Error('Method not implemented');
+  }
 }
 
 module.exports = IResultRepository;
