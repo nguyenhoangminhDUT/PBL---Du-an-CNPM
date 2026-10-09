@@ -72,6 +72,11 @@ class PostgresQuizRepository extends IQuizRepository {
       totalAttempts: row.total_attempts,
       averageScore: Number(row.average_score),
       timeLimitMinutes: row.time_limit_minutes,
+      accessCode: row.access_code,
+      startTime: row.start_time,
+      endTime: row.end_time,
+      shuffleQuestions: row.shuffle_questions,
+      shuffleOptions: row.shuffle_options,
       createdAt: row.created_at,
       updatedAt: row.updated_at
     });
@@ -160,8 +165,11 @@ class PostgresQuizRepository extends IQuizRepository {
       await client.query('BEGIN');
 
       const quizSql = `
-        INSERT INTO quizzes (title, description, category, difficulty, subject_id, topic_id, created_by, is_published, time_limit_minutes)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+        INSERT INTO quizzes (
+          title, description, category, difficulty, subject_id, topic_id, created_by,
+          is_published, time_limit_minutes, access_code, start_time, end_time, shuffle_questions, shuffle_options
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
         RETURNING *
       `;
       const quizParams = [
@@ -173,7 +181,12 @@ class PostgresQuizRepository extends IQuizRepository {
         quizEntity.topicId,
         quizEntity.createdBy,
         quizEntity.isPublished,
-        quizEntity.timeLimitMinutes
+        quizEntity.timeLimitMinutes,
+        quizEntity.accessCode || null,
+        quizEntity.startTime || null,
+        quizEntity.endTime || null,
+        quizEntity.shuffleQuestions || false,
+        quizEntity.shuffleOptions || false
       ];
 
       const quizRes = await client.query(quizSql, quizParams);
@@ -281,6 +294,30 @@ class PostgresQuizRepository extends IQuizRepository {
         fields.push(`is_published = $${idx++}`);
         values.push(updateData.isPublished);
       }
+      if (updateData.timeLimitMinutes !== undefined) {
+        fields.push(`time_limit_minutes = $${idx++}`);
+        values.push(updateData.timeLimitMinutes);
+      }
+      if (updateData.accessCode !== undefined) {
+        fields.push(`access_code = $${idx++}`);
+        values.push(updateData.accessCode ? String(updateData.accessCode).trim() : null);
+      }
+      if (updateData.startTime !== undefined) {
+        fields.push(`start_time = $${idx++}`);
+        values.push(updateData.startTime ? new Date(updateData.startTime) : null);
+      }
+      if (updateData.endTime !== undefined) {
+        fields.push(`end_time = $${idx++}`);
+        values.push(updateData.endTime ? new Date(updateData.endTime) : null);
+      }
+      if (updateData.shuffleQuestions !== undefined) {
+        fields.push(`shuffle_questions = $${idx++}`);
+        values.push(Boolean(updateData.shuffleQuestions));
+      }
+      if (updateData.shuffleOptions !== undefined) {
+        fields.push(`shuffle_options = $${idx++}`);
+        values.push(Boolean(updateData.shuffleOptions));
+      }
 
       if (fields.length > 0) {
         values.push(id);
@@ -334,6 +371,57 @@ class PostgresQuizRepository extends IQuizRepository {
     } finally {
       client.release();
     }
+  }
+
+  async getQuestionBank({ difficulty, search, limit = 50 } = {}) {
+    let sql = `
+      SELECT q.*, qz.title as quiz_title, qz.category as quiz_category
+      FROM questions q
+      LEFT JOIN quizzes qz ON q.quiz_id = qz.id
+      WHERE 1=1
+    `;
+    const params = [];
+    let idx = 1;
+
+    if (difficulty) {
+      sql += ` AND q.difficulty = $${idx++}`;
+      params.push(difficulty);
+    }
+    if (search && search.trim()) {
+      sql += ` AND (q.question_text ILIKE $${idx} OR q.explanation ILIKE $${idx})`;
+      params.push(`%${search.trim()}%`);
+      idx++;
+    }
+
+    params.push(limit);
+    sql += ` ORDER BY q.created_at DESC LIMIT $${idx}`;
+
+    const res = await query(sql, params);
+    if (res.rows.length === 0) return [];
+
+    const qIds = res.rows.map(r => r.id);
+    const optRes = await query(
+      'SELECT * FROM question_options WHERE question_id = ANY($1) ORDER BY option_index ASC',
+      [qIds]
+    );
+
+    const optMap = {};
+    for (const opt of optRes.rows) {
+      if (!optMap[opt.question_id]) optMap[opt.question_id] = [];
+      optMap[opt.question_id].push(opt.option_text);
+    }
+
+    return res.rows.map(row => ({
+      id: row.id,
+      question: row.question_text,
+      options: optMap[row.id] || [],
+      correctAnswer: row.correct_answer_index,
+      explanation: row.explanation,
+      difficulty: row.difficulty,
+      timeLimitSeconds: row.time_limit_seconds,
+      quizTitle: row.quiz_title,
+      category: row.quiz_category
+    }));
   }
 
   async delete(id) {

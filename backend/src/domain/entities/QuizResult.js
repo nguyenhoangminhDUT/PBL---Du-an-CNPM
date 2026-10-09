@@ -7,6 +7,7 @@ class QuizResult {
     totalQuestions = 0,
     percentage = 0,
     timeTakenSeconds = 0,
+    tabSwitchCount = 0,
     completedAt = new Date(),
     createdAt = new Date(),
     quiz = null,
@@ -21,6 +22,7 @@ class QuizResult {
     this.totalQuestions = totalQuestions;
     this.percentage = percentage;
     this.timeTakenSeconds = timeTakenSeconds;
+    this.tabSwitchCount = Number(tabSwitchCount) || 0;
     this.completedAt = completedAt;
     this.createdAt = createdAt;
     this.quiz = quiz;
@@ -50,6 +52,7 @@ class QuizResult {
       totalQuestions: this.totalQuestions,
       percentage: this.percentage,
       timeTaken: this.timeTakenSeconds,
+      tabSwitchCount: this.tabSwitchCount,
       completedAt: this.completedAt,
       createdAt: this.createdAt,
       review: this.review

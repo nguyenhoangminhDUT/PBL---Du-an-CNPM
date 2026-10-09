@@ -109,7 +109,8 @@ function createContainer() {
     getQuizByIdUseCase,
     createQuizUseCase,
     updateQuizUseCase,
-    deleteQuizUseCase
+    deleteQuizUseCase,
+    quizRepository
   });
 
   const resultController = new ResultController({

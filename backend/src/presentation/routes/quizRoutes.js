@@ -11,6 +11,7 @@ function createQuizRoutes({ quizController, authMiddleware }) {
   const { protect, requirePermission } = authMiddleware;
 
   router.get('/', protect, requirePermission(ACTIONS.QUIZ_READ), quizController.getAll);
+  router.get('/bank/questions', protect, requirePermission(ACTIONS.QUIZ_CREATE), quizController.getBankQuestions);
   router.get('/my', protect, requirePermission(ACTIONS.QUIZ_LIST_OWN), quizController.getMy);
   router.get('/:id', protect, requirePermission(ACTIONS.QUIZ_READ), quizController.getById);
 

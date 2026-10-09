@@ -7,7 +7,21 @@ class CreateQuizUseCase {
     this.quizRepository = quizRepository;
   }
 
-  async execute({ title, description, category, difficulty, questions, createdBy }) {
+  async execute({
+    title,
+    description,
+    category,
+    difficulty,
+    questions,
+    createdBy,
+    accessCode,
+    startTime,
+    endTime,
+    shuffleQuestions,
+    shuffleOptions,
+    timeLimitMinutes,
+    isPublished = true
+  }) {
     if (!title || !questions || !Array.isArray(questions) || questions.length === 0) {
       throw new ValidationError('Quiz must have a title and at least 1 question');
     }
@@ -29,9 +43,15 @@ class CreateQuizUseCase {
       description: description?.trim() || '',
       category: category?.trim() || 'General',
       difficulty: difficulty || 'medium',
+      timeLimitMinutes: Number(timeLimitMinutes) || 0,
       createdBy,
       questions: questionEntities,
-      isPublished: true
+      isPublished: isPublished !== false,
+      accessCode: accessCode?.trim() || null,
+      startTime: startTime ? new Date(startTime) : null,
+      endTime: endTime ? new Date(endTime) : null,
+      shuffleQuestions: Boolean(shuffleQuestions),
+      shuffleOptions: Boolean(shuffleOptions)
     });
 
     const savedQuiz = await this.quizRepository.create(newQuiz);

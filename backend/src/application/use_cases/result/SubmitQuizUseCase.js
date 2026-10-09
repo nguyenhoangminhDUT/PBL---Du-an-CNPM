@@ -11,7 +11,7 @@ class SubmitQuizUseCase {
   /**
    * @param {object} params.currentUser - { id, role, status }
    */
-  async execute({ quizId, currentUser, answers, timeTaken = 0 }) {
+  async execute({ quizId, currentUser, answers, timeTaken = 0, tabSwitchCount = 0 }) {
     if (!quizId || !Array.isArray(answers)) {
       throw new ValidationError('quizId and answers array are required');
     }
@@ -63,6 +63,7 @@ class SubmitQuizUseCase {
       totalQuestions,
       percentage,
       timeTakenSeconds: timeTaken,
+      tabSwitchCount: Number(tabSwitchCount) || 0,
       completedAt: new Date(),
       answers: processedAnswers,
       review: reviewData
@@ -88,6 +89,7 @@ class SubmitQuizUseCase {
       totalQuestions,
       percentage,
       timeTaken,
+      tabSwitchCount: Number(tabSwitchCount) || 0,
       review: reviewData
     };
   }

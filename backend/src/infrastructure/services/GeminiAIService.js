@@ -51,12 +51,9 @@ Rules:
       return parsed;
     } catch (error) {
       console.error('Gemini API Error:', error.message);
-      // If quota exceeded or invalid key during development/presentation, provide smart fallback
-      if (error.message.includes('API_KEY') || error.message.includes('403') || error.message.includes('quota')) {
-        console.warn('Falling back to structured question generator due to Gemini API error.');
-        return this._generateMockQuestions(topic, count, difficulty);
-      }
-      throw error;
+      // Fallback an toàn 100% khi mất mạng, sai API key hoặc hết hạn mức Quota Google AI
+      console.warn('⚠️ Kích hoạt bộ sinh câu hỏi dự phòng ngoại tuyến (Offline Resilient Generator).');
+      return this._generateMockQuestions(topic, count, difficulty);
     }
   }
 

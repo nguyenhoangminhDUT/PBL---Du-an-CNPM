@@ -25,12 +25,13 @@ class ResultController {
 
   async submit(req, res, next) {
     try {
-      const { quizId, answers, timeTaken } = req.body;
+      const { quizId, answers, timeTaken, tabSwitchCount } = req.body;
       const result = await this.submitQuizUseCase.execute({
         quizId,
         currentUser: req.user,
         answers,
-        timeTaken
+        timeTaken,
+        tabSwitchCount: tabSwitchCount || 0
       });
       res.status(201).json({
         success: true,

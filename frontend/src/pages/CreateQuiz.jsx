@@ -18,7 +18,15 @@ import {
   FileText,
   AlertCircle,
   Clock,
-  Layers
+  Layers,
+  Upload,
+  FileUp,
+  Database,
+  Shuffle,
+  KeyRound,
+  Calendar,
+  Search,
+  Check
 } from 'lucide-react'
 
 // Starter Templates (Tâm lý SATISFICING: Smart Defaults & 1-Click Templates)
@@ -59,14 +67,19 @@ export default function CreateQuiz() {
   // 1: Thông tin cơ bản -> 2: Soạn câu hỏi / AI -> 3: Xem trước & Xuất bản
   const [currentStep, setCurrentStep] = useState(1)
 
-  // Meta Information
+  // Meta Information (Bao gồm Khung giờ thi, Mã PIN & Tùy chọn xáo trộn)
   const [meta, setMeta] = useState({
     title: '',
     description: '',
     category: 'Software Engineering',
     difficulty: 'medium',
     isPublished: true,
-    timeLimitMinutes: 15
+    timeLimitMinutes: 15,
+    accessCode: '',
+    startTime: '',
+    endTime: '',
+    shuffleQuestions: false,
+    shuffleOptions: false
   })
 
   // Questions List
@@ -87,8 +100,24 @@ export default function CreateQuiz() {
   const [matrixMedium, setMatrixMedium] = useState(2)
   const [matrixHard, setMatrixHard] = useState(1)
 
+  // Nhập đề thi hàng loạt từ Word / Excel / Văn bản
+  const [showImportModal, setShowImportModal] = useState(false)
+  const [importTab, setImportTab] = useState('text') // 'text' | 'file'
+  const [importText, setImportText] = useState('')
+  const [parsedImportQuestions, setParsedImportQuestions] = useState([])
+  const [importError, setImportError] = useState('')
+
+  // Ngân hàng câu hỏi độc lập (Question Bank Decoupling)
+  const [showBankModal, setShowBankModal] = useState(false)
+  const [bankQuestions, setBankQuestions] = useState([])
+  const [bankLoading, setBankLoading] = useState(false)
+  const [bankSearch, setBankSearch] = useState('')
+  const [bankDifficulty, setBankDifficulty] = useState('')
+  const [selectedBankIds, setSelectedBankIds] = useState([])
+  const [randomCount, setRandomCount] = useState(5)
+
   // UI state
-  const [showAdvancedOptions, setShowAdvancedOptions] = useState(false) // Extras on Demand
+  const [showAdvancedOptions, setShowAdvancedOptions] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
@@ -215,6 +244,223 @@ export default function CreateQuiz() {
     }
   }
 
+  // ====================================================================
+  // BATCH IMPORT: Phân tích cú pháp câu hỏi từ văn bản Word / Excel
+  // ====================================================================
+  const parseQuestionsFromText = (rawText) => {
+    const text = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+    const lines = text.split('\n')
+    const results = []
+    let current = null
+
+    const optRegex = /^([A-Da-d])[\.\:\)]\s*(.*)$/
+    const ansRegex = /^(?:đáp án|câu trả lời đúng|answer|key)[\s\:\-]+([A-Da-d0-9])/i
+    const expRegex = /^(?:giải thích|lời giải|explanation)[\s\:\-]+(.*)/i
+    const qStartRegex = /^(?:câu\s*\d+[\.\:\-]?|\d+[\.\:\)])\s*(.*)/i
+
+    for (let rawLine of lines) {
+      const line = rawLine.trim()
+      if (!line) continue
+
+      const qMatch = line.match(qStartRegex)
+      if (qMatch && !line.match(optRegex)) {
+        if (current && current.question) {
+          results.push(current)
+        }
+        current = {
+          _id: Math.random().toString(36).slice(2),
+          question: qMatch[1] ? qMatch[1].trim() : line,
+          options: [],
+          correctAnswer: 0,
+          explanation: '',
+          timeLimitSeconds: 30
+        }
+        continue
+      }
+
+      if (!current) {
+        current = {
+          _id: Math.random().toString(36).slice(2),
+          question: line,
+          options: [],
+          correctAnswer: 0,
+          explanation: '',
+          timeLimitSeconds: 30
+        }
+        continue
+      }
+
+      const optMatch = line.match(optRegex)
+      if (optMatch) {
+        current.options.push(optMatch[2].trim())
+        continue
+      }
+
+      const ansMatch = line.match(ansRegex)
+      if (ansMatch) {
+        const char = ansMatch[1].toUpperCase()
+        if (['A', 'B', 'C', 'D'].includes(char)) {
+          current.correctAnswer = char.charCodeAt(0) - 65
+        } else if (['1', '2', '3', '4'].includes(char)) {
+          current.correctAnswer = parseInt(char, 10) - 1
+        }
+        continue
+      }
+
+      const expMatch = line.match(expRegex)
+      if (expMatch) {
+        current.explanation = expMatch[1].trim()
+        continue
+      }
+
+      if (current.options.length === 0) {
+        current.question += ' ' + line
+      }
+    }
+
+    if (current && current.question) {
+      results.push(current)
+    }
+
+    return results.filter(q => q.options.length >= 2).map(q => {
+      while (q.options.length < 4) {
+        q.options.push('')
+      }
+      return q
+    })
+  }
+
+  const handleProcessImportText = () => {
+    setImportError('')
+    if (!importText.trim()) {
+      setImportError('Vui lòng dán nội dung văn bản câu hỏi.')
+      return
+    }
+    const parsed = parseQuestionsFromText(importText)
+    if (parsed.length === 0) {
+      setImportError('Không nhận diện được câu hỏi nào theo định dạng chuẩn (Ví dụ: Câu 1: ... A. ... B. ... Đáp án: A).')
+      return
+    }
+    setParsedImportQuestions(parsed)
+  }
+
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    setImportError('')
+    const reader = new FileReader()
+    reader.onload = (event) => {
+      try {
+        const content = event.target.result
+        if (file.name.endsWith('.csv')) {
+          const rows = content.split('\n').map(r => r.trim()).filter(Boolean)
+          const parsed = []
+          for (let row of rows) {
+            const cols = row.split(',').map(c => c.replace(/^["']|["']$/g, '').trim())
+            if (cols.length >= 3) {
+              const qText = cols[0]
+              const opts = cols.slice(1, 5)
+              while (opts.length < 4) opts.push('')
+              const correctChar = (cols[5] || 'A').toUpperCase()
+              let ansIdx = 0
+              if (['A', 'B', 'C', 'D'].includes(correctChar)) {
+                ansIdx = correctChar.charCodeAt(0) - 65
+              }
+              parsed.push({
+                _id: Math.random().toString(36).slice(2),
+                question: qText,
+                options: opts,
+                correctAnswer: ansIdx,
+                explanation: cols[6] || '',
+                timeLimitSeconds: 30
+              })
+            }
+          }
+          if (parsed.length === 0) {
+            setImportError('Không tìm thấy dòng câu hỏi hợp lệ trong file CSV.')
+          } else {
+            setParsedImportQuestions(parsed)
+          }
+        } else {
+          const parsed = parseQuestionsFromText(content)
+          if (parsed.length === 0) {
+            setImportError('Không nhận diện được định dạng câu hỏi trong file.')
+          } else {
+            setParsedImportQuestions(parsed)
+          }
+        }
+      } catch (err) {
+        setImportError('Lỗi đọc file: ' + err.message)
+      }
+    }
+    reader.readAsText(file)
+  }
+
+  const applyImportedQuestions = () => {
+    if (!parsedImportQuestions.length) return
+    setQuestions(prev => {
+      const clean = prev.filter(q => q.question.trim().length > 0)
+      return [...clean, ...parsedImportQuestions]
+    })
+    setShowImportModal(false)
+    setParsedImportQuestions([])
+    setImportText('')
+    setActiveQIndex(0)
+  }
+
+  // ====================================================================
+  // QUESTION BANK DECOUPLING: Tải & Bốc ngẫu nhiên câu hỏi từ ngân hàng
+  // ====================================================================
+  const openQuestionBankModal = async () => {
+    setShowBankModal(true)
+    setBankLoading(true)
+    setSelectedBankIds([])
+    try {
+      const res = await api.get('/quizzes/bank/questions?limit=100')
+      setBankQuestions(res.data.questions || [])
+    } catch (err) {
+      console.warn('Lỗi tải ngân hàng câu hỏi:', err)
+    } finally {
+      setBankLoading(false)
+    }
+  }
+
+  const toggleSelectBankQuestion = (id) => {
+    setSelectedBankIds(prev =>
+      prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+    )
+  }
+
+  const pickRandomBankQuestions = (count) => {
+    if (!bankQuestions.length) return
+    const shuffled = [...bankQuestions].sort(() => 0.5 - Math.random())
+    const selected = shuffled.slice(0, Math.min(count, bankQuestions.length))
+    setSelectedBankIds(selected.map(q => q.id))
+  }
+
+  const addBankQuestionsToQuiz = () => {
+    const toAdd = bankQuestions
+      .filter(q => selectedBankIds.includes(q.id))
+      .map(q => ({
+        _id: Math.random().toString(36).slice(2),
+        question: q.questionText,
+        options: (q.options || []).map(o => typeof o === 'string' ? o : (o.optionText || '')),
+        correctAnswer: q.correctAnswerIndex || 0,
+        explanation: q.explanation || '',
+        difficulty: q.difficulty || 'medium',
+        timeLimitSeconds: q.timeLimitSeconds || 30
+      }))
+
+    if (toAdd.length > 0) {
+      setQuestions(prev => {
+        const clean = prev.filter(q => q.question.trim().length > 0)
+        return [...clean, ...toAdd]
+      })
+      setActiveQIndex(0)
+    }
+    setShowBankModal(false)
+  }
+
   // Kiểm tra tính hợp lệ trước khi sang bước 3 hoặc lưu
   const validateQuestions = () => {
     for (let i = 0; i < questions.length; i++) {
@@ -257,6 +503,11 @@ export default function CreateQuiz() {
         difficulty: meta.difficulty,
         isPublished: meta.isPublished,
         timeLimitMinutes: Number(meta.timeLimitMinutes) || 0,
+        accessCode: meta.accessCode?.trim() || null,
+        startTime: meta.startTime ? new Date(meta.startTime).toISOString() : null,
+        endTime: meta.endTime ? new Date(meta.endTime).toISOString() : null,
+        shuffleQuestions: Boolean(meta.shuffleQuestions),
+        shuffleOptions: Boolean(meta.shuffleOptions),
         questions: questions.map(({ _id, ...q }) => ({
           ...q,
           options: q.options.filter(o => o.trim())
@@ -416,6 +667,89 @@ export default function CreateQuiz() {
                 </select>
               </div>
             </div>
+
+            {/* Cấu hình kỳ thi chính thức: Mã PIN, Khung giờ thi & Đảo câu hỏi */}
+            <div className="pt-4 border-t border-slate-200 dark:border-white/10 space-y-4">
+              <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm flex items-center gap-2">
+                <KeyRound size={16} className="text-brand-600 dark:text-brand-400" />
+                <span>Bảo Mật Phòng Thi & Lịch Trình (Exam Scheduling & Security)</span>
+              </h3>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label className="label">Mã PIN phòng thi (Access Code)</label>
+                  <input
+                    type="text"
+                    className="input text-sm font-mono uppercase tracking-wider"
+                    placeholder="Ví dụ: DUT2026 (Để trống nếu thi tự do)"
+                    value={meta.accessCode}
+                    onChange={e => setMet('accessCode', e.target.value.toUpperCase())}
+                  />
+                  <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
+                    Thí sinh phải nhập đúng mã PIN này mới được phát đề.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="label">Thời gian mở đề (Start Time)</label>
+                  <input
+                    type="datetime-local"
+                    className="input text-sm"
+                    value={meta.startTime}
+                    onChange={e => setMet('startTime', e.target.value)}
+                  />
+                  <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
+                    Hệ thống sẽ khóa đề trước thời điểm này.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="label">Thời gian đóng đề (End Time)</label>
+                  <input
+                    type="datetime-local"
+                    className="input text-sm"
+                    value={meta.endTime}
+                    onChange={e => setMet('endTime', e.target.value)}
+                  />
+                  <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
+                    Hệ thống sẽ khóa đề sau thời điểm này.
+                  </p>
+                </div>
+              </div>
+
+              {/* Tùy chọn xáo trộn đề thi (Anti-Peeking Shuffle) */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] cursor-pointer hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
+                  <input
+                    type="checkbox"
+                    checked={meta.shuffleQuestions}
+                    onChange={e => setMet('shuffleQuestions', e.target.checked)}
+                    className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <Shuffle size={13} className="text-brand-500" /> Đảo ngẫu nhiên thứ tự câu hỏi
+                    </span>
+                    <p className="text-[11px] text-slate-500 dark:text-white/40">Mỗi sinh viên sẽ nhìn thấy thứ tự các câu khác nhau.</p>
+                  </div>
+                </label>
+
+                <label className="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] cursor-pointer hover:bg-slate-100 dark:hover:bg-white/5 transition-all">
+                  <input
+                    type="checkbox"
+                    checked={meta.shuffleOptions}
+                    onChange={e => setMet('shuffleOptions', e.target.checked)}
+                    className="rounded text-brand-600 focus:ring-brand-500 w-4 h-4"
+                  />
+                  <div>
+                    <span className="text-xs font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                      <Shuffle size={13} className="text-brand-500" /> Đảo ngẫu nhiên các đáp án A, B, C, D
+                    </span>
+                    <p className="text-[11px] text-slate-500 dark:text-white/40">Hoán vị vị trí các phương án để chống nhìn bài nhau.</p>
+                  </div>
+                </label>
+              </div>
+            </div>
           </div>
 
           <div className="flex justify-end pt-2">
@@ -441,7 +775,7 @@ export default function CreateQuiz() {
       {/* STEP 2: TWO-PANEL SELECTOR FOR QUESTIONS EDITING */}
       {currentStep === 2 && (
         <div className="animate-fade-in">
-          {/* Action Ribbon: Quick Add & AI Trigger */}
+          {/* Action Ribbon: Quick Add, Bank Picker, Batch Import & AI Trigger */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/8">
             <div className="flex items-center gap-2">
               <span className="font-display font-semibold text-slate-900 dark:text-white text-sm">
@@ -450,14 +784,38 @@ export default function CreateQuiz() {
               <span className="text-slate-500 dark:text-white/40 text-xs">· Đang chỉnh sửa câu {activeQIndex + 1}</span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              <button
+                type="button"
+                onClick={openQuestionBankModal}
+                className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 border-emerald-500/30 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10"
+                title="Bốc câu hỏi từ ngân hàng dùng chung"
+              >
+                <Database size={14} className="text-emerald-500" />
+                <span>Ngân hàng câu hỏi</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowImportModal(true)
+                  setImportError('')
+                  setParsedImportQuestions([])
+                }}
+                className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 border-blue-500/30 text-blue-600 dark:text-blue-400 hover:bg-blue-500/10"
+                title="Nhập hàng loạt từ Word/Excel/văn bản có sẵn"
+              >
+                <FileUp size={14} className="text-blue-500" />
+                <span>Nhập từ Word / Excel</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => setShowAiModal(true)}
                 className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 border-brand-500/30 text-brand-600 dark:text-brand-300 hover:bg-brand-500/10"
               >
                 <Sparkles size={14} className="text-brand-500 dark:text-brand-400" />
-                <span>Sinh thêm bằng AI Gemini</span>
+                <span>Sinh bằng AI Gemini</span>
               </button>
 
               <button
@@ -915,6 +1273,298 @@ export default function CreateQuiz() {
                 {aiLoading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
                 <span>{aiLoading ? 'Đang tạo câu hỏi…' : 'Bắt đầu sinh AI'}</span>
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================================================================== */}
+      {/* MODAL 1: NHẬP ĐỀ THI HÀNG LOẠT (BATCH IMPORT WORD / EXCEL) */}
+      {/* ==================================================================== */}
+      {showImportModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="modal-card max-w-2xl w-full max-h-[90vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-blue-500/20 text-blue-500 flex items-center justify-center">
+                  <FileUp size={18} />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">
+                    Nhập Câu Hỏi Hàng Loạt từ Word / Excel
+                  </h3>
+                  <p className="text-slate-500 dark:text-white/40 text-xs">
+                    Hỗ trợ dán văn bản chuẩn A, B, C, D hoặc tải tệp .xlsx / .csv / .txt
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowImportModal(false)}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Tabs chọn phương thức nhập */}
+            <div className="flex gap-2 p-1 bg-slate-100 dark:bg-white/5 rounded-xl text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => setImportTab('text')}
+                className={`flex-1 py-1.5 rounded-lg transition-all ${
+                  importTab === 'text'
+                    ? 'bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Dán văn bản chuẩn (Word / Text)
+              </button>
+              <button
+                type="button"
+                onClick={() => setImportTab('file')}
+                className={`flex-1 py-1.5 rounded-lg transition-all ${
+                  importTab === 'file'
+                    ? 'bg-white dark:bg-white/15 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                Tải tệp .csv / .txt
+              </button>
+            </div>
+
+            {importTab === 'text' ? (
+              <div className="space-y-3">
+                <div className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 text-[11px] text-slate-600 dark:text-white/60 space-y-1">
+                  <p className="font-semibold text-slate-800 dark:text-white">Định dạng mẫu được hệ thống tự động bóc tách:</p>
+                  <p className="font-mono text-[10px] text-brand-600 dark:text-brand-400">
+                    Câu 1: Thủ đô của Việt Nam là gì?<br />
+                    A. Hà Nội<br />
+                    B. TP. Hồ Chí Minh<br />
+                    C. Đà Nẵng<br />
+                    D. Hải Phòng<br />
+                    Đáp án: A<br />
+                    Giải thích: Hà Nội là thủ đô của Việt Nam từ năm 1976.
+                  </p>
+                </div>
+
+                <textarea
+                  className="input font-mono text-xs w-full resize-none"
+                  rows={8}
+                  placeholder="Dán nội dung các câu hỏi từ Word vào đây..."
+                  value={importText}
+                  onChange={e => setImportText(e.target.value)}
+                />
+
+                <button
+                  type="button"
+                  onClick={handleProcessImportText}
+                  className="btn-secondary w-full text-xs py-2"
+                >
+                  Phân tích nội dung văn bản
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <div className="p-6 border-2 border-dashed border-slate-300 dark:border-white/15 rounded-2xl text-center hover:border-brand-500/50 transition-all bg-slate-50/50 dark:bg-white/[0.01]">
+                  <Upload size={28} className="mx-auto text-slate-400 mb-2" />
+                  <p className="text-xs font-semibold text-slate-900 dark:text-white">Chọn tệp từ máy tính</p>
+                  <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">Hỗ trợ tệp .csv, .txt</p>
+                  <input
+                    type="file"
+                    accept=".csv,.txt"
+                    onChange={handleFileUpload}
+                    className="mt-3 text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 dark:file:bg-brand-500/10 dark:file:text-brand-300 cursor-pointer"
+                  />
+                </div>
+              </div>
+            )}
+
+            {importError && (
+              <div className="p-3 rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/25 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+                <AlertCircle size={15} className="flex-shrink-0" />
+                <span>{importError}</span>
+              </div>
+            )}
+
+            {parsedImportQuestions.length > 0 && (
+              <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5">
+                    <CheckCircle2 size={15} /> Nhận diện thành công {parsedImportQuestions.length} câu hỏi!
+                  </span>
+                </div>
+                <div className="max-h-36 overflow-y-auto space-y-1 text-[11px] pr-1">
+                  {parsedImportQuestions.slice(0, 3).map((pq, idx) => (
+                    <p key={idx} className="truncate text-slate-700 dark:text-white/70">
+                      <strong>Câu {idx + 1}:</strong> {pq.question} (Đáp án: {String.fromCharCode(65 + pq.correctAnswer)})
+                    </p>
+                  ))}
+                  {parsedImportQuestions.length > 3 && (
+                    <p className="text-[10px] text-slate-400 italic">... và {parsedImportQuestions.length - 3} câu hỏi khác</p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="flex gap-2 pt-2 border-t border-slate-200 dark:border-white/10">
+              <button
+                type="button"
+                onClick={() => setShowImportModal(false)}
+                className="btn-secondary flex-1 text-xs py-2.5"
+              >
+                Hủy bỏ
+              </button>
+              <button
+                type="button"
+                onClick={applyImportedQuestions}
+                disabled={parsedImportQuestions.length === 0}
+                className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40"
+              >
+                <Check size={14} />
+                <span>Nhập {parsedImportQuestions.length} câu vào đề thi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ==================================================================== */}
+      {/* MODAL 2: NGÂN HÀNG CÂU HỎI ĐỘC LẬP (QUESTION BANK DECOUPLING) */}
+      {/* ==================================================================== */}
+      {showBankModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="modal-card max-w-3xl w-full max-h-[90vh] overflow-y-auto space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
+                  <Database size={18} />
+                </div>
+                <div>
+                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">
+                    Kho Ngân Hàng Câu Hỏi Dùng Chung
+                  </h3>
+                  <p className="text-slate-500 dark:text-white/40 text-xs">
+                    Tái sử dụng câu hỏi từ kho đề thi chung, hỗ trợ bốc ngẫu nhiên theo số lượng
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBankModal(false)}
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Bộ lọc & Bốc ngẫu nhiên */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+              <div className="relative flex-1">
+                <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Tìm kiếm nội dung câu hỏi..."
+                  value={bankSearch}
+                  onChange={e => setBankSearch(e.target.value)}
+                  className="input text-xs py-1.5 pl-8.5 w-full"
+                />
+              </div>
+
+              {/* Bốc ngẫu nhiên N câu */}
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-slate-500 dark:text-white/50 whitespace-nowrap">Bốc ngẫu nhiên:</span>
+                <input
+                  type="number"
+                  min="1"
+                  max={bankQuestions.length || 10}
+                  value={randomCount}
+                  onChange={e => setRandomCount(Math.max(1, parseInt(e.target.value) || 1))}
+                  className="input text-center text-xs py-1.5 w-16"
+                />
+                <button
+                  type="button"
+                  onClick={() => pickRandomBankQuestions(randomCount)}
+                  disabled={!bankQuestions.length}
+                  className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 whitespace-nowrap text-brand-600 dark:text-brand-300"
+                >
+                  <Shuffle size={13} />
+                  <span>Bốc</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Danh sách câu hỏi trong ngân hàng */}
+            {bankLoading ? (
+              <div className="py-12 text-center text-xs text-slate-500">
+                <Loader2 size={24} className="animate-spin text-brand-500 mx-auto mb-2" />
+                Đang tải ngân hàng câu hỏi...
+              </div>
+            ) : bankQuestions.length === 0 ? (
+              <div className="card text-center py-10 border-dashed text-xs text-slate-500">
+                Chưa có câu hỏi nào trong ngân hàng. Hãy tạo thêm đề thi để làm phong phú kho câu hỏi.
+              </div>
+            ) : (
+              <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
+                {bankQuestions
+                  .filter(q => !bankSearch || (q.questionText || '').toLowerCase().includes(bankSearch.toLowerCase()))
+                  .map(q => {
+                    const isSelected = selectedBankIds.includes(q.id)
+                    return (
+                      <div
+                        key={q.id}
+                        onClick={() => toggleSelectBankQuestion(q.id)}
+                        className={`p-3 rounded-xl border text-xs cursor-pointer transition-all flex items-start gap-3 ${
+                          isSelected
+                            ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/10'
+                            : 'border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleSelectBankQuestion(q.id)}
+                          className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
+                        />
+                        <div className="flex-1 min-w-0">
+                          <p className="font-semibold text-slate-900 dark:text-white line-clamp-2">
+                            {q.questionText}
+                          </p>
+                          <div className="flex items-center gap-2 mt-1.5 text-[11px] text-slate-500 dark:text-white/40">
+                            <span className="capitalize px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                              {q.difficulty || 'medium'}
+                            </span>
+                            <span>{q.options?.length || 4} phương án</span>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+              </div>
+            )}
+
+            <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10">
+              <span className="text-xs text-slate-500 dark:text-white/40">
+                Đã chọn <strong>{selectedBankIds.length}</strong> câu hỏi
+              </span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowBankModal(false)}
+                  className="btn-secondary text-xs py-2 px-4"
+                >
+                  Hủy
+                </button>
+                <button
+                  type="button"
+                  onClick={addBankQuestionsToQuiz}
+                  disabled={selectedBankIds.length === 0}
+                  className="btn-primary text-xs py-2 px-4 flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40"
+                >
+                  <Plus size={14} />
+                  <span>Thêm {selectedBankIds.length} câu vào đề thi</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>

@@ -16,6 +16,11 @@ class Quiz {
     totalAttempts = 0,
     averageScore = 0,
     timeLimitMinutes = 0,
+    accessCode = null,
+    startTime = null,
+    endTime = null,
+    shuffleQuestions = false,
+    shuffleOptions = false,
     createdAt = new Date(),
     updatedAt = new Date()
   }) {
@@ -33,6 +38,11 @@ class Quiz {
     this.totalAttempts = Number(totalAttempts) || 0;
     this.averageScore = Number(averageScore) || 0;
     this.timeLimitMinutes = Number(timeLimitMinutes) || 0;
+    this.accessCode = accessCode ? String(accessCode).trim() : null;
+    this.startTime = startTime ? new Date(startTime) : null;
+    this.endTime = endTime ? new Date(endTime) : null;
+    this.shuffleQuestions = Boolean(shuffleQuestions);
+    this.shuffleOptions = Boolean(shuffleOptions);
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
 
@@ -79,6 +89,12 @@ class Quiz {
       totalAttempts: this.totalAttempts,
       averageScore: this.averageScore,
       timeLimitMinutes: this.timeLimitMinutes,
+      hasAccessCode: Boolean(this.accessCode),
+      accessCode: includeCorrectAnswers ? this.accessCode : (this.accessCode ? 'PROTECTED' : null),
+      startTime: this.startTime,
+      endTime: this.endTime,
+      shuffleQuestions: this.shuffleQuestions,
+      shuffleOptions: this.shuffleOptions,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt
     };

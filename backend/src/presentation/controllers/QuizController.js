@@ -5,7 +5,8 @@ class QuizController {
     getQuizByIdUseCase,
     createQuizUseCase,
     updateQuizUseCase,
-    deleteQuizUseCase
+    deleteQuizUseCase,
+    quizRepository
   }) {
     this.getQuizzesUseCase = getQuizzesUseCase;
     this.getTeacherQuizzesUseCase = getTeacherQuizzesUseCase;
@@ -13,6 +14,7 @@ class QuizController {
     this.createQuizUseCase = createQuizUseCase;
     this.updateQuizUseCase = updateQuizUseCase;
     this.deleteQuizUseCase = deleteQuizUseCase;
+    this.quizRepository = quizRepository;
 
     this.getAll = this.getAll.bind(this);
     this.getMy = this.getMy.bind(this);
@@ -20,6 +22,7 @@ class QuizController {
     this.create = this.create.bind(this);
     this.update = this.update.bind(this);
     this.delete = this.delete.bind(this);
+    this.getBankQuestions = this.getBankQuestions.bind(this);
   }
 
   async getAll(req, res, next) {
@@ -41,9 +44,23 @@ class QuizController {
     }
   }
 
+  async getBankQuestions(req, res, next) {
+    try {
+      const { difficulty, search, limit } = req.query;
+      if (!this.quizRepository || typeof this.quizRepository.getQuestionBank !== 'function') {
+        return res.json({ success: true, questions: [] });
+      }
+      const questions = await this.quizRepository.getQuestionBank({ difficulty, search, limit });
+      res.json({ success: true, questions });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async getById(req, res, next) {
     try {
-      const quiz = await this.getQuizByIdUseCase.execute(req.params.id, req.user);
+      const accessCode = req.query.accessCode || req.headers['x-access-code'];
+      const quiz = await this.getQuizByIdUseCase.execute(req.params.id, req.user, accessCode);
       res.json({ success: true, quiz });
     } catch (error) {
       next(error);
@@ -52,13 +69,34 @@ class QuizController {
 
   async create(req, res, next) {
     try {
-      const { title, description, category, difficulty, questions } = req.body;
+      const {
+        title,
+        description,
+        category,
+        difficulty,
+        questions,
+        accessCode,
+        startTime,
+        endTime,
+        shuffleQuestions,
+        shuffleOptions,
+        timeLimitMinutes,
+        isPublished
+      } = req.body;
+
       const quiz = await this.createQuizUseCase.execute({
         title,
         description,
         category,
         difficulty,
         questions,
+        accessCode,
+        startTime,
+        endTime,
+        shuffleQuestions,
+        shuffleOptions,
+        timeLimitMinutes,
+        isPublished,
         createdBy: req.user.id
       });
       res.status(201).json({

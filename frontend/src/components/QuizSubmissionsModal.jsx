@@ -81,7 +81,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
   const handleExportCSV = () => {
     if (!results.length) return
 
-    const headers = ['STT', 'Họ và tên thí sinh', 'Email', 'Điểm số', 'Tổng câu', 'Tỷ lệ (%)', 'Thời gian làm (giây)', 'Ngày nộp bài']
+    const headers = ['STT', 'Họ và tên thí sinh', 'Email', 'Điểm số', 'Tổng câu', 'Tỷ lệ (%)', 'Giám sát (Lần rời tab)', 'Thời gian làm (giây)', 'Ngày nộp bài']
     const rows = filteredResults.map((r, idx) => [
       idx + 1,
       `"${(r.student?.name || 'Vô danh').replace(/"/g, '""')}"`,
@@ -89,6 +89,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
       r.score,
       r.totalQuestions,
       `${r.percentage}%`,
+      r.tabSwitchCount || 0,
       r.timeTakenSeconds || 0,
       `"${new Date(r.completedAt || r.createdAt).toLocaleString('vi-VN')}"`
     ])
@@ -248,7 +249,8 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                       <th className="py-3 px-4">Thí sinh</th>
                       <th className="py-3 px-4 text-center">Điểm số</th>
                       <th className="py-3 px-4 text-center">Tỷ lệ</th>
-                      <th className="py-3 px-4 text-center">Thời gian làm</th>
+                      <th className="py-3 px-4 text-center">Giám sát thi</th>
+                      <th className="py-3 px-4 text-center">Thời gian</th>
                       <th className="py-3 px-4">Thời điểm nộp</th>
                       <th className="py-3 px-4 text-right">Chi tiết</th>
                     </tr>
@@ -260,6 +262,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                       const pctColor = pct >= 80 ? 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border-emerald-500/20' :
                                        pct >= 50 ? 'text-amber-600 dark:text-amber-400 bg-amber-500/10 border-amber-500/20' :
                                        'text-red-600 dark:text-red-400 bg-red-500/10 border-red-500/20'
+                      const violations = Number(r.tabSwitchCount) || 0
 
                       return (
                         <tr key={resId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
@@ -281,6 +284,17 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                             <span className={`inline-block px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] border ${pctColor}`}>
                               {pct}%
                             </span>
+                          </td>
+                          <td className="py-3 px-4 text-center">
+                            {violations > 0 ? (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/25">
+                                ⚠️ {violations} lần rời tab
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-semibold text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
+                                ✓ Nghiêm túc (0)
+                              </span>
+                            )}
                           </td>
                           <td className="py-3 px-4 text-center font-mono text-slate-600 dark:text-white/60">
                             {formatDuration(r.timeTakenSeconds)}

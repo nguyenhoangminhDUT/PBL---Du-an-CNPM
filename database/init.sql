@@ -85,6 +85,11 @@ CREATE TABLE quizzes (
     total_attempts INT NOT NULL DEFAULT 0,
     average_score NUMERIC(5,2) NOT NULL DEFAULT 0.00,
     time_limit_minutes INT DEFAULT 0, -- 0 means untimed overall
+    access_code VARCHAR(50) DEFAULT NULL, -- Mã PIN phòng thi
+    start_time TIMESTAMP WITH TIME ZONE DEFAULT NULL, -- Khung giờ mở đề
+    end_time TIMESTAMP WITH TIME ZONE DEFAULT NULL, -- Khung giờ đóng đề
+    shuffle_questions BOOLEAN DEFAULT false, -- Xáo trộn thứ tự câu hỏi
+    shuffle_options BOOLEAN DEFAULT false, -- Xáo trộn thứ tự các đáp án
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -134,6 +139,7 @@ CREATE TABLE quiz_results (
     total_questions INT NOT NULL DEFAULT 0,
     percentage INT NOT NULL DEFAULT 0,
     time_taken_seconds INT NOT NULL DEFAULT 0,
+    tab_switch_count INT NOT NULL DEFAULT 0, -- Số lần rời màn hình thi (Chống gian lận)
     completed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );

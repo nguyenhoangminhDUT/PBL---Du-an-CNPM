@@ -301,7 +301,7 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
     });
   });
 
-  describe('GetQuizByIdUseCase (Anti-Cheat ABAC)', () => {
+  describe('GetQuizByIdUseCase (Anti-Cheat ABAC, PIN Protection & Scheduling)', () => {
     it('should HIDE correct answers from student when reading quiz', async () => {
       const quiz = new Quiz({
         id: 'quiz-anticheat-1',
@@ -329,9 +329,57 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
       const teacherResult = await useCase.execute('quiz-anticheat-1', { id: 'teacher-1', role: 'teacher', status: 'active' });
       expect(teacherResult.questions[0].correctAnswerIndex).toBe(0);
     });
+
+    it('should LOCK quiz with PIN code requirement if student enters wrong or no PIN', async () => {
+      const pinQuiz = new Quiz({
+        id: 'quiz-pin-1',
+        title: 'Đề thi phòng máy',
+        isPublished: true,
+        createdBy: 'teacher-1',
+        accessCode: 'DUT2026',
+        questions: [{ id: 'q1', questionText: 'Q1', options: ['A', 'B'], correctAnswerIndex: 0 }]
+      });
+      inMemoryQuizzes.push(pinQuiz);
+
+      const useCase = new GetQuizByIdUseCase({ quizRepository: mockQuizRepository });
+
+      // Student without PIN
+      const lockedRes = await useCase.execute('quiz-pin-1', { id: 'student-1', role: 'student', status: 'active' });
+      expect(lockedRes.isLocked).toBe(true);
+      expect(lockedRes.requireAccessCode).toBe(true);
+      expect(lockedRes.questions).toHaveLength(0);
+
+      // Student with wrong PIN
+      const wrongPinRes = await useCase.execute('quiz-pin-1', { id: 'student-1', role: 'student', status: 'active' }, 'WRONG123');
+      expect(wrongPinRes.isLocked).toBe(true);
+      expect(wrongPinRes.questions).toHaveLength(0);
+
+      // Student with correct PIN
+      const unlockedRes = await useCase.execute('quiz-pin-1', { id: 'student-1', role: 'student', status: 'active' }, 'dut2026');
+      expect(unlockedRes.isLocked).toBeUndefined();
+      expect(unlockedRes.questions).toHaveLength(1);
+    });
+
+    it('should NOT allow student to access exam before startTime (Exam Scheduling)', async () => {
+      const futureQuiz = new Quiz({
+        id: 'quiz-future-1',
+        title: 'Đề thi ngày mai',
+        isPublished: true,
+        createdBy: 'teacher-1',
+        startTime: new Date(Date.now() + 3600000), // 1 hour in future
+        questions: [{ id: 'q1', questionText: 'Q1', options: ['A', 'B'], correctAnswerIndex: 0 }]
+      });
+      inMemoryQuizzes.push(futureQuiz);
+
+      const useCase = new GetQuizByIdUseCase({ quizRepository: mockQuizRepository });
+      const res = await useCase.execute('quiz-future-1', { id: 'student-1', role: 'student', status: 'active' });
+
+      expect(res.isNotStarted).toBe(true);
+      expect(res.questions).toHaveLength(0);
+    });
   });
 
-  describe('SubmitQuizUseCase', () => {
+  describe('SubmitQuizUseCase (Grading & Anti-Cheat Tab Tracking)', () => {
     it('should grade quiz answers and calculate accurate percentage score', async () => {
       const testQuiz = new Quiz({
         id: 'quiz-1',
@@ -363,12 +411,14 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
         quizId: 'quiz-1',
         currentUser: { id: 'student-1', role: 'student', status: 'active' },
         answers: [0, 0], // Answer 0 is correct for q1, incorrect for q2
-        timeTaken: 60
+        timeTaken: 60,
+        tabSwitchCount: 2
       });
 
       expect(result.score).toBe(1);
       expect(result.totalQuestions).toBe(2);
       expect(result.percentage).toBe(50);
+      expect(result.tabSwitchCount).toBe(2);
       expect(result.review).toHaveLength(2);
       expect(result.review[0].isCorrect).toBe(true);
       expect(result.review[1].isCorrect).toBe(false);

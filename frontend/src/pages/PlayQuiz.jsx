@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react'
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
@@ -18,7 +18,11 @@ import {
   LayoutGrid,
   Sparkles,
   ArrowRight,
-  Coffee
+  Coffee,
+  Lock,
+  KeyRound,
+  AlertTriangle,
+  ShieldAlert
 } from 'lucide-react'
 
 function ProgressBar({ current, total, answeredCount }) {
@@ -90,63 +94,187 @@ export default function PlayQuiz() {
   const [submitError, setSubmitError] = useState('')
   const [restoredDraft, setRestoredDraft] = useState(false)
 
+  // Phòng thi PIN & Lịch thi
+  const [quizLocked, setQuizLocked] = useState(false)
+  const [pinCodeInput, setPinCodeInput] = useState('')
+  const [pinError, setPinError] = useState('')
+  const [unlocking, setUnlocking] = useState(false)
+  const [scheduledMessage, setScheduledMessage] = useState('')
+
+  // Giám sát chống gian lận (Anti-Cheat & Tab-Switch Tracking)
+  const [tabSwitchCount, setTabSwitchCount] = useState(0)
+  const [showTabWarningModal, setShowTabWarningModal] = useState(false)
+  const lastViolationTimeRef = useRef(0)
+
+  // Danh sách câu hỏi hiển thị sau khi áp dụng đảo thứ tự (Shuffle)
+  const [displayQuestions, setDisplayQuestions] = useState([])
+
   // State bài làm
   const [currentIdx, setCurrentIdx] = useState(0)
-  const [answers, setAnswers] = useState([]) // mảng lưu index đáp án
-  const [flags, setFlags] = useState([]) // mảng lưu boolean câu nào được gắn cờ (Prospective Memory)
+  const [answers, setAnswers] = useState([]) // mảng lưu index đáp án gốc
+  const [flags, setFlags] = useState([]) // mảng lưu boolean câu nào được gắn cờ
   const [timeLeft, setTimeLeft] = useState(30)
   const [submitting, setSubmitting] = useState(false)
   const [startTime] = useState(Date.now())
 
   // Tùy chọn giao diện & trợ giúp
-  const [isFocusMode, setIsFocusMode] = useState(false) // Zen / Focus Mode (Alternative Views)
-  const [showPalette, setShowPalette] = useState(true) // Closable Panels
-  const [showHelpModal, setShowHelpModal] = useState(false) // Keyboard Help
-  const [showReviewModal, setShowReviewModal] = useState(false) // Safe Exploration
-  const [microbreakMessage, setMicrobreakMessage] = useState(null) // Microbreaks encouragement
+  const [isFocusMode, setIsFocusMode] = useState(false)
+  const [showPalette, setShowPalette] = useState(true)
+  const [showHelpModal, setShowHelpModal] = useState(false)
+  const [showReviewModal, setShowReviewModal] = useState(false)
+  const [microbreakMessage, setMicrobreakMessage] = useState(null)
 
-  // Khởi tạo và nạp bài thi (kèm kiểm tra bản lưu nháp tự động từ localStorage)
-  useEffect(() => {
-    const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
-    api.get(`/quizzes/${id}`)
-      .then(r => {
-        const qData = r.data.quiz
-        setQuiz(qData)
-        const qCount = qData.questions?.length || 0
-        let initAnswers = new Array(qCount).fill(-1)
-        let initFlags = new Array(qCount).fill(false)
-        let initIdx = 0
-
-        try {
-          const saved = localStorage.getItem(draftKey)
-          if (saved) {
-            const parsed = JSON.parse(saved)
-            if (Array.isArray(parsed.answers) && parsed.answers.length === qCount) {
-              initAnswers = parsed.answers
-              if (Array.isArray(parsed.flags) && parsed.flags.length === qCount) {
-                initFlags = parsed.flags
-              }
-              if (typeof parsed.currentIdx === 'number' && parsed.currentIdx >= 0 && parsed.currentIdx < qCount) {
-                initIdx = parsed.currentIdx
-              }
-              setRestoredDraft(true)
-            }
-          }
-        } catch (err) {
-          console.warn('Không thể nạp bản lưu nháp:', err)
-        }
-
-        setAnswers(initAnswers)
-        setFlags(initFlags)
-        setCurrentIdx(initIdx)
+  // Chuẩn hóa và đảo câu hỏi/đáp án (Shuffle Questions & Options)
+  const setupQuizQuestions = useCallback((qData) => {
+    const rawQuestions = qData.questions || []
+    let decorated = rawQuestions.map((q, qIndex) => {
+      const rawOpts = (q.options || []).map((opt, oIndex) => {
+        const text = typeof opt === 'string' ? opt : (opt.text || opt.optionText || '')
+        return { origOptIdx: oIndex, text }
       })
-      .catch(e => setError(e.message))
-      .finally(() => setLoading(false))
+
+      let finalOpts = [...rawOpts]
+      if (qData.shuffleOptions) {
+        // Đảo ngẫu nhiên các phương án A, B, C, D (Fisher-Yates)
+        for (let i = finalOpts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [finalOpts[i], finalOpts[j]] = [finalOpts[j], finalOpts[i]]
+        }
+      }
+
+      return {
+        origQIdx: qIndex,
+        questionText: q.questionText || q.question,
+        difficulty: q.difficulty,
+        timeLimitSeconds: q.timeLimitSeconds || q.timeLimit || 30,
+        options: finalOpts
+      }
+    })
+
+    if (qData.shuffleQuestions) {
+      // Đảo ngẫu nhiên thứ tự các câu hỏi
+      for (let i = decorated.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [decorated[i], decorated[j]] = [decorated[j], decorated[i]]
+      }
+    }
+
+    setDisplayQuestions(decorated)
+
+    // Khởi tạo answers theo kích thước mảng câu hỏi gốc
+    const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
+    const rawCount = rawQuestions.length
+    let initAnswers = new Array(rawCount).fill(-1)
+    let initFlags = new Array(decorated.length).fill(false)
+    let initIdx = 0
+
+    try {
+      const saved = localStorage.getItem(draftKey)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed.answers) && parsed.answers.length === rawCount) {
+          initAnswers = parsed.answers
+          if (Array.isArray(parsed.flags) && parsed.flags.length === decorated.length) {
+            initFlags = parsed.flags
+          }
+          if (typeof parsed.currentIdx === 'number' && parsed.currentIdx >= 0 && parsed.currentIdx < decorated.length) {
+            initIdx = parsed.currentIdx
+          }
+          setRestoredDraft(true)
+        }
+      }
+    } catch (err) {
+      console.warn('Không thể nạp bản lưu nháp:', err)
+    }
+
+    setAnswers(initAnswers)
+    setFlags(initFlags)
+    setCurrentIdx(initIdx)
   }, [id, user?.id])
 
-  // Tự động lưu tiến độ vào localStorage mỗi khi thay đổi đáp án hoặc câu hỏi
+  // Tải thông tin đề thi (hỗ trợ nhập mã PIN)
+  const loadQuiz = useCallback(async (pinCode = '') => {
+    setLoading(true)
+    setError('')
+    setPinError('')
+    try {
+      const url = `/quizzes/${id}${pinCode ? `?accessCode=${encodeURIComponent(pinCode)}` : ''}`
+      const r = await api.get(url)
+      const qData = r.data.quiz
+
+      setQuiz(qData)
+
+      if (qData.isLocked || qData.requireAccessCode) {
+        setQuizLocked(true)
+        if (pinCode) {
+          setPinError('Mã PIN phòng thi không chính xác! Vui lòng kiểm tra lại với Giảng viên.')
+        }
+        return
+      }
+
+      if (qData.isNotStarted) {
+        setScheduledMessage(qData.message || 'Kỳ thi chưa mở theo lịch trình.')
+        return
+      }
+
+      if (qData.isEnded) {
+        setScheduledMessage(qData.message || 'Kỳ thi đã kết thúc theo lịch trình.')
+        return
+      }
+
+      setQuizLocked(false)
+      setScheduledMessage('')
+      setupQuizQuestions(qData)
+    } catch (e) {
+      setError(e.message || 'Lỗi khi tải đề thi')
+    } finally {
+      setLoading(false)
+      setUnlocking(false)
+    }
+  }, [id, setupQuizQuestions])
+
   useEffect(() => {
-    if (!quiz || loading || submitting) return
+    loadQuiz()
+  }, [loadQuiz])
+
+  // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi (VisibilityChange + Blur)
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const handleViolation = () => {
+      const now = Date.now()
+      if (now - lastViolationTimeRef.current < 1500) return // debounce chống đúp sự kiện blur + visibilitychange
+      lastViolationTimeRef.current = now
+
+      setTabSwitchCount(prev => {
+        const next = prev + 1
+        setShowTabWarningModal(true)
+        return next
+      })
+    }
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        handleViolation()
+      }
+    }
+
+    const onBlur = () => {
+      handleViolation()
+    }
+
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    window.addEventListener('blur', onBlur)
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('blur', onBlur)
+    }
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage])
+
+  // Tự động lưu tiến độ vào localStorage
+  useEffect(() => {
+    if (!quiz || loading || submitting || quizLocked || scheduledMessage) return
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
     try {
       localStorage.setItem(draftKey, JSON.stringify({
@@ -159,16 +287,15 @@ export default function PlayQuiz() {
     } catch (err) {
       console.warn('Lỗi autosave localStorage:', err)
     }
-  }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting])
+  }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting, quizLocked, scheduledMessage])
 
-  const questions = quiz?.questions || []
-  const totalQuestions = questions.length
-  const currentQ = questions[currentIdx]
-  const questionTimeLimit = currentQ?.timeLimitSeconds || currentQ?.timeLimit || 30
+  const totalQuestions = displayQuestions.length
+  const currentQ = displayQuestions[currentIdx]
+  const questionTimeLimit = currentQ?.timeLimitSeconds || 30
 
-  // Đếm số câu đã hoàn thành
+  // Đếm số câu đã trả lời
   const answeredCount = useMemo(() => {
-    return answers.filter(a => a !== -1).length
+    return answers.filter(a => a !== -1 && a !== undefined).length
   }, [answers])
 
   const flaggedCount = useMemo(() => {
@@ -177,31 +304,36 @@ export default function PlayQuiz() {
 
   // Reset timer khi chuyển câu
   useEffect(() => {
-    if (!quiz || submitting) return
+    if (!quiz || submitting || quizLocked || scheduledMessage) return
     setTimeLeft(questionTimeLimit)
-  }, [currentIdx, quiz, questionTimeLimit, submitting])
+  }, [currentIdx, quiz, questionTimeLimit, submitting, quizLocked, scheduledMessage])
 
   // Countdown timer
   useEffect(() => {
-    if (!quiz || submitting || timeLeft <= 0) return
+    if (!quiz || submitting || timeLeft <= 0 || quizLocked || scheduledMessage) return
 
     const timer = setInterval(() => {
       setTimeLeft(t => Math.max(0, t - 1))
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [timeLeft, quiz, submitting])
+  }, [timeLeft, quiz, submitting, quizLocked, scheduledMessage])
 
-  // Chọn phương án
-  const selectOption = useCallback((optionIdx) => {
+  // Chọn phương án (ánh xạ ngược về index phương án và câu hỏi gốc)
+  const selectOption = useCallback((displayOptionIdx) => {
+    if (!displayQuestions[currentIdx]) return
+    const activeQ = displayQuestions[currentIdx]
+    const chosenOpt = activeQ.options[displayOptionIdx]
+    if (!chosenOpt) return
+
     setAnswers(prev => {
       const next = [...prev]
-      next[currentIdx] = optionIdx
+      next[activeQ.origQIdx] = chosenOpt.origOptIdx
       return next
     })
-  }, [currentIdx])
+  }, [currentIdx, displayQuestions])
 
-  // Gắn cờ câu hỏi hiện tại (Prospective Memory)
+  // Gắn cờ câu hỏi hiện tại
   const toggleFlag = useCallback(() => {
     setFlags(prev => {
       const next = [...prev]
@@ -210,23 +342,18 @@ export default function PlayQuiz() {
     })
   }, [currentIdx])
 
-  // Kiểm tra Microbreak khi chạm mốc 50%
-  const checkMicrobreak = useCallback((nextIdx) => {
-    const halfMark = Math.floor(totalQuestions / 2)
-    if (nextIdx === halfMark && totalQuestions >= 6) {
-      setMicrobreakMessage('🌿 Bạn đã hoàn thành nửa chặng đường! Thả lỏng mắt và hít thở sâu 5 giây nhé.')
-      setTimeout(() => setMicrobreakMessage(null), 6000)
-    }
-  }, [totalQuestions])
-
   // Chuyển câu kế tiếp
   const goNext = useCallback(() => {
     if (currentIdx + 1 < totalQuestions) {
       const nextIdx = currentIdx + 1
-      checkMicrobreak(nextIdx)
+      const halfMark = Math.floor(totalQuestions / 2)
+      if (nextIdx === halfMark && totalQuestions >= 6) {
+        setMicrobreakMessage('🌿 Bạn đã hoàn thành nửa chặng đường! Thả lỏng mắt và hít thở sâu 5 giây nhé.')
+        setTimeout(() => setMicrobreakMessage(null), 6000)
+      }
       setCurrentIdx(nextIdx)
     }
-  }, [currentIdx, totalQuestions, checkMicrobreak])
+  }, [currentIdx, totalQuestions])
 
   // Quay lại câu trước
   const goPrev = useCallback(() => {
@@ -235,14 +362,14 @@ export default function PlayQuiz() {
     }
   }, [currentIdx])
 
-  // Nhảy cóc đến câu bất kỳ (Spatial Memory & Deferred Choices)
+  // Nhảy cóc đến câu bất kỳ
   const jumpToQuestion = useCallback((idx) => {
     if (idx >= 0 && idx < totalQuestions) {
       setCurrentIdx(idx)
     }
   }, [totalQuestions])
 
-  // Nộp bài thi chính thức
+  // Nộp bài thi chính thức (kèm gửi tabSwitchCount)
   const doSubmitQuiz = useCallback(async () => {
     setSubmitting(true)
     setSubmitError('')
@@ -251,7 +378,8 @@ export default function PlayQuiz() {
       const res = await api.post('/results/submit', {
         quizId: id,
         answers,
-        timeTaken
+        timeTaken,
+        tabSwitchCount
       })
 
       // Nộp thành công -> dọn dẹp nháp trong localStorage
@@ -271,7 +399,15 @@ export default function PlayQuiz() {
       setSubmitting(false)
       setShowReviewModal(true)
     }
-  }, [id, answers, startTime, navigate, quiz, user?.id])
+  }, [id, answers, startTime, tabSwitchCount, navigate, quiz, user?.id])
+
+  // Xử lý mở khóa phòng thi bằng PIN
+  const handleUnlockWithPin = async (e) => {
+    e.preventDefault()
+    if (!pinCodeInput.trim()) return
+    setUnlocking(true)
+    await loadQuiz(pinCodeInput.trim())
+  }
 
   // Tự động chuyển câu hoặc tự động nộp bài khi hết thời gian (timeLeft === 0)
   useEffect(() => {
@@ -348,6 +484,89 @@ export default function PlayQuiz() {
     )
   }
 
+  // Khóa phòng thi yêu cầu mã PIN
+  if (quizLocked) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
+        <div className="card max-w-md w-full text-center p-8 border border-slate-200 dark:border-white/10 shadow-xl">
+          <div className="w-16 h-16 rounded-3xl bg-brand-500/10 dark:bg-brand-500/20 text-brand-600 dark:text-brand-400 mx-auto flex items-center justify-center mb-5 border border-brand-500/20">
+            <Lock size={32} />
+          </div>
+          <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white">
+            Phòng Thi Được Bảo Vệ
+          </h2>
+          <p className="text-slate-500 dark:text-white/60 text-xs mt-2 leading-relaxed">
+            Đề thi yêu cầu <strong>Mã PIN phòng thi</strong> do Giảng viên cung cấp để xác thực thí sinh có mặt tại phòng thi.
+          </p>
+
+          <form onSubmit={handleUnlockWithPin} className="mt-6 space-y-4">
+            <div className="relative">
+              <input
+                type="text"
+                placeholder="Nhập mã PIN (ví dụ: DUT2026)"
+                value={pinCodeInput}
+                onChange={e => {
+                  setPinCodeInput(e.target.value.toUpperCase())
+                  setPinError('')
+                }}
+                className="input text-center font-mono font-bold tracking-widest text-lg uppercase py-3 w-full"
+                autoFocus
+              />
+            </div>
+
+            {pinError && (
+              <div className="rounded-xl bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/30 text-red-600 dark:text-red-400 text-xs p-3 flex items-center gap-2 text-left">
+                <AlertCircle size={15} className="flex-shrink-0" />
+                <span>{pinError}</span>
+              </div>
+            )}
+
+            <button
+              type="submit"
+              disabled={unlocking || !pinCodeInput.trim()}
+              className="w-full btn-primary py-3 text-sm flex items-center justify-center gap-2"
+            >
+              {unlocking ? <Loader2 size={16} className="animate-spin" /> : <KeyRound size={16} />}
+              <span>Xác Nhận & Bắt Đầu Làm Bài</span>
+            </button>
+          </form>
+
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="mt-5 text-xs text-slate-500 dark:text-white/40 hover:text-slate-800 dark:hover:text-white transition-colors"
+          >
+            ← Quay lại Bảng điều khiển
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  // Khóa do chưa đến giờ hoặc đã qua giờ thi
+  if (scheduledMessage) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
+        <div className="card max-w-md w-full text-center p-8 border border-slate-200 dark:border-white/10 shadow-xl">
+          <div className="w-16 h-16 rounded-3xl bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center mb-5 border border-amber-500/20">
+            <Clock size={32} />
+          </div>
+          <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white">
+            Thông Báo Lịch Thi
+          </h2>
+          <p className="text-slate-600 dark:text-white/70 text-sm mt-3 leading-relaxed">
+            {scheduledMessage}
+          </p>
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="btn-primary mt-6 text-xs py-2.5 px-6 mx-auto inline-flex items-center gap-2"
+          >
+            Quay lại Bảng điều khiển
+          </button>
+        </div>
+      </div>
+    )
+  }
+
   if (error || !quiz) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16">
@@ -368,7 +587,10 @@ export default function PlayQuiz() {
     )
   }
 
-  const selectedAnswerForCurrent = answers[currentIdx]
+  const rawAnswerForCurrent = currentQ ? answers[currentQ.origQIdx] : -1
+  const selectedAnswerForCurrent = currentQ
+    ? currentQ.options.findIndex(o => o.origOptIdx === rawAnswerForCurrent)
+    : -1
   const isCurrentFlagged = flags[currentIdx]
   const isLastQuestion = currentIdx === totalQuestions - 1
 
@@ -633,8 +855,8 @@ export default function PlayQuiz() {
 
               {/* Spatial Grid: Nút bấm trực quan các câu 1..N */}
               <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[48vh] overflow-y-auto pr-1">
-                {questions.map((_, qIdx) => {
-                  const isAnswered = answers[qIdx] !== -1
+                {displayQuestions.map((dq, qIdx) => {
+                  const isAnswered = answers[dq.origQIdx] !== -1 && answers[dq.origQIdx] !== undefined
                   const isFlagged = flags[qIdx]
                   const isCurrent = currentIdx === qIdx
 
@@ -749,6 +971,35 @@ export default function PlayQuiz() {
                 <span>Xác nhận Nộp Bài</span>
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* ANTI-CHEAT: Cảnh báo phát hiện rời tab bài thi */}
+      {showTabWarningModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="modal-card max-w-md w-full border-2 border-amber-500/50 bg-white dark:bg-[#0f111a] shadow-2xl p-6 text-center animate-scale-up">
+            <div className="w-16 h-16 rounded-3xl bg-amber-500/20 text-amber-500 mx-auto flex items-center justify-center mb-4 ring-8 ring-amber-500/10 animate-bounce">
+              <AlertTriangle size={36} />
+            </div>
+            <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white">
+              ⚠️ Cảnh Báo Giám Sát Thi
+            </h3>
+            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-bold text-xs border border-amber-500/30">
+              Lần vi phạm: {tabSwitchCount}/3
+            </div>
+            <p className="text-slate-600 dark:text-white/70 text-xs mt-3 leading-relaxed text-left bg-slate-100/70 dark:bg-white/5 p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10">
+              Bạn vừa rời khỏi tab bài thi hoặc chuyển sang cửa sổ trình duyệt/ứng dụng khác!
+              <br /><br />
+              <strong>Lưu ý:</strong> Hành vi chuyển màn hình đã được ghi nhận vào hệ thống (lần thứ <strong>{tabSwitchCount}</strong>) và sẽ gửi lên bảng điểm của Giảng viên khi nộp bài. Vui lòng tập trung làm bài thi để tránh bị hủy kết quả.
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowTabWarningModal(false)}
+              className="w-full btn-primary mt-5 py-2.5 text-xs bg-amber-600 hover:bg-amber-500 text-white font-bold"
+            >
+              Tôi đã hiểu & Cam kết không tái phạm
+            </button>
           </div>
         </div>
       )}

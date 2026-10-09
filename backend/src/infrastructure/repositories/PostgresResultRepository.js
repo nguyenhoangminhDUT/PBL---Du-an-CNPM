@@ -9,8 +9,8 @@ class PostgresResultRepository extends IResultRepository {
       await client.query('BEGIN');
 
       const resultSql = `
-        INSERT INTO quiz_results (quiz_id, student_id, score, total_questions, percentage, time_taken_seconds, completed_at)
-        VALUES ($1, $2, $3, $4, $5, $6, $7)
+        INSERT INTO quiz_results (quiz_id, student_id, score, total_questions, percentage, time_taken_seconds, completed_at, tab_switch_count)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
         RETURNING *
       `;
       const resultParams = [
@@ -20,7 +20,8 @@ class PostgresResultRepository extends IResultRepository {
         resultEntity.totalQuestions,
         resultEntity.percentage,
         resultEntity.timeTakenSeconds,
-        resultEntity.completedAt || new Date()
+        resultEntity.completedAt || new Date(),
+        resultEntity.tabSwitchCount || 0
       ];
 
       const res = await client.query(resultSql, resultParams);
@@ -54,6 +55,7 @@ class PostgresResultRepository extends IResultRepository {
         totalQuestions: savedResultRow.total_questions,
         percentage: savedResultRow.percentage,
         timeTakenSeconds: savedResultRow.time_taken_seconds,
+        tabSwitchCount: savedResultRow.tab_switch_count || 0,
         completedAt: savedResultRow.completed_at,
         createdAt: savedResultRow.created_at,
         review: resultEntity.review
@@ -85,6 +87,7 @@ class PostgresResultRepository extends IResultRepository {
       totalQuestions: row.total_questions,
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
+      tabSwitchCount: row.tab_switch_count || 0,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       quiz: {
@@ -116,6 +119,7 @@ class PostgresResultRepository extends IResultRepository {
       totalQuestions: row.total_questions,
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
+      tabSwitchCount: row.tab_switch_count || 0,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       student: {
@@ -186,6 +190,7 @@ class PostgresResultRepository extends IResultRepository {
       totalQuestions: row.total_questions,
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
+      tabSwitchCount: row.tab_switch_count || 0,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       review,
