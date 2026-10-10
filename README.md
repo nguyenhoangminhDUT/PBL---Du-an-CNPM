@@ -12,13 +12,14 @@
 
 ### Yêu Cầu Cài Đặt
 - **Node.js**: v18+ (khuyến nghị v20+)
+- **pnpm**: v9+ (khuyên dùng, cài qua `npm install -g pnpm` hoặc `brew install pnpm`)
 - **Docker & Docker Compose** (để chạy PostgreSQL 16 và Adminer UI)
 
 ### Bước 1: Khởi động Cơ sở dữ liệu PostgreSQL
 Tại thư mục gốc dự án:
 ```bash
 # Khởi động PostgreSQL 16 và Adminer web database manager
-npm run db:up
+pnpm run db:up
 # hoặc: docker compose up -d postgres adminer
 ```
 *Cơ sở dữ liệu sẽ tự động nạp bảng (`database/init.sql`) và dữ liệu mẫu (`database/seed.sql`) ngay khi container khởi động!*
@@ -27,8 +28,8 @@ npm run db:up
 
 ### Bước 2: Cài Đặt Dependencies
 ```bash
-# Cài đặt đồng thời cho Backend và Frontend
-npm run install:all
+# Cài đặt đồng thời cho toàn bộ Workspace (Root, Backend và Frontend) qua pnpm siêu tốc
+pnpm install
 ```
 
 ### Bước 3: Cấu Hình Biến Môi Trường (Optional)
@@ -39,7 +40,7 @@ File cấu hình mặc định đã được tạo sẵn tại `backend/.env`:
 ### Bước 4: Chạy Ứng Dụng
 ```bash
 # Khởi động đồng thời cả Backend (port 5000) và Frontend (port 5173)
-npm run dev
+pnpm run dev
 ```
 
 Mở trình duyệt và truy cập: **[http://localhost:5173](http://localhost:5173)** 🎉
@@ -138,7 +139,7 @@ PBL - Công nghệ phần mềm/
 Điểm mạnh vượt trội của Clean Architecture là khả năng kiểm thử toàn bộ nghiệp vụ mà không cần kết nối mạng hay cơ sở dữ liệu thật:
 ```bash
 cd backend
-npm run test
+pnpm test
 ```
 
 ---

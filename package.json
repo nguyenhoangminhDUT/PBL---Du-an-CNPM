@@ -3,14 +3,14 @@
   "version": "1.0.0",
   "description": "PBL3 - Hệ thống Quản lý Ngân hàng Câu hỏi & Tự động Sinh Đề thi bằng AI (Clean Architecture + PostgreSQL)",
   "scripts": {
-    "install:all": "cd backend && npm install && cd ../frontend && npm install",
-    "dev:backend": "cd backend && npm run dev",
-    "dev:frontend": "cd frontend && npm run dev",
-    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "install:all": "pnpm install",
+    "dev:backend": "cd backend && pnpm dev",
+    "dev:frontend": "cd frontend && pnpm dev",
+    "dev": "concurrently \"pnpm run dev:backend\" \"pnpm run dev:frontend\"",
     "db:up": "docker compose up -d postgres adminer",
     "db:down": "docker compose down",
-    "db:migrate": "cd backend && npm run db:migrate",
-    "db:seed": "cd backend && npm run db:seed",
+    "db:migrate": "cd backend && pnpm db:migrate",
+    "db:seed": "cd backend && pnpm db:seed",
     "db:reset": "docker compose down -v && docker compose up -d postgres adminer"
   },
   "devDependencies": {
