@@ -54,8 +54,12 @@ const STARTER_TEMPLATES = [
 const createEmptyQuestion = (order = 1) => ({
   _id: Math.random().toString(36).slice(2),
   question: '',
+  questionType: 'single_choice', // 'single_choice' | 'multiple_choice' | 'true_false' | 'fill_blank' | 'short_answer'
   options: ['', '', '', ''],
   correctAnswer: 0,
+  correctAnswers: [0],
+  fillBlankKeywords: '',
+  shortAnswerRubric: 'Độ chính xác khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%)',
   explanation: '',
   timeLimitSeconds: 30
 })
@@ -521,11 +525,21 @@ export default function CreateQuiz() {
         setActiveQIndex(i)
         return false
       }
-      const validOpts = q.options.filter(o => o.trim())
-      if (validOpts.length < 2) {
-        setError(`Câu hỏi số ${i + 1} cần có tối thiểu 2 phương án trả lời`)
-        setActiveQIndex(i)
-        return false
+      const type = q.questionType || 'single_choice'
+      if (type === 'single_choice' || type === 'multiple_choice') {
+        const validOpts = (q.options || []).filter(o => o.trim())
+        if (validOpts.length < 2) {
+          setError(`Câu hỏi số ${i + 1} cần có tối thiểu 2 phương án trả lời`)
+          setActiveQIndex(i)
+          return false
+        }
+      } else if (type === 'fill_blank') {
+        const kw = (q.fillBlankKeywords || (Array.isArray(q.correctAnswers) ? q.correctAnswers.join(',') : '')).trim()
+        if (!kw) {
+          setError(`Câu hỏi số ${i + 1} cần có ít nhất 1 từ khóa đáp án đúng để đối sánh`)
+          setActiveQIndex(i)
+          return false
+        }
       }
     }
     setError('')
@@ -559,10 +573,47 @@ export default function CreateQuiz() {
         endTime: meta.endTime ? new Date(meta.endTime).toISOString() : null,
         shuffleQuestions: Boolean(meta.shuffleQuestions),
         shuffleOptions: Boolean(meta.shuffleOptions),
-        questions: questions.map(({ _id, ...q }) => ({
-          ...q,
-          options: q.options.filter(o => o.trim())
-        }))
+        questions: questions.map(({ _id, ...q }) => {
+          const type = q.questionType || 'single_choice'
+          let opts = []
+          let correctAnswers = null
+
+          if (type === 'single_choice') {
+            opts = (q.options || []).filter(o => o.trim())
+            correctAnswers = [q.correctAnswer || 0]
+          } else if (type === 'multiple_choice') {
+            opts = (q.options || []).filter(o => o.trim())
+            correctAnswers = Array.isArray(q.correctAnswers) && q.correctAnswers.length > 0
+              ? q.correctAnswers
+              : [q.correctAnswer || 0]
+          } else if (type === 'true_false') {
+            opts = ['Đúng', 'Sai']
+            correctAnswers = [q.correctAnswer === 1 ? 1 : 0]
+          } else if (type === 'fill_blank') {
+            opts = []
+            const kwList = typeof q.fillBlankKeywords === 'string'
+              ? q.fillBlankKeywords.split(/[,;\n]/).map(s => s.trim()).filter(Boolean)
+              : (Array.isArray(q.correctAnswers) ? q.correctAnswers : [])
+            correctAnswers = kwList
+          } else if (type === 'short_answer') {
+            opts = []
+            correctAnswers = {
+              rubric: q.shortAnswerRubric || q.correctAnswers?.rubric || 'Độ chính xác khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%)',
+              sampleAnswer: q.explanation || ''
+            }
+          }
+
+          return {
+            question: q.question.trim(),
+            questionType: type,
+            options: opts,
+            correctAnswer: type === 'true_false' ? (q.correctAnswer === 1 ? 1 : 0) : (q.correctAnswer || 0),
+            correctAnswers,
+            explanation: q.explanation || '',
+            difficulty: q.difficulty || meta.difficulty,
+            timeLimitSeconds: q.timeLimitSeconds || 30
+          }
+        })
       }
 
       await api.post('/quizzes', payload)
@@ -914,7 +965,11 @@ export default function CreateQuiz() {
                           {q.question.trim() || 'Câu hỏi chưa đặt tiêu đề…'}
                         </p>
                         <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5 font-medium">
-                          Đáp án đúng: {String.fromCharCode(65 + q.correctAnswer)}
+                          {q.questionType === 'multiple_choice' ? '☑️ Nhiều đáp án'
+                            : q.questionType === 'true_false' ? (q.correctAnswer === 1 ? '⚖️ Đáp án: Sai' : '⚖️ Đáp án: Đúng')
+                            : q.questionType === 'fill_blank' ? '✍️ Điền khuyết'
+                            : q.questionType === 'short_answer' ? '🤖 Tự luận AI'
+                            : `Đáp án: ${String.fromCharCode(65 + (q.correctAnswer || 0))}`}
                         </p>
                       </div>
 
@@ -978,57 +1033,226 @@ export default function CreateQuiz() {
                   </div>
                 </div>
 
+                {/* Question Type & Difficulty Selector */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="label">Dạng câu hỏi (Polymorphic Question Type)</label>
+                    <select
+                      className="input text-sm font-medium cursor-pointer"
+                      value={activeQuestion.questionType || 'single_choice'}
+                      onChange={e => {
+                        const nextType = e.target.value
+                        let updates = { questionType: nextType }
+                        if (nextType === 'true_false') {
+                          updates.options = ['Đúng', 'Sai']
+                          updates.correctAnswer = 0
+                          updates.correctAnswers = [0]
+                        } else if (nextType === 'single_choice') {
+                          if (!activeQuestion.options || activeQuestion.options.length < 4) {
+                            updates.options = ['', '', '', '']
+                          }
+                          updates.correctAnswer = 0
+                          updates.correctAnswers = [0]
+                        } else if (nextType === 'multiple_choice') {
+                          if (!activeQuestion.options || activeQuestion.options.length < 4) {
+                            updates.options = ['', '', '', '']
+                          }
+                          updates.correctAnswers = Array.isArray(activeQuestion.correctAnswers) && activeQuestion.correctAnswers.length > 0
+                            ? activeQuestion.correctAnswers
+                            : [0]
+                        }
+                        updateCurrentQuestion(updates)
+                      }}
+                    >
+                      <option value="single_choice">🔘 Trắc nghiệm 1 đáp án (Single Choice)</option>
+                      <option value="multiple_choice">☑️ Trắc nghiệm nhiều đáp án (Multiple Select)</option>
+                      <option value="true_false">⚖️ Đúng / Sai (True / False)</option>
+                      <option value="fill_blank">✍️ Điền khuyết (Fill-in-the-Blank)</option>
+                      <option value="short_answer">🤖 Tự luận ngắn (LLM-as-a-Judge Rubric)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label">Độ khó câu hỏi</label>
+                    <select
+                      className="input text-sm cursor-pointer"
+                      value={activeQuestion.difficulty || meta.difficulty}
+                      onChange={e => updateCurrentQuestion({ difficulty: e.target.value })}
+                    >
+                      <option value="easy">Dễ (Easy)</option>
+                      <option value="medium">Trung bình (Medium)</option>
+                      <option value="hard">Khó (Hard)</option>
+                    </select>
+                  </div>
+                </div>
+
                 <div>
-                  <label className="label">Nội dung câu hỏi trắc nghiệm *</label>
+                  <label className="label">Nội dung câu hỏi *</label>
                   <textarea
                     className="input resize-none text-sm"
                     rows={3}
-                    placeholder="Nhập nội dung câu hỏi trắc nghiệm…"
+                    placeholder="Nhập nội dung câu hỏi…"
                     value={activeQuestion.question}
                     onChange={e => updateCurrentQuestion({ question: e.target.value })}
                   />
                 </div>
 
-                {/* Options Group */}
-                <div>
-                  <label className="label">
-                    Các phương án trả lời <span className="text-slate-500 dark:text-white/40 font-normal">(bấm chọn nút tròn để đánh dấu đáp án đúng)</span>
-                  </label>
-
-                  <div className="space-y-3">
-                    {activeQuestion.options.map((opt, oi) => {
-                      const isCorrect = activeQuestion.correctAnswer === oi
-                      return (
-                        <div key={oi} className="flex items-center gap-2.5">
-                          <button
-                            type="button"
-                            onClick={() => updateCurrentQuestion({ correctAnswer: oi })}
-                            className={`w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-bold font-mono transition-all flex-shrink-0 ${
-                              isCorrect
-                                ? 'border-brand-500 bg-brand-600 text-white shadow'
-                                : 'border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 hover:border-brand-400 hover:text-slate-900 dark:hover:text-white'
-                            }`}
-                            title="Chọn làm đáp án đúng"
-                          >
-                            {String.fromCharCode(65 + oi)}
-                          </button>
-
-                          <input
-                            type="text"
-                            className={`input text-sm py-2.5 ${isCorrect ? 'border-brand-500/60 bg-brand-50/40 dark:bg-brand-500/5' : ''}`}
-                            placeholder={`Phương án ${String.fromCharCode(65 + oi)}`}
-                            value={opt}
-                            onChange={e => {
-                              const opts = [...activeQuestion.options]
-                              opts[oi] = e.target.value
-                              updateCurrentQuestion({ options: opts })
-                            }}
-                          />
-                        </div>
-                      )
-                    })}
+                {/* POLYMORPHIC OPTIONS / ANSWER EDITOR */}
+                {activeQuestion.questionType === 'fill_blank' ? (
+                  <div className="space-y-3 p-4 rounded-xl bg-amber-50/50 dark:bg-amber-500/5 border border-amber-200 dark:border-amber-500/20">
+                    <label className="label text-amber-900 dark:text-amber-300">
+                      Từ khóa đáp án đúng được chấp nhận *
+                    </label>
+                    <input
+                      type="text"
+                      className="input text-sm"
+                      placeholder="Ví dụ: encapsulation, đóng gói, tính đóng gói (phân cách bởi dấu phẩy)"
+                      value={activeQuestion.fillBlankKeywords || (Array.isArray(activeQuestion.correctAnswers) ? activeQuestion.correctAnswers.join(', ') : '')}
+                      onChange={e => updateCurrentQuestion({ fillBlankKeywords: e.target.value })}
+                    />
+                    <p className="text-[11px] text-slate-500 dark:text-white/40">
+                      Khi chấm bài, hệ thống sẽ tự động so khớp không phân biệt chữ hoa, chữ thường với danh sách từ khóa này.
+                    </p>
                   </div>
-                </div>
+                ) : activeQuestion.questionType === 'short_answer' ? (
+                  <div className="space-y-3 p-4 rounded-xl bg-emerald-50/50 dark:bg-emerald-500/5 border border-emerald-200 dark:border-emerald-500/20">
+                    <div>
+                      <label className="label text-emerald-900 dark:text-emerald-300">
+                        Thang chấm điểm (Rubric) cho AI Evaluator
+                      </label>
+                      <input
+                        type="text"
+                        className="input text-sm"
+                        placeholder="Tiêu chí chấm điểm: Khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%)"
+                        value={activeQuestion.shortAnswerRubric || ''}
+                        onChange={e => updateCurrentQuestion({ shortAnswerRubric: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="label text-xs">Gợi ý bài giải mẫu / Điểm mấu chốt (Sample Answer)</label>
+                      <textarea
+                        className="input resize-none text-xs"
+                        rows={2}
+                        placeholder="Ý chính bài làm của sinh viên cần có để đạt điểm tối đa…"
+                        value={activeQuestion.explanation || ''}
+                        onChange={e => updateCurrentQuestion({ explanation: e.target.value })}
+                      />
+                    </div>
+                  </div>
+                ) : activeQuestion.questionType === 'true_false' ? (
+                  <div className="space-y-3">
+                    <label className="label">Đáp án đúng cho mệnh đề:</label>
+                    <div className="grid grid-cols-2 gap-4">
+                      <button
+                        type="button"
+                        onClick={() => updateCurrentQuestion({ correctAnswer: 0, correctAnswers: [0] })}
+                        className={`p-4 rounded-2xl border text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+                          (activeQuestion.correctAnswer === 0)
+                            ? 'border-emerald-500 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 shadow'
+                            : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-white/60 hover:border-emerald-300'
+                        }`}
+                      >
+                        <span>✓ Đúng (True)</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => updateCurrentQuestion({ correctAnswer: 1, correctAnswers: [1] })}
+                        className={`p-4 rounded-2xl border text-sm font-bold transition-all flex items-center justify-center gap-2 ${
+                          (activeQuestion.correctAnswer === 1)
+                            ? 'border-red-500 bg-red-50 dark:bg-red-500/20 text-red-700 dark:text-red-300 shadow'
+                            : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-slate-600 dark:text-white/60 hover:border-red-300'
+                        }`}
+                      >
+                        <span>✕ Sai (False)</span>
+                      </button>
+                    </div>
+                  </div>
+                ) : activeQuestion.questionType === 'multiple_choice' ? (
+                  <div>
+                    <label className="label">
+                      Các phương án trả lời <span className="text-purple-600 dark:text-purple-400 font-normal">(tích chọn vào các ô vuông để đánh dấu các đáp án đúng)</span>
+                    </label>
+
+                    <div className="space-y-3">
+                      {activeQuestion.options.map((opt, oi) => {
+                        const curCorrects = Array.isArray(activeQuestion.correctAnswers) ? activeQuestion.correctAnswers : [activeQuestion.correctAnswer || 0]
+                        const isCorrect = curCorrects.includes(oi)
+                        return (
+                          <div key={oi} className="flex items-center gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const nextCorrects = isCorrect
+                                  ? curCorrects.filter(c => c !== oi)
+                                  : [...curCorrects, oi]
+                                updateCurrentQuestion({ correctAnswers: nextCorrects })
+                              }}
+                              className={`w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-bold font-mono transition-all flex-shrink-0 ${
+                                isCorrect
+                                  ? 'border-purple-500 bg-purple-600 text-white shadow'
+                                  : 'border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 hover:border-purple-400 hover:text-slate-900 dark:hover:text-white'
+                              }`}
+                              title="Tích chọn làm đáp án đúng"
+                            >
+                              {isCorrect ? '✓' : String.fromCharCode(65 + oi)}
+                            </button>
+
+                            <input
+                              type="text"
+                              className={`input text-sm py-2.5 ${isCorrect ? 'border-purple-500/60 bg-purple-50/40 dark:bg-purple-500/5' : ''}`}
+                              placeholder={`Phương án ${String.fromCharCode(65 + oi)}`}
+                              value={opt}
+                              onChange={e => {
+                                const opts = [...activeQuestion.options]
+                                opts[oi] = e.target.value
+                                updateCurrentQuestion({ options: opts })
+                              }}
+                            />
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                ) : (
+                  <div>
+                    <label className="label">
+                      Các phương án trả lời <span className="text-slate-500 dark:text-white/40 font-normal">(bấm chọn nút tròn để đánh dấu đáp án đúng)</span>
+                    </label>
+
+                    <div className="space-y-3">
+                      {activeQuestion.options.map((opt, oi) => {
+                        const isCorrect = activeQuestion.correctAnswer === oi
+                        return (
+                          <div key={oi} className="flex items-center gap-2.5">
+                            <button
+                              type="button"
+                              onClick={() => updateCurrentQuestion({ correctAnswer: oi, correctAnswers: [oi] })}
+                              className={`w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-bold font-mono transition-all flex-shrink-0 ${
+                                isCorrect
+                                  ? 'border-brand-500 bg-brand-600 text-white shadow'
+                                  : 'border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 hover:border-brand-400 hover:text-slate-900 dark:hover:text-white'
+                              }`}
+                              title="Chọn làm đáp án đúng"
+                            >
+                              {String.fromCharCode(65 + oi)}
+                            </button>
+
+                            <input
+                              type="text"
+                              className={`input text-sm py-2.5 ${isCorrect ? 'border-brand-500/60 bg-brand-50/40 dark:bg-brand-500/5' : ''}`}
+                              placeholder={`Phương án ${String.fromCharCode(65 + oi)}`}
+                              value={opt}
+                              onChange={e => {
+                                const opts = [...activeQuestion.options]
+                                opts[oi] = e.target.value
+                                updateCurrentQuestion({ options: opts })
+                              }}
+                            />
+                          </div>
+                        )
+                      })}
+                    </div>
+                  </div>
+                )}
 
                 {/* EXTRAS ON DEMAND: Accordion Tùy chọn nâng cao */}
                 <div className="pt-2 border-t border-white/5">
@@ -1128,21 +1352,48 @@ export default function CreateQuiz() {
               <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
                 {questions.map((q, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs">
-                    <p className="font-medium text-slate-900 dark:text-white">Câu {idx + 1}: {q.question}</p>
-                    <div className="grid grid-cols-2 gap-2 mt-2">
-                      {q.options.map((opt, oi) => (
-                        <span
-                          key={oi}
-                          className={`p-1.5 rounded-lg text-[11px] ${
-                            q.correctAnswer === oi
-                              ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30'
-                              : 'text-slate-600 dark:text-white/50'
-                          }`}
-                        >
-                          {String.fromCharCode(65 + oi)}. {opt}
-                        </span>
-                      ))}
+                    <div className="flex items-center gap-2">
+                      <span className="font-semibold text-slate-900 dark:text-white">Câu {idx + 1}:</span>
+                      <span className="text-slate-800 dark:text-white/90">{q.question}</span>
+                      <span className="badge text-[10px] bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white/60 ml-auto">
+                        {q.questionType === 'multiple_choice' ? 'Nhiều đáp án'
+                          : q.questionType === 'true_false' ? 'Đúng / Sai'
+                          : q.questionType === 'fill_blank' ? 'Điền khuyết'
+                          : q.questionType === 'short_answer' ? 'Tự luận AI'
+                          : 'Trắc nghiệm đơn'}
+                      </span>
                     </div>
+
+                    {q.questionType === 'fill_blank' ? (
+                      <div className="mt-2 p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px]">
+                        <strong>Từ khóa đáp án:</strong> {q.fillBlankKeywords || (Array.isArray(q.correctAnswers) ? q.correctAnswers.join(', ') : '—')}
+                      </div>
+                    ) : q.questionType === 'short_answer' ? (
+                      <div className="mt-2 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[11px]">
+                        <strong>Rubric AI:</strong> {q.shortAnswerRubric || 'Tiêu chuẩn đánh giá'}
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 gap-2 mt-2">
+                        {q.options.map((opt, oi) => {
+                          const isCorrect = q.questionType === 'multiple_choice'
+                            ? (Array.isArray(q.correctAnswers) ? q.correctAnswers.includes(oi) : q.correctAnswer === oi)
+                            : (q.correctAnswer === oi)
+
+                          return (
+                            <span
+                              key={oi}
+                              className={`p-1.5 rounded-lg text-[11px] ${
+                                isCorrect
+                                  ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30'
+                                  : 'text-slate-600 dark:text-white/50'
+                              }`}
+                            >
+                              {String.fromCharCode(65 + oi)}. {opt}
+                            </span>
+                          )
+                        })}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

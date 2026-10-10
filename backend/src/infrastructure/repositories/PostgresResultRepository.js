@@ -31,15 +31,18 @@ class PostgresResultRepository extends IResultRepository {
       if (Array.isArray(resultEntity.answers) && resultEntity.answers.length > 0) {
         for (const ans of resultEntity.answers) {
           const ansSql = `
-            INSERT INTO student_answers (result_id, question_id, question_index, selected_answer_index, is_correct, time_taken_seconds)
-            VALUES ($1, $2, $3, $4, $5, $6)
+            INSERT INTO student_answers (result_id, question_id, question_index, selected_answer_index, selected_answers, is_correct, feedback, rubric_scores, time_taken_seconds)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
           `;
           await client.query(ansSql, [
             savedResultRow.id,
             ans.questionId || null,
             ans.questionIndex,
-            ans.selectedAnswer,
+            typeof ans.selectedAnswer === 'number' ? ans.selectedAnswer : -1,
+            ans.selectedAnswers !== undefined ? JSON.stringify(ans.selectedAnswers) : null,
             ans.isCorrect,
+            ans.feedback || '',
+            ans.rubricScores ? JSON.stringify(ans.rubricScores) : null,
             ans.timeTaken || 0
           ]);
         }
@@ -178,7 +181,10 @@ class PostgresResultRepository extends IResultRepository {
       options: optionsMap[ans.question_id] || [],
       correctAnswer: ans.correct_answer_index,
       selectedAnswer: ans.selected_answer_index,
+      selectedAnswers: ans.selected_answers,
       isCorrect: ans.is_correct,
+      feedback: ans.feedback || '',
+      rubricScores: ans.rubric_scores,
       explanation: ans.explanation || ''
     }));
 
@@ -253,6 +259,46 @@ class PostgresResultRepository extends IResultRepository {
         email: row.student_email
       }
     }));
+  }
+
+  // ====================================================================
+  // HEARTBEAT & DRAFT PERSISTENCE (Cơ chế chống mất bài thi)
+  // ====================================================================
+  async saveDraft({ quizId, studentId, answers, flags, currentIdx = 0, elapsedSeconds = 0, tabSwitchCount = 0 }) {
+    const sql = `
+      INSERT INTO exam_drafts (quiz_id, student_id, answers, flags, current_idx, elapsed_seconds, tab_switch_count, last_heartbeat)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP)
+      ON CONFLICT (quiz_id, student_id)
+      DO UPDATE SET
+        answers = EXCLUDED.answers,
+        flags = EXCLUDED.flags,
+        current_idx = EXCLUDED.current_idx,
+        elapsed_seconds = EXCLUDED.elapsed_seconds,
+        tab_switch_count = EXCLUDED.tab_switch_count,
+        last_heartbeat = CURRENT_TIMESTAMP
+      RETURNING *
+    `;
+    const res = await query(sql, [
+      quizId,
+      studentId,
+      JSON.stringify(answers || []),
+      JSON.stringify(flags || []),
+      currentIdx,
+      elapsedSeconds,
+      tabSwitchCount
+    ]);
+    return res.rows[0];
+  }
+
+  async getDraft(quizId, studentId) {
+    const sql = `SELECT * FROM exam_drafts WHERE quiz_id = $1 AND student_id = $2`;
+    const res = await query(sql, [quizId, studentId]);
+    return res.rows[0] || null;
+  }
+
+  async deleteDraft(quizId, studentId) {
+    const sql = `DELETE FROM exam_drafts WHERE quiz_id = $1 AND student_id = $2`;
+    await query(sql, [quizId, studentId]);
   }
 }
 

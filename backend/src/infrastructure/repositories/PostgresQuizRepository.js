@@ -43,8 +43,10 @@ class PostgresQuizRepository extends IQuizRepository {
         quizId: qRow.quiz_id,
         topicId: qRow.topic_id,
         questionText: qRow.question_text,
+        questionType: qRow.question_type || 'single_choice',
         options: qOptions,
         correctAnswerIndex: qRow.correct_answer_index,
+        correctAnswers: qRow.correct_answers,
         explanation: qRow.explanation,
         timeLimitSeconds: qRow.time_limit_seconds,
         difficulty: qRow.difficulty,
@@ -197,15 +199,17 @@ class PostgresQuizRepository extends IQuizRepository {
       for (let i = 0; i < quizEntity.questions.length; i++) {
         const q = quizEntity.questions[i];
         const qSql = `
-          INSERT INTO questions (quiz_id, topic_id, question_text, correct_answer_index, explanation, time_limit_seconds, difficulty, status, question_order)
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+          INSERT INTO questions (quiz_id, topic_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, question_order)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
           RETURNING *
         `;
         const qParams = [
           savedQuizRow.id,
           q.topicId || quizEntity.topicId,
           q.questionText,
-          q.correctAnswerIndex,
+          q.questionType || 'single_choice',
+          q.correctAnswerIndex ?? 0,
+          q.correctAnswers ? JSON.stringify(q.correctAnswers) : null,
           q.explanation,
           q.timeLimitSeconds,
           q.difficulty || quizEntity.difficulty,
@@ -332,14 +336,16 @@ class PostgresQuizRepository extends IQuizRepository {
         for (let i = 0; i < updateData.questions.length; i++) {
           const q = updateData.questions[i];
           const qSql = `
-            INSERT INTO questions (quiz_id, question_text, correct_answer_index, explanation, time_limit_seconds, difficulty, status, question_order)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            INSERT INTO questions (quiz_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, question_order)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
             RETURNING id
           `;
           const qParams = [
             id,
             q.question || q.questionText,
+            q.questionType || 'single_choice',
             q.correctAnswer ?? q.correctAnswerIndex ?? 0,
+            q.correctAnswers ? JSON.stringify(q.correctAnswers) : null,
             q.explanation || '',
             q.timeLimit || q.timeLimitSeconds || 30,
             q.difficulty || updateData.difficulty || 'medium',

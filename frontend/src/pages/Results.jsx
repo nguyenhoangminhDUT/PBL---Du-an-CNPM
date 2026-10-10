@@ -341,46 +341,124 @@ export default function Results() {
                   ) : (
                     <XCircle size={18} className="text-red-600 dark:text-red-400 flex-shrink-0 mt-0.5" />
                   )}
-                  <p className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed">
-                    {item.question}
-                  </p>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <span className="font-bold text-slate-900 dark:text-white text-sm">Câu {idx + 1}:</span>
+                      {item.questionType === 'multiple_choice' && (
+                        <span className="badge text-[10px] bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25">
+                          Nhiều đáp án
+                        </span>
+                      )}
+                      {item.questionType === 'fill_blank' && (
+                        <span className="badge text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                          Điền khuyết
+                        </span>
+                      )}
+                      {item.questionType === 'short_answer' && (
+                        <span className="badge text-[10px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                          Tự luận AI Rubric
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed">
+                      {item.question}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Options List */}
-                <div className="space-y-2 ml-7">
-                  {item.options.map((opt, oi) => {
-                    const isSelected = item.selectedAnswer === oi
-                    const isCorrect = item.correctAnswer === oi
-                    let rowCls = 'text-slate-600 dark:text-white/60 border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.01]'
-                    if (isCorrect) {
-                      rowCls = 'text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 font-medium'
-                    } else if (isSelected && !isCorrect) {
-                      rowCls = 'text-red-800 dark:text-red-300 border-red-300 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 line-through'
-                    }
+                {/* POLYMORPHIC REVIEW RENDERING */}
+                {item.questionType === 'short_answer' ? (
+                  <div className="space-y-3 ml-7">
+                    <div className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
+                      <span className="font-semibold text-slate-700 dark:text-white/70 block mb-1">✍️ Bài làm của bạn:</span>
+                      <p className="text-slate-900 dark:text-white whitespace-pre-line leading-relaxed">
+                        {item.selectedAnswers || 'Chưa nhập câu trả lời'}
+                      </p>
+                    </div>
 
-                    return (
-                      <div
-                        key={oi}
-                        className={`text-xs p-2.5 rounded-xl border flex items-center justify-between gap-3 ${rowCls}`}
-                      >
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono font-bold w-4">{String.fromCharCode(65 + oi)}.</span>
-                          <span>{opt}</span>
+                    {item.feedback && (
+                      <div className="p-3.5 rounded-xl bg-brand-50/70 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 text-xs space-y-2.5">
+                        <div className="flex items-center gap-1.5 text-brand-700 dark:text-brand-300 font-semibold">
+                          <Sparkles size={14} className="text-brand-500" />
+                          <span>Đánh giá chi tiết từ LLM-as-a-Judge:</span>
                         </div>
-                        {isCorrect && (
-                          <span className="badge bg-emerald-100 dark:bg-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-[10px] py-0.5 font-semibold">
-                            Đáp án đúng
-                          </span>
-                        )}
-                        {isSelected && !isCorrect && (
-                          <span className="badge bg-red-100 dark:bg-red-500/25 text-red-800 dark:text-red-300 text-[10px] py-0.5 font-semibold">
-                            Bạn đã chọn
-                          </span>
+                        <p className="text-slate-800 dark:text-white/90 leading-relaxed font-sans">{item.feedback}</p>
+
+                        {item.rubricScores && (
+                          <div className="grid grid-cols-3 gap-2 pt-2 border-t border-brand-200/60 dark:border-white/10 text-[11px]">
+                            <div className="p-2 rounded-lg bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+                              <span className="text-slate-500 dark:text-white/40 block">Độ chính xác (40%)</span>
+                              <span className="font-bold font-mono text-brand-600 dark:text-brand-400">{item.rubricScores.conceptualAccuracy || 0}/40</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+                              <span className="text-slate-500 dark:text-white/40 block">Ví dụ (30%)</span>
+                              <span className="font-bold font-mono text-brand-600 dark:text-brand-400">{item.rubricScores.illustrativeExamples || 0}/30</span>
+                            </div>
+                            <div className="p-2 rounded-lg bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/5">
+                              <span className="text-slate-500 dark:text-white/40 block">Lập luận (30%)</span>
+                              <span className="font-bold font-mono text-brand-600 dark:text-brand-400">{item.rubricScores.logicalReasoning || 0}/30</span>
+                            </div>
+                          </div>
                         )}
                       </div>
-                    )
-                  })}
-                </div>
+                    )}
+                  </div>
+                ) : item.questionType === 'fill_blank' ? (
+                  <div className="space-y-2 ml-7">
+                    <div className="p-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 text-xs">
+                      <span className="font-semibold text-slate-600 dark:text-white/60">Câu trả lời của bạn: </span>
+                      <span className={`font-mono font-bold ${item.isCorrect ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'}`}>
+                        {item.selectedAnswers || item.selectedAnswer || '(Để trống)'}
+                      </span>
+                    </div>
+                    <div className="p-2.5 rounded-xl border border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 text-xs">
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-300">Từ khóa được chấp nhận: </span>
+                      <span className="font-mono text-emerald-700 dark:text-emerald-200">
+                        {Array.isArray(item.correctAnswers) ? item.correctAnswers.join(', ') : item.explanation}
+                      </span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-2 ml-7">
+                    {item.options?.map((opt, oi) => {
+                      const curChosen = Array.isArray(item.selectedAnswers)
+                        ? item.selectedAnswers.includes(oi)
+                        : item.selectedAnswer === oi
+                      const curCorrect = item.questionType === 'multiple_choice'
+                        ? (Array.isArray(item.correctAnswers) ? item.correctAnswers.includes(oi) : item.correctAnswer === oi)
+                        : item.correctAnswer === oi
+
+                      let rowCls = 'text-slate-600 dark:text-white/60 border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.01]'
+                      if (curCorrect) {
+                        rowCls = 'text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/30 bg-emerald-50 dark:bg-emerald-500/10 font-medium'
+                      } else if (curChosen && !curCorrect) {
+                        rowCls = 'text-red-800 dark:text-red-300 border-red-300 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10 line-through'
+                      }
+
+                      return (
+                        <div
+                          key={oi}
+                          className={`text-xs p-2.5 rounded-xl border flex items-center justify-between gap-3 ${rowCls}`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono font-bold w-4">{String.fromCharCode(65 + oi)}.</span>
+                            <span>{opt}</span>
+                          </div>
+                          {curCorrect && (
+                            <span className="badge bg-emerald-100 dark:bg-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-[10px] py-0.5 font-semibold">
+                              Đáp án đúng
+                            </span>
+                          )}
+                          {curChosen && !curCorrect && (
+                            <span className="badge bg-red-100 dark:bg-red-500/25 text-red-800 dark:text-red-300 text-[10px] py-0.5 font-semibold">
+                              Bạn đã chọn
+                            </span>
+                          )}
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
 
                 {/* Explanation */}
                 {item.explanation && (

@@ -600,4 +600,62 @@ cd frontend && pnpm lint
 
 ---
 
+## 10. KIẾN TRÚC NÂNG CẤP THẾ HỆ MỚI (PHASE 2 ARCHITECTURAL UPGRADES)
+
+Nhằm giải quyết triệt để các hạn chế khi đưa hệ thống vào các kỳ thi thực tế quy mô lớn, hệ thống đã được nâng cấp toàn diện các trụ cột kỹ thuật sau:
+
+### 10.1. Polymorphic Question Engine (Đa Dạng Hóa Cấu Trúc Câu Hỏi)
+- **Vấn đề cũ:** Cột `correct_answer_index INT` và 4 lựa chọn A/B/C/D cố định giới hạn đề thi chỉ có 1 đáp án duy nhất.
+- **Giải pháp nâng cấp:**
+  - Bổ sung trường `question_type` gồm 5 định dạng:
+    1. `single_choice`: Trắc nghiệm 1 đáp án chuẩn.
+    2. `multiple_choice`: Trắc nghiệm chọn nhiều đáp án đúng (đối sánh tập hợp mảng số nguyên).
+    3. `true_false`: Nhị phân Đúng / Sai với 2 trạng thái rõ ràng.
+    4. `fill_blank`: Điền khuyết từ ngữ, đối sánh chuỗi linh hoạt không phân biệt hoa thường.
+    5. `short_answer`: Tự luận ngắn, tích hợp chấm điểm AI thông qua tiêu chí Rubric.
+  - Trường `correct_answers JSONB` trong CSDL lưu trữ linh hoạt: mảng số nguyên `[0, 2]`, danh sách từ khóa hợp lệ `["encapsulation", "đóng gói"]`, hoặc bộ quy tắc Rubric.
+
+### 10.2. Semantic RAG với Chunking & Vector Search (`SemanticRAGService`)
+- **Vấn đề cũ:** Đọc toàn bộ file PDF rồi nhồi thẳng vào prompt Gemini (Prompt Stuffing) dẫn đến tràn context window, loãng ngữ cảnh và chi phí token cao.
+- **Giải pháp nâng cấp:**
+  1. **Sliding Window Chunking:** Cắt tài liệu thành các đoạn 500 từ với độ gối đầu (overlap) 80 từ nhằm bảo toàn ngữ nghĩa liền mạch qua ranh giới đoạn.
+  2. **768-Dimensional Embedding:** Vector hóa ngữ nghĩa theo không gian 768 chiều chuẩn Google embedding, chuẩn hóa độ dài L2 Norm.
+  3. **Cosine Similarity Retrieval:** Khi người dùng yêu cầu sinh câu hỏi theo chủ đề (ví dụ: "Clean Architecture"), hệ thống truy xuất Top-K đoạn văn bản có độ tương đồng Cosine cao nhất để nạp vào prompt sinh câu hỏi, đảm bảo câu hỏi bám sát tuyệt đối nội dung giáo trình.
+  4. **PostgreSQL Vector Persistence:** Bảng `document_chunks` lưu trữ nội dung và vector tương thích extension `pgvector` (`hnsw` / `vector_cosine_ops`).
+
+### 10.3. Server-Side Seeded Shuffling (Hoán Vị Đề Thi Theo Hạt Giống)
+- **Vấn đề cũ:** Xáo trộn đề thi ngẫu nhiên trên Client không đồng nhất hoặc thí sinh ngồi cạnh nhau nhìn bài nhau.
+- **Giải pháp nâng cấp:**
+  - Triển khai thuật toán PRNG **Mulberry32** tạo số ngẫu nhiên giả lập dựa trên hàm băm hạt giống cố định: `hash(quiz_id : student_id)`.
+  - Hai sinh viên ngồi cạnh nhau sẽ có thứ tự câu hỏi và thứ tự các đáp án A/B/C/D hoàn toàn khác nhau.
+  - Tuy nhiên, khi cùng một thí sinh tải lại trang (reload) hoặc mất điện bật lại máy, đề thi vẫn giữ nguyên 100% thứ tự hoán vị ban đầu mà máy chủ không cần tốn thêm dung lượng CSDL lưu bảng hoán vị.
+
+### 10.4. Cơ Chế Chống Mất Bài Thi (Heartbeat & Server Draft Persistence)
+- **Vấn đề cũ:** Chỉ gửi bài khi bấm nút nộp cuối cùng; nếu trình duyệt gặp sự cố tắt đột ngột, toàn bộ bài làm biến mất.
+- **Giải pháp nâng cấp:**
+  - Client tự động gửi nhịp tim trạng thái làm bài (Heartbeat Draft) định kỳ 15 giây lên endpoint `POST /api/results/draft`.
+  - Server lưu trạng thái tạm thời vào bảng `exam_drafts` (hoặc Redis Key-Value `draft:quizId:studentId`).
+  - Khi thí sinh mở lại bài thi, client gọi `GET /api/results/draft/:quizId` để khôi phục toàn bộ tiến độ làm bài, danh sách câu gắn cờ và thời gian thi còn lại.
+  - Khi bài thi được nộp thành công, hệ thống tự động dọn dẹp (cleanup) bản nháp trong CSDL.
+
+### 10.5. Tự Động Chấm Thi Tự Luận & Giải Thích Lỗi (LLM-as-a-Judge)
+- **Vấn đề cũ:** Hệ thống chỉ tự động chấm được câu hỏi trắc nghiệm cố định; câu tự luận phải đợi giảng viên chấm thủ công.
+- **Giải pháp nâng cấp:**
+  - Tích hợp dịch vụ `LLMJudgeService` áp dụng cơ chế **LLM-as-a-Judge** với mô hình Google Gemini.
+  - Chấm điểm bài làm tự luận ngắn dựa trên thang đánh giá học thuật 3 tiêu chí (Rubric):
+    * **Độ chính xác khái niệm (40%)**: Sinh viên có nắm đúng bản chất định nghĩa hay không.
+    * **Ví dụ minh họa & Khả năng vận dụng (30%)**: Có dẫn chứng thực tế hoặc minh họa cụ thể.
+    * **Cấu trúc lập luận & logic (30%)**: Lời văn mạch lạc, lập luận chặt chẽ.
+  - Hệ thống trả về điểm số phân số kèm lời nhận xét phân tích rõ ràng: thí sinh hiểu đúng chỗ nào, còn thiếu sót ý nào và hướng cải thiện.
+  - Tích hợp cơ chế chấm Offline Heuristic Fallback khi mất mạng hoặc không có API key.
+
+### 10.6. Hàng Đợi Xử Lý Nền Bất Đồng Bộ (Background Job Queue)
+- **Vấn đề cũ:** Gọi AI sinh 20–50 câu hỏi từ file PDF nặng trong luồng HTTP đồng bộ dễ bị ngắt kết nối (504 Gateway Timeout).
+- **Giải pháp nâng cấp:**
+  - Endpoint `POST /api/ai/jobs/generate-async` đẩy tác vụ vào hàng đợi `BackgroundJobQueue` và lập tức trả về `202 Accepted` kèm `jobId`.
+  - Worker nền chạy độc lập, xử lý bóc tách tài liệu và gọi Gemini trong background.
+  - Client có thể thăm dò (poll) tiến độ qua `GET /api/ai/jobs/:jobId` hoặc nhận thông báo thời gian thực qua kênh WebSocket khi tác vụ hoàn tất.
+
+---
+
 *Tài liệu được biên soạn và cập nhật tự động theo mã nguồn hiện tại của dự án PBL3 - Công nghệ phần mềm.*

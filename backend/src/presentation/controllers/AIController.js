@@ -1,10 +1,23 @@
 const { PDFParse } = require('pdf-parse');
+const backgroundJobQueue = require('../../infrastructure/services/BackgroundJobQueue');
 
 class AIController {
   constructor({ generateQuestionsUseCase }) {
     this.generateQuestionsUseCase = generateQuestionsUseCase;
     this.generate = this.generate.bind(this);
     this.generateFromDocument = this.generateFromDocument.bind(this);
+    this.generateAsync = this.generateAsync.bind(this);
+    this.getJobStatus = this.getJobStatus.bind(this);
+
+    // Đăng ký executor cho hàng đợi nền
+    backgroundJobQueue.setExecutor(async (job) => {
+      if (job.type === 'generate_topic') {
+        return await this.generateQuestionsUseCase.execute(job.payload);
+      } else if (job.type === 'generate_document') {
+        return await this.generateQuestionsUseCase.executeFromDocument(job.payload);
+      }
+      throw new Error(`Unknown job type: ${job.type}`);
+    });
   }
 
   async generate(req, res, next) {
@@ -60,6 +73,70 @@ class AIController {
       res.json({
         success: true,
         ...result
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async generateAsync(req, res, next) {
+    try {
+      let extractedText = req.body.documentText || '';
+
+      if (req.file) {
+        const mime = req.file.mimetype;
+        const originalName = req.file.originalname.toLowerCase();
+
+        if (mime === 'application/pdf' || originalName.endsWith('.pdf')) {
+          const parser = new PDFParse({ data: req.file.buffer });
+          try {
+            const parsed = await parser.getText();
+            extractedText = parsed.text || '';
+          } finally {
+            await parser.destroy().catch(() => {});
+          }
+        } else {
+          extractedText = req.file.buffer.toString('utf-8');
+        }
+      }
+
+      const { topic, count, difficulty } = req.body;
+      const jobType = extractedText.trim() ? 'generate_document' : 'generate_topic';
+      const payload = extractedText.trim()
+        ? { documentText: extractedText, topic, count, difficulty }
+        : { topic, count, difficulty };
+
+      const job = backgroundJobQueue.enqueueJob(jobType, payload, req.user?.id);
+
+      res.status(202).json({
+        success: true,
+        jobId: job.id,
+        status: job.status,
+        message: 'Tác vụ đã được đẩy vào hàng đợi xử lý nền. Vui lòng kiểm tra tiến độ qua endpoint status hoặc WebSocket.'
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getJobStatus(req, res, next) {
+    try {
+      const { jobId } = req.params;
+      const job = backgroundJobQueue.getJob(jobId);
+      if (!job) {
+        return res.status(404).json({ success: false, message: 'Không tìm thấy job' });
+      }
+
+      res.json({
+        success: true,
+        job: {
+          id: job.id,
+          status: job.status,
+          progress: job.progress,
+          result: job.result,
+          error: job.error,
+          updatedAt: job.updatedAt
+        }
       });
     } catch (error) {
       next(error);

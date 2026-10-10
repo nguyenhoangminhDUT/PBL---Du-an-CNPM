@@ -99,13 +99,15 @@ CREATE INDEX idx_quizzes_category ON quizzes(category);
 CREATE INDEX idx_quizzes_difficulty ON quizzes(difficulty);
 CREATE INDEX idx_quizzes_is_published ON quizzes(is_published);
 
--- 6. Questions Table (Ngân hàng câu hỏi trắc nghiệm)
+-- 6. Questions Table (Ngân hàng câu hỏi đa dạng - Polymorphic Question Engine)
 CREATE TABLE questions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     quiz_id UUID REFERENCES quizzes(id) ON DELETE CASCADE,
     topic_id UUID REFERENCES topics(id) ON DELETE SET NULL,
     question_text TEXT NOT NULL,
-    correct_answer_index INT NOT NULL DEFAULT 0,
+    question_type VARCHAR(30) NOT NULL DEFAULT 'single_choice' CHECK (question_type IN ('single_choice', 'multiple_choice', 'true_false', 'fill_blank', 'short_answer')),
+    correct_answer_index INT NOT NULL DEFAULT 0, -- Tương thích ngược với trắc nghiệm 1 đáp án
+    correct_answers JSONB DEFAULT NULL, -- Linh hoạt: [0, 2] cho multiple_choice, ["từ_khóa"] cho điền khuyết, rubric cho tự luận
     explanation TEXT DEFAULT '',
     time_limit_seconds INT NOT NULL DEFAULT 30,
     difficulty VARCHAR(20) DEFAULT 'medium' CHECK (difficulty IN ('easy', 'medium', 'hard')),
@@ -117,6 +119,7 @@ CREATE TABLE questions (
 
 CREATE INDEX idx_questions_quiz_id ON questions(quiz_id);
 CREATE INDEX idx_questions_topic_id ON questions(topic_id);
+CREATE INDEX idx_questions_type ON questions(question_type);
 
 -- 7. Question Options Table (Các lựa chọn A, B, C, D của câu hỏi)
 CREATE TABLE question_options (
@@ -147,20 +150,53 @@ CREATE TABLE quiz_results (
 CREATE INDEX idx_quiz_results_quiz_id ON quiz_results(quiz_id);
 CREATE INDEX idx_quiz_results_student_id ON quiz_results(student_id);
 
--- 9. Student Answers Table (Chi tiết lựa chọn của sinh viên từng câu)
+-- 9. Student Answers Table (Chi tiết lựa chọn của sinh viên từng câu kèm chấm tự luận)
 CREATE TABLE student_answers (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     result_id UUID NOT NULL REFERENCES quiz_results(id) ON DELETE CASCADE,
     question_id UUID REFERENCES questions(id) ON DELETE SET NULL,
     question_index INT NOT NULL,
-    selected_answer_index INT NOT NULL, -- -1 if skipped
+    selected_answer_index INT NOT NULL DEFAULT -1, -- -1 nếu bỏ qua hoặc câu tự luận
+    selected_answers JSONB DEFAULT NULL, -- Lưu mảng đáp án chọn, chuỗi điền khuyết, hoặc bài làm tự luận
     is_correct BOOLEAN NOT NULL DEFAULT false,
+    feedback TEXT DEFAULT '', -- Đánh giá / Phản hồi chi tiết từ Giảng viên hoặc AI LLM-as-a-Judge
+    rubric_scores JSONB DEFAULT NULL, -- Điểm chi tiết từng tiêu chí (khái niệm, lập luận, ví dụ)
     time_taken_seconds INT DEFAULT 0
 );
 
 CREATE INDEX idx_student_answers_result_id ON student_answers(result_id);
 
--- 10. AI Generation Logs Table (Nhật ký sinh câu hỏi AI)
+-- 10. Exam Drafts Table (Cơ chế chống mất bài thi - Heartbeat & Draft Persistence)
+CREATE TABLE exam_drafts (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    quiz_id UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+    student_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    answers JSONB NOT NULL DEFAULT '[]',
+    flags JSONB NOT NULL DEFAULT '[]',
+    current_idx INT NOT NULL DEFAULT 0,
+    elapsed_seconds INT NOT NULL DEFAULT 0,
+    tab_switch_count INT NOT NULL DEFAULT 0,
+    last_heartbeat TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT uq_quiz_student_draft UNIQUE (quiz_id, student_id)
+);
+
+CREATE INDEX idx_exam_drafts_student_quiz ON exam_drafts(student_id, quiz_id);
+
+-- 11. Document Chunks Table (RAG Semantic Search & Vector Embeddings)
+CREATE TABLE document_chunks (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    document_name VARCHAR(255) NOT NULL,
+    chunk_index INT NOT NULL,
+    content TEXT NOT NULL,
+    token_count INT DEFAULT 0,
+    metadata JSONB DEFAULT '{}',
+    embedding JSONB DEFAULT '[]', -- Vector embedding 768 chiều (hoặc pgvector khi kích hoạt)
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX idx_doc_chunks_doc_name ON document_chunks(document_name);
+
+-- 12. AI Generation Logs Table (Nhật ký sinh câu hỏi AI)
 CREATE TABLE ai_generation_logs (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     teacher_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,

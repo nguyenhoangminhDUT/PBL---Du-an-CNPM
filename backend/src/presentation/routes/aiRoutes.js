@@ -34,6 +34,22 @@ function createAIRoutes({ aiController, authMiddleware }) {
     aiController.generateFromDocument
   );
 
+  // 3. Asynchronous generation job queue (BullMQ / In-Memory Worker) - Returns 202
+  router.post(
+    '/jobs/generate-async',
+    protect,
+    requirePermission(ACTIONS.AI_GENERATE),
+    upload.single('file'),
+    aiController.generateAsync
+  );
+
+  // 4. Check status of background generation job
+  router.get(
+    '/jobs/:jobId',
+    protect,
+    aiController.getJobStatus
+  );
+
   return router;
 }
 

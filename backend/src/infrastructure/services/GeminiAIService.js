@@ -64,15 +64,27 @@ Rules:
     }
 
     try {
-      const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
-      // Truncate document context to 30,000 characters to prevent overflow
-      const context = (documentText || '').slice(0, 30000);
+      const SemanticRAGService = require('./SemanticRAGService');
+      const ragService = new SemanticRAGService(this);
 
-      const prompt = `Bạn là một chuyên gia giáo dục biên soạn đề thi trắc nghiệm đại học. Dưới đây là nội dung tài liệu học tập/slide bài giảng:
+      // Trích xuất ngữ cảnh tinh lọc bằng Semantic Vector Retrieval (Tránh Prompt Stuffing)
+      const relevantChunks = await ragService.retrieveRelevantChunks({
+        documentText,
+        documentName: topic ? `${topic}.pdf` : 'lecture_slide.pdf',
+        queryTopic: topic,
+        topK: 5
+      });
+
+      const context = relevantChunks.length > 0
+        ? relevantChunks.map((c, i) => `[Trích đoạn ${i + 1} - Chunk #${c.chunkIndex}]:\n${c.content}`).join('\n\n---\n\n')
+        : (documentText || '').slice(0, 20000);
+
+      const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+      const prompt = `Bạn là một chuyên gia giáo dục biên soạn đề thi trắc nghiệm đại học. Dưới đây là các trích đoạn tài liệu trọng tâm được tìm kiếm ngữ nghĩa (Semantic Chunks) từ bài giảng/slide:
 ---
 ${context}
 ---
-Dựa HOÀN TOÀN vào nội dung tài liệu trên, hãy trích xuất kiến thức trọng tâm và tạo ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
+Dựa HOÀN TOÀN vào các trích đoạn tài liệu trên, hãy trích xuất kiến thức và tạo ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
 ${topic ? `Chủ đề ưu tiên: "${topic}".` : ''}
 
 Yêu cầu định dạng:

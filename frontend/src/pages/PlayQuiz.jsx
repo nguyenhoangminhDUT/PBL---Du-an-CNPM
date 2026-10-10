@@ -150,25 +150,28 @@ export default function PlayQuiz() {
       })
 
       let finalOpts = [...rawOpts]
-      if (qData.shuffleOptions) {
-        // Đảo ngẫu nhiên các phương án A, B, C, D (Fisher-Yates)
+      // Nếu server chưa xáo trộn theo hạt giống seed
+      if (qData.shuffleOptions && !qData.isSeededShuffled) {
         for (let i = finalOpts.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [finalOpts[i], finalOpts[j]] = [finalOpts[j], finalOpts[i]]
         }
       }
 
+      const qType = q.questionType || q.question_type || 'single_choice'
+
       return {
-        origQIdx: qIndex,
+        origQIdx: q.origQIdx !== undefined ? q.origQIdx : qIndex,
         questionText: q.questionText || q.question,
+        questionType: qType,
+        correctAnswers: q.correctAnswers || q.correct_answers,
         difficulty: q.difficulty,
         timeLimitSeconds: q.timeLimitSeconds || q.timeLimit || 30,
         options: finalOpts
       }
     })
 
-    if (qData.shuffleQuestions) {
-      // Đảo ngẫu nhiên thứ tự các câu hỏi
+    if (qData.shuffleQuestions && !qData.isSeededShuffled) {
       for (let i = decorated.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [decorated[i], decorated[j]] = [decorated[j], decorated[i]]
@@ -177,13 +180,19 @@ export default function PlayQuiz() {
 
     setDisplayQuestions(decorated)
 
-    // Khởi tạo answers theo kích thước mảng câu hỏi gốc
+    // Khởi tạo answers theo kích thước mảng câu hỏi gốc và từng dạng câu hỏi
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
     const rawCount = rawQuestions.length
-    let initAnswers = new Array(rawCount).fill(-1)
+    let initAnswers = rawQuestions.map(q => {
+      const type = q.questionType || q.question_type || 'single_choice'
+      if (type === 'multiple_choice') return []
+      if (type === 'fill_blank' || type === 'short_answer') return ''
+      return -1
+    })
     let initFlags = new Array(decorated.length).fill(false)
     let initIdx = 0
 
+    // 1. Khôi phục từ localStorage (Fast local recovery)
     try {
       const saved = localStorage.getItem(draftKey)
       if (saved) {
@@ -200,12 +209,36 @@ export default function PlayQuiz() {
         }
       }
     } catch (err) {
-      console.warn('Không thể nạp bản lưu nháp:', err)
+      console.warn('Không thể nạp bản lưu nháp từ localStorage:', err)
     }
 
     setAnswers(initAnswers)
     setFlags(initFlags)
     setCurrentIdx(initIdx)
+
+    // 2. Đồng bộ khôi phục bản nháp từ Server (Server-Side Draft Persistence)
+    api.get(`/results/draft/${id}`)
+      .then(res => {
+        if (res.data?.success && res.data.draft) {
+          const sDraft = res.data.draft
+          if (Array.isArray(sDraft.answers) && sDraft.answers.length === rawCount) {
+            setAnswers(sDraft.answers)
+            if (Array.isArray(sDraft.flags) && sDraft.flags.length === decorated.length) {
+              setFlags(sDraft.flags)
+            }
+            if (typeof sDraft.currentIdx === 'number' && sDraft.currentIdx >= 0 && sDraft.currentIdx < decorated.length) {
+              setCurrentIdx(sDraft.currentIdx)
+            }
+            if (typeof sDraft.tabSwitchCount === 'number') {
+              setTabSwitchCount(sDraft.tabSwitchCount)
+            }
+            setRestoredDraft(true)
+          }
+        }
+      })
+      .catch(() => {
+        // Fallback im lặng nếu không có bản nháp trên server
+      })
   }, [id, user?.id])
 
   // Tải thông tin đề thi (hỗ trợ nhập mã PIN)
@@ -407,7 +440,7 @@ export default function PlayQuiz() {
     }
   }
 
-  // Tự động lưu tiến độ vào localStorage
+  // Tự động lưu tiến độ vào localStorage & Đồng bộ Heartbeat Server-side Draft
   useEffect(() => {
     if (!quiz || loading || submitting || quizLocked || scheduledMessage) return
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
@@ -424,14 +457,48 @@ export default function PlayQuiz() {
     }
   }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting, quizLocked, scheduledMessage])
 
+  // Cơ chế chống mất bài thi (Heartbeat & Draft Persistence định kỳ 15 giây)
+  useEffect(() => {
+    if (!quiz || loading || submitting || quizLocked || scheduledMessage) return
+
+    const sendHeartbeat = () => {
+      api.post('/results/draft', {
+        quizId: id,
+        answers,
+        flags,
+        currentIdx,
+        tabSwitchCount
+      }).catch(err => {
+        // Fallback im lặng khi mất kết nối mạng tạm thời
+      })
+    }
+
+    // Gửi ngay 1 lần sau 3 giây và lặp lại mỗi 15 giây
+    const initialTimer = setTimeout(sendHeartbeat, 3000)
+    const intervalTimer = setInterval(sendHeartbeat, 15000)
+
+    return () => {
+      clearTimeout(initialTimer)
+      clearInterval(intervalTimer)
+    }
+  }, [id, answers, flags, currentIdx, tabSwitchCount, quiz, loading, submitting, quizLocked, scheduledMessage])
+
   const totalQuestions = displayQuestions.length
   const currentQ = displayQuestions[currentIdx]
   const questionTimeLimit = currentQ?.timeLimitSeconds || 30
 
+  // Kiểm tra câu hỏi đã được làm hay chưa (đa hình theo loại câu hỏi)
+  const isAnswerComplete = useCallback((val) => {
+    if (val === null || val === undefined) return false
+    if (Array.isArray(val)) return val.length > 0
+    if (typeof val === 'string') return val.trim().length > 0
+    return val !== -1
+  }, [])
+
   // Đếm số câu đã trả lời
   const answeredCount = useMemo(() => {
-    return answers.filter(a => a !== -1 && a !== undefined).length
-  }, [answers])
+    return answers.filter(isAnswerComplete).length
+  }, [answers, isAnswerComplete])
 
   const flaggedCount = useMemo(() => {
     return flags.filter(Boolean).length
@@ -454,7 +521,7 @@ export default function PlayQuiz() {
     return () => clearInterval(timer)
   }, [timeLeft, quiz, submitting, quizLocked, scheduledMessage])
 
-  // Chọn phương án (ánh xạ ngược về index phương án và câu hỏi gốc)
+  // Chọn phương án đơn (single_choice, true_false)
   const selectOption = useCallback((displayOptionIdx) => {
     if (!displayQuestions[currentIdx]) return
     const activeQ = displayQuestions[currentIdx]
@@ -464,6 +531,39 @@ export default function PlayQuiz() {
     setAnswers(prev => {
       const next = [...prev]
       next[activeQ.origQIdx] = chosenOpt.origOptIdx
+      return next
+    })
+  }, [currentIdx, displayQuestions])
+
+  // Chọn/bỏ chọn nhiều phương án (multiple_choice)
+  const toggleOption = useCallback((displayOptionIdx) => {
+    if (!displayQuestions[currentIdx]) return
+    const activeQ = displayQuestions[currentIdx]
+    const chosenOpt = activeQ.options[displayOptionIdx]
+    if (!chosenOpt) return
+
+    setAnswers(prev => {
+      const next = [...prev]
+      const cur = Array.isArray(next[activeQ.origQIdx]) ? [...next[activeQ.origQIdx]] : []
+      const optIdx = chosenOpt.origOptIdx
+      const foundPos = cur.indexOf(optIdx)
+      if (foundPos >= 0) {
+        cur.splice(foundPos, 1)
+      } else {
+        cur.push(optIdx)
+      }
+      next[activeQ.origQIdx] = cur
+      return next
+    })
+  }, [currentIdx, displayQuestions])
+
+  // Nhập đáp án văn bản (fill_blank, short_answer)
+  const handleTextAnswer = useCallback((text) => {
+    if (!displayQuestions[currentIdx]) return
+    const activeQ = displayQuestions[currentIdx]
+    setAnswers(prev => {
+      const next = [...prev]
+      next[activeQ.origQIdx] = text
       return next
     })
   }, [currentIdx, displayQuestions])
@@ -884,6 +984,26 @@ export default function PlayQuiz() {
                     {currentQ?.difficulty && (
                       <span className="ml-2 text-[11px] text-slate-400 dark:text-white/30 capitalize">· {currentQ.difficulty}</span>
                     )}
+                    {currentQ?.questionType === 'multiple_choice' && (
+                      <span className="ml-2 badge bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25 text-[10px]">
+                        ☑️ Nhiều đáp án
+                      </span>
+                    )}
+                    {currentQ?.questionType === 'true_false' && (
+                      <span className="ml-2 badge bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/25 text-[10px]">
+                        ⚖️ Đúng / Sai
+                      </span>
+                    )}
+                    {currentQ?.questionType === 'fill_blank' && (
+                      <span className="ml-2 badge bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25 text-[10px]">
+                        ✍️ Điền khuyết
+                      </span>
+                    )}
+                    {currentQ?.questionType === 'short_answer' && (
+                      <span className="ml-2 badge bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-[10px]">
+                        🤖 Tự luận ngắn (LLM Judge)
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -910,45 +1030,125 @@ export default function PlayQuiz() {
                 </p>
               </div>
 
-              {/* Options Stack (Instant Gratification & Keyboard-Only Hints) */}
-              <div className="space-y-3.5 mb-8">
-                {currentQ?.options?.map((opt, oi) => {
-                  const optText = typeof opt === 'string' ? opt : opt.text || opt.optionText
-                  const isSelected = selectedAnswerForCurrent === oi
-                  const optionChar = String.fromCharCode(65 + oi)
+              {/* POLYMORPHIC QUESTION RENDERING */}
+              {currentQ?.questionType === 'fill_blank' ? (
+                <div className="space-y-3 mb-8">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-white/70 flex items-center gap-2">
+                    <span>✍️ Câu trả lời điền khuyết của bạn:</span>
+                  </label>
+                  <input
+                    type="text"
+                    className="input py-3.5 px-4 text-base font-medium w-full border-slate-300 dark:border-white/20 focus:border-brand-500"
+                    placeholder="Nhập từ hoặc cụm từ chính xác cần điền vào đây..."
+                    value={typeof rawAnswerForCurrent === 'string' ? rawAnswerForCurrent : ''}
+                    onChange={(e) => handleTextAnswer(e.target.value)}
+                    autoFocus
+                  />
+                  <p className="text-[11px] text-slate-500 dark:text-white/40">
+                    💡 Gợi ý: Hệ thống đối sánh không phân biệt chữ hoa hay chữ thường.
+                  </p>
+                </div>
+              ) : currentQ?.questionType === 'short_answer' ? (
+                <div className="space-y-3 mb-8">
+                  <div className="flex items-center justify-between">
+                    <label className="text-xs font-semibold text-slate-700 dark:text-white/70 flex items-center gap-2">
+                      <span>🤖 Bài làm tự luận ngắn (Chấm tự động AI qua Rubric):</span>
+                    </label>
+                    <span className="text-[11px] font-mono text-slate-500 dark:text-white/40">
+                      {(typeof rawAnswerForCurrent === 'string' ? rawAnswerForCurrent.length : 0)} ký tự
+                    </span>
+                  </div>
+                  <textarea
+                    rows={5}
+                    className="input py-3 px-4 text-sm leading-relaxed w-full resize-y font-sans border-slate-300 dark:border-white/20 focus:border-brand-500"
+                    placeholder="Trình bày câu trả lời của bạn, nêu rõ khái niệm cốt lõi, ví dụ thực tế hoặc lập luận logic..."
+                    value={typeof rawAnswerForCurrent === 'string' ? rawAnswerForCurrent : ''}
+                    onChange={(e) => handleTextAnswer(e.target.value)}
+                  />
+                  <div className="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-800 dark:text-brand-300 text-xs flex items-center gap-2">
+                    <Sparkles size={16} className="flex-shrink-0 text-brand-500" />
+                    <span><strong>Thang chấm LLM-as-a-Judge:</strong> Độ chính xác khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%).</span>
+                  </div>
+                </div>
+              ) : currentQ?.questionType === 'multiple_choice' ? (
+                <div className="space-y-3.5 mb-8">
+                  <div className="text-xs font-semibold text-purple-700 dark:text-purple-300 mb-1 flex items-center gap-1.5">
+                    <span>☑️ Câu hỏi có nhiều đáp án đúng. Vui lòng tích chọn tất cả các phương án phù hợp:</span>
+                  </div>
+                  {currentQ?.options?.map((opt, oi) => {
+                    const optText = typeof opt === 'string' ? opt : opt.text || opt.optionText
+                    const currentSelectedArr = Array.isArray(rawAnswerForCurrent) ? rawAnswerForCurrent : []
+                    const isSelected = currentSelectedArr.includes(opt.origOptIdx)
+                    const optionChar = String.fromCharCode(65 + oi)
 
-                  return (
-                    <button
-                      key={oi}
-                      type="button"
-                      onClick={() => selectOption(oi)}
-                      className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${
-                        isSelected
-                          ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-500/15 text-slate-900 dark:text-white shadow-md shadow-brand-500/10 scale-[1.008]'
-                          : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-brand-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
-                      }`}
-                    >
-                      {/* Key badge indicator */}
-                      <span className={`w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${
-                        isSelected
-                          ? 'border-brand-500 bg-brand-600 text-white shadow'
-                          : 'border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 group-hover:border-brand-300 dark:group-hover:border-white/30 group-hover:text-brand-600 dark:group-hover:text-white'
-                      }`}>
-                        {optionChar}
-                      </span>
+                    return (
+                      <button
+                        key={oi}
+                        type="button"
+                        onClick={() => toggleOption(oi)}
+                        className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${
+                          isSelected
+                            ? 'border-purple-500 bg-purple-50 dark:bg-purple-500/15 text-slate-900 dark:text-white shadow-md shadow-purple-500/10 scale-[1.008]'
+                            : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-purple-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        <div className={`w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${
+                          isSelected
+                            ? 'border-purple-500 bg-purple-600 text-white shadow'
+                            : 'border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40'
+                        }`}>
+                          {isSelected ? '✓' : optionChar}
+                        </div>
 
-                      <span className="text-sm sm:text-base font-normal flex-1 leading-snug">
-                        {optText}
-                      </span>
+                        <span className="text-sm sm:text-base font-normal flex-1 leading-snug">
+                          {optText}
+                        </span>
 
-                      {/* Keyboard shortcut hint */}
-                      <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
-                        Phím {oi + 1} / {optionChar}
-                      </span>
-                    </button>
-                  )
-                })}
-              </div>
+                        <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
+                          Phím {oi + 1}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              ) : (
+                <div className="space-y-3.5 mb-8">
+                  {currentQ?.options?.map((opt, oi) => {
+                    const optText = typeof opt === 'string' ? opt : opt.text || opt.optionText
+                    const isSelected = selectedAnswerForCurrent === oi
+                    const optionChar = String.fromCharCode(65 + oi)
+
+                    return (
+                      <button
+                        key={oi}
+                        type="button"
+                        onClick={() => selectOption(oi)}
+                        className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${
+                          isSelected
+                            ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-500/15 text-slate-900 dark:text-white shadow-md shadow-brand-500/10 scale-[1.008]'
+                            : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-brand-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        <span className={`w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${
+                          isSelected
+                            ? 'border-brand-500 bg-brand-600 text-white shadow'
+                            : 'border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 group-hover:border-brand-300 dark:group-hover:border-white/30 group-hover:text-brand-600 dark:group-hover:text-white'
+                        }`}>
+                          {optionChar}
+                        </span>
+
+                        <span className="text-sm sm:text-base font-normal flex-1 leading-snug">
+                          {optText}
+                        </span>
+
+                        <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
+                          Phím {oi + 1} / {optionChar}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              )}
 
               {/* Bottom Visual Navigation (Right/Left Alignment) */}
               <div className="flex items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-white/8">
@@ -1026,7 +1226,7 @@ export default function PlayQuiz() {
               {/* Spatial Grid: Nút bấm trực quan các câu 1..N */}
               <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[48vh] overflow-y-auto pr-1">
                 {displayQuestions.map((dq, qIdx) => {
-                  const isAnswered = answers[dq.origQIdx] !== -1 && answers[dq.origQIdx] !== undefined
+                  const isAnswered = isAnswerComplete(answers[dq.origQIdx])
                   const isFlagged = flags[qIdx]
                   const isCurrent = currentIdx === qIdx
 

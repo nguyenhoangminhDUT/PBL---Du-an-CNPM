@@ -14,13 +14,23 @@ class Question {
     HARD: 'hard'
   };
 
+  static TYPES = {
+    SINGLE_CHOICE: 'single_choice',
+    MULTIPLE_CHOICE: 'multiple_choice',
+    TRUE_FALSE: 'true_false',
+    FILL_BLANK: 'fill_blank',
+    SHORT_ANSWER: 'short_answer'
+  };
+
   constructor({
     id,
     quizId,
     topicId = null,
     questionText,
+    questionType = Question.TYPES.SINGLE_CHOICE,
     options = [], // array of strings or QuestionOption objects
     correctAnswerIndex = 0,
+    correctAnswers = null,
     explanation = '',
     timeLimitSeconds = 30,
     difficulty = Question.DIFFICULTY.MEDIUM,
@@ -30,10 +40,11 @@ class Question {
   }) {
     this.id = id;
     this.quizId = quizId;
-    this.topicId = topicId;
     this.questionText = questionText?.trim();
-    this.options = options;
-    this.correctAnswerIndex = Number(correctAnswerIndex);
+    this.questionType = questionType || Question.TYPES.SINGLE_CHOICE;
+    this.options = Array.isArray(options) ? options : [];
+    this.correctAnswerIndex = Number(correctAnswerIndex) || 0;
+    this.correctAnswers = correctAnswers;
     this.explanation = explanation?.trim() || '';
     this.timeLimitSeconds = Number(timeLimitSeconds) || 30;
     this.difficulty = difficulty;
@@ -48,12 +59,28 @@ class Question {
     if (!this.questionText) {
       throw new ValidationError('Question text is required');
     }
-    if (!Array.isArray(this.options) || this.options.length < 2 || this.options.length > 6) {
-      throw new ValidationError('Question must have between 2 and 6 options');
+
+    if (!Object.values(Question.TYPES).includes(this.questionType)) {
+      throw new ValidationError(`Loại câu hỏi không hợp lệ: ${this.questionType}`);
     }
-    if (this.correctAnswerIndex < 0 || this.correctAnswerIndex >= this.options.length) {
-      throw new ValidationError('Correct answer index is out of bounds');
+
+    if (this.questionType === Question.TYPES.SINGLE_CHOICE) {
+      if (!Array.isArray(this.options) || this.options.length < 2 || this.options.length > 6) {
+        throw new ValidationError('Question must have between 2 and 6 options');
+      }
+      if (this.correctAnswerIndex < 0 || this.correctAnswerIndex >= this.options.length) {
+        throw new ValidationError('Correct answer index is out of bounds');
+      }
+    } else if (this.questionType === Question.TYPES.MULTIPLE_CHOICE) {
+      if (!Array.isArray(this.options) || this.options.length < 2 || this.options.length > 8) {
+        throw new ValidationError('Multiple choice question must have between 2 and 8 options');
+      }
+    } else if (this.questionType === Question.TYPES.TRUE_FALSE) {
+      if (this.options.length === 0) {
+        this.options = ['Đúng', 'Sai'];
+      }
     }
+    // fill_blank and short_answer do not require predefined options
   }
 
   // Format to JSON matching frontend requirements
@@ -63,6 +90,7 @@ class Question {
       id: this.id,
       _id: this.id,
       question: this.questionText,
+      questionType: this.questionType,
       options: rawOptions,
       explanation: this.explanation,
       timeLimit: this.timeLimitSeconds,
@@ -72,6 +100,7 @@ class Question {
 
     if (includeCorrectAnswer) {
       obj.correctAnswer = this.correctAnswerIndex;
+      obj.correctAnswers = this.correctAnswers !== null ? this.correctAnswers : [this.correctAnswerIndex];
     }
 
     return obj;

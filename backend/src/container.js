@@ -120,7 +120,8 @@ function createContainer() {
     getStudentResultsUseCase,
     getQuizResultsUseCase,
     getResultByIdUseCase,
-    getTeacherSubmissionsUseCase
+    getTeacherSubmissionsUseCase,
+    resultRepository
   });
 
   const aiController = new AIController({

@@ -68,7 +68,60 @@ class GetQuizByIdUseCase {
       }
     }
 
-    return quiz.toJSON(false);
+    const quizData = quiz.toJSON(false);
+
+    // 3. Server-side Seeded Shuffling (Hoán vị động đề thi theo hạt giống)
+    if (quiz.shuffleQuestions || quiz.shuffleOptions) {
+      const seedString = `${quiz.id}:${currentUser?.id || 'guest'}`;
+      let seedInt = 0;
+      for (let i = 0; i < seedString.length; i++) {
+        seedInt = Math.imul(31, seedInt) + seedString.charCodeAt(i) | 0;
+      }
+
+      // Deterministic PRNG Mulberry32
+      const createRng = (s) => () => {
+        let t = s += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+      const rng = createRng(seedInt);
+
+      let processedQuestions = quizData.questions.map((q, qIdx) => {
+        const rawOpts = (q.options || []).map((opt, oIdx) => ({
+          text: typeof opt === 'string' ? opt : opt.text,
+          origOptIdx: oIdx
+        }));
+
+        let finalOpts = [...rawOpts];
+        if (quiz.shuffleOptions && finalOpts.length > 1) {
+          for (let i = finalOpts.length - 1; i > 0; i--) {
+            const j = Math.floor(rng() * (i + 1));
+            [finalOpts[i], finalOpts[j]] = [finalOpts[j], finalOpts[i]];
+          }
+        }
+
+        return {
+          ...q,
+          origQIdx: qIdx,
+          options: finalOpts.map(o => o.text),
+          optionsMap: finalOpts.map(o => o.origOptIdx) // Ánh xạ ngược lại đáp án gốc
+        };
+      });
+
+      if (quiz.shuffleQuestions && processedQuestions.length > 1) {
+        for (let i = processedQuestions.length - 1; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          [processedQuestions[i], processedQuestions[j]] = [processedQuestions[j], processedQuestions[i]];
+        }
+      }
+
+      quizData.questions = processedQuestions;
+      quizData.sessionSeed = Math.abs(seedInt).toString(16);
+      quizData.isSeededShuffled = true;
+    }
+
+    return quizData;
   }
 }
 

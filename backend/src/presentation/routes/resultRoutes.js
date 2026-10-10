@@ -8,6 +8,10 @@ function createResultRoutes({ resultController, authMiddleware }) {
   // Sinh viên nộp bài (ABAC trong use case: đề phải đã phát hành)
   router.post('/submit', protect, requirePermission(ACTIONS.QUIZ_SUBMIT), resultController.submit);
 
+  // Heartbeat & Draft Persistence (Lưu nháp & khôi phục bài thi chống sập nguồn/mất mạng)
+  router.post('/draft', protect, resultController.saveDraft);
+  router.get('/draft/:quizId', protect, resultController.getDraft);
+
   // Sinh viên xem lịch sử của chính mình
   router.get('/my', protect, requirePermission(ACTIONS.RESULT_READ_OWN), resultController.getMy);
 

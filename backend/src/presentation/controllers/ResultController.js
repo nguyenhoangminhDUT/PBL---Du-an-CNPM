@@ -4,13 +4,15 @@ class ResultController {
     getStudentResultsUseCase,
     getQuizResultsUseCase,
     getResultByIdUseCase,
-    getTeacherSubmissionsUseCase
+    getTeacherSubmissionsUseCase,
+    resultRepository
   }) {
     this.submitQuizUseCase = submitQuizUseCase;
     this.getStudentResultsUseCase = getStudentResultsUseCase;
     this.getQuizResultsUseCase = getQuizResultsUseCase;
     this.getResultByIdUseCase = getResultByIdUseCase;
     this.getTeacherSubmissionsUseCase = getTeacherSubmissionsUseCase;
+    this.resultRepository = resultRepository;
 
     this.submit = this.submit.bind(this);
     this.getMy = this.getMy.bind(this);
@@ -18,6 +20,8 @@ class ResultController {
     this.getById = this.getById.bind(this);
     this.getTeacherSubmissions = this.getTeacherSubmissions.bind(this);
     this.exportExcel = this.exportExcel.bind(this);
+    this.saveDraft = this.saveDraft.bind(this);
+    this.getDraft = this.getDraft.bind(this);
   }
 
   async exportExcel(req, res, next) {
@@ -176,6 +180,43 @@ class ResultController {
       res.json({
         success: true,
         results
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async saveDraft(req, res, next) {
+    try {
+      const { quizId, answers, flags, currentIdx, elapsedSeconds, tabSwitchCount } = req.body;
+      if (!quizId) {
+        return res.status(400).json({ success: false, message: 'quizId is required' });
+      }
+      const draft = await this.resultRepository.saveDraft({
+        quizId,
+        studentId: req.user.id,
+        answers: answers || [],
+        flags: flags || [],
+        currentIdx: currentIdx || 0,
+        elapsedSeconds: elapsedSeconds || 0,
+        tabSwitchCount: tabSwitchCount || 0
+      });
+      res.json({
+        success: true,
+        draft
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getDraft(req, res, next) {
+    try {
+      const { quizId } = req.params;
+      const draft = await this.resultRepository.getDraft(quizId, req.user.id);
+      res.json({
+        success: true,
+        draft
       });
     } catch (error) {
       next(error);

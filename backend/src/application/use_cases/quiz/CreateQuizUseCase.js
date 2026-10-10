@@ -28,11 +28,13 @@ class CreateQuizUseCase {
 
     const questionEntities = questions.map((q, idx) => {
       return new Question({
-        questionText: q.question,
-        options: q.options,
-        correctAnswerIndex: q.correctAnswer ?? 0,
+        questionText: q.question || q.questionText,
+        questionType: q.questionType || 'single_choice',
+        options: q.options || [],
+        correctAnswerIndex: q.correctAnswer ?? q.correctAnswerIndex ?? 0,
+        correctAnswers: q.correctAnswers ?? null,
         explanation: q.explanation || '',
-        timeLimitSeconds: q.timeLimit || 30,
+        timeLimitSeconds: q.timeLimit || q.timeLimitSeconds || 30,
         difficulty: q.difficulty || difficulty || 'medium',
         questionOrder: idx + 1
       });

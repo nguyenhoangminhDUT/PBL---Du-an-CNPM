@@ -3,9 +3,10 @@ const AccessPolicy = require('../../../domain/services/AccessPolicy');
 const { NotFoundError, ValidationError } = require('../../../domain/errors/DomainError');
 
 class SubmitQuizUseCase {
-  constructor({ quizRepository, resultRepository }) {
+  constructor({ quizRepository, resultRepository, llmJudgeService }) {
     this.quizRepository = quizRepository;
     this.resultRepository = resultRepository;
+    this.llmJudgeService = llmJudgeService || require('../../../infrastructure/services/LLMJudgeService');
   }
 
   /**
@@ -29,37 +30,96 @@ class SubmitQuizUseCase {
     const processedAnswers = [];
     const reviewData = [];
 
-    quiz.questions.forEach((q, idx) => {
-      const selectedAnswer = answers[idx] !== undefined ? Number(answers[idx]) : -1;
-      const isCorrect = selectedAnswer === q.correctAnswerIndex;
-      if (isCorrect) score++;
+    // Chấm điểm bất đồng bộ hỗ trợ đa dạng cấu trúc câu hỏi (Polymorphic Question Engine) & LLM-as-a-Judge
+    for (let idx = 0; idx < quiz.questions.length; idx++) {
+      const q = quiz.questions[idx];
+      const userAns = answers[idx];
+      const qType = q.questionType || 'single_choice';
+
+      let isCorrect = false;
+      let feedback = '';
+      let rubricScores = null;
+      let selectedAnswerIndex = -1;
+      let selectedAnswers = null;
+
+      if (qType === 'multiple_choice') {
+        const chosen = Array.isArray(userAns) ? userAns.map(Number) : (userAns !== undefined && userAns !== -1 ? [Number(userAns)] : []);
+        selectedAnswers = chosen;
+        const correct = Array.isArray(q.correctAnswers)
+          ? q.correctAnswers.map(Number)
+          : [q.correctAnswerIndex];
+
+        const sChosen = [...chosen].sort((a, b) => a - b);
+        const sCorrect = [...correct].sort((a, b) => a - b);
+        isCorrect = sChosen.length === sCorrect.length && sChosen.every((val, i) => val === sCorrect[i]);
+        if (isCorrect) score += 1;
+      } else if (qType === 'fill_blank') {
+        const userText = typeof userAns === 'string' ? userAns.trim().toLowerCase() : '';
+        selectedAnswers = typeof userAns === 'string' ? userAns.trim() : '';
+
+        const validKeywords = Array.isArray(q.correctAnswers)
+          ? q.correctAnswers.map(k => String(k).trim().toLowerCase())
+          : [(q.explanation || '').trim().toLowerCase()];
+
+        isCorrect = validKeywords.some(k => k && (userText === k || userText.includes(k)));
+        if (isCorrect) score += 1;
+      } else if (qType === 'short_answer') {
+        const essayText = typeof userAns === 'string' ? userAns.trim() : '';
+        selectedAnswers = essayText;
+
+        const evalResult = await this.llmJudgeService.evaluateShortAnswer({
+          questionText: q.questionText,
+          sampleAnswer: q.explanation,
+          rubric: q.correctAnswers?.rubric || '',
+          studentAnswer: essayText
+        });
+
+        isCorrect = evalResult.isCorrect;
+        feedback = evalResult.feedback;
+        rubricScores = evalResult.rubricScores;
+        score += evalResult.scoreFraction; // Tính điểm phân số hoặc điểm thang 1
+      } else {
+        // 'single_choice' & 'true_false'
+        selectedAnswerIndex = userAns !== undefined ? Number(userAns) : -1;
+        isCorrect = selectedAnswerIndex === q.correctAnswerIndex;
+        if (isCorrect) score += 1;
+      }
 
       processedAnswers.push({
         questionId: q.id,
         questionIndex: idx,
-        selectedAnswer,
+        selectedAnswer: selectedAnswerIndex,
+        selectedAnswers,
         isCorrect,
+        feedback,
+        rubricScores,
         timeTaken: 0
       });
 
-      const options = q.options.map(opt => (typeof opt === 'string' ? opt : opt.optionText));
+      const options = (q.options || []).map(opt => (typeof opt === 'string' ? opt : opt.optionText));
       reviewData.push({
         question: q.questionText,
+        questionType: qType,
         options,
         correctAnswer: q.correctAnswerIndex,
-        selectedAnswer,
+        correctAnswers: q.correctAnswers,
+        selectedAnswer: selectedAnswerIndex,
+        selectedAnswers,
         isCorrect,
+        feedback,
+        rubricScores,
         explanation: q.explanation || ''
       });
-    });
+    }
 
     const totalQuestions = quiz.questions.length;
+    const finalScore = Math.round(score * 10) / 10;
     const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
 
     const resultEntity = new QuizResult({
       quizId,
       studentId,
-      score,
+      score: Math.round(finalScore),
       totalQuestions,
       percentage,
       timeTakenSeconds: timeTaken,
@@ -82,10 +142,15 @@ class SubmitQuizUseCase {
       averageScore: Math.round(avgScore)
     });
 
+    // Dọn dẹp bản nháp draft sau khi đã nộp bài thành công (Heartbeat cleanup)
+    if (this.resultRepository.deleteDraft) {
+      await this.resultRepository.deleteDraft(quizId, studentId).catch(() => {});
+    }
+
     return {
       _id: savedResult.id,
       id: savedResult.id,
-      score,
+      score: Math.round(finalScore),
       totalQuestions,
       percentage,
       timeTaken,
