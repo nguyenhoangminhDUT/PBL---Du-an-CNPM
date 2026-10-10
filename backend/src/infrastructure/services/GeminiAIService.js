@@ -57,6 +57,56 @@ Rules:
     }
   }
 
+  async generateQuestionsFromDocument({ documentText, count = 5, difficulty = 'medium', topic = '' }) {
+    if (!this.apiKey) {
+      console.warn('⚠️ GEMINI_API_KEY not configured. Generating realistic fallback demo questions from document.');
+      return this._generateMockQuestions(topic || 'Tài liệu bài giảng tải lên', count, difficulty);
+    }
+
+    try {
+      const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+      // Truncate document context to 30,000 characters to prevent overflow
+      const context = (documentText || '').slice(0, 30000);
+
+      const prompt = `Bạn là một chuyên gia giáo dục biên soạn đề thi trắc nghiệm đại học. Dưới đây là nội dung tài liệu học tập/slide bài giảng:
+---
+${context}
+---
+Dựa HOÀN TOÀN vào nội dung tài liệu trên, hãy trích xuất kiến thức trọng tâm và tạo ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
+${topic ? `Chủ đề ưu tiên: "${topic}".` : ''}
+
+Yêu cầu định dạng:
+Chỉ trả về DUY NHẤT một mảng JSON hợp lệ (không kèm markdown \`\`\`json, không có bất kỳ văn bản nào ngoài JSON) theo cấu trúc:
+[
+  {
+    "question": "Nội dung câu hỏi bám sát tài liệu?",
+    "options": ["Lựa chọn A", "Lựa chọn B", "Lựa chọn C", "Lựa chọn D"],
+    "correctAnswer": 0,
+    "explanation": "Trích dẫn giải thích từ tài liệu vì sao lựa chọn này đúng"
+  }
+]
+
+Quy tắc:
+- correctAnswer là số nguyên từ 0 đến 3 (chỉ mục trong mảng options).
+- 4 lựa chọn A, B, C, D phải rõ ràng, bám sát tài liệu giáo trình.
+- Ngôn ngữ: Tiếng Việt.`;
+
+      const result = await model.generateContent(prompt);
+      const text = result.response.text();
+      const cleaned = text.replace(/```json\n?/gi, '').replace(/```\n?/g, '').trim();
+      const parsed = JSON.parse(cleaned);
+
+      if (!Array.isArray(parsed)) {
+        throw new Error('AI returned non-array JSON format');
+      }
+
+      return parsed;
+    } catch (error) {
+      console.error('Gemini Document RAG Error:', error.message);
+      return this._generateMockQuestions(topic || 'Tài liệu bài giảng tải lên', count, difficulty);
+    }
+  }
+
   _generateMockQuestions(topic, count, difficulty) {
     const templates = [
       {

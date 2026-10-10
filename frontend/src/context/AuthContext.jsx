@@ -11,20 +11,24 @@ export function AuthProvider({ children }) {
     const token = localStorage.getItem('wg_token')
     if (token) {
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`
-      api.get('/auth/me')
-        .then(res => setUser(res.data.user))
-        .catch(() => { localStorage.removeItem('wg_token'); delete api.defaults.headers.common['Authorization'] })
-        .finally(() => setLoading(false))
-    } else {
-      setLoading(false)
     }
+    // Check auth either via Bearer token or HttpOnly cookie
+    api.get('/auth/me')
+      .then(res => setUser(res.data.user))
+      .catch(() => {
+        localStorage.removeItem('wg_token')
+        delete api.defaults.headers.common['Authorization']
+      })
+      .finally(() => setLoading(false))
   }, [])
 
   const login = async (email, password) => {
     const res = await api.post('/auth/login', { email, password })
     const { token, user } = res.data
-    localStorage.setItem('wg_token', token)
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    if (token) {
+      localStorage.setItem('wg_token', token)
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    }
     setUser(user)
     return user
   }
@@ -32,13 +36,16 @@ export function AuthProvider({ children }) {
   const register = async (name, email, password, role) => {
     const res = await api.post('/auth/register', { name, email, password, role })
     const { token, user } = res.data
-    localStorage.setItem('wg_token', token)
-    api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    if (token) {
+      localStorage.setItem('wg_token', token)
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    }
     setUser(user)
     return user
   }
 
   const logout = () => {
+    api.post('/auth/logout').catch(() => {})
     localStorage.removeItem('wg_token')
     delete api.defaults.headers.common['Authorization']
     setUser(null)

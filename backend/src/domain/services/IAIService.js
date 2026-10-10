@@ -5,6 +5,10 @@ class IAIService {
   async generateQuestions({ topic, count, difficulty }) {
     throw new Error('Method not implemented');
   }
+
+  async generateQuestionsFromDocument({ documentText, count, difficulty, topic }) {
+    throw new Error('Method not implemented');
+  }
 }
 
 module.exports = IAIService;

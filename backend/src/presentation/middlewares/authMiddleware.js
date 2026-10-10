@@ -5,12 +5,17 @@ function createAuthMiddleware({ userRepository, tokenService }) {
   /** Xác thực (Authentication): giải mã JWT và nạp User entity mới nhất từ DB. */
   const protect = async (req, res, next) => {
     try {
-      const authHeader = req.headers.authorization;
-      if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      let token = null;
+      if (req.cookies && req.cookies.token) {
+        token = req.cookies.token;
+      } else if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+        token = req.headers.authorization.split(' ')[1];
+      }
+
+      if (!token) {
         throw new UnauthorizedError('No authentication token provided');
       }
 
-      const token = authHeader.split(' ')[1];
       const decoded = tokenService.verifyToken(token);
 
       // Luôn đọc role/status từ DB thay vì tin vào payload JWT,

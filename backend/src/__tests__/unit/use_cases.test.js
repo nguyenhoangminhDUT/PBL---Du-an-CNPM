@@ -11,6 +11,7 @@ const GetTeacherQuizzesUseCase = require('../../application/use_cases/quiz/GetTe
 const SubmitQuizUseCase = require('../../application/use_cases/result/SubmitQuizUseCase');
 const GetResultByIdUseCase = require('../../application/use_cases/result/GetResultByIdUseCase');
 const GetTeacherSubmissionsUseCase = require('../../application/use_cases/result/GetTeacherSubmissionsUseCase');
+const GenerateQuestionsUseCase = require('../../application/use_cases/ai/GenerateQuestionsUseCase');
 const User = require('../../domain/entities/User');
 const Quiz = require('../../domain/entities/Quiz');
 const QuizResult = require('../../domain/entities/QuizResult');
@@ -636,6 +637,61 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
     it('should DENY students from accessing teacher submissions', async () => {
       const useCase = new GetTeacherSubmissionsUseCase({ resultRepository: mockResultRepository });
       await expect(useCase.execute(studentUser)).rejects.toThrow(ForbiddenError);
+    });
+  });
+
+  describe('GenerateQuestionsUseCase (AI Gemini & RAG Document)', () => {
+    let mockAIService;
+
+    beforeEach(() => {
+      mockAIService = {
+        generateQuestions: jest.fn(async ({ topic, count, difficulty }) => [
+          { question: `Question about ${topic}`, options: ['A', 'B', 'C', 'D'], correctAnswer: 0, explanation: 'Exp', difficulty }
+        ]),
+        generateQuestionsFromDocument: jest.fn(async ({ documentText, topic, count, difficulty }) => [
+          { question: `Question from doc about ${topic || 'content'}`, options: ['A', 'B', 'C', 'D'], correctAnswer: 1, explanation: 'Doc Exp', difficulty }
+        ])
+      };
+    });
+
+    it('should generate questions from topic successfully', async () => {
+      const useCase = new GenerateQuestionsUseCase({ aiService: mockAIService });
+      const result = await useCase.execute({ topic: 'PostgreSQL', count: 3, difficulty: 'medium' });
+
+      expect(result.questions.length).toBe(1);
+      expect(mockAIService.generateQuestions).toHaveBeenCalledWith({
+        topic: 'PostgreSQL',
+        count: 3,
+        difficulty: 'medium'
+      });
+    });
+
+    it('should throw ValidationError if topic is missing in execute', async () => {
+      const useCase = new GenerateQuestionsUseCase({ aiService: mockAIService });
+      await expect(useCase.execute({ topic: '', count: 5 })).rejects.toThrow(ValidationError);
+    });
+
+    it('should generate questions from document text (RAG) successfully', async () => {
+      const useCase = new GenerateQuestionsUseCase({ aiService: mockAIService });
+      const result = await useCase.executeFromDocument({
+        documentText: 'Clean architecture divides software into layers of responsibility.',
+        topic: 'Architecture',
+        count: 5,
+        difficulty: 'hard'
+      });
+
+      expect(result.questions.length).toBe(1);
+      expect(mockAIService.generateQuestionsFromDocument).toHaveBeenCalledWith({
+        documentText: 'Clean architecture divides software into layers of responsibility.',
+        topic: 'Architecture',
+        count: 5,
+        difficulty: 'hard'
+      });
+    });
+
+    it('should throw ValidationError if documentText is empty in executeFromDocument', async () => {
+      const useCase = new GenerateQuestionsUseCase({ aiService: mockAIService });
+      await expect(useCase.executeFromDocument({ documentText: '   ' })).rejects.toThrow(ValidationError);
     });
   });
 });

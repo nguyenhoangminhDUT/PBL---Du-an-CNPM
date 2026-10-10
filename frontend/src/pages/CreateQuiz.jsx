@@ -86,13 +86,20 @@ export default function CreateQuiz() {
   const [questions, setQuestions] = useState([createEmptyQuestion(1)])
   const [activeQIndex, setActiveQIndex] = useState(0) // Dùng cho Two-Panel Selector
 
-  // AI Generator state (Responsive Disclosure)
+  // AI Generator state (Responsive Disclosure & RAG Document Upload)
   const [showAiModal, setShowAiModal] = useState(false)
+  const [aiSourceMode, setAiSourceMode] = useState('prompt') // 'prompt' | 'document'
   const [aiTopic, setAiTopic] = useState('')
   const [aiCount, setAiCount] = useState(5)
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState('')
   const [aiSuccess, setAiSuccess] = useState('')
+
+  // State cho RAG Upload tài liệu (PDF Slide / Bài giảng)
+  const [docFile, setDocFile] = useState(null)
+  const [docTopic, setDocTopic] = useState('')
+  const [docCount, setDocCount] = useState(5)
+  const [docDifficulty, setDocDifficulty] = useState('medium')
 
   // Ma trận đề thi (FR-05 & FR-06 Matrix Generator)
   const [useMatrix, setUseMatrix] = useState(false)
@@ -174,58 +181,99 @@ export default function CreateQuiz() {
     setActiveQIndex(prev => Math.max(0, prev - 1))
   }
 
-  // Sinh câu hỏi bằng AI Gemini (Hỗ trợ cấu hình Ma trận đề thi FR-05)
+  // Sinh câu hỏi bằng AI Gemini (Hỗ trợ Text Prompt, Ma trận đề thi & RAG Upload File PDF)
   const generateAI = async () => {
-    if (!aiTopic.trim()) {
-      setAiError('Vui lòng nhập chủ đề câu hỏi')
-      return
-    }
     setAiLoading(true)
     setAiError('')
     setAiSuccess('')
+
     try {
       let generated = []
 
-      if (useMatrix) {
-        const tasks = []
-        if (matrixEasy > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixEasy, difficulty: 'easy' }))
-        if (matrixMedium > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixMedium, difficulty: 'medium' }))
-        if (matrixHard > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixHard, difficulty: 'hard' }))
-
-        if (tasks.length === 0) {
-          setAiError('Vui lòng chọn số lượng ít nhất cho 1 mức độ ma trận')
+      // NHÁNH 1: SINH TỪ TÀI LIỆU PDF / SLIDE BÀI GIẢNG (RAG)
+      if (aiSourceMode === 'document') {
+        if (!docFile) {
+          setAiError('Vui lòng chọn tệp PDF tài liệu hoặc bài giảng để trích xuất.')
           setAiLoading(false)
           return
         }
 
-        const responses = await Promise.all(tasks)
-        for (const res of responses) {
-          const qs = (res.data.questions || []).map(q => ({
-            _id: Math.random().toString(36).slice(2),
-            question: q.question,
-            options: q.options || ['', '', '', ''],
-            correctAnswer: q.correctAnswer || 0,
-            explanation: q.explanation || '',
-            difficulty: q.difficulty || 'medium',
-            timeLimitSeconds: 30
-          }))
-          generated = [...generated, ...qs]
-        }
-      } else {
-        const res = await api.post('/ai/generate', {
-          topic: aiTopic,
-          count: aiCount,
-          difficulty: meta.difficulty
+        const formData = new FormData()
+        formData.append('file', docFile)
+        formData.append('count', docCount)
+        formData.append('difficulty', docDifficulty)
+        if (docTopic.trim()) formData.append('topic', docTopic.trim())
+
+        const res = await api.post('/ai/generate-from-document', formData, {
+          headers: { 'Content-Type': 'multipart/form-data' }
         })
+
         generated = (res.data.questions || []).map(q => ({
           _id: Math.random().toString(36).slice(2),
           question: q.question,
           options: q.options || ['', '', '', ''],
           correctAnswer: q.correctAnswer || 0,
           explanation: q.explanation || '',
-          difficulty: q.difficulty || meta.difficulty,
+          difficulty: q.difficulty || docDifficulty,
           timeLimitSeconds: 30
         }))
+
+        if (!meta.title) {
+          const cleanName = docFile.name.replace(/\.[^/.]+$/, '')
+          setMet('title', `Đề kiểm tra trắc nghiệm: ${cleanName}`)
+        }
+      }
+      // NHÁNH 2: SINH TỪ PROMPT / CHỦ ĐỀ HOẶC MA TRẬN
+      else {
+        if (!aiTopic.trim()) {
+          setAiError('Vui lòng nhập chủ đề câu hỏi')
+          setAiLoading(false)
+          return
+        }
+
+        if (useMatrix) {
+          const tasks = []
+          if (matrixEasy > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixEasy, difficulty: 'easy' }))
+          if (matrixMedium > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixMedium, difficulty: 'medium' }))
+          if (matrixHard > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixHard, difficulty: 'hard' }))
+
+          if (tasks.length === 0) {
+            setAiError('Vui lòng chọn số lượng ít nhất cho 1 mức độ ma trận')
+            setAiLoading(false)
+            return
+          }
+
+          const responses = await Promise.all(tasks)
+          for (const res of responses) {
+            const qs = (res.data.questions || []).map(q => ({
+              _id: Math.random().toString(36).slice(2),
+              question: q.question,
+              options: q.options || ['', '', '', ''],
+              correctAnswer: q.correctAnswer || 0,
+              explanation: q.explanation || '',
+              difficulty: q.difficulty || 'medium',
+              timeLimitSeconds: 30
+            }))
+            generated = [...generated, ...qs]
+          }
+        } else {
+          const res = await api.post('/ai/generate', {
+            topic: aiTopic,
+            count: aiCount,
+            difficulty: meta.difficulty
+          })
+          generated = (res.data.questions || []).map(q => ({
+            _id: Math.random().toString(36).slice(2),
+            question: q.question,
+            options: q.options || ['', '', '', ''],
+            correctAnswer: q.correctAnswer || 0,
+            explanation: q.explanation || '',
+            difficulty: q.difficulty || meta.difficulty,
+            timeLimitSeconds: 30
+          }))
+        }
+
+        if (!meta.title) setMet('title', `Đề kiểm tra trắc nghiệm: ${aiTopic}`)
       }
 
       setQuestions(prev => {
@@ -233,8 +281,11 @@ export default function CreateQuiz() {
         return [...clean, ...generated]
       })
 
-      if (!meta.title) setMet('title', `Đề kiểm tra trắc nghiệm: ${aiTopic}`)
-      setAiSuccess(`Đã sinh tự động ${generated.length} câu hỏi ${useMatrix ? 'theo ma trận phân bổ ' : ''}thành công!`)
+      const successMsg = aiSourceMode === 'document'
+        ? `Đã trích xuất tài liệu "${docFile?.name}" và sinh thành công ${generated.length} câu hỏi bám sát giáo trình!`
+        : `Đã sinh tự động ${generated.length} câu hỏi ${useMatrix ? 'theo ma trận phân bổ ' : ''}thành công!`
+
+      setAiSuccess(successMsg)
       setShowAiModal(false)
       setActiveQIndex(0)
     } catch (e) {
@@ -1137,124 +1188,242 @@ export default function CreateQuiz() {
               </div>
             </div>
 
-            <div className="space-y-4 my-4">
-              <div>
-                <label className="label text-xs">Chủ đề trắc nghiệm cần sinh *</label>
-                <input
-                  type="text"
-                  className="input text-sm"
-                  placeholder="Ví dụ: Lập trình Java, SQL Indexing, Clean Architecture…"
-                  value={aiTopic}
-                  onChange={e => setAiTopic(e.target.value)}
-                  autoFocus
-                />
-              </div>
-
-              {/* Mode switch: Regular vs Matrix */}
-              <div>
-                <label className="label text-xs">Chế độ phân bổ câu hỏi</label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setUseMatrix(false)}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
-                      !useMatrix
-                        ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
-                        : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60'
-                    }`}
-                  >
-                    Đơn cấp độ ({meta.difficulty})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setUseMatrix(true)}
-                    className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all flex items-center justify-center gap-1.5 ${
-                      useMatrix
-                        ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
-                        : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60'
-                    }`}
-                  >
-                    <Layers size={13} />
-                    <span>Theo Ma Trận Đề</span>
-                  </button>
-                </div>
-              </div>
-
-              {!useMatrix ? (
-                <div>
-                  <label className="label text-xs">Số lượng câu hỏi muốn sinh</label>
-                  <div className="grid grid-cols-4 gap-2">
-                    {[3, 5, 8, 10].map(cnt => (
-                      <button
-                        key={cnt}
-                        type="button"
-                        onClick={() => setAiCount(cnt)}
-                        className={`py-2 rounded-xl text-xs font-semibold border transition-all ${
-                          aiCount === cnt
-                            ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
-                            : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {cnt} câu
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
-                  <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-700 dark:text-white/70">Cấu hình tỷ lệ ma trận:</span>
-                    <span className="font-mono text-brand-600 dark:text-brand-400 font-bold">
-                      Tổng: {matrixEasy + matrixMedium + matrixHard} câu
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-3 gap-2 text-center text-xs">
-                    <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-emerald-500/30">
-                      <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Dễ (Easy)</p>
-                      <input
-                        type="number"
-                        min="0"
-                        max="10"
-                        value={matrixEasy}
-                        onChange={e => setMatrixEasy(Math.max(0, parseInt(e.target.value) || 0))}
-                        className="input text-center text-xs py-1 w-full"
-                      />
-                    </div>
-
-                    <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-amber-500/30">
-                      <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mb-1">TB (Medium)</p>
-                      <input
-                        type="number"
-                        min="0"
-                        max="10"
-                        value={matrixMedium}
-                        onChange={e => setMatrixMedium(Math.max(0, parseInt(e.target.value) || 0))}
-                        className="input text-center text-xs py-1 w-full"
-                      />
-                    </div>
-
-                    <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-red-500/30">
-                      <p className="text-[11px] text-red-600 dark:text-red-400 font-semibold mb-1">Khó (Hard)</p>
-                      <input
-                        type="number"
-                        min="0"
-                        max="10"
-                        value={matrixHard}
-                        onChange={e => setMatrixHard(Math.max(0, parseInt(e.target.value) || 0))}
-                        className="input text-center text-xs py-1 w-full"
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {aiError && (
-                <p className="text-red-600 dark:text-red-400 text-xs flex items-center gap-1.5 font-medium">
-                  <AlertCircle size={14} /> {aiError}
-                </p>
-              )}
+            {/* TAB SELECTOR: Prompt vs Document Upload */}
+            <div className="flex rounded-xl bg-slate-100 dark:bg-white/5 p-1 border border-slate-200 dark:border-white/10 text-xs mb-4">
+              <button
+                type="button"
+                onClick={() => setAiSourceMode('prompt')}
+                className={`flex-1 py-1.5 px-3 rounded-lg font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                  aiSourceMode === 'prompt' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Sparkles size={13} />
+                <span>Theo Chủ Đề (Prompt)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAiSourceMode('document')}
+                className={`flex-1 py-1.5 px-3 rounded-lg font-semibold transition-all flex items-center justify-center gap-1.5 ${
+                  aiSourceMode === 'document' ? 'bg-brand-600 text-white shadow-sm' : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <FileText size={13} />
+                <span>Tài Liệu / Slide (RAG)</span>
+              </button>
             </div>
+
+            {/* TAB 1: GENERATE FROM TEXT PROMPT */}
+            {aiSourceMode === 'prompt' && (
+              <div className="space-y-4 my-4">
+                <div>
+                  <label className="label text-xs">Chủ đề trắc nghiệm cần sinh *</label>
+                  <input
+                    type="text"
+                    className="input text-sm"
+                    placeholder="Ví dụ: Lập trình Java, SQL Indexing, Clean Architecture…"
+                    value={aiTopic}
+                    onChange={e => setAiTopic(e.target.value)}
+                    autoFocus
+                  />
+                </div>
+
+                {/* Mode switch: Regular vs Matrix */}
+                <div>
+                  <label className="label text-xs">Chế độ phân bổ câu hỏi</label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setUseMatrix(false)}
+                      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                        !useMatrix
+                          ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
+                          : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60'
+                      }`}
+                    >
+                      Đơn cấp độ ({meta.difficulty})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setUseMatrix(true)}
+                      className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all flex items-center justify-center gap-1.5 ${
+                        useMatrix
+                          ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
+                          : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60'
+                      }`}
+                    >
+                      <Layers size={13} />
+                      <span>Theo Ma Trận Đề</span>
+                    </button>
+                  </div>
+                </div>
+
+                {!useMatrix ? (
+                  <div>
+                    <label className="label text-xs">Số lượng câu hỏi muốn sinh</label>
+                    <div className="grid grid-cols-4 gap-2">
+                      {[3, 5, 8, 10].map(cnt => (
+                        <button
+                          key={cnt}
+                          type="button"
+                          onClick={() => setAiCount(cnt)}
+                          className={`py-2 rounded-xl text-xs font-semibold border transition-all ${
+                            aiCount === cnt
+                              ? 'border-brand-500 bg-brand-600 text-white shadow-sm'
+                              : 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          {cnt} câu
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 space-y-3">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-slate-700 dark:text-white/70">Cấu hình tỷ lệ ma trận:</span>
+                      <span className="font-mono text-brand-600 dark:text-brand-400 font-bold">
+                        Tổng: {matrixEasy + matrixMedium + matrixHard} câu
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2 text-center text-xs">
+                      <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-emerald-500/30">
+                        <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mb-1">Dễ (Easy)</p>
+                        <input
+                          type="number"
+                          min="0"
+                          max="10"
+                          value={matrixEasy}
+                          onChange={e => setMatrixEasy(Math.max(0, parseInt(e.target.value) || 0))}
+                          className="input text-center text-xs py-1 w-full"
+                        />
+                      </div>
+
+                      <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-amber-500/30">
+                        <p className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mb-1">TB (Medium)</p>
+                        <input
+                          type="number"
+                          min="0"
+                          max="10"
+                          value={matrixMedium}
+                          onChange={e => setMatrixMedium(Math.max(0, parseInt(e.target.value) || 0))}
+                          className="input text-center text-xs py-1 w-full"
+                        />
+                      </div>
+
+                      <div className="p-2 rounded-xl bg-white dark:bg-white/5 border border-red-500/30">
+                        <p className="text-[11px] text-red-600 dark:text-red-400 font-semibold mb-1">Khó (Hard)</p>
+                        <input
+                          type="number"
+                          min="0"
+                          max="10"
+                          value={matrixHard}
+                          onChange={e => setMatrixHard(Math.max(0, parseInt(e.target.value) || 0))}
+                          className="input text-center text-xs py-1 w-full"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TAB 2: GENERATE FROM UPLOADED PDF DOCUMENT (RAG) */}
+            {aiSourceMode === 'document' && (
+              <div className="space-y-4 my-4">
+                <div className="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20 text-xs text-brand-700 dark:text-brand-300">
+                  <p className="font-semibold mb-0.5">💡 Công nghệ RAG (Retrieval-Augmented Generation):</p>
+                  <span>Backend sẽ trích xuất văn bản từ Slide/PDF bài giảng, sau đó ép AI tạo câu hỏi bám sát 100% nội dung tài liệu học tập của trường.</span>
+                </div>
+
+                <div>
+                  <label className="label text-xs">Tệp bài giảng PDF hoặc Slide *</label>
+                  <div className="relative border-2 border-dashed border-slate-300 dark:border-white/15 rounded-2xl p-4 text-center hover:border-brand-500 transition-colors bg-slate-50 dark:bg-white/[0.02]">
+                    <input
+                      type="file"
+                      accept=".pdf"
+                      onChange={e => {
+                        const file = e.target.files?.[0]
+                        if (file) setDocFile(file)
+                      }}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    />
+                    {docFile ? (
+                      <div className="flex items-center justify-between gap-3 text-left">
+                        <div className="flex items-center gap-2 overflow-hidden">
+                          <FileText size={20} className="text-brand-500 flex-shrink-0" />
+                          <div className="overflow-hidden">
+                            <p className="font-semibold text-xs text-slate-900 dark:text-white truncate">{docFile.name}</p>
+                            <p className="text-[10px] text-slate-500 dark:text-white/40">{(docFile.size / 1024).toFixed(1)} KB</p>
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            setDocFile(null)
+                          }}
+                          className="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500"
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    ) : (
+                      <div className="flex flex-col items-center gap-1.5 py-2">
+                        <Upload size={22} className="text-slate-400 dark:text-white/40" />
+                        <span className="text-xs font-semibold text-slate-700 dark:text-white/70">Kéo thả hoặc nhấp để chọn file PDF bài giảng</span>
+                        <span className="text-[10px] text-slate-400 dark:text-white/40">Hỗ trợ định dạng .PDF tối đa 10MB</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="label text-xs">Chủ đề hoặc phần trọng tâm (Tùy chọn)</label>
+                  <input
+                    type="text"
+                    className="input text-sm"
+                    placeholder="Ví dụ: Chương 3: Clean Architecture, Phần Database Indexing…"
+                    value={docTopic}
+                    onChange={e => setDocTopic(e.target.value)}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="label text-xs">Số lượng câu hỏi</label>
+                    <select
+                      value={docCount}
+                      onChange={e => setDocCount(Number(e.target.value))}
+                      className="input text-xs py-2"
+                    >
+                      <option value={3}>3 câu</option>
+                      <option value={5}>5 câu</option>
+                      <option value={8}>8 câu</option>
+                      <option value={10}>10 câu</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="label text-xs">Mức độ khó</label>
+                    <select
+                      value={docDifficulty}
+                      onChange={e => setDocDifficulty(e.target.value)}
+                      className="input text-xs py-2"
+                    >
+                      <option value="easy">Dễ (Easy)</option>
+                      <option value="medium">Trung bình (Medium)</option>
+                      <option value="hard">Khó (Hard)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {aiError && (
+              <p className="text-red-600 dark:text-red-400 text-xs flex items-center gap-1.5 font-medium mb-3">
+                <AlertCircle size={14} /> {aiError}
+              </p>
+            )}
 
             <div className="flex gap-2 pt-2">
               <button

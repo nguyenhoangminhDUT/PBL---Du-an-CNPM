@@ -7,14 +7,26 @@ class AuthController {
 
     this.register = this.register.bind(this);
     this.login = this.login.bind(this);
+    this.logout = this.logout.bind(this);
     this.me = this.me.bind(this);
     this.changePassword = this.changePassword.bind(this);
+  }
+
+  setTokenCookie(res, token) {
+    if (!token) return;
+    res.cookie('token', token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
+    });
   }
 
   async register(req, res, next) {
     try {
       const { name, email, password, role } = req.body;
       const result = await this.registerUserUseCase.execute({ name, email, password, role });
+      this.setTokenCookie(res, result.token);
       res.status(201).json({
         success: true,
         message: 'Account created successfully',
@@ -29,6 +41,7 @@ class AuthController {
     try {
       const { email, password } = req.body;
       const result = await this.loginUserUseCase.execute({ email, password });
+      this.setTokenCookie(res, result.token);
       res.json({
         success: true,
         message: 'Logged in successfully',
@@ -37,6 +50,14 @@ class AuthController {
     } catch (error) {
       next(error);
     }
+  }
+
+  logout(req, res) {
+    res.clearCookie('token');
+    res.json({
+      success: true,
+      message: 'Logged out successfully'
+    });
   }
 
   async me(req, res, next) {

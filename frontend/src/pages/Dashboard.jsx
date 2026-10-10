@@ -32,8 +32,12 @@ import {
   Filter,
   RotateCcw,
   ExternalLink,
-  Check
+  Check,
+  Radio,
+  BellRing,
+  FileSpreadsheet
 } from 'lucide-react'
+import { getSocket } from '../utils/socket'
 
 function DifficultyBadge({ level }) {
   const map = {
@@ -89,6 +93,12 @@ export default function Dashboard() {
   // Gradebook / Submissions Modal (FR-12)
   const [submissionsQuiz, setSubmissionsQuiz] = useState(null)
 
+  // Giám sát thời gian thực (Live Proctoring qua WebSockets)
+  const [liveAlerts, setLiveAlerts] = useState([])
+  const [latestViolation, setLatestViolation] = useState(null)
+  const [exportingExcel, setExportingExcel] = useState(false)
+  const [showLiveFeed, setShowLiveFeed] = useState(false)
+
   const isAdmin = user?.role === 'admin'
   const isTeacher = user?.role === 'teacher'
   const isStudent = user?.role === 'student'
@@ -134,6 +144,63 @@ export default function Dashboard() {
         .finally(() => setLoading(false))
     }
   }, [user])
+
+  // Lắng nghe sự kiện giám sát thi thời gian thực qua WebSocket (Socket.io)
+  useEffect(() => {
+    if (!canManage) return
+
+    const socket = getSocket()
+    socket.emit('join_proctoring_dashboard')
+
+    const playAlertSound = () => {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext
+        if (!AudioContextClass) return
+        const ctx = new AudioContextClass()
+        const osc = ctx.createOscillator()
+        const gain = ctx.createGain()
+        osc.type = 'triangle'
+        osc.frequency.setValueAtTime(587.33, ctx.currentTime) // Note D5
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.15) // Note A5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime)
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35)
+        osc.connect(gain)
+        gain.connect(ctx.destination)
+        osc.start()
+        osc.stop(ctx.currentTime + 0.35)
+      } catch {
+        // Trình duyệt có thể yêu cầu click trước khi phát âm thanh
+      }
+    }
+
+    const onViolationAlert = (alertData) => {
+      playAlertSound()
+      setLatestViolation(alertData)
+      setLiveAlerts(prev => [alertData, ...prev.slice(0, 29)])
+
+      // Cập nhật ngay lập tức danh sách điểm số nếu bài thi của thí sinh này đang hiển thị
+      setSubmissions(prev => {
+        return prev.map(item => {
+          if (item.student?.id === alertData.studentId || item.studentId === alertData.studentId) {
+            return { ...item, tabSwitchCount: alertData.tabSwitchCount }
+          }
+          return item
+        })
+      })
+    }
+
+    const onLiveSubmission = () => {
+      fetchTeacherSubmissions()
+    }
+
+    socket.on('student_violation_alert', onViolationAlert)
+    socket.on('live_submission_created', onLiveSubmission)
+
+    return () => {
+      socket.off('student_violation_alert', onViolationAlert)
+      socket.off('live_submission_created', onLiveSubmission)
+    }
+  }, [canManage])
 
   // Delete Quiz (Safe Exploration with confirm)
   const deleteQuiz = async (id, title) => {
@@ -263,6 +330,32 @@ export default function Dashboard() {
     document.body.removeChild(link)
   }
 
+  // Xuất file Excel (.xlsx) chuẩn hóa định dạng và màu sắc
+  const handleExportAllExcel = async () => {
+    setExportingExcel(true)
+    try {
+      const res = await api.get('/results/teacher/export-excel', {
+        responseType: 'blob'
+      })
+      const blob = new Blob([res.data], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+      })
+      const url = URL.createObjectURL(blob)
+      const link = document.createElement('a')
+      link.href = url
+      link.download = `Bang_Diem_PBL_AI_Exam_${new Date().toISOString().slice(0, 10)}.xlsx`
+      document.body.appendChild(link)
+      link.click()
+      document.body.removeChild(link)
+      URL.revokeObjectURL(url)
+    } catch (err) {
+      console.error('Lỗi khi tải file Excel:', err)
+      alert('Không thể xuất file Excel: ' + (err.message || 'Lỗi kết nối'))
+    } finally {
+      setExportingExcel(false)
+    }
+  }
+
   // Summary Metrics
   const totalAttempts = canManage
     ? (submissions.length > 0 ? submissions.length : quizzes.reduce((sum, q) => sum + (q.totalAttempts || 0), 0))
@@ -289,6 +382,51 @@ export default function Dashboard() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8 animate-fade-in">
+
+      {/* BANNER CẢNH BÁO GIÁM SÁT THỜI GIAN THỰC (REAL-TIME PROCTORING ALERT) */}
+      {latestViolation && (
+        <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-600 text-white shadow-xl shadow-red-500/20 border border-red-400 flex items-center justify-between gap-4 animate-bounce">
+          <div className="flex items-center gap-3">
+            <span className="w-11 h-11 rounded-2xl bg-white/20 flex items-center justify-center flex-shrink-0 animate-pulse">
+              <ShieldAlert size={24} className="text-white" />
+            </span>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-[10px] uppercase font-extrabold tracking-wider bg-black/30 px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <Radio size={10} className="animate-ping" /> Cảnh Báo Giám Sát Thời Gian Thực (Live)
+                </span>
+                <span className="text-[11px] opacity-80 font-mono">
+                  {new Date(latestViolation.timestamp).toLocaleTimeString('vi-VN')}
+                </span>
+              </div>
+              <p className="text-sm font-semibold mt-1">
+                Thí sinh <span className="underline font-bold text-yellow-200">{latestViolation.studentName}</span> vừa rời khỏi tab bài thi <span className="italic font-bold">"{latestViolation.quizTitle}"</span> (Vi phạm lần <strong>{latestViolation.tabSwitchCount}</strong>)
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2 flex-shrink-0">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('submissions')
+                setSubmissionViolationFilter('violations_only')
+                setLatestViolation(null)
+              }}
+              className="px-3.5 py-1.5 rounded-xl bg-white text-red-700 font-bold text-xs hover:bg-white/90 shadow-sm"
+            >
+              Xem Chi Tiết
+            </button>
+            <button
+              type="button"
+              onClick={() => setLatestViolation(null)}
+              className="p-1.5 rounded-xl hover:bg-white/20 text-white transition-colors"
+              title="Đóng thông báo"
+            >
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* TOP PROFILE & DIAGONAL BALANCE BANNER */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-white/8">
@@ -561,20 +699,82 @@ export default function Dashboard() {
               </select>
             </div>
 
-            {/* Export CSV CTA */}
-            <div className="flex items-center gap-2 self-end lg:self-auto">
+            {/* Export Actions & Live Proctoring Status */}
+            <div className="flex items-center gap-2 self-end lg:self-auto flex-wrap">
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20">
+                <Radio size={12} className="animate-pulse text-emerald-500" />
+                <span>Giám sát trực tiếp: Kết nối</span>
+              </span>
+
+              {liveAlerts.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setShowLiveFeed(f => !f)}
+                  className={`btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 ${showLiveFeed ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300' : ''}`}
+                  title="Nhật ký vi phạm phòng thi thời gian thực"
+                >
+                  <BellRing size={13} className="text-amber-500" />
+                  <span>Nhật ký vi phạm ({liveAlerts.length})</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleExportAllExcel}
+                disabled={filteredSubmissions.length === 0 || exportingExcel}
+                className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 whitespace-nowrap shadow-sm bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50"
+                title="Xuất bảng điểm định dạng chuẩn Microsoft Excel (.xlsx) với định dạng màu sắc"
+              >
+                {exportingExcel ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={14} />}
+                <span>Xuất Excel (.xlsx)</span>
+              </button>
+
               <button
                 type="button"
                 onClick={handleExportAllCSV}
                 disabled={filteredSubmissions.length === 0}
-                className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 whitespace-nowrap shadow-sm disabled:opacity-50"
+                className="btn-secondary text-xs py-2 px-3.5 flex items-center gap-1.5 whitespace-nowrap shadow-sm disabled:opacity-50"
                 title="Xuất bảng điểm và danh sách vi phạm ra file CSV để mở bằng Excel"
               >
                 <Download size={14} />
-                <span>Xuất File CSV</span>
+                <span>Xuất CSV</span>
               </button>
             </div>
           </div>
+
+          {/* Real-time Violation Live Feed Drawer */}
+          {showLiveFeed && liveAlerts.length > 0 && (
+            <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+              <div className="flex items-center justify-between mb-3 pb-2 border-b border-amber-500/20">
+                <span className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-300 flex items-center gap-1.5">
+                  <Radio size={14} className="animate-pulse text-amber-500" />
+                  Nhật ký vi phạm trực tiếp (Live Proctoring Stream)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setShowLiveFeed(false)}
+                  className="text-xs text-amber-700 dark:text-amber-300 hover:underline"
+                >
+                  Thu gọn
+                </button>
+              </div>
+              <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+                {liveAlerts.map((alert, aIdx) => (
+                  <div key={aIdx} className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                      <span className="font-bold text-slate-900 dark:text-white">{alert.studentName}</span>
+                      <span className="text-slate-500 dark:text-white/40">({alert.quizTitle})</span>
+                    </div>
+                    <div className="flex items-center gap-3 font-mono">
+                      <span className="text-red-600 dark:text-red-400 font-bold">Vi phạm lần: {alert.tabSwitchCount}</span>
+                      <span className="text-slate-400 text-[11px]">{new Date(alert.timestamp).toLocaleTimeString('vi-VN')}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Loading state */}
           {loadingSubmissions && (

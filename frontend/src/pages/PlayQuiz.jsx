@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from '../components/KeyboardHelpModal'
+import { getSocket } from '../utils/socket'
 import {
   Loader2,
   AlertCircle,
@@ -22,7 +23,8 @@ import {
   Lock,
   KeyRound,
   AlertTriangle,
-  ShieldAlert
+  ShieldAlert,
+  ShieldCheck
 } from 'lucide-react'
 
 function ProgressBar({ current, total, answeredCount }) {
@@ -123,6 +125,20 @@ export default function PlayQuiz() {
   const [showHelpModal, setShowHelpModal] = useState(false)
   const [showReviewModal, setShowReviewModal] = useState(false)
   const [microbreakMessage, setMicrobreakMessage] = useState(null)
+
+  // Giám sát thời gian thực & Chống gian lận nâng cao (Anti-Cheat & WebSockets)
+  const [securityNotice, setSecurityNotice] = useState('')
+  const [isFullscreen, setIsFullscreen] = useState(false)
+  const socketRef = useRef(null)
+
+  // Khởi tạo kết nối Socket.io và tham gia phòng thi
+  useEffect(() => {
+    const socket = getSocket()
+    socketRef.current = socket
+    if (id) {
+      socket.emit('join_quiz_session', { quizId: id })
+    }
+  }, [id])
 
   // Chuẩn hóa và đảo câu hỏi/đáp án (Shuffle Questions & Options)
   const setupQuizQuestions = useCallback((qData) => {
@@ -237,30 +253,53 @@ export default function PlayQuiz() {
     loadQuiz()
   }, [loadQuiz])
 
-  // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi (VisibilityChange + Blur)
+  // Thông báo bảo mật tạm thời (Toast chống gian lận)
+  const showSecurityNotice = useCallback((message) => {
+    setSecurityNotice(message)
+    setTimeout(() => {
+      setSecurityNotice('')
+    }, 3500)
+  }, [])
+
+  // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi & Phát sự kiện qua Socket.io
+  const handleViolation = useCallback((reason = 'tab_switch') => {
+    const now = Date.now()
+    if (now - lastViolationTimeRef.current < 1500) return // debounce chống đúp sự kiện blur + visibilitychange
+    lastViolationTimeRef.current = now
+
+    setTabSwitchCount(prev => {
+      const next = prev + 1
+      setShowTabWarningModal(true)
+
+      // BẮN SỰ KIỆN WEBSOCKET NGAY LẬP TỨC VỀ DASHBOARD GIẢNG VIÊN (Live Monitoring)
+      if (socketRef.current) {
+        socketRef.current.emit('student_tab_switch', {
+          quizId: id,
+          quizTitle: quiz?.title || 'Bài kiểm tra',
+          studentId: user?.id,
+          studentName: user?.name || 'Thí sinh',
+          studentEmail: user?.email || '',
+          tabSwitchCount: next,
+          reason
+        })
+      }
+
+      return next
+    })
+  }, [id, quiz?.title, user?.id, user?.name, user?.email])
+
+  // Lắng nghe sự kiện chuyển tab, thu nhỏ hoặc ẩn trình duyệt
   useEffect(() => {
     if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
 
-    const handleViolation = () => {
-      const now = Date.now()
-      if (now - lastViolationTimeRef.current < 1500) return // debounce chống đúp sự kiện blur + visibilitychange
-      lastViolationTimeRef.current = now
-
-      setTabSwitchCount(prev => {
-        const next = prev + 1
-        setShowTabWarningModal(true)
-        return next
-      })
-    }
-
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
-        handleViolation()
+        handleViolation('tab_hidden')
       }
     }
 
     const onBlur = () => {
-      handleViolation()
+      handleViolation('window_blur')
     }
 
     document.addEventListener('visibilitychange', onVisibilityChange)
@@ -270,7 +309,103 @@ export default function PlayQuiz() {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('blur', onBlur)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+
+  // CHỐNG GIAN LẬN NÂNG CAO: Chặn chuột phải, sao chép/dán, phím tắt DevTools, phát hiện thoát toàn màn hình
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    // 1. Chặn hoàn toàn chuột phải (Context menu)
+    const handleContextMenu = (e) => {
+      e.preventDefault()
+      showSecurityNotice('🔒 Chuột phải đã bị vô hiệu hóa trong phòng thi để đảm bảo tính công bằng.')
+    }
+
+    // 2. Chặn sao chép, cắt, dán văn bản
+    const handleCopyPaste = (e) => {
+      e.preventDefault()
+      showSecurityNotice('🔒 Thao tác Sao chép / Cắt / Dán bị chặn hoàn toàn trong bài thi.')
+    }
+
+    // 3. Chặn phím tắt DevTools (F12, Ctrl/Cmd + Shift + I/J/C), View-Source (Ctrl/Cmd + U), Print/Save (Ctrl/Cmd + P/S)
+    const handleSecurityKeyCombinations = (e) => {
+      // F12
+      if (e.key === 'F12') {
+        e.preventDefault()
+        showSecurityNotice('🔒 Phím F12 (Developer Tools) bị vô hiệu hóa.')
+        return
+      }
+
+      // Ctrl / Cmd + Shift + I/J/C
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'I', 'J', 'C'].includes(e.key)) {
+        e.preventDefault()
+        showSecurityNotice('🔒 Công cụ kiểm tra mã nguồn (DevTools) bị vô hiệu hóa.')
+        return
+      }
+
+      // Ctrl / Cmd + U (View Source)
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U')) {
+        e.preventDefault()
+        showSecurityNotice('🔒 Xem nguồn trang (View Source) bị vô hiệu hóa.')
+        return
+      }
+
+      // Ctrl / Cmd + P, S (Print / Save)
+      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'P', 'S'].includes(e.key)) {
+        e.preventDefault()
+        showSecurityNotice('🔒 Phím tắt In và Lưu trang bị vô hiệu hóa.')
+        return
+      }
+
+      // Ctrl / Cmd + C, V, X (Copy/Paste)
+      if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'C', 'V', 'X'].includes(e.key)) {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
+          e.preventDefault()
+          showSecurityNotice('🔒 Sao chép nội dung bài thi bị nghiêm cấm.')
+        }
+      }
+    }
+
+    // 4. Phát hiện thoát toàn màn hình (nếu đang ở chế độ toàn màn hình)
+    const handleFullscreenChange = () => {
+      const isFull = !!document.fullscreenElement
+      setIsFullscreen(isFull)
+      if (!isFull && isFullscreen) {
+        handleViolation('exit_fullscreen')
+      }
+    }
+
+    document.addEventListener('contextmenu', handleContextMenu)
+    document.addEventListener('copy', handleCopyPaste)
+    document.addEventListener('paste', handleCopyPaste)
+    document.addEventListener('cut', handleCopyPaste)
+    window.addEventListener('keydown', handleSecurityKeyCombinations)
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+
+    return () => {
+      document.removeEventListener('contextmenu', handleContextMenu)
+      document.removeEventListener('copy', handleCopyPaste)
+      document.removeEventListener('paste', handleCopyPaste)
+      document.removeEventListener('cut', handleCopyPaste)
+      window.removeEventListener('keydown', handleSecurityKeyCombinations)
+      document.removeEventListener('fullscreenchange', handleFullscreenChange)
+    }
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, isFullscreen, handleViolation, showSecurityNotice])
+
+  // Chuyển đổi chế độ toàn màn hình có bảo vệ
+  const toggleFullscreen = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen()
+        setIsFullscreen(true)
+      } else {
+        await document.exitFullscreen()
+        setIsFullscreen(false)
+      }
+    } catch (err) {
+      console.warn('Lỗi toàn màn hình:', err)
+    }
+  }
 
   // Tự động lưu tiến độ vào localStorage
   useEffect(() => {
@@ -369,7 +504,7 @@ export default function PlayQuiz() {
     }
   }, [totalQuestions])
 
-  // Nộp bài thi chính thức (kèm gửi tabSwitchCount)
+  // Nộp bài thi chính thức (kèm gửi tabSwitchCount và bắn socket)
   const doSubmitQuiz = useCallback(async () => {
     setSubmitting(true)
     setSubmitError('')
@@ -381,6 +516,19 @@ export default function PlayQuiz() {
         timeTaken,
         tabSwitchCount
       })
+
+      // Thông báo nộp bài thành công qua WebSocket cho Giảng viên
+      if (socketRef.current) {
+        socketRef.current.emit('exam_submitted', {
+          quizId: id,
+          quizTitle: quiz?.title,
+          studentId: user?.id,
+          studentName: user?.name,
+          studentEmail: user?.email,
+          score: res.data?.result?.score,
+          tabSwitchCount
+        })
+      }
 
       // Nộp thành công -> dọn dẹp nháp trong localStorage
       const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
@@ -399,7 +547,7 @@ export default function PlayQuiz() {
       setSubmitting(false)
       setShowReviewModal(true)
     }
-  }, [id, answers, startTime, tabSwitchCount, navigate, quiz, user?.id])
+  }, [id, answers, startTime, tabSwitchCount, navigate, quiz, user?.id, user?.name, user?.email])
 
   // Xử lý mở khóa phòng thi bằng PIN
   const handleUnlockWithPin = async (e) => {
@@ -595,7 +743,15 @@ export default function PlayQuiz() {
   const isLastQuestion = currentIdx === totalQuestions - 1
 
   return (
-    <div className={`min-h-[calc(100vh-4rem)] transition-all duration-300 ${isFocusMode ? 'dark:bg-[#060609] bg-slate-100 py-4' : 'py-8'}`}>
+    <div className={`min-h-[calc(100vh-4rem)] transition-all duration-300 select-none ${isFocusMode ? 'dark:bg-[#060609] bg-slate-100 py-4' : 'py-8'}`}>
+      {/* Toast Cảnh Báo An Toàn & Chống Gian Lận Nâng Cao */}
+      {securityNotice && (
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-2xl bg-red-600 text-white font-medium text-xs shadow-2xl flex items-center gap-2.5 backdrop-blur-md animate-bounce border border-red-400">
+          <ShieldAlert size={16} className="text-white flex-shrink-0" />
+          <span>{securityNotice}</span>
+        </div>
+      )}
+
       <div className="max-w-7xl mx-auto px-4">
 
         {/* Khôi phục bản nháp tự động thành công (Deferred Choices & Safe Exploration) */}
@@ -640,6 +796,20 @@ export default function PlayQuiz() {
 
           {/* Quick Action Buttons */}
           <div className="flex items-center gap-3">
+            {/* Button Toàn Màn Hình Khóa Chống Gian Lận */}
+            <button
+              onClick={toggleFullscreen}
+              className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                isFullscreen
+                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
+                  : 'dark:bg-white/5 dark:border-white/10 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+              }`}
+              title="Toàn màn hình phòng thi chống gian lận"
+            >
+              {isFullscreen ? <ShieldCheck size={15} className="text-emerald-300" /> : <Maximize2 size={15} />}
+              <span className="hidden sm:inline">{isFullscreen ? 'Toàn màn hình (Bật)' : 'Toàn màn hình'}</span>
+            </button>
+
             <button
               onClick={() => setIsFocusMode(f => !f)}
               className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
@@ -650,7 +820,7 @@ export default function PlayQuiz() {
               title="Chế độ tập trung Zen Mode (Phím Z)"
             >
               {isFocusMode ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
-              <span className="hidden sm:inline">{isFocusMode ? 'Thoát toàn màn hình' : 'Tập trung (Z)'}</span>
+              <span className="hidden sm:inline">{isFocusMode ? 'Thoát tập trung' : 'Tập trung (Z)'}</span>
             </button>
 
             <button

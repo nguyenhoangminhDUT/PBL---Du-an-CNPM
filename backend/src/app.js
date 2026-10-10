@@ -1,9 +1,11 @@
 const express = require('express');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 const env = require('./infrastructure/config/env');
 const createContainer = require('./container');
 const createApiRouter = require('./presentation/routes');
 const errorHandler = require('./presentation/middlewares/errorHandler');
+const { apiLimiter } = require('./presentation/middlewares/rateLimiter');
 
 function createApp(injectedContainer = null) {
   const container = injectedContainer || createContainer();
@@ -23,11 +25,12 @@ function createApp(injectedContainer = null) {
     origin: env.clientUrl,
     credentials: true
   }));
-  app.use(express.json({ limit: '2mb' }));
-  app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+  app.use(cookieParser());
+  app.use(express.json({ limit: '10mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-  // API Routes
-  app.use('/api', createApiRouter(container));
+  // API Routes with Global Rate Limiting
+  app.use('/api', apiLimiter, createApiRouter(container));
 
   // Root welcome
   app.get('/', (req, res) => {

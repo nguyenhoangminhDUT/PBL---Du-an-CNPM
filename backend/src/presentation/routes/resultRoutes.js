@@ -17,6 +17,9 @@ function createResultRoutes({ resultController, authMiddleware }) {
   // Lấy toàn bộ bài nộp & cảnh báo vi phạm cho Giảng viên / Admin
   router.get('/teacher/submissions', protect, requirePermission(ACTIONS.QUIZ_VIEW_RESULTS), resultController.getTeacherSubmissions);
 
+  // Xuất file Excel (.xlsx) báo cáo điểm số & giám sát phòng thi
+  router.get('/teacher/export-excel', protect, requirePermission(ACTIONS.QUIZ_VIEW_RESULTS), resultController.exportExcel);
+
   // Xem chi tiết kết quả bài thi theo ID (có phân quyền sinh viên sở hữu / người tạo đề / admin)
   router.get('/:id', protect, requirePermission(ACTIONS.RESULT_READ_OWN), resultController.getById);
 

@@ -1,19 +1,38 @@
 const express = require('express');
+const multer = require('multer');
 const { ACTIONS } = require('../../domain/services/AccessPolicy');
-const createRateLimiter = require('../middlewares/rateLimiter');
+const { aiLimiter } = require('../middlewares/rateLimiter');
+
+// Configure multer in-memory storage for PDF / slide document uploads
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 15 * 1024 * 1024 // 15MB max file size
+  }
+});
 
 function createAIRoutes({ aiController, authMiddleware }) {
   const router = express.Router();
   const { protect, requirePermission } = authMiddleware;
 
-  const aiLimiter = createRateLimiter({
-    windowMs: 60 * 1000,
-    max: 6,
-    message: 'Bạn đang sinh câu hỏi quá nhanh. Vui lòng đợi 1 phút trước khi tiếp tục gọi AI.',
-    keyGenerator: (req) => req.user?.id || req.ip
-  });
+  // 1. Generate questions by Topic text
+  router.post(
+    '/generate',
+    protect,
+    requirePermission(ACTIONS.AI_GENERATE),
+    aiLimiter,
+    aiController.generate
+  );
 
-  router.post('/generate', protect, requirePermission(ACTIONS.AI_GENERATE), aiLimiter, aiController.generate);
+  // 2. Generate questions directly from uploaded PDF / Slide / Document (RAG)
+  router.post(
+    '/generate-from-document',
+    protect,
+    requirePermission(ACTIONS.AI_GENERATE),
+    aiLimiter,
+    upload.single('file'),
+    aiController.generateFromDocument
+  );
 
   return router;
 }

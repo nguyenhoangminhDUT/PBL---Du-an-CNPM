@@ -29,21 +29,26 @@ Hệ thống **AI Exam / Quiz Platform** là ứng dụng web thi trắc nghiệ
 
 ### 1.2. Tech Stack Chi Tiết
 
-| Thành phần | Công nghệ | Phiên bản | Vai trò & Lý do lựa chọn |
+| **Thành phần** | Công nghệ | Phiên bản | Vai trò & Lý do lựa chọn |
 |---|---|---|---|
 | **Package Manager** | `pnpm` Workspace | v12+ | Quản lý monorepo, tối ưu lưu trữ (hardlink), cài đặt dependencies siêu tốc (vài ms). |
 | **Backend Runtime** | Node.js | v18+ / v20+ | Xử lý bất đồng bộ I/O Non-blocking, chạy server Express. |
 | **Backend Framework** | Express.js | v4.19+ | Xây dựng RESTful API và Routing. |
 | **Database** | PostgreSQL | 16 | CSDL quan hệ chuẩn 3NF, toàn vẹn dữ liệu, ACID, hỗ trợ JSONB và UUID native. |
-| **Database Driver** | `pg` (node-postgres) | v8.11+ | Thư viện kết nối Connection Pool hiệu năng cao, không dùng ORM nặng nề. |
+| **Database Driver** | `pg` (node-postgres) | v8.11+ | Thư viện kết nối Connection Pool hiệu năng cao, hỗ trợ SQL Transactions nghiêm ngặt. |
+| **Real-time Engine** | Socket.io | v4.8+ | Giám sát thi thời gian thực hai chiều (Live Proctoring Dashboard). |
 | **Trí Tuệ Nhân Tạo** | Google Gemini API | `@google/generative-ai` | Mô hình `gemini-1.5-flash` tạo câu hỏi trắc nghiệm tự động kèm giải thích. |
-| **Bảo Mật & Xác Thực** | JWT & Bcryptjs | `jsonwebtoken`, `bcryptjs` | Xác thực Stateless qua Bearer Token, băm mật khẩu với muối 12 rounds. |
+| **RAG Document Parser** | `pdf-parse` | v2.4+ | Trích xuất toàn văn bản từ file Slide/PDF bài giảng để nạp ngữ cảnh cho Gemini. |
+| **Báo Cáo Bảng Điểm** | `exceljs` | v4.4+ | Xuất file Excel (.xlsx) chuẩn hóa định dạng cột, màu sắc vi phạm phòng thi. |
+| **Bảo Mật & Xác Thực** | JWT & HttpOnly Cookie | `jsonwebtoken`, `cookie-parser` | Chống XSS qua HttpOnly Cookie, bảo vệ tính riêng tư của phiên đăng nhập. |
+| **Phòng Thủ DoS/Brute**| `express-rate-limit` | v7.5+ | Giới hạn tần suất gọi API Đăng nhập và AI Generator để chống cạn kiệt tài nguyên. |
+| **Mật Khẩu** | Bcryptjs | v2.4+ | Băm mật khẩu an toàn với muối 12 rounds. |
 | **Kiểm Thử** | Jest | v29+ | Chạy Unit Test kiểm tra Use Cases và Access Policy độc lập với DB. |
 | **Frontend Framework** | React | 18.3 | Thư viện giao diện người dùng Single Page Application (SPA). |
 | **Frontend Tooling** | Vite | v5.4+ | Bundler thế hệ mới với Hot Module Replacement (HMR) cực nhanh. |
 | **Styling** | TailwindCSS | v3.4+ | Thiết kế giao diện hiện đại, hỗ trợ chuẩn Dark / Light Mode. |
 | **Icons** | Lucide React | v0.383+ | Bộ biểu tượng SVG phong phú, tải nhẹ. |
-| **HTTP Client** | Axios | v1.7+ | Gọi API kèm Interceptors tự động đính kèm JWT Token và bắt lỗi. |
+| **HTTP Client** | Axios | v1.7+ | Gọi API với `withCredentials: true`, tự động xử lý cookie và token. |
 | **Containerization** | Docker & Compose | - | Đóng gói môi trường PostgreSQL và Adminer web database manager. |
 
 ---
@@ -388,50 +393,52 @@ Tất cả các route ngoại trừ Public đều yêu cầu Header:
 ### 5.4. Exam Submissions & Proctoring (`/api/results`)
 | Phương thức | Đường dẫn | Quyền hạn | Mô tả | Request Body mẫu |
 |---|---|---|---|---|
-| `POST` | `/api/results/submit` | Student, Admin | Nộp bài thi, chấm điểm, ghi nhận số lần rời tab | `{"quizId": "...", "answers": [...], "timeTaken": 120, "tabSwitchCount": 2}` |
+| `POST` | `/api/results/submit` | Student, Admin | Nộp bài thi trong **SQL Transaction**, ghi nhận số lần rời tab | `{"quizId": "...", "answers": [...], "timeTaken": 120, "tabSwitchCount": 2}` |
 | `GET` | `/api/results/my` | Student, Admin | Xem lịch sử kết quả thi của chính mình | None |
 | `GET` | `/api/results/quiz/:quizId` | Teacher (Owner), Admin | Bảng điểm của 1 đề thi cụ thể | None |
 | `GET` | `/api/results/teacher/submissions` | Teacher, Admin | **Bảng điểm trực tiếp & Nhật ký vi phạm của toàn bộ sinh viên** | Query: `?limit=100` |
+| `GET` | `/api/results/teacher/export-excel` | Teacher, Admin | **Xuất file Excel (.xlsx) chuẩn format và màu sắc cột điểm** | Stream binary file `.xlsx` |
 | `GET` | `/api/results/:id` | Thí sinh sở hữu, Giảng viên tạo đề, Admin | Xem chi tiết bài làm từng câu (Review) | None |
 
 ### 5.5. AI Question Generator (`/api/ai`)
 | Phương thức | Đường dẫn | Quyền hạn | Mô tả | Request Body mẫu |
 |---|---|---|---|---|
-| `POST` | `/api/ai/generate-questions` | Teacher, Admin | Gọi Gemini AI tự động sinh danh sách câu hỏi | `{"topic": "Clean Architecture", "count": 5, "difficulty": "medium"}` |
+| `POST` | `/api/ai/generate` | Teacher, Admin | Gọi Gemini AI sinh câu hỏi từ chủ đề (Rate limit 10/min) | `{"topic": "Clean Architecture", "count": 5, "difficulty": "medium"}` |
+| `POST` | `/api/ai/generate-from-document` | Teacher, Admin | **AI RAG: Tải file PDF bài giảng/slide sinh đề thi bám sát tài liệu** | `multipart/form-data`: `file`, `topic`, `count`, `difficulty` |
 
 ---
 
 ## 6. CÁC CƠ CHẾ NGHIỆP VỤ CỐT LÕI (CORE BUSINESS LOGIC)
 
-### 6.1. Cơ Chế Giám Sát Chống Gian Lận (Anti-Cheat Proctoring)
-Được hiện thực hóa tại [`frontend/src/pages/PlayQuiz.jsx`](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/frontend/src/pages/PlayQuiz.jsx):
-1. **Lắng nghe sự kiện:**
-   - `document.addEventListener('visibilitychange')`: Phát hiện khi thí sinh chuyển sang tab khác, mở ứng dụng khác hoặc thu nhỏ trình duyệt (`document.hidden === true`).
-   - `window.addEventListener('blur')`: Phát hiện khi cửa sổ trình duyệt mất tiêu điểm (Focus).
-2. **Xử lý cảnh báo (Immediate Feedback):**
-   - Tự động tăng biến đếm `tabSwitchCount`.
-   - Hiển thị thông báo Toast cảnh báo tức thì: *"⚠️ Cảnh báo: Bạn vừa rời khỏi màn hình bài thi (Vi phạm: X lần)!"*.
-3. **Ghi nhận & Báo cáo:**
-   - Khi nộp bài, giá trị `tabSwitchCount` được gửi kèm trong payload nộp bài lên endpoint `/api/results/submit`.
-   - Lưu trữ vĩnh viễn trong cột `tab_switch_count` của bảng `quiz_results`.
-   - Giảng viên quan sát ngay trên Dashboard:
-     - `tabSwitchCount > 0`: Badge đỏ nhấp nháy `⚠️ X lần rời tab` (nghi vấn tra Google / hỏi ChatGPT).
-     - `tabSwitchCount === 0`: Badge xanh `✓ Nghiêm túc (0)`.
+### 6.1. Giám Sát Chống Gian Lận Thời Gian Thực (Real-Time Proctoring với Socket.io)
+1. **Lắng nghe sự kiện tức thì:**
+   - Khi thí sinh chuyển tab hoặc mất tiêu điểm, Frontend phát sự kiện WebSocket `student_tab_switch` tới Server.
+   - Server phân phối sự kiện ngay tới room `proctoring_dashboard` của Giảng viên.
+2. **Cảnh báo tức thời trên Dashboard Giảng viên:**
+   - Banner cảnh báo màu đỏ xuất hiện kèm hiệu ứng xung nhịp âm thanh tự động (Web Audio API Synthesizer).
+   - Danh sách vi phạm thời gian thực được hiển thị sống động giúp Giảng viên nắm bắt thí sinh gian lận theo từng giây.
 
-### 6.2. Cơ Chế Sinh Đề Bằng AI & Dự Phòng Thông Minh (Fallback Generator)
-Được hiện thực hóa tại [`backend/src/infrastructure/services/GeminiAIService.js`](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/backend/src/infrastructure/services/GeminiAIService.js):
-1. **Prompt Engineering có cấu trúc:** Yêu cầu Gemini trả về duy nhất chuỗi JSON mảng câu hỏi, mỗi câu có đúng 4 phương án, `correctAnswerIndex` (0-3), và `explanation`.
-2. **Cơ chế Fallback thông minh:**
-   - Nếu máy giảng viên chưa điền `GEMINI_API_KEY` trong file `.env` hoặc Google chặn kết nối (Quota Limit), hệ thống **tự động chuyển sang Mock Generator nội bộ**.
-   - Tạo ra các câu hỏi trắc nghiệm chuẩn xác theo chủ đề được yêu cầu mà **không bao giờ làm sập ứng dụng hay báo lỗi 500 khi thuyết trình đồ án**.
+### 6.2. Chống Gian Lận Nâng Cao (Advanced Client Anti-Cheat)
+Tại [`frontend/src/pages/PlayQuiz.jsx`](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/frontend/src/pages/PlayQuiz.jsx):
+- **Chặn chuột phải:** Vô hiệu hóa `contextmenu`, ngăn mở menu ngữ cảnh sao chép.
+- **Chặn bôi đen & Copy/Paste:** Vô hiệu hóa thao tác `copy`, `paste`, `cut` và đặt lớp `select-none`.
+- **Chặn Developer Tools:** Vô hiệu hóa phím `F12`, `Ctrl+Shift+I/J/C`, `Ctrl+U`, `Ctrl+P`, `Ctrl+S`.
+- **Toàn Màn Hình Khóa (Secure Fullscreen):** Hỗ trợ chuyển sang chế độ toàn màn hình và phát hiện vi phạm nếu thí sinh thoát toàn màn hình trước khi nộp bài.
 
-### 6.3. Cơ Chế Chấm Điểm & Tính Điểm Trung Bình
-Được hiện thực hóa tại [`backend/src/application/use_cases/result/SubmitQuizUseCase.js`](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/backend/src/application/use_cases/result/SubmitQuizUseCase.js):
-- Điểm số được chấm **trên Server**: Tuyệt đối không tin tưởng điểm số do Client gửi lên.
-- So khớp từng câu trả lời của thí sinh với đáp án gốc trong Database.
-- Tự động tính toán:
-  $$\text{percentage} = \text{round}\left(\frac{\text{score}}{\text{totalQuestions}} \times 100\right)$$
-- Sau khi lưu bài làm, tự động cập nhật lại `total_attempts` và tính lại `average_score` của đề thi theo công thức cộng dồn chuẩn xác.
+### 6.3. AI Sinh Đề Từ Tài Liệu Bài Giảng (RAG với `pdf-parse` & Gemini)
+Tại [`backend/src/infrastructure/services/GeminiAIService.js`](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/backend/src/infrastructure/services/GeminiAIService.js):
+- Giảng viên tải lên file PDF bài giảng hoặc slide môn học.
+- Backend dùng `pdf-parse` bóc tách văn bản, trích xuất nội dung cốt lõi và nhúng vào prompt của Google Gemini Flash.
+- Bộ câu hỏi sinh ra bám sát 100% nội dung tài liệu học tập của trường.
+
+### 6.4. Toàn Vẹn Dữ Liệu Bằng SQL Transactions (`BEGIN`, `COMMIT`, `ROLLBACK`)
+Tại [`backend/src/infrastructure/repositories/PostgresResultRepository.js`](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/backend/src/infrastructure/repositories/PostgresResultRepository.js):
+- Khi nộp bài thi, 3 thao tác ghi CSDL (`quiz_results`, `student_answers`, `quizzes`) được bọc trong một Transaction duy nhất.
+- Nếu có bất kỳ sự cố nào xảy ra, lệnh `ROLLBACK` sẽ được thực thi ngay lập tức, ngăn ngừa hoàn toàn dữ liệu mồ côi hoặc không nhất quán.
+
+### 6.5. Bảo Mật JWT Với HttpOnly Cookie & Rate Limiting
+- **Chống XSS:** JWT token được thiết lập vào `HttpOnly Cookie` với cờ `SameSite=lax`. Mã JavaScript độc hại trên trình duyệt không thể truy cập hoặc đánh cắp token.
+- **Chống Brute-force & DoS:** Tích hợp `express-rate-limit` giới hạn 15 lượt đăng nhập/15 phút và 10 lượt gọi AI/phút.
 
 ---
 
