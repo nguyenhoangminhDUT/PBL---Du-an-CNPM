@@ -144,8 +144,10 @@ pnpm test
 
 ---
 
-## 📚 6. Tài Liệu Bổ Sung Cho Báo Cáo PBL
+## 📚 6. Tài Liệu Kỹ Thuật & Hướng Dẫn Phát Triển
 
-- [Tài liệu Kiến trúc Clean Architecture](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/CLEAN_ARCHITECTURE.md)
-- [Tài liệu Design Patterns](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/DESIGN_PATTERNS.md)
-- [Sơ đồ CSDL PostgreSQL & ERD](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/ERD_DATABASE.md)
+- 📘 **[Cẩm Nang Kỹ Thuật & Hướng Dẫn Phát Triển Toàn Diện (Developer Guide)](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/DEVELOPER_GUIDE.md)** *(Chi tiết kiến trúc, CSDL 3NF, REST API, luồng dữ liệu, quy trình code tính năng mới & cẩm nang sửa lỗi)*
+- 🎓 **[Cẩm Nang Bảo Vệ Đồ Án (Defense Guide)](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/DEFENSE_GUIDE.md)**
+- 🏗️ **[Tài liệu Kiến trúc Clean Architecture](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/CLEAN_ARCHITECTURE.md)**
+- 🧩 **[Tài liệu Design Patterns](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/DESIGN_PATTERNS.md)**
+- 🗄️ **[Sơ đồ CSDL PostgreSQL & ERD](file:///Users/nguyenhoangminh/Documents/PBL%20-%20C%C3%B4ng%20ngh%E1%BB%87%20ph%E1%BA%A7n%20m%E1%BB%81m/docs/ERD_DATABASE.md)**
