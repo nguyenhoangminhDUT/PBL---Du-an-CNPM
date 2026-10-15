@@ -1,4 +1,19 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.resolve(__dirname, '../../../.env'), override: true });
+
+function sanitizeGeminiApiKey(key) {
+  if (!key || typeof key !== 'string') return '';
+  const trimmed = key.trim();
+  if (
+    trimmed === 'HOANG_MINH_API_KEY' ||
+    trimmed === 'your_gemini_api_key' ||
+    trimmed === 'your_api_key_here' ||
+    trimmed.length < 20
+  ) {
+    return '';
+  }
+  return trimmed;
+}
 
 const env = {
   port: parseInt(process.env.PORT, 10) || 5001,
@@ -20,7 +35,7 @@ const env = {
   },
 
   gemini: {
-    apiKey: process.env.GEMINI_API_KEY || ''
+    apiKey: sanitizeGeminiApiKey(process.env.GEMINI_API_KEY)
   }
 };
 

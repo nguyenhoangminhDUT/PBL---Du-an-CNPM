@@ -32,7 +32,7 @@ class LLMJudgeService {
     }
 
     try {
-      const model = this.genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
+      const model = this.genAI.getGenerativeModel({ model: 'gemini-3.5-flash' });
       const prompt = `Bạn là một Giám khảo học thuật công tâm (LLM-as-a-Judge). Hãy đánh giá câu trả lời tự luận của sinh viên sau:
 
 [CÂU HỎI]:

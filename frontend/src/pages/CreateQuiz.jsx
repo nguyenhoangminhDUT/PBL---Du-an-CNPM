@@ -83,7 +83,10 @@ export default function CreateQuiz() {
     startTime: '',
     endTime: '',
     shuffleQuestions: false,
-    shuffleOptions: false
+    shuffleOptions: false,
+    isAdaptive: false,
+    minQuestions: 8,
+    maxQuestions: 15
   })
 
   // Questions List
@@ -104,6 +107,8 @@ export default function CreateQuiz() {
   const [docTopic, setDocTopic] = useState('')
   const [docCount, setDocCount] = useState(5)
   const [docDifficulty, setDocDifficulty] = useState('medium')
+  const [customApiKey, setCustomApiKey] = useState(() => localStorage.getItem('gemini_api_key') || '')
+  const [showKeyConfig, setShowKeyConfig] = useState(false)
 
   // Ma trận đề thi (FR-05 & FR-06 Matrix Generator)
   const [useMatrix, setUseMatrix] = useState(false)
@@ -207,6 +212,7 @@ export default function CreateQuiz() {
         formData.append('count', docCount)
         formData.append('difficulty', docDifficulty)
         if (docTopic.trim()) formData.append('topic', docTopic.trim())
+        if (customApiKey.trim()) formData.append('geminiApiKey', customApiKey.trim())
 
         const res = await api.post('/ai/generate-from-document', formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
@@ -216,7 +222,7 @@ export default function CreateQuiz() {
           _id: Math.random().toString(36).slice(2),
           question: q.question,
           options: q.options || ['', '', '', ''],
-          correctAnswer: q.correctAnswer || 0,
+          correctAnswer: Number.isInteger(q.correctAnswer) ? q.correctAnswer : 0,
           explanation: q.explanation || '',
           difficulty: q.difficulty || docDifficulty,
           timeLimitSeconds: 30
@@ -225,6 +231,10 @@ export default function CreateQuiz() {
         if (!meta.title) {
           const cleanName = docFile.name.replace(/\.[^/.]+$/, '')
           setMet('title', `Đề kiểm tra trắc nghiệm: ${cleanName}`)
+        }
+
+        if (res.data.warning) {
+          setAiSuccess(res.data.warning)
         }
       }
       // NHÁNH 2: SINH TỪ PROMPT / CHỦ ĐỀ HOẶC MA TRẬN
@@ -235,11 +245,13 @@ export default function CreateQuiz() {
           return
         }
 
+        const extraData = customApiKey.trim() ? { geminiApiKey: customApiKey.trim() } : {}
+
         if (useMatrix) {
           const tasks = []
-          if (matrixEasy > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixEasy, difficulty: 'easy' }))
-          if (matrixMedium > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixMedium, difficulty: 'medium' }))
-          if (matrixHard > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixHard, difficulty: 'hard' }))
+          if (matrixEasy > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixEasy, difficulty: 'easy', ...extraData }))
+          if (matrixMedium > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixMedium, difficulty: 'medium', ...extraData }))
+          if (matrixHard > 0) tasks.push(api.post('/ai/generate', { topic: aiTopic, count: matrixHard, difficulty: 'hard', ...extraData }))
 
           if (tasks.length === 0) {
             setAiError('Vui lòng chọn số lượng ít nhất cho 1 mức độ ma trận')
@@ -253,7 +265,7 @@ export default function CreateQuiz() {
               _id: Math.random().toString(36).slice(2),
               question: q.question,
               options: q.options || ['', '', '', ''],
-              correctAnswer: q.correctAnswer || 0,
+              correctAnswer: Number.isInteger(q.correctAnswer) ? q.correctAnswer : 0,
               explanation: q.explanation || '',
               difficulty: q.difficulty || 'medium',
               timeLimitSeconds: 30
@@ -264,13 +276,14 @@ export default function CreateQuiz() {
           const res = await api.post('/ai/generate', {
             topic: aiTopic,
             count: aiCount,
-            difficulty: meta.difficulty
+            difficulty: meta.difficulty,
+            ...extraData
           })
           generated = (res.data.questions || []).map(q => ({
             _id: Math.random().toString(36).slice(2),
             question: q.question,
             options: q.options || ['', '', '', ''],
-            correctAnswer: q.correctAnswer || 0,
+            correctAnswer: Number.isInteger(q.correctAnswer) ? q.correctAnswer : 0,
             explanation: q.explanation || '',
             difficulty: q.difficulty || meta.difficulty,
             timeLimitSeconds: 30
@@ -293,7 +306,8 @@ export default function CreateQuiz() {
       setShowAiModal(false)
       setActiveQIndex(0)
     } catch (e) {
-      setAiError(e.message || 'Lỗi khi gọi AI Gemini')
+      const msg = e.response?.data?.message || e.message || 'Lỗi khi gọi AI Gemini'
+      setAiError(msg)
     } finally {
       setAiLoading(false)
     }
@@ -573,6 +587,9 @@ export default function CreateQuiz() {
         endTime: meta.endTime ? new Date(meta.endTime).toISOString() : null,
         shuffleQuestions: Boolean(meta.shuffleQuestions),
         shuffleOptions: Boolean(meta.shuffleOptions),
+        isAdaptive: Boolean(meta.isAdaptive),
+        minQuestions: Number(meta.minQuestions) || 8,
+        maxQuestions: Number(meta.maxQuestions) || 15,
         questions: questions.map(({ _id, ...q }) => {
           const type = q.questionType || 'single_choice'
           let opts = []
@@ -611,6 +628,7 @@ export default function CreateQuiz() {
             correctAnswers,
             explanation: q.explanation || '',
             difficulty: q.difficulty || meta.difficulty,
+            difficultyRating: Number(q.difficultyRating) || (q.difficulty === 'easy' ? 950 : (q.difficulty === 'hard' ? 1550 : 1200)),
             timeLimitSeconds: q.timeLimitSeconds || 30
           }
         })
@@ -848,6 +866,61 @@ export default function CreateQuiz() {
                       <Shuffle size={13} className="text-brand-500" /> Đảo ngẫu nhiên các đáp án A, B, C, D
                     </span>
                     <p className="text-[11px] text-slate-500 dark:text-white/40">Hoán vị vị trí các phương án để chống nhìn bài nhau.</p>
+                  </div>
+                </label>
+              </div>
+
+              {/* Chế độ Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing) */}
+              <div className="p-4 rounded-xl border border-brand-500/30 bg-brand-50/60 dark:bg-brand-950/20 transition-all">
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={meta.isAdaptive}
+                    onChange={e => setMet('isAdaptive', e.target.checked)}
+                    className="mt-0.5 rounded text-brand-600 focus:ring-brand-500 w-4 h-4"
+                  />
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Sparkles size={14} className="text-brand-500 animate-pulse" />
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">
+                        Chế độ Trắc nghiệm Thích ứng (Computerized Adaptive Testing - CAT)
+                      </span>
+                      <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">
+                        Thuật toán Elo-IRT
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-slate-600 dark:text-white/60 mt-1 leading-relaxed">
+                      Hệ thống tự động nâng cấp độ khó khi thí sinh làm đúng câu dễ và giảm độ khó khi làm sai. Bài thi sẽ tự động hội tụ năng lực và hoàn thành sớm khi đạt độ tin cậy chuẩn (tiết kiệm thời gian, tối ưu hóa đo lường).
+                    </p>
+
+                    {meta.isAdaptive && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-brand-500/20">
+                        <div>
+                          <label className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối thiểu (Min Questions)</label>
+                          <input
+                            type="number"
+                            min={3}
+                            max={30}
+                            value={meta.minQuestions}
+                            onChange={e => setMet('minQuestions', Number(e.target.value) || 8)}
+                            className="input text-xs mt-1 w-full"
+                          />
+                          <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Số câu làm trước khi hệ thống bắt đầu xét độ hội tụ.</p>
+                        </div>
+                        <div>
+                          <label className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối đa (Max Questions)</label>
+                          <input
+                            type="number"
+                            min={5}
+                            max={50}
+                            value={meta.maxQuestions}
+                            onChange={e => setMet('maxQuestions', Number(e.target.value) || 15)}
+                            className="input text-xs mt-1 w-full"
+                          />
+                          <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Trần số câu hỏi tối đa của bài thi.</p>
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </label>
               </div>
@@ -1669,6 +1742,53 @@ export default function CreateQuiz() {
                 </div>
               </div>
             )}
+
+            {/* Cấu hình Google Gemini API Key (Tùy chọn) */}
+            <div className="border border-slate-200 dark:border-white/10 rounded-xl p-3 bg-slate-50/70 dark:bg-white/[0.02] mb-3">
+              <div
+                className="flex items-center justify-between cursor-pointer select-none"
+                onClick={() => setShowKeyConfig(!showKeyConfig)}
+              >
+                <div className="flex items-center gap-2">
+                  <Sparkles size={14} className="text-brand-500" />
+                  <span className="text-xs font-semibold text-slate-800 dark:text-white/90">
+                    Khóa Google Gemini API Key {customApiKey ? '(Đã cấu hình)' : '(Tùy chọn)'}
+                  </span>
+                </div>
+                <span className="text-[11px] text-brand-600 dark:text-brand-400 font-medium">
+                  {showKeyConfig ? 'Thu gọn ▲' : 'Cấu hình ▼'}
+                </span>
+              </div>
+              {showKeyConfig && (
+                <div className="mt-2.5 pt-2.5 border-t border-slate-200 dark:border-white/10 space-y-2">
+                  <input
+                    type="password"
+                    className="input text-xs py-2 w-full font-mono"
+                    placeholder="Nhập khóa API (Bắt đầu bằng AIzaSy...)"
+                    value={customApiKey}
+                    onChange={e => {
+                      setCustomApiKey(e.target.value)
+                      localStorage.setItem('gemini_api_key', e.target.value.trim())
+                    }}
+                  />
+                  <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-white/50 leading-tight">
+                    <span>
+                      {aiSourceMode === 'document'
+                        ? 'Nếu để trống, hệ thống sẽ dùng bộ Trích xuất Ngữ nghĩa PDF nội bộ để tạo câu hỏi trực tiếp từ bài giảng (100% miễn phí, không cần key).'
+                        : 'Cần API Key hợp lệ để kết nối mô hình Google Gemini đám mây.'}
+                    </span>
+                    <a
+                      href="https://aistudio.google.com/app/apikey"
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-brand-600 dark:text-brand-400 underline flex-shrink-0 ml-2"
+                    >
+                      Lấy key miễn phí ↗
+                    </a>
+                  </div>
+                </div>
+              )}
+            </div>
 
             {aiError && (
               <p className="text-red-600 dark:text-red-400 text-xs flex items-center gap-1.5 font-medium mb-3">

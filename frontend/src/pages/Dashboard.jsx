@@ -1204,7 +1204,14 @@ export default function Dashboard() {
                             <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug line-clamp-1">
                               {quiz.title}
                             </h3>
-                            <DifficultyBadge level={quiz.difficulty} />
+                            <div className="flex items-center gap-1.5 flex-shrink-0">
+                              {quiz.isAdaptive && (
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                                  <Sparkles size={10} /> CAT
+                                </span>
+                              )}
+                              <DifficultyBadge level={quiz.difficulty} />
+                            </div>
                           </div>
 
                           {quiz.description && (
@@ -1300,7 +1307,14 @@ export default function Dashboard() {
                                 className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
                               >
                                 <td className="py-3.5 px-4">
-                                  <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
+                                  <div className="flex items-center gap-1.5 flex-wrap">
+                                    <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
+                                    {quiz.isAdaptive && (
+                                      <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+                                        CAT
+                                      </span>
+                                    )}
+                                  </div>
                                   <p className="text-slate-600 dark:text-white/50 text-[11px] truncate max-w-xs">{quiz.description}</p>
                                 </td>
                                 <td className="py-3.5 px-4">

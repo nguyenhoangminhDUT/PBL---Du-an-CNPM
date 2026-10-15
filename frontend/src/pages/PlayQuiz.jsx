@@ -126,6 +126,22 @@ export default function PlayQuiz() {
   const [showReviewModal, setShowReviewModal] = useState(false)
   const [microbreakMessage, setMicrobreakMessage] = useState(null)
 
+  // Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing)
+  const [isAdaptive, setIsAdaptive] = useState(false)
+  const [adaptiveSession, setAdaptiveSession] = useState(null)
+  const [adaptiveTheta, setAdaptiveTheta] = useState(1200)
+  const [adaptiveStep, setAdaptiveStep] = useState(1)
+  const [adaptiveDelta, setAdaptiveDelta] = useState(null)
+  const [adaptiveSubmitting, setAdaptiveSubmitting] = useState(false)
+  const [adaptiveHistory, setAdaptiveHistory] = useState([])
+
+  const getProficiencyLabel = (theta) => {
+    if (theta <= 1000) return 'Cơ bản (Beginner)'
+    if (theta <= 1350) return 'Thông hiểu (Intermediate)'
+    if (theta <= 1700) return 'Vận dụng (Advanced)'
+    return 'Thành thạo (Expert)'
+  }
+
   // Giám sát thời gian thực & Chống gian lận nâng cao (Anti-Cheat & WebSockets)
   const [securityNotice, setSecurityNotice] = useState('')
   const [isFullscreen, setIsFullscreen] = useState(false)
@@ -161,11 +177,13 @@ export default function PlayQuiz() {
       const qType = q.questionType || q.question_type || 'single_choice'
 
       return {
+        id: q.id || q._id,
         origQIdx: q.origQIdx !== undefined ? q.origQIdx : qIndex,
         questionText: q.questionText || q.question,
         questionType: qType,
         correctAnswers: q.correctAnswers || q.correct_answers,
         difficulty: q.difficulty,
+        difficultyRating: q.difficultyRating || 1200,
         timeLimitSeconds: q.timeLimitSeconds || q.timeLimit || 30,
         options: finalOpts
       }
@@ -271,6 +289,32 @@ export default function PlayQuiz() {
         return
       }
 
+      if (qData.isAdaptive) {
+        setIsAdaptive(true)
+        setQuizLocked(false)
+        setScheduledMessage('')
+        try {
+          const startRes = await api.post('/adaptive/start', {
+            quizId: id,
+            accessCode: pinCode
+          })
+          const adaptiveData = startRes.data.data
+          setAdaptiveSession(adaptiveData.session)
+          setAdaptiveTheta(adaptiveData.session?.currentTheta || 1200)
+          setAdaptiveStep(adaptiveData.session?.currentStep || 1)
+          setAdaptiveHistory(adaptiveData.session?.history || [])
+          if (adaptiveData.currentQuestion) {
+            setupQuizQuestions({
+              ...qData,
+              questions: [adaptiveData.currentQuestion]
+            })
+          }
+        } catch (err) {
+          setError(err.message || 'Không thể khởi động phiên thi thích ứng')
+        }
+        return
+      }
+
       setQuizLocked(false)
       setScheduledMessage('')
       setupQuizQuestions(qData)
@@ -281,6 +325,76 @@ export default function PlayQuiz() {
       setUnlocking(false)
     }
   }, [id, setupQuizQuestions])
+
+  // Nộp câu trả lời thích ứng từng bước (Question-by-Question CAT loop)
+  const submitAdaptiveStep = useCallback(async () => {
+    if (!adaptiveSession) return
+    const activeQ = displayQuestions[0]
+    if (!activeQ) return
+    const curAns = answers[activeQ.origQIdx]
+    const isAnswered = isAnswerComplete(curAns)
+    if (!isAnswered) {
+      alert('Vui lòng chọn hoặc nhập câu trả lời trước khi chuyển sang câu thích ứng kế tiếp!')
+      return
+    }
+
+    setAdaptiveSubmitting(true)
+    try {
+      const timeTaken = Math.max(1, questionTimeLimit - timeLeft)
+      const res = await api.post('/adaptive/answer', {
+        sessionId: adaptiveSession.id,
+        questionId: activeQ.id,
+        selectedAnswer: curAns,
+        timeTaken,
+        tabSwitchCount
+      })
+
+      const data = res.data.data
+      const delta = data.stepResult?.delta ?? 0
+      setAdaptiveDelta(delta)
+
+      if (data.isCorrect) {
+        showSecurityNotice(`✨ Chính xác! Độ khó & năng lực tăng (+${delta} điểm)`)
+      } else {
+        showSecurityNotice(`💡 Chưa chính xác (${delta} điểm). Thuật toán đang hạ độ khó để định vị năng lực`)
+      }
+
+      if (data.completed) {
+        // Hoàn tất bài thi thích ứng
+        navigate(`/quiz/results/${data.resultId}`, {
+          state: {
+            result: data.summary,
+            quizTitle: quiz?.title,
+            quizCategory: quiz?.category,
+            isAdaptive: true
+          }
+        })
+        return
+      }
+
+      // Chưa kết thúc: Sang câu thích ứng tiếp theo
+      setAdaptiveTheta(data.currentTheta)
+      setAdaptiveStep(data.currentStep)
+      setAdaptiveSession(prev => ({
+        ...prev,
+        currentTheta: data.currentTheta,
+        currentStep: data.currentStep,
+        history: [...(prev.history || []), data.stepResult]
+      }))
+      setAdaptiveHistory(prev => [...prev, data.stepResult])
+
+      setupQuizQuestions({
+        ...quiz,
+        questions: [data.nextQuestion]
+      })
+      setCurrentIdx(0)
+      setTimeLeft(data.nextQuestion?.timeLimit || data.nextQuestion?.timeLimitSeconds || 30)
+    } catch (err) {
+      alert(err.message || 'Lỗi khi gửi câu trả lời thích ứng')
+    } finally {
+      setAdaptiveSubmitting(false)
+    }
+  }, [adaptiveSession, displayQuestions, answers, isAnswerComplete, questionTimeLimit, timeLeft, tabSwitchCount, navigate, quiz, setupQuizQuestions, showSecurityNotice])
 
   useEffect(() => {
     loadQuiz()
@@ -959,9 +1073,59 @@ export default function PlayQuiz() {
           </div>
         </div>
 
-        {/* Global Progress Bar */}
+        {/* Global Progress Bar hoặc Adaptive HUD */}
         <div className="mb-6">
-          <ProgressBar current={currentIdx} total={totalQuestions} answeredCount={answeredCount} />
+          {isAdaptive ? (
+            <div className="p-4 rounded-2xl bg-gradient-to-r from-brand-500/10 via-purple-500/10 to-emerald-500/10 border border-brand-500/30 backdrop-blur-md shadow-sm">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center border border-brand-500/30 shadow-inner">
+                    <Sparkles size={20} className="animate-pulse" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h4 className="text-sm font-bold text-slate-900 dark:text-white">
+                        Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing)
+                      </h4>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-500/20 text-brand-600 dark:text-brand-300">
+                        Mô hình Elo-IRT
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-white/60 mt-0.5">
+                      Câu hỏi #{adaptiveStep} · Tối thiểu {adaptiveSession?.minQuestions || 8} câu · Tối đa {adaptiveSession?.maxQuestions || 15} câu
+                    </p>
+                  </div>
+                </div>
+
+                {/* Theta Gauge / Rating Badge */}
+                <div className="flex items-center gap-3">
+                  <div className="text-right">
+                    <div className="text-[10px] font-bold uppercase text-slate-500 dark:text-white/50 tracking-wider">
+                      Năng lực ước lượng (θ)
+                    </div>
+                    <div className="flex items-center gap-1.5 justify-end">
+                      <span className="font-mono font-black text-lg text-brand-600 dark:text-brand-400">
+                        {adaptiveTheta}
+                      </span>
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white">
+                        {getProficiencyLabel(adaptiveTheta)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {adaptiveDelta !== null && (
+                    <div className={`px-2.5 py-1 rounded-lg text-xs font-mono font-bold animate-bounce ${
+                      adaptiveDelta >= 0 ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400' : 'bg-rose-500/20 text-rose-600 dark:text-rose-400'
+                    }`}>
+                      {adaptiveDelta >= 0 ? `+${adaptiveDelta}` : adaptiveDelta}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <ProgressBar current={currentIdx} total={totalQuestions} answeredCount={answeredCount} />
+          )}
         </div>
 
         {/* Two-Panel Selector Structure */}
@@ -975,14 +1139,16 @@ export default function PlayQuiz() {
               <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/8">
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400 font-bold font-display text-sm flex items-center justify-center border border-brand-500/30">
-                    {currentIdx + 1}
+                    {isAdaptive ? adaptiveStep : (currentIdx + 1)}
                   </span>
                   <div>
                     <span className="text-xs text-slate-500 dark:text-white/40 font-medium uppercase tracking-wider">
-                      Câu hỏi {currentIdx + 1} / {totalQuestions}
+                      {isAdaptive ? `Bước thích ứng ${adaptiveStep}` : `Câu hỏi ${currentIdx + 1} / ${totalQuestions}`}
                     </span>
                     {currentQ?.difficulty && (
-                      <span className="ml-2 text-[11px] text-slate-400 dark:text-white/30 capitalize">· {currentQ.difficulty}</span>
+                      <span className="ml-2 text-[11px] text-slate-400 dark:text-white/30 capitalize">
+                        · {currentQ.difficulty} {isAdaptive && currentQ.difficultyRating ? `(${currentQ.difficultyRating} Elo)` : ''}
+                      </span>
                     )}
                     {currentQ?.questionType === 'multiple_choice' && (
                       <span className="ml-2 badge bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25 text-[10px]">
@@ -1152,24 +1318,45 @@ export default function PlayQuiz() {
 
               {/* Bottom Visual Navigation (Right/Left Alignment) */}
               <div className="flex items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-white/8">
-                {/* Back Button (Left Aligned) */}
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  disabled={currentIdx === 0 || submitting}
-                  className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4 disabled:opacity-25"
-                >
-                  <ChevronLeft size={16} />
-                  <span>Câu trước <kbd className="kbd ml-1">←</kbd></span>
-                </button>
+                {/* Back Button (Left Aligned) - Disabled in Adaptive Mode */}
+                {!isAdaptive ? (
+                  <button
+                    type="button"
+                    onClick={goPrev}
+                    disabled={currentIdx === 0 || submitting}
+                    className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4 disabled:opacity-25"
+                  >
+                    <ChevronLeft size={16} />
+                    <span>Câu trước <kbd className="kbd ml-1">←</kbd></span>
+                  </button>
+                ) : (
+                  <div className="text-xs text-slate-500 dark:text-white/40 flex items-center gap-1.5 font-medium">
+                    <Sparkles size={14} className="text-brand-500" />
+                    <span>Thuật toán thích ứng CAT</span>
+                  </div>
+                )}
 
                 {/* Center Help Hint */}
                 <span className="hidden sm:inline text-xs text-slate-500 dark:text-white/30">
-                  Phím <kbd className="kbd">F</kbd> gắn cờ · Phím <kbd className="kbd">Enter</kbd> nộp bài
+                  {isAdaptive ? 'Nhấn Enter hoặc nút bên cạnh để gửi câu' : 'Phím F gắn cờ · Phím Enter nộp bài'}
                 </span>
 
                 {/* Next / Submit Button (Right Aligned) */}
-                {isLastQuestion ? (
+                {isAdaptive ? (
+                  <button
+                    type="button"
+                    onClick={submitAdaptiveStep}
+                    disabled={adaptiveSubmitting}
+                    className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6 bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20"
+                  >
+                    {adaptiveSubmitting ? (
+                      <Loader2 size={16} className="animate-spin" />
+                    ) : (
+                      <Sparkles size={16} />
+                    )}
+                    <span>Xác nhận & Sang câu kế tiếp <kbd className="kbd ml-1 text-white/80">Enter</kbd></span>
+                  </button>
+                ) : isLastQuestion ? (
                   <button
                     type="button"
                     onClick={handleOpenReview}
@@ -1194,18 +1381,71 @@ export default function PlayQuiz() {
             </div>
           </div>
 
-          {/* SECOND PANEL: QUESTION PALETTE (Spatial Memory & Closable Panel) */}
+          {/* SECOND PANEL: QUESTION PALETTE HOẶC ADAPTIVE TRAJECTORY */}
           {showPalette && (
             <div className="lg:col-span-4 xl:col-span-3 panel-sidebar sticky top-20">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/10">
-                <div className="flex items-center gap-2">
-                  <LayoutGrid size={16} className="text-brand-600 dark:text-brand-400" />
-                  <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Bảng Lưới Câu Hỏi</h3>
+              {isAdaptive ? (
+                <div>
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/10">
+                    <div className="flex items-center gap-2">
+                      <Sparkles size={16} className="text-brand-600 dark:text-brand-400" />
+                      <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Hành trình Thích ứng</h3>
+                    </div>
+                    <span className="text-xs text-brand-600 dark:text-brand-400 font-mono font-bold">
+                      Bước {adaptiveStep}
+                    </span>
+                  </div>
+
+                  <div className="p-3 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-4">
+                    <div className="flex justify-between items-center mb-1">
+                      <span className="text-slate-600 dark:text-white/60">Năng lực hiện tại (θ):</span>
+                      <span className="font-mono font-bold text-slate-900 dark:text-white">{adaptiveTheta}</span>
+                    </div>
+                    <div className="flex justify-between items-center text-[11px]">
+                      <span className="text-slate-500 dark:text-white/50">Phân loại:</span>
+                      <span className="font-semibold text-brand-600 dark:text-brand-400">{getProficiencyLabel(adaptiveTheta)}</span>
+                    </div>
+                  </div>
+
+                  <h4 className="text-xs font-bold text-slate-700 dark:text-white/70 uppercase tracking-wider mb-2">
+                    Các câu đã làm ({adaptiveHistory.length})
+                  </h4>
+                  <div className="space-y-2 max-h-[48vh] overflow-y-auto pr-1">
+                    {adaptiveHistory.length === 0 ? (
+                      <p className="text-xs text-slate-400 dark:text-white/40 italic py-2">
+                        Đang làm câu khởi đầu... Kết quả và biến thiên năng lực sẽ cập nhật ngay sau câu này.
+                      </p>
+                    ) : (
+                      adaptiveHistory.map((h, i) => (
+                        <div key={i} className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.02] text-xs">
+                          <div className="flex items-center gap-2">
+                            <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold text-white ${h.isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}`}>
+                              {h.isCorrect ? '✓' : '✗'}
+                            </span>
+                            <span className="font-medium text-slate-800 dark:text-white">Câu #{h.step || (i + 1)}</span>
+                          </div>
+                          <div className="text-right font-mono text-[11px]">
+                            <span className="text-slate-500 dark:text-white/50">θ: {h.thetaAfter}</span>
+                            <span className={`ml-1 font-bold ${h.delta >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                              ({h.delta >= 0 ? `+${h.delta}` : h.delta})
+                            </span>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
                 </div>
-                <span className="text-xs text-slate-500 dark:text-white/40 font-mono font-medium">
-                  {answeredCount}/{totalQuestions} đã làm
-                </span>
-              </div>
+              ) : (
+                <>
+                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200 dark:border-white/10">
+                    <div className="flex items-center gap-2">
+                      <LayoutGrid size={16} className="text-brand-600 dark:text-brand-400" />
+                      <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Bảng Lưới Câu Hỏi</h3>
+                    </div>
+                    <span className="text-xs text-slate-500 dark:text-white/40 font-mono font-medium">
+                      {answeredCount}/{totalQuestions} đã làm
+                    </span>
+                  </div>
 
               {/* Status Legend */}
               <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-white/50 mb-4 pb-3 border-b border-slate-200 dark:border-white/5">
@@ -1268,6 +1508,8 @@ export default function PlayQuiz() {
                   <span>Nộp Bài Thi Ngay</span>
                 </button>
               </div>
+                </>
+              )}
             </div>
           )}
         </div>

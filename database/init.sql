@@ -8,6 +8,8 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Drop existing tables in reverse order of dependencies
+DROP TABLE IF EXISTS adaptive_sessions CASCADE;
+DROP TABLE IF EXISTS exam_drafts CASCADE;
 DROP TABLE IF EXISTS student_answers CASCADE;
 DROP TABLE IF EXISTS quiz_results CASCADE;
 DROP TABLE IF EXISTS question_options CASCADE;
@@ -90,6 +92,9 @@ CREATE TABLE quizzes (
     end_time TIMESTAMP WITH TIME ZONE DEFAULT NULL, -- Khung giờ đóng đề
     shuffle_questions BOOLEAN DEFAULT false, -- Xáo trộn thứ tự câu hỏi
     shuffle_options BOOLEAN DEFAULT false, -- Xáo trộn thứ tự các đáp án
+    is_adaptive BOOLEAN NOT NULL DEFAULT false, -- Chế độ trắc nghiệm thích ứng (CAT)
+    min_questions INT DEFAULT 8, -- Số câu tối thiểu trước khi xét hội tụ
+    max_questions INT DEFAULT 15, -- Số câu tối đa của bài thi thích ứng
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -98,6 +103,7 @@ CREATE INDEX idx_quizzes_created_by ON quizzes(created_by);
 CREATE INDEX idx_quizzes_category ON quizzes(category);
 CREATE INDEX idx_quizzes_difficulty ON quizzes(difficulty);
 CREATE INDEX idx_quizzes_is_published ON quizzes(is_published);
+CREATE INDEX idx_quizzes_is_adaptive ON quizzes(is_adaptive);
 
 -- 6. Questions Table (Ngân hàng câu hỏi đa dạng - Polymorphic Question Engine)
 CREATE TABLE questions (
@@ -111,6 +117,9 @@ CREATE TABLE questions (
     explanation TEXT DEFAULT '',
     time_limit_seconds INT NOT NULL DEFAULT 30,
     difficulty VARCHAR(20) DEFAULT 'medium' CHECK (difficulty IN ('easy', 'medium', 'hard')),
+    difficulty_rating NUMERIC DEFAULT 1200, -- Điểm độ khó Elo / IRT chuẩn (700 - 2400)
+    times_served INT DEFAULT 0, -- Số lần câu hỏi được phát ra cho thí sinh
+    times_correct INT DEFAULT 0, -- Số lần thí sinh trả lời đúng
     status VARCHAR(30) DEFAULT 'APPROVED' CHECK (status IN ('DRAFT', 'PENDING_REVIEW', 'APPROVED', 'REJECTED')),
     question_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
@@ -182,7 +191,25 @@ CREATE TABLE exam_drafts (
 
 CREATE INDEX idx_exam_drafts_student_quiz ON exam_drafts(student_id, quiz_id);
 
--- 11. Document Chunks Table (RAG Semantic Search & Vector Embeddings)
+-- 11. Adaptive Sessions Table (Phiên thi trắc nghiệm thích ứng - Computerized Adaptive Testing)
+CREATE TABLE adaptive_sessions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    quiz_id UUID NOT NULL REFERENCES quizzes(id) ON DELETE CASCADE,
+    student_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    current_theta NUMERIC NOT NULL DEFAULT 1200, -- Năng lực hiện tại (Elo / IRT)
+    current_step INT NOT NULL DEFAULT 1,
+    min_questions INT DEFAULT 8,
+    max_questions INT DEFAULT 15,
+    status VARCHAR(20) DEFAULT 'in_progress' CHECK (status IN ('in_progress', 'completed', 'abandoned')),
+    session_history JSONB DEFAULT '[]'::jsonb, -- Lịch sử các bước làm: [{ step, questionId, chosenAnswer, isCorrect, thetaBefore, thetaAfter, difficultyRating }]
+    started_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    completed_at TIMESTAMP WITH TIME ZONE DEFAULT NULL
+);
+
+CREATE INDEX idx_adaptive_sessions_student_quiz ON adaptive_sessions(student_id, quiz_id);
+CREATE INDEX idx_adaptive_sessions_status ON adaptive_sessions(status);
+
+-- 12. Document Chunks Table (RAG Semantic Search & Vector Embeddings)
 CREATE TABLE document_chunks (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     document_name VARCHAR(255) NOT NULL,

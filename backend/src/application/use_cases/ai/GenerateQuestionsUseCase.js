@@ -5,7 +5,7 @@ class GenerateQuestionsUseCase {
     this.aiService = aiService;
   }
 
-  async execute({ topic, count = 5, difficulty = 'medium' }) {
+  async execute({ topic, count = 5, difficulty = 'medium', apiKey = null }) {
     if (!topic || typeof topic !== 'string' || !topic.trim()) {
       throw new ValidationError('Topic is required for AI question generation');
     }
@@ -14,11 +14,13 @@ class GenerateQuestionsUseCase {
     const validDifficulties = ['easy', 'medium', 'hard'];
     const chosenDifficulty = validDifficulties.includes(difficulty?.toLowerCase()) ? difficulty.toLowerCase() : 'medium';
 
-    const rawQuestions = await this.aiService.generateQuestions({
+    const payload = {
       topic: topic.trim(),
       count: questionCount,
       difficulty: chosenDifficulty
-    });
+    };
+    if (apiKey) payload.apiKey = apiKey;
+    const rawQuestions = await this.aiService.generateQuestions(payload);
 
     if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
       throw new ValidationError('AI generated an empty or invalid question set');
@@ -46,11 +48,13 @@ class GenerateQuestionsUseCase {
 
     return {
       questions: validated,
-      message: `Successfully generated ${validated.length} questions for "${topic}"`
+      source: rawQuestions.source || 'ai',
+      warning: rawQuestions.warning || null,
+      message: rawQuestions.warning || `Successfully generated ${validated.length} questions for "${topic}"`
     };
   }
 
-  async executeFromDocument({ documentText, topic = '', count = 5, difficulty = 'medium' }) {
+  async executeFromDocument({ documentText, topic = '', count = 5, difficulty = 'medium', apiKey = null }) {
     if (!documentText || typeof documentText !== 'string' || !documentText.trim()) {
       throw new ValidationError('Nội dung tài liệu học tập không được để trống');
     }
@@ -59,12 +63,14 @@ class GenerateQuestionsUseCase {
     const validDifficulties = ['easy', 'medium', 'hard'];
     const chosenDifficulty = validDifficulties.includes(difficulty?.toLowerCase()) ? difficulty.toLowerCase() : 'medium';
 
-    const rawQuestions = await this.aiService.generateQuestionsFromDocument({
+    const docPayload = {
       documentText: documentText.trim(),
       topic: topic ? topic.trim() : '',
       count: questionCount,
       difficulty: chosenDifficulty
-    });
+    };
+    if (apiKey) docPayload.apiKey = apiKey;
+    const rawQuestions = await this.aiService.generateQuestionsFromDocument(docPayload);
 
     if (!Array.isArray(rawQuestions) || rawQuestions.length === 0) {
       throw new ValidationError('AI generated an empty or invalid question set from document');
@@ -92,7 +98,9 @@ class GenerateQuestionsUseCase {
 
     return {
       questions: validated,
-      message: `Đã sinh thành công ${validated.length} câu hỏi bám sát tài liệu bài giảng`
+      source: rawQuestions.source || 'gemini_rag',
+      warning: rawQuestions.warning || null,
+      message: rawQuestions.warning || `Đã sinh thành công ${validated.length} câu hỏi bám sát tài liệu bài giảng`
     };
   }
 }
