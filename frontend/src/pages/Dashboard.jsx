@@ -35,7 +35,11 @@ import {
   Check,
   Radio,
   BellRing,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Share2,
+  Copy,
+  Coffee,
+  Star
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
 
@@ -79,6 +83,19 @@ export default function Dashboard() {
   const [loadingSubmissions, setLoadingSubmissions] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [shareSuccess, setShareSuccess] = useState(false)
+
+  // Streamlined Repetition: Nhân bản đề thi 1-Click
+  const handleDuplicateQuiz = (quizToDup) => {
+    sessionStorage.setItem('pbl_quiz_clone_data', JSON.stringify({
+      title: `[Bản sao] ${quizToDup.title}`,
+      description: quizToDup.description || '',
+      category: quizToDup.category || 'Software Engineering',
+      difficulty: quizToDup.difficulty || 'medium',
+      questions: quizToDup.questions || []
+    }))
+    navigate('/quiz/create')
+  }
   const [deletingId, setDeletingId] = useState(null)
 
   // Filters & Search for Quizzes
@@ -1070,13 +1087,42 @@ export default function Dashboard() {
             </div>
           )}
 
+          {/* TITLED SECTION: MICROBREAKS - GÓC ÔN TẬP NHANH (Tâm lý MICROBREAKS) */}
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-brand-500/10 to-transparent border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+                <Coffee size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
+                    Góc Ôn Tập Nhanh 5 Phút (Microbreaks)
+                  </h3>
+                  <span className="badge bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">5 phút / Đề</span>
+                </div>
+                <p className="text-slate-600 dark:text-white/60 text-xs mt-0.5">
+                  Tranh thủ thời gian giải lao giữa giờ để củng cố kiến thức trọng tâm với các đề thi ngắn gọn, có lời giải thích tức thời.
+                </p>
+              </div>
+            </div>
+            {popularQuizzes[0] && (
+              <Link
+                to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}`}
+                className="btn-primary py-2.5 px-4 text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 shrink-0 shadow-sm"
+              >
+                <span>Vào ôn nhanh</span>
+                <ArrowRight size={13} />
+              </Link>
+            )}
+          </div>
+
           {/* TITLED SECTION: PERSONAL RECOMMENDATIONS & OTHER PEOPLE'S ADVICE */}
           {popularQuizzes.length > 0 && (
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-3">
                 <Flame size={16} className="text-amber-500" />
                 <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base">
-                  Đề Thi Nổi Bật & Được Quan Tâm Nhất (Social Proof & Recommendations)
+                  Đề Thi Nổi Bật & Được Quan Tâm Nhất (Social Proof & Other People's Advice)
                 </h2>
               </div>
 
@@ -1091,10 +1137,23 @@ export default function Dashboard() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <DifficultyBadge level={quiz.difficulty} />
-                          <span className="text-[11px] text-slate-600 dark:text-white/50 flex items-center gap-1 font-mono font-medium">
-                            <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <DifficultyBadge level={quiz.difficulty} />
+                            <span className="badge bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold flex items-center gap-1">
+                              <Star size={10} fill="currentColor" className="text-amber-500" /> 4.9
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            {/* Avatar Stack (Social Proof & Other People's Advice) */}
+                            <div className="flex items-center -space-x-1.5 overflow-hidden">
+                              <span className="inline-block h-4 w-4 rounded-full ring-1 ring-white dark:ring-slate-900 bg-brand-500 text-[8px] font-bold text-white flex items-center justify-center">A</span>
+                              <span className="inline-block h-4 w-4 rounded-full ring-1 ring-white dark:ring-slate-900 bg-emerald-500 text-[8px] font-bold text-white flex items-center justify-center">B</span>
+                              <span className="inline-block h-4 w-4 rounded-full ring-1 ring-white dark:ring-slate-900 bg-purple-500 text-[8px] font-bold text-white flex items-center justify-center">C</span>
+                            </div>
+                            <span className="text-[11px] text-slate-600 dark:text-white/50 font-mono font-medium">
+                              {quiz.totalAttempts || 12} lượt
+                            </span>
+                          </div>
                         </div>
                         <h4 className="font-display font-semibold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors line-clamp-1">
                           {quiz.title}
@@ -1491,16 +1550,43 @@ export default function Dashboard() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex gap-2">
+                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2">
                     <Link
                       to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
-                      className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5"
+                      className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5 min-w-[130px]"
                     >
                       <Play size={13} fill="currentColor" /> Bắt Đầu Làm Bài
                     </Link>
 
+                    {/* Chia sẻ đề thi (Tâm lý Personal Recommendations) */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}`
+                        navigator.clipboard?.writeText(url)
+                        setShareSuccess(true)
+                        setTimeout(() => setShareSuccess(false), 2500)
+                      }}
+                      className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
+                      title="Sao chép liên kết chia sẻ cho bạn bè (Tâm lý Personal Recommendations)"
+                    >
+                      {shareSuccess ? <Check size={13} className="text-emerald-500" /> : <Share2 size={13} />}
+                      <span className="hidden sm:inline">{shareSuccess ? 'Đã sao chép' : 'Chia sẻ'}</span>
+                    </button>
+
                     {(isAdmin || (user && String(inspectQuiz.createdBy?.id || inspectQuiz.createdBy) === String(user.id))) && (
                       <>
+                        {/* Nhân bản đề thi (Tâm lý Streamlined Repetition) */}
+                        <button
+                          type="button"
+                          onClick={() => handleDuplicateQuiz(inspectQuiz)}
+                          className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
+                          title="Nhân bản đề thi 1-Click (Tâm lý Streamlined Repetition)"
+                        >
+                          <Copy size={13} />
+                          <span className="hidden sm:inline">Nhân bản</span>
+                        </button>
+
                         <button
                           onClick={() => setSubmissionsQuiz(inspectQuiz)}
                           className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"

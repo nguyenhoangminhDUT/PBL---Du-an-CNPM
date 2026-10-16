@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../api'
 import {
@@ -139,7 +139,7 @@ export default function CreateQuiz() {
 
   const setMet = (field, val) => setMeta(prev => ({ ...prev, [field]: val }))
 
-  // Chọn starter template (Satisficing)
+  // Chọn starter template (Satisficing & Streamlined Repetition)
   const applyTemplate = (tmpl) => {
     setMeta(prev => ({
       ...prev,
@@ -149,6 +149,40 @@ export default function CreateQuiz() {
       description: tmpl.description
     }))
   }
+
+  // Tự động nạp dữ liệu khi người dùng bấm "Nhân bản đề thi" từ Dashboard (Streamlined Repetition)
+  useEffect(() => {
+    try {
+      const cloneRaw = sessionStorage.getItem('pbl_quiz_clone_data')
+      if (cloneRaw) {
+        const cloneData = JSON.parse(cloneRaw)
+        sessionStorage.removeItem('pbl_quiz_clone_data')
+        if (cloneData.title) {
+          setMeta(m => ({
+            ...m,
+            title: cloneData.title,
+            description: cloneData.description || '',
+            category: cloneData.category || m.category,
+            difficulty: cloneData.difficulty || m.difficulty
+          }))
+        }
+        if (cloneData.questions && cloneData.questions.length > 0) {
+          setQuestions(cloneData.questions.map((q, idx) => ({
+            _id: Math.random().toString(36).slice(2),
+            question: q.questionText || q.question || '',
+            questionType: q.questionType || 'single_choice',
+            options: q.options ? q.options.map(o => typeof o === 'string' ? o : o.text || o.optionText) : ['', '', '', ''],
+            correctAnswer: q.correctAnswer || 0,
+            correctAnswers: q.correctAnswers || [0],
+            fillBlankKeywords: q.fillBlankKeywords || '',
+            shortAnswerRubric: q.shortAnswerRubric || 'Độ chính xác khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%)',
+            explanation: q.explanation || '',
+            timeLimitSeconds: q.timeLimitSeconds || 30
+          })))
+        }
+      }
+    } catch (_) {}
+  }, [])
 
   // Quản lý câu hỏi trong Two-Panel Selector
   const activeQuestion = questions[activeQIndex] || questions[0]

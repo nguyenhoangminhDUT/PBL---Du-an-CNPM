@@ -39,6 +39,7 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
         { key: '↑, ↓', alt: 'Arrow', desc: 'Di chuyển chọn qua lại giữa các phương án A - D' },
         { key: '→ hoặc K', alt: 'N', desc: 'Chuyển sang câu hỏi kế tiếp' },
         { key: '← hoặc J', alt: 'P', desc: 'Quay lại câu hỏi phía trước (chế độ tiêu chuẩn)' },
+        { key: 'S', alt: 'Skip', desc: 'Bỏ qua câu hỏi hiện tại để làm sau (Deferred Choices)' },
         { key: 'F', alt: 'Flag', desc: 'Gắn cờ / Bỏ cờ câu hỏi (Đánh dấu xem lại)' },
         { key: 'M', alt: 'Palette', desc: 'Bật / Tắt bảng lưới câu hỏi (Question Palette)' },
         { key: 'Z', alt: 'Zen Mode', desc: 'Bật / Tắt chế độ toàn màn hình tập trung (Focus Mode)' },

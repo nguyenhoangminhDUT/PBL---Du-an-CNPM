@@ -24,7 +24,9 @@ import {
   KeyRound,
   AlertTriangle,
   ShieldAlert,
-  ShieldCheck
+  ShieldCheck,
+  SkipForward,
+  PauseCircle
 } from 'lucide-react'
 
 function ProgressBar({ current, total, answeredCount }) {
@@ -124,6 +126,7 @@ export default function PlayQuiz() {
   const [showPalette, setShowPalette] = useState(true)
   const [showHelpModal, setShowHelpModal] = useState(false)
   const [showReviewModal, setShowReviewModal] = useState(false)
+  const [showPauseModal, setShowPauseModal] = useState(false)
   const [microbreakMessage, setMicrobreakMessage] = useState(null)
 
   // Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing)
@@ -712,6 +715,14 @@ export default function PlayQuiz() {
     }
   }, [currentIdx])
 
+  // Deferred Choices: Bỏ qua câu hỏi hiện tại để làm sau
+  const skipQuestion = useCallback(() => {
+    if (currentIdx + 1 < totalQuestions) {
+      showSecurityNotice(`Đã chuyển sang câu ${currentIdx + 2}. Bạn có thể bấm lại câu ${currentIdx + 1} trên Bảng câu hỏi bất kỳ lúc nào!`)
+      goNext()
+    }
+  }, [currentIdx, totalQuestions, goNext, showSecurityNotice])
+
   // Nhảy cóc đến câu bất kỳ
   const jumpToQuestion = useCallback((idx) => {
     if (idx >= 0 && idx < totalQuestions) {
@@ -816,6 +827,7 @@ export default function PlayQuiz() {
         e.preventDefault()
         setShowHelpModal(false)
         setShowReviewModal(false)
+        setShowPauseModal(false)
         setShowPalette(false)
         return
       }
@@ -865,6 +877,9 @@ export default function PlayQuiz() {
       } else if (e.key === 'ArrowLeft' || key === 'j' || key === 'p') {
         e.preventDefault()
         goPrev()
+      } else if (key === 's') {
+        e.preventDefault()
+        skipQuestion()
       } else if (key === 'f') {
         e.preventDefault()
         toggleFlag()
@@ -885,7 +900,7 @@ export default function PlayQuiz() {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [currentQ, answers, showReviewModal, showHelpModal, selectOption, toggleOption, goNext, goPrev, toggleFlag, handleOpenReview, doSubmitQuiz])
+  }, [currentQ, answers, showReviewModal, showHelpModal, showPauseModal, selectOption, toggleOption, goNext, goPrev, skipQuestion, toggleFlag, handleOpenReview, doSubmitQuiz])
 
   if (loading) {
     return (
@@ -1131,6 +1146,16 @@ export default function PlayQuiz() {
               title="Hướng dẫn phím tắt (Phím ?)"
             >
               <HelpCircle size={16} />
+            </button>
+
+            {/* Nút Tạm Dừng & Lưu Tiến Trình (Tâm lý Changes in Midstream & Safe Exploration) */}
+            <button
+              onClick={() => setShowPauseModal(true)}
+              className="p-2 sm:px-3 sm:py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+              title="Tạm dừng làm bài và lưu bản nháp an toàn (Tâm lý Changes in Midstream)"
+            >
+              <PauseCircle size={15} className="text-amber-500 flex-shrink-0" />
+              <span className="hidden sm:inline">Tạm dừng</span>
             </button>
 
             {/* Minimalist High-Contrast Countdown Pill */}
@@ -1395,17 +1420,31 @@ export default function PlayQuiz() {
 
               {/* Bottom Visual Navigation (Right/Left Alignment) */}
               <div className="flex items-center justify-between gap-3 pt-5 border-t border-slate-200 dark:border-white/8">
-                {/* Back Button (Left Aligned) - Disabled in Adaptive Mode */}
+                {/* Back & Skip Buttons (Left Aligned) - Disabled in Adaptive Mode */}
                 {!isAdaptive ? (
-                  <button
-                    type="button"
-                    onClick={goPrev}
-                    disabled={currentIdx === 0 || submitting}
-                    className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4 disabled:opacity-25"
-                  >
-                    <ChevronLeft size={16} />
-                    <span>Câu trước <kbd className="kbd ml-1">←</kbd></span>
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={goPrev}
+                      disabled={currentIdx === 0 || submitting}
+                      className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4 disabled:opacity-25"
+                    >
+                      <ChevronLeft size={16} />
+                      <span>Câu trước <kbd className="kbd ml-1">←</kbd></span>
+                    </button>
+
+                    {currentIdx + 1 < totalQuestions && (
+                      <button
+                        type="button"
+                        onClick={skipQuestion}
+                        className="btn-secondary flex items-center gap-1.5 text-xs sm:text-sm py-2.5 px-3 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
+                        title="Trì hoãn câu hỏi này để làm sau (Tâm lý Deferred Choices - Phím S)"
+                      >
+                        <SkipForward size={14} />
+                        <span>Bỏ qua (Làm sau) <kbd className="kbd text-[10px] ml-1">S</kbd></span>
+                      </button>
+                    )}
+                  </div>
                 ) : (
                   <div className="text-xs text-slate-500 dark:text-white/40 flex items-center gap-1.5 font-medium">
                     <Sparkles size={14} className="text-brand-500" />
@@ -1658,6 +1697,39 @@ export default function PlayQuiz() {
               >
                 {submitting ? <Loader2 size={16} className="animate-spin" /> : <Send size={15} />}
                 <span>Xác nhận Nộp Bài</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* TẠM DỪNG & RỜI PHÒNG THI (Tâm lý Changes in Midstream & Safe Exploration) */}
+      {showPauseModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div className="modal-card max-w-md w-full border border-slate-200 dark:border-white/10 bg-white dark:bg-[#0f111a] shadow-2xl p-6 text-center animate-scale-up">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-500 mx-auto flex items-center justify-center mb-3.5">
+              <PauseCircle size={32} />
+            </div>
+            <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">
+              Tạm Dừng & Lưu Tiến Trình Bài Thi?
+            </h3>
+            <p className="text-slate-600 dark:text-white/60 text-xs mt-2 leading-relaxed">
+              Toàn bộ đáp án bạn đã chọn đã được hệ thống lưu nháp an toàn. Bạn có thể rời phòng thi và quay lại Bảng điều khiển để tiếp tục làm bài bất cứ khi nào bạn rảnh!
+            </p>
+            <div className="flex gap-2.5 mt-5">
+              <button
+                type="button"
+                onClick={() => setShowPauseModal(false)}
+                className="btn-secondary flex-1 py-2 text-xs"
+              >
+                Tiếp tục làm bài
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/dashboard')}
+                className="btn-primary flex-1 py-2 text-xs bg-brand-600 hover:bg-brand-500 text-white"
+              >
+                Về Bảng điều khiển
               </button>
             </div>
           </div>
