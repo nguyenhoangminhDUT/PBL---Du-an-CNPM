@@ -156,6 +156,22 @@ export default function PlayQuiz() {
     }
   }, [id])
 
+  // Thông báo bảo mật tạm thời (Toast chống gian lận)
+  const showSecurityNotice = useCallback((message) => {
+    setSecurityNotice(message)
+    setTimeout(() => {
+      setSecurityNotice('')
+    }, 3500)
+  }, [])
+
+  // Kiểm tra câu hỏi đã được làm hay chưa (đa hình theo loại câu hỏi)
+  const isAnswerComplete = useCallback((val) => {
+    if (val === null || val === undefined) return false
+    if (Array.isArray(val)) return val.length > 0
+    if (typeof val === 'string') return val.trim().length > 0
+    return val !== -1
+  }, [])
+
   // Chuẩn hóa và đảo câu hỏi/đáp án (Shuffle Questions & Options)
   const setupQuizQuestions = useCallback((qData) => {
     const rawQuestions = qData.questions || []
@@ -340,7 +356,8 @@ export default function PlayQuiz() {
 
     setAdaptiveSubmitting(true)
     try {
-      const timeTaken = Math.max(1, questionTimeLimit - timeLeft)
+      const activeTimeLimit = activeQ.timeLimitSeconds || 30
+      const timeTaken = Math.max(1, activeTimeLimit - timeLeft)
       const res = await api.post('/adaptive/answer', {
         sessionId: adaptiveSession.id,
         questionId: activeQ.id,
@@ -394,19 +411,11 @@ export default function PlayQuiz() {
     } finally {
       setAdaptiveSubmitting(false)
     }
-  }, [adaptiveSession, displayQuestions, answers, isAnswerComplete, questionTimeLimit, timeLeft, tabSwitchCount, navigate, quiz, setupQuizQuestions, showSecurityNotice])
+  }, [adaptiveSession, displayQuestions, answers, isAnswerComplete, timeLeft, tabSwitchCount, navigate, quiz, setupQuizQuestions, showSecurityNotice])
 
   useEffect(() => {
     loadQuiz()
   }, [loadQuiz])
-
-  // Thông báo bảo mật tạm thời (Toast chống gian lận)
-  const showSecurityNotice = useCallback((message) => {
-    setSecurityNotice(message)
-    setTimeout(() => {
-      setSecurityNotice('')
-    }, 3500)
-  }, [])
 
   // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi & Phát sự kiện qua Socket.io
   const handleViolation = useCallback((reason = 'tab_switch') => {
@@ -600,14 +609,6 @@ export default function PlayQuiz() {
   const totalQuestions = displayQuestions.length
   const currentQ = displayQuestions[currentIdx]
   const questionTimeLimit = currentQ?.timeLimitSeconds || 30
-
-  // Kiểm tra câu hỏi đã được làm hay chưa (đa hình theo loại câu hỏi)
-  const isAnswerComplete = useCallback((val) => {
-    if (val === null || val === undefined) return false
-    if (Array.isArray(val)) return val.length > 0
-    if (typeof val === 'string') return val.trim().length > 0
-    return val !== -1
-  }, [])
 
   // Đếm số câu đã trả lời
   const answeredCount = useMemo(() => {
@@ -994,6 +995,31 @@ export default function PlayQuiz() {
         >
           Quay lại Bảng điều khiển
         </button>
+      </div>
+    )
+  }
+
+  // Khóa nếu đề thi rỗng chưa có câu hỏi
+  if (!loading && quiz && displayQuestions.length === 0 && !isAdaptive) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16 text-center">
+        <div className="card p-8 border border-slate-200 dark:border-white/10 shadow-lg">
+          <div className="w-16 h-16 rounded-3xl bg-slate-100 dark:bg-white/5 text-slate-400 dark:text-white/40 mx-auto flex items-center justify-center mb-4">
+            <BookOpen size={32} />
+          </div>
+          <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white">
+            Đề thi chưa có câu hỏi
+          </h2>
+          <p className="text-slate-500 dark:text-white/50 text-xs mt-2 max-w-sm mx-auto leading-relaxed">
+            Đề thi <strong>"{quiz.title}"</strong> hiện chưa được nạp câu hỏi trắc nghiệm vào ngân hàng đề. Vui lòng quay lại sau!
+          </p>
+          <button
+            onClick={() => navigate('/dashboard')}
+            className="btn-primary mt-6 text-xs py-2.5 px-6 inline-flex items-center gap-1.5"
+          >
+            Quay lại Bảng điều khiển
+          </button>
+        </div>
       </div>
     )
   }
