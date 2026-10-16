@@ -38,6 +38,14 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
 
+  /* Universal Accessible Keyboard Focus Ring (Tâm lý Keyboard Only Pattern) */
+  :focus-visible {
+    outline: 2px solid #6366f1 !important;
+    outline-offset: 2px !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25) !important;
+    border-radius: inherit;
+  }
+
   body {
     font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
     background-color: var(--bg-page);

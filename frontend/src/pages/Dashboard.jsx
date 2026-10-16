@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
@@ -61,6 +61,11 @@ export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
 
+  const isAdmin = user?.role === 'admin'
+  const isTeacher = user?.role === 'teacher'
+  const isStudent = user?.role === 'student'
+  const canManage = isAdmin || isTeacher
+
   // Tab switch: 'main' (quizzes) | 'submissions' (gradebook & proctoring) | 'browse' (catalog)
   const [activeTab, setActiveTab] = useState('main')
 
@@ -80,6 +85,7 @@ export default function Dashboard() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
+  const searchInputRef = useRef(null)
 
   // Filters & Search for Submissions Gradebook
   const [submissionSearch, setSubmissionSearch] = useState('')
@@ -99,10 +105,40 @@ export default function Dashboard() {
   const [exportingExcel, setExportingExcel] = useState(false)
   const [showLiveFeed, setShowLiveFeed] = useState(false)
 
-  const isAdmin = user?.role === 'admin'
-  const isTeacher = user?.role === 'teacher'
-  const isStudent = user?.role === 'student'
-  const canManage = isAdmin || isTeacher
+  // KEYBOARD ONLY: Điều khiển toàn diện bằng phím tắt (Designing Interfaces)
+  useEffect(() => {
+    const handleDashboardKeyDown = (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+        if (e.key === 'Escape') {
+          e.target.blur()
+        }
+        return
+      }
+
+      // 1, 2, 3 chuyển nhanh tab
+      if (e.key === '1') {
+        e.preventDefault()
+        setActiveTab('main')
+      } else if (e.key === '2' && canManage) {
+        e.preventDefault()
+        setActiveTab('submissions')
+      } else if (e.key === '3') {
+        e.preventDefault()
+        setActiveTab('browse')
+      } else if (e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {
+        e.preventDefault()
+        searchInputRef.current?.focus()
+      } else if (e.key === 'Escape') {
+        if (inspectQuiz) setInspectQuiz(null)
+        if (submissionsQuiz) setSubmissionsQuiz(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleDashboardKeyDown)
+    return () => window.removeEventListener('keydown', handleDashboardKeyDown)
+  }, [canManage, inspectQuiz, submissionsQuiz])
+
+
 
   // Fetch management quizzes (Teacher: own, Admin: all)
   const fetchMyQuizzes = () => {
@@ -1094,12 +1130,16 @@ export default function Dashboard() {
                 <div className="relative min-w-48 flex-1 max-w-xs">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40" />
                   <input
+                    ref={searchInputRef}
                     type="text"
-                    className="input text-xs py-2 pl-9"
+                    className="input text-xs py-2 pl-9 pr-16"
                     placeholder="Tìm kiếm theo tiêu đề, danh mục…"
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
                   />
+                  <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-white/40 bg-slate-200/80 dark:bg-white/10 rounded pointer-events-none">
+                    / hoặc ⌘K
+                  </kbd>
                 </div>
 
                 {/* Difficulty Filter */}
@@ -1193,8 +1233,17 @@ export default function Dashboard() {
                       return (
                         <div
                           key={qId}
+                          tabIndex={0}
+                          role="button"
+                          aria-label={`Xem chi tiết đề thi ${quiz.title}`}
                           onClick={() => setInspectQuiz(quiz)}
-                          className={`interactive-card flex flex-col justify-between group ${
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              setInspectQuiz(quiz)
+                            }
+                          }}
+                          className={`interactive-card flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                             inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
                               ? 'ring-2 ring-brand-500/80 bg-brand-50/30 dark:bg-brand-500/[0.07] shadow-md shadow-brand-500/10'
                               : 'shadow-xs hover:shadow-md'
@@ -1305,8 +1354,17 @@ export default function Dashboard() {
                             return (
                               <tr
                                 key={qId}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Xem chi tiết đề thi: ${quiz.title}`}
                                 onClick={() => setInspectQuiz(quiz)}
-                                className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault()
+                                    setInspectQuiz(quiz)
+                                  }
+                                }}
+                                className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors focus:outline-none focus-visible:bg-brand-50/70 dark:focus-visible:bg-brand-500/20"
                               >
                                 <td className="py-3.5 px-4">
                                   <div className="flex items-center gap-1.5 flex-wrap">

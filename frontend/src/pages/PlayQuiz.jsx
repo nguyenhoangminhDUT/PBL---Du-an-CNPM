@@ -788,26 +788,75 @@ export default function PlayQuiz() {
     setShowReviewModal(true)
   }, [])
 
-  // KEYBOARD ONLY: Lắng nghe phím tắt toàn màn hình
+  // KEYBOARD ONLY: Lắng nghe phím tắt toàn màn hình (Designing Interfaces)
   useEffect(() => {
     const handleKeyDown = (e) => {
-      // Bỏ qua nếu đang gõ trong input/textarea hoặc đang mở modal trợ giúp
-      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return
+      // Bỏ qua nếu đang gõ trong input/textarea
+      if (['INPUT', 'TEXTAREA'].includes(e.target?.tagName)) return
 
       const key = e.key.toLowerCase()
+
+      // Nếu đang mở Review Modal (Xác nhận nộp bài)
+      if (showReviewModal) {
+        if (e.key === 'Enter') {
+          e.preventDefault()
+          doSubmitQuiz()
+          return
+        }
+        if (e.key === 'Escape') {
+          e.preventDefault()
+          setShowReviewModal(false)
+          return
+        }
+      }
+
+      // Đóng các modal/palette khi nhấn Escape
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setShowHelpModal(false)
+        setShowReviewModal(false)
+        setShowPalette(false)
+        return
+      }
 
       // 1, 2, 3, 4 hoặc a, b, c, d để chọn phương án
       if (['1', '2', '3', '4'].includes(e.key)) {
         e.preventDefault()
         const optIdx = parseInt(e.key, 10) - 1
         if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
-          selectOption(optIdx)
+          if (currentQ.type === 'multiple_choice') {
+            toggleOption(optIdx)
+          } else {
+            selectOption(optIdx)
+          }
         }
       } else if (['a', 'b', 'c', 'd'].includes(key)) {
         e.preventDefault()
         const optIdx = key.charCodeAt(0) - 97
         if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
-          selectOption(optIdx)
+          if (currentQ.type === 'multiple_choice') {
+            toggleOption(optIdx)
+          } else {
+            selectOption(optIdx)
+          }
+        }
+      } else if (e.key === 'ArrowDown') {
+        // Di chuyển xuống phương án kế tiếp
+        e.preventDefault()
+        if (currentQ && currentQ.options && currentQ.options.length > 0) {
+          const rawAns = answers[currentQ.origQIdx]
+          const curSelected = currentQ.options.findIndex(o => o.origOptIdx === rawAns)
+          const nextOpt = curSelected < 0 ? 0 : Math.min(currentQ.options.length - 1, curSelected + 1)
+          selectOption(nextOpt)
+        }
+      } else if (e.key === 'ArrowUp') {
+        // Di chuyển lên phương án trước
+        e.preventDefault()
+        if (currentQ && currentQ.options && currentQ.options.length > 0) {
+          const rawAns = answers[currentQ.origQIdx]
+          const curSelected = currentQ.options.findIndex(o => o.origOptIdx === rawAns)
+          const prevOpt = curSelected <= 0 ? 0 : curSelected - 1
+          selectOption(prevOpt)
         }
       } else if (e.key === 'ArrowRight' || key === 'k' || key === 'n') {
         e.preventDefault()
@@ -824,7 +873,7 @@ export default function PlayQuiz() {
       } else if (key === 'z') {
         e.preventDefault()
         setIsFocusMode(f => !f)
-      } else if (e.key === '?') {
+      } else if (e.key === '?' || (e.shiftKey && e.key === '/')) {
         e.preventDefault()
         setShowHelpModal(h => !h)
       } else if (e.key === 'Enter') {
@@ -835,7 +884,7 @@ export default function PlayQuiz() {
 
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [currentQ, selectOption, goNext, goPrev, toggleFlag, handleOpenReview])
+  }, [currentQ, answers, showReviewModal, showHelpModal, selectOption, toggleOption, goNext, goPrev, toggleFlag, handleOpenReview, doSubmitQuiz])
 
   if (loading) {
     return (

@@ -15,32 +15,52 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
 
   if (!isOpen) return null
 
-  const shortcuts = [
-    { key: '1, 2, 3, 4', alt: 'A, B, C, D', desc: 'Chọn nhanh phương án trả lời tương ứng' },
-    { key: '→ hoặc K', alt: 'N / Space', desc: 'Chuyển sang câu hỏi kế tiếp' },
-    { key: '← hoặc J', alt: 'P', desc: 'Quay lại câu hỏi phía trước' },
-    { key: 'F', alt: 'Flag', desc: 'Gắn cờ / Bỏ gắn cờ câu hỏi (Đánh dấu xem lại sau)' },
-    { key: 'M', alt: 'Menu', desc: 'Đóng / Mở bảng lưới danh mục câu hỏi (Question Palette)' },
-    { key: 'Z', alt: 'Zen', desc: 'Bật / Tắt chế độ làm bài toàn màn hình tập trung (Focus Mode)' },
-    { key: 'Enter', alt: 'Submit', desc: 'Mở hộp thoại kiểm tra & nộp bài thi' },
-    { key: '?', alt: 'Help', desc: 'Đóng / Mở bảng hướng dẫn phím tắt này' },
-    { key: 'Esc', alt: 'Close', desc: 'Đóng các hộp thoại thông báo' }
+  const shortcutSections = [
+    {
+      title: '🌐 Toàn Hệ Thống (Global & Điều Hướng)',
+      items: [
+        { key: '?', alt: 'Help', desc: 'Bật / Tắt bảng tra cứu phím tắt này bất kỳ lúc nào' },
+        { key: 'Tab', alt: 'Shift+Tab', desc: 'Di chuyển con trỏ giữa các nút bấm, ô nhập & đề thi' },
+        { key: 'Esc', alt: 'Escape', desc: 'Đóng mọi cửa sổ bật lên (Modal), Drawer hoặc hủy tìm kiếm' }
+      ]
+    },
+    {
+      title: '📊 Bảng Điều Khiển (Dashboard)',
+      items: [
+        { key: '/', alt: '⌘K / Ctrl+K', desc: 'Nhảy nhanh đến ô tìm kiếm đề thi' },
+        { key: '1, 2, 3', alt: 'Tabs', desc: 'Chuyển đổi giữa Đề thi của tôi / Bảng điểm / Khám phá' },
+        { key: 'Enter', alt: 'Space', desc: 'Mở xem chi tiết (Drawer Inspector) đề thi đang chọn' }
+      ]
+    },
+    {
+      title: '📝 Phòng Thi & Khảo Thí Thích Ứng (Play Quiz & CAT)',
+      items: [
+        { key: '1, 2, 3, 4', alt: 'A, B, C, D', desc: 'Chọn phương án trả lời tương ứng' },
+        { key: '↑, ↓', alt: 'Arrow', desc: 'Di chuyển chọn qua lại giữa các phương án A - D' },
+        { key: '→ hoặc K', alt: 'N', desc: 'Chuyển sang câu hỏi kế tiếp' },
+        { key: '← hoặc J', alt: 'P', desc: 'Quay lại câu hỏi phía trước (chế độ tiêu chuẩn)' },
+        { key: 'F', alt: 'Flag', desc: 'Gắn cờ / Bỏ cờ câu hỏi (Đánh dấu xem lại)' },
+        { key: 'M', alt: 'Palette', desc: 'Bật / Tắt bảng lưới câu hỏi (Question Palette)' },
+        { key: 'Z', alt: 'Zen Mode', desc: 'Bật / Tắt chế độ toàn màn hình tập trung (Focus Mode)' },
+        { key: 'Enter', alt: 'Submit', desc: 'Mở hộp thoại kiểm tra & nộp bài thi' }
+      ]
+    }
   ]
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
       <div
-        className="modal-card max-w-lg w-full relative"
+        className="modal-card max-w-xl w-full relative"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between pb-4 border-b dark:border-white/10 border-slate-200 mb-4">
+        <div className="flex items-center justify-between pb-3.5 border-b dark:border-white/10 border-slate-200 mb-3.5">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400">
               <Keyboard size={20} />
             </div>
             <div>
               <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">Phím Tắt Điều Hướng Nhanh</h3>
-              <p className="text-slate-500 dark:text-white/40 text-xs">Thao tác 100% bằng bàn phím (Keyboard-Only Interaction)</p>
+              <p className="text-slate-500 dark:text-white/40 text-xs">Chuẩn tương tác Keyboard-Only (Designing Interfaces - Jenifer Tidwell)</p>
             </div>
           </div>
           <button
@@ -52,17 +72,26 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        <div className="space-y-2.5 max-h-[60vh] overflow-y-auto pr-1">
-          {shortcuts.map((s, idx) => (
-            <div
-              key={idx}
-              className="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15 transition-colors"
-            >
-              <div className="flex items-center gap-2">
-                <span className="kbd text-brand-600 dark:text-brand-400 font-bold">{s.key}</span>
-                {s.alt && <span className="text-slate-500 dark:text-white/40 text-xs font-mono">hoặc <span className="kbd">{s.alt}</span></span>}
+        <div className="space-y-4 max-h-[62vh] overflow-y-auto pr-1">
+          {shortcutSections.map((section, sIdx) => (
+            <div key={sIdx} className="space-y-1.5">
+              <h4 className="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider px-1">
+                {section.title}
+              </h4>
+              <div className="space-y-1.5">
+                {section.items.map((s, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between p-2 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15 transition-colors"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span className="kbd text-brand-600 dark:text-brand-400 font-bold">{s.key}</span>
+                      {s.alt && <span className="text-slate-500 dark:text-white/40 text-[11px] font-mono">hoặc <span className="kbd text-[10px]">{s.alt}</span></span>}
+                    </div>
+                    <span className="text-slate-700 dark:text-white/80 text-xs text-right ml-2 font-medium">{s.desc}</span>
+                  </div>
+                ))}
               </div>
-              <span className="text-slate-700 dark:text-white/80 text-xs text-right ml-2 font-medium">{s.desc}</span>
             </div>
           ))}
         </div>
