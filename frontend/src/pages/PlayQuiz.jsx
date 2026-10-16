@@ -24,9 +24,14 @@ import {
   KeyRound,
   AlertTriangle,
   ShieldAlert,
-  ShieldCheck,
   SkipForward,
-  PauseCircle
+  PauseCircle,
+  Move,
+  GripVertical,
+  Compass,
+  BookOpen,
+  ExternalLink,
+  X
 } from 'lucide-react'
 
 function ProgressBar({ current, total, answeredCount }) {
@@ -128,6 +133,15 @@ export default function PlayQuiz() {
   const [showReviewModal, setShowReviewModal] = useState(false)
   const [showPauseModal, setShowPauseModal] = useState(false)
   const [microbreakMessage, setMicrobreakMessage] = useState(null)
+
+  // BỐ CỤC MOVABLE PANELS: Bảng câu hỏi di động kéo thả tự do
+  const [isFloatingPalette, setIsFloatingPalette] = useState(false)
+  const [palettePos, setPalettePos] = useState({ x: 40, y: 160 })
+  const isDraggingPaletteRef = useRef(false)
+  const dragOffsetRef = useRef({ x: 0, y: 0 })
+
+  // KIẾN TRÚC THÔNG TIN INTRIGUING BRANCHES: Nhánh rẽ tri thức bổ trợ
+  const [showBranchModal, setShowBranchModal] = useState(false)
 
   // Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing)
   const [isAdaptive, setIsAdaptive] = useState(false)
@@ -566,6 +580,35 @@ export default function PlayQuiz() {
     }
   }
 
+  // MOVABLE PANELS: Xử lý kéo thả di chuyển bảng câu hỏi nổi tự do
+  const handlePaletteDragStart = (e) => {
+    isDraggingPaletteRef.current = true
+    dragOffsetRef.current = {
+      x: e.clientX - palettePos.x,
+      y: e.clientY - palettePos.y
+    }
+  }
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!isDraggingPaletteRef.current) return
+      const nextX = Math.max(10, Math.min(window.innerWidth - 300, e.clientX - dragOffsetRef.current.x))
+      const nextY = Math.max(10, Math.min(window.innerHeight - 200, e.clientY - dragOffsetRef.current.y))
+      setPalettePos({ x: nextX, y: nextY })
+    }
+
+    const handleMouseUp = () => {
+      isDraggingPaletteRef.current = false
+    }
+
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mouseup', handleMouseUp)
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mouseup', handleMouseUp)
+    }
+  }, [])
+
   // Tự động lưu tiến độ vào localStorage & Đồng bộ Heartbeat Server-side Draft
   useEffect(() => {
     if (!quiz || loading || submitting || quizLocked || scheduledMessage) return
@@ -829,6 +872,7 @@ export default function PlayQuiz() {
         setShowReviewModal(false)
         setShowPauseModal(false)
         setShowPalette(false)
+        setShowBranchModal(false)
         return
       }
 
@@ -1140,6 +1184,24 @@ export default function PlayQuiz() {
               <span className="hidden sm:inline">Bảng câu hỏi (M)</span>
             </button>
 
+            {/* Chuyển đổi Khung Di Động (Bố cục MOVABLE PANELS - Jenifer Tidwell) */}
+            <button
+              type="button"
+              onClick={() => {
+                if (!showPalette) setShowPalette(true)
+                setIsFloatingPalette(f => !f)
+              }}
+              className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                isFloatingPalette
+                  ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-500/20'
+                  : 'bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+              }`}
+              title="Tách bảng câu hỏi thành Khung di động nổi (Movable Panels - Kéo thả tự do)"
+            >
+              <Move size={15} />
+              <span className="hidden sm:inline">{isFloatingPalette ? 'Ghim panel' : 'Khung di động'}</span>
+            </button>
+
             <button
               onClick={() => setShowHelpModal(true)}
               className="p-2.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white transition-colors"
@@ -1233,8 +1295,8 @@ export default function PlayQuiz() {
         {/* Two-Panel Selector Structure */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          {/* CENTER STAGE: Vùng trọng tâm hiển thị câu hỏi hiện tại */}
-          <div className={`${showPalette ? 'lg:col-span-8 xl:col-span-9' : 'lg:col-span-12'} transition-all duration-300`}>
+          {/* CENTER STAGE: Vùng trọng tâm hiển thị câu hỏi hiện tại (Tự động mở rộng toàn màn hình khi bảng câu hỏi ở chế độ Movable Floating) */}
+          <div className={`${showPalette && !isFloatingPalette ? 'lg:col-span-8 xl:col-span-9' : 'lg:col-span-12'} transition-all duration-300`}>
             <div className="center-stage-card">
 
               {/* Question Header */}
@@ -1292,10 +1354,32 @@ export default function PlayQuiz() {
               </div>
 
               {/* Question Content (Center Stage Focus) */}
-              <div className="mb-8">
+              <div className="mb-5">
                 <p className="text-slate-900 dark:text-white font-medium text-lg sm:text-xl leading-relaxed tracking-normal font-sans">
                   {currentQ?.questionText || currentQ?.question}
                 </p>
+              </div>
+
+              {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES (Nhánh rẽ khám phá chuyên sâu) */}
+              <div className="mb-7 p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-500/25 flex flex-wrap items-center justify-between gap-3 text-xs animate-fade-in">
+                <div className="flex items-center gap-2.5 text-indigo-950 dark:text-indigo-200">
+                  <span className="p-1.5 rounded-lg bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex-shrink-0">
+                    <Compass size={15} />
+                  </span>
+                  <span>
+                    <strong>Nhánh rẽ tri thức:</strong> Khám phá sâu hơn về lý thuyết và bối cảnh đằng sau câu hỏi này.
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowBranchModal(true)}
+                  className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+                  title="Mở bài đọc mở rộng (Kiến trúc thông tin Intriguing Branches)"
+                >
+                  <BookOpen size={13} />
+                  <span>Đọc nhánh tri thức (2p)</span>
+                  <ExternalLink size={12} />
+                </button>
               </div>
 
               {/* POLYMORPHIC QUESTION RENDERING */}
@@ -1498,7 +1582,7 @@ export default function PlayQuiz() {
           </div>
 
           {/* SECOND PANEL: QUESTION PALETTE HOẶC ADAPTIVE TRAJECTORY */}
-          {showPalette && (
+          {showPalette && !isFloatingPalette && (
             <div className="lg:col-span-4 xl:col-span-3 panel-sidebar sticky top-20">
               {isAdaptive ? (
                 <div>
@@ -1507,9 +1591,19 @@ export default function PlayQuiz() {
                       <Sparkles size={16} className="text-brand-600 dark:text-brand-400" />
                       <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Hành trình Thích ứng</h3>
                     </div>
-                    <span className="text-xs text-brand-600 dark:text-brand-400 font-mono font-bold">
-                      Bước {adaptiveStep}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setIsFloatingPalette(true)}
+                        className="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-white/40 transition-colors"
+                        title="Tách thành Khung di động nổi (Movable Panel - Kéo thả tự do)"
+                      >
+                        <Move size={14} />
+                      </button>
+                      <span className="text-xs text-brand-600 dark:text-brand-400 font-mono font-bold">
+                        Bước {adaptiveStep}
+                      </span>
+                    </div>
                   </div>
 
                   <div className="p-3 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-4">
@@ -1558,9 +1652,19 @@ export default function PlayQuiz() {
                       <LayoutGrid size={16} className="text-brand-600 dark:text-brand-400" />
                       <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Bảng Lưới Câu Hỏi</h3>
                     </div>
-                    <span className="text-xs text-slate-500 dark:text-white/40 font-mono font-medium">
-                      {answeredCount}/{totalQuestions} đã làm
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setIsFloatingPalette(true)}
+                        className="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 text-slate-500 dark:text-white/40 transition-colors"
+                        title="Tách thành Khung di động nổi (Movable Panel - Kéo thả tự do)"
+                      >
+                        <Move size={14} />
+                      </button>
+                      <span className="text-xs text-slate-500 dark:text-white/40 font-mono font-medium">
+                        {answeredCount}/{totalQuestions} đã làm
+                      </span>
+                    </div>
                   </div>
 
               {/* Status Legend */}
@@ -1630,6 +1734,240 @@ export default function PlayQuiz() {
           )}
         </div>
       </div>
+
+      {/* PHÂN NHÓM & BỐ CỤC: MOVABLE PANELS (Jenifer Tidwell Chapter 4) */}
+      {showPalette && isFloatingPalette && (
+        <div
+          style={{
+            position: 'fixed',
+            left: `${palettePos.x}px`,
+            top: `${palettePos.y}px`,
+            width: '320px',
+            zIndex: 45
+          }}
+          className="rounded-2xl border-2 border-indigo-500/50 dark:border-indigo-500/60 bg-white/95 dark:bg-[#0f111a]/95 backdrop-blur-xl shadow-2xl shadow-indigo-500/20 overflow-hidden animate-scale-up select-none"
+        >
+          {/* Header as Drag Handle */}
+          <div
+            onMouseDown={handlePaletteDragStart}
+            className="flex items-center justify-between px-3.5 py-2.5 bg-indigo-500/10 dark:bg-indigo-500/20 border-b border-indigo-200/50 dark:border-indigo-500/30 cursor-grab active:cursor-grabbing text-xs text-indigo-950 dark:text-indigo-200"
+            title="Nhấn và giữ chuột để kéo di chuyển Bảng câu hỏi (Movable Panel)"
+          >
+            <div className="flex items-center gap-1.5 font-bold">
+              <GripVertical size={16} className="text-indigo-500" />
+              <span>Bảng câu hỏi nổi (Movable)</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => setIsFloatingPalette(false)}
+                className="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 dark:bg-white/10 dark:hover:bg-white/20 text-indigo-700 dark:text-white font-medium text-[11px] transition-colors"
+                title="Ghim lại về thanh bên cạnh (Docking Panel)"
+              >
+                Ghim lại
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowPalette(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+                title="Đóng bảng câu hỏi"
+              >
+                <X size={14} />
+              </button>
+            </div>
+          </div>
+
+          {/* Palette Content */}
+          <div className="p-3.5 max-h-[70vh] overflow-y-auto">
+            {isAdaptive ? (
+              <div>
+                <div className="p-2.5 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-3">
+                  <div className="flex justify-between items-center mb-1">
+                    <span className="text-slate-600 dark:text-white/60">Năng lực θ:</span>
+                    <span className="font-mono font-bold text-slate-900 dark:text-white">{adaptiveTheta}</span>
+                  </div>
+                  <div className="flex justify-between items-center text-[11px]">
+                    <span className="text-slate-500 dark:text-white/50">Phân loại:</span>
+                    <span className="font-semibold text-brand-600 dark:text-brand-400">{getProficiencyLabel(adaptiveTheta)}</span>
+                  </div>
+                </div>
+
+                <h4 className="text-[11px] font-bold text-slate-700 dark:text-white/70 uppercase tracking-wider mb-2">
+                  Lịch sử ({adaptiveHistory.length})
+                </h4>
+                <div className="space-y-1.5 max-h-[35vh] overflow-y-auto pr-1">
+                  {adaptiveHistory.length === 0 ? (
+                    <p className="text-xs text-slate-400 dark:text-white/40 italic py-1">
+                      Đang thực hiện câu mở đầu...
+                    </p>
+                  ) : (
+                    adaptiveHistory.map((h, i) => (
+                      <div key={i} className="flex items-center justify-between p-2 rounded-lg border border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.02] text-xs">
+                        <div className="flex items-center gap-1.5">
+                          <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold text-white ${h.isCorrect ? 'bg-emerald-500' : 'bg-rose-500'}`}>
+                            {h.isCorrect ? '✓' : '✗'}
+                          </span>
+                          <span className="font-medium text-slate-800 dark:text-white">Câu #{h.step || (i + 1)}</span>
+                        </div>
+                        <span className="font-mono text-[11px] text-slate-500 dark:text-white/50">θ: {h.thetaAfter}</span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div>
+                <div className="grid grid-cols-2 gap-1.5 text-[10px] text-slate-600 dark:text-white/50 mb-3 pb-2 border-b border-slate-200 dark:border-white/5">
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500"></span> Đã chọn
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-amber-400"></span> Gắn cờ
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-brand-500"></span> Đang làm
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-white/20"></span> Chưa làm
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-5 gap-1.5 max-h-[40vh] overflow-y-auto pr-1">
+                  {displayQuestions.map((dq, qIdx) => {
+                    const isAnswered = isAnswerComplete(answers[dq.origQIdx])
+                    const isFlagged = flags[qIdx]
+                    const isCurrent = currentIdx === qIdx
+
+                    let btnStyle = 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/40 hover:border-slate-300 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white'
+                    if (isCurrent) {
+                      btnStyle = 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
+                    } else if (isFlagged) {
+                      btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
+                    } else if (isAnswered) {
+                      btnStyle = 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+                    }
+
+                    return (
+                      <button
+                        key={qIdx}
+                        type="button"
+                        onClick={() => jumpToQuestion(qIdx)}
+                        className={`h-8 rounded-lg border text-xs font-mono transition-all flex items-center justify-center relative ${btnStyle}`}
+                      >
+                        {qIdx + 1}
+                        {isFlagged && (
+                          <span className="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400 ring-1 ring-black" />
+                        )}
+                      </button>
+                    )
+                  })}
+                </div>
+
+                <div className="mt-3 pt-3 border-t border-slate-200 dark:border-white/10">
+                  <button
+                    type="button"
+                    onClick={handleOpenReview}
+                    disabled={submitting}
+                    className="w-full btn-primary text-xs py-2 flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500"
+                  >
+                    <Send size={13} />
+                    <span>Nộp Bài Thi</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES MODAL (Jenifer Tidwell Chapter 2) */}
+      {showBranchModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div
+            className="modal-card max-w-xl w-full border border-indigo-500/30 bg-white dark:bg-[#0f111a] shadow-2xl p-6 relative animate-scale-up"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+                  <Compass size={22} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="badge bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 text-[10px] font-bold uppercase tracking-wider">
+                      Intriguing Branches
+                    </span>
+                    <span className="text-[11px] text-slate-500 dark:text-white/40">Bài đọc bổ trợ 2 phút</span>
+                  </div>
+                  <h3 className="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mt-0.5">
+                    Nhánh Rẽ Tri Thức Chuyên Sâu
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowBranchModal(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                title="Đóng nhánh tri thức"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Branch Content Body */}
+            <div className="mt-4 space-y-4 max-h-[60vh] overflow-y-auto pr-1 text-slate-700 dark:text-white/80 text-xs sm:text-sm leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/20 border border-indigo-200/70 dark:border-indigo-500/20">
+                <p className="font-semibold text-indigo-950 dark:text-indigo-200 mb-1 flex items-center gap-1.5">
+                  <BookOpen size={15} className="text-indigo-600 dark:text-indigo-400" />
+                  Chủ đề câu hỏi #{currentIdx + 1}:
+                </p>
+                <p className="italic text-slate-700 dark:text-white/70">
+                  "{currentQ?.questionText || currentQ?.question}"
+                </p>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  Bối cảnh & Bản chất kỹ thuật (Underlying Concept)
+                </h4>
+                <p className="text-slate-600 dark:text-white/70">
+                  {currentQ?.explanation ||
+                    'Trong kỹ thuật phần mềm và kiến trúc hệ thống, việc nắm vững nguyên lý hoạt động cốt lõi giúp các kỹ sư thiết kế phần mềm linh hoạt, có tính mở rộng cao và hạn chế nợ kỹ thuật phát sinh theo thời gian.'}
+                </p>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                  Góc nhìn mở rộng & Ứng dụng thực tiễn (Practical Application)
+                </h4>
+                <p className="text-slate-600 dark:text-white/70">
+                  Mẫu thiết kế <strong>Intriguing Branches (Jenifer Tidwell)</strong> chứng minh rằng: Người học tiếp thu sâu sắc nhất khi họ khám phá các ngã rẽ tri thức kích thích trí tò mò đúng ngữ cảnh. Khi đọc sâu vào nhánh rẽ này, bạn vừa củng cố kiến thức cho bài thi hiện tại, vừa mở rộng hiểu biết thực tiễn mà không bị gián đoạn hay mất trạng thái bài thi chính.
+                </p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs">
+                💡 <strong>Gợi ý ôn tập:</strong> Đọc xong nhánh này, bạn có thể quay lại làm bài để chọn đáp án tự tin và chính xác hơn. Toàn bộ tiến trình làm bài và thời gian vẫn được bảo toàn nguyên vẹn.
+              </div>
+            </div>
+
+            {/* Modal Footer */}
+            <div className="flex items-center justify-between pt-4 mt-4 border-t border-slate-200 dark:border-white/10">
+              <span className="text-[11px] text-slate-500 dark:text-white/40">
+                Nhấn <kbd className="kbd text-[10px]">Esc</kbd> để đóng nhanh
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowBranchModal(false)}
+                className="btn-primary text-xs py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white"
+              >
+                Quay lại làm bài thi
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* SAFE EXPLORATION: Review & Submit Confirmation Modal */}
       {showReviewModal && (
