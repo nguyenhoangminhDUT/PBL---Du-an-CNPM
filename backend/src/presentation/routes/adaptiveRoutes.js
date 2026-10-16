@@ -5,7 +5,7 @@ function createAdaptiveRoutes(container) {
   const { adaptiveController, authMiddleware } = container;
 
   // Tất cả các endpoints thi thích ứng đều yêu cầu người dùng đăng nhập
-  router.use(authMiddleware.authenticate);
+  router.use(authMiddleware.protect);
 
   router.post('/start', adaptiveController.startSession);
   router.post('/answer', adaptiveController.submitAnswer);

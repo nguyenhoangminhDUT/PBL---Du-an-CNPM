@@ -1058,18 +1058,20 @@ export default function PlayQuiz() {
               <HelpCircle size={16} />
             </button>
 
-            {/* Prominent High-Contrast Countdown Pill */}
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 shadow-sm">
-              <Clock size={16} className={timeLeft <= 5 ? 'text-red-500 animate-pulse' : 'text-brand-500'} />
-              <div className="flex flex-col text-left">
-                <span className="text-[10px] text-slate-500 dark:text-white/50 uppercase font-semibold leading-none">Thời gian</span>
-                <span className={`font-mono font-bold text-sm leading-none mt-0.5 ${timeLeft <= 5 ? 'text-red-600 dark:text-red-400 font-extrabold' : 'text-slate-900 dark:text-white'}`}>
-                  {timeLeft}s
-                </span>
+            {/* Minimalist High-Contrast Countdown Pill */}
+            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all ${
+              timeLeft <= 5
+                ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse shadow-sm shadow-rose-500/20'
+                : timeLeft <= 10
+                  ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                  : 'bg-slate-100 dark:bg-white/5 border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-white/80'
+            }`}>
+              <Clock size={14} className={timeLeft <= 5 ? 'text-rose-500' : 'text-brand-500'} />
+              <div className="flex items-baseline gap-1 font-mono">
+                <span className="text-sm font-bold leading-none">{timeLeft}</span>
+                <span className="text-[10px] font-semibold opacity-70">s</span>
               </div>
             </div>
-
-            <TimerRing seconds={timeLeft} max={questionTimeLimit} />
           </div>
         </div>
 

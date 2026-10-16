@@ -10,28 +10,28 @@
     --text-muted: #64748b;
     --text-faint: #94a3b8;
     --card-bg: #ffffff;
-    --card-border: #e2e8f0;
+    --card-border: rgba(15, 23, 42, 0.08);
     --modal-bg: #ffffff;
-    --modal-border: #cbd5e1;
+    --modal-border: rgba(15, 23, 42, 0.12);
     --input-bg: #ffffff;
-    --input-border: #cbd5e1;
+    --input-border: rgba(15, 23, 42, 0.14);
     --panel-bg: #f8fafc;
-    --grid-line: rgba(0, 0, 0, 0.04);
+    --grid-line: rgba(15, 23, 42, 0.03);
   }
 
   html.dark {
-    --bg-page: #0a0c14;
+    --bg-page: #090d16;
     --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
     --text-faint: #64748b;
-    --card-bg: #121524;
+    --card-bg: #111628;
     --card-border: rgba(255, 255, 255, 0.08);
-    --modal-bg: #161a2e;
+    --modal-bg: #151b32;
     --modal-border: rgba(255, 255, 255, 0.12);
-    --input-bg: #1a1e34;
-    --input-border: rgba(255, 255, 255, 0.14);
-    --panel-bg: #0f1220;
+    --input-bg: #171d36;
+    --input-border: rgba(255, 255, 255, 0.12);
+    --panel-bg: #0d1222;
     --grid-line: rgba(255, 255, 255, 0.03);
   }
 
@@ -103,6 +103,32 @@
   }
   .badge {
     @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+  .interactive-card {
+    @apply rounded-2xl p-5 transition-all duration-200 cursor-pointer;
+    background-color: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+  }
+  .interactive-card:hover {
+    border-color: rgba(99, 102, 241, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -4px rgba(15, 23, 42, 0.08);
+  }
+  html.dark .interactive-card:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.6);
+  }
+  .glass-dock {
+    @apply sticky bottom-4 z-40 mx-auto max-w-4xl p-3 rounded-2xl backdrop-blur-xl transition-all duration-300;
+    background-color: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.15);
+  }
+  html.dark .glass-dock {
+    background-color: rgba(17, 22, 40, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
   }
   .kbd {
     @apply inline-flex items-center justify-center font-mono font-semibold px-2 py-0.5 text-[11px] rounded border shadow-sm transition-colors;

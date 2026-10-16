@@ -41,12 +41,12 @@ import { getSocket } from '../utils/socket'
 
 function DifficultyBadge({ level }) {
   const map = {
-    easy: { text: 'Dễ', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25' },
-    medium: { text: 'Trung bình', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25' },
-    hard: { text: 'Khó', cls: 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25' }
+    easy: { text: 'Dễ', cls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' },
+    medium: { text: 'Vừa', cls: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20' },
+    hard: { text: 'Khó', cls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20' }
   }
   const badge = map[level] || map.medium
-  return <span className={`badge ${badge.cls}`}>{badge.text}</span>
+  return <span className={`badge text-[11px] font-medium py-0.5 px-2 ${badge.cls}`}>{badge.text}</span>
 }
 
 function formatDuration(seconds) {
@@ -1194,52 +1194,54 @@ export default function Dashboard() {
                         <div
                           key={qId}
                           onClick={() => setInspectQuiz(quiz)}
-                          className={`card hover:border-brand-500/40 transition-all cursor-pointer flex flex-col ${
+                          className={`interactive-card flex flex-col justify-between group ${
                             inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
-                              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/[0.06] shadow-lg shadow-brand-500/10'
-                              : ''
+                              ? 'ring-2 ring-brand-500/80 bg-brand-50/30 dark:bg-brand-500/[0.07] shadow-md shadow-brand-500/10'
+                              : 'shadow-xs hover:shadow-md'
                           }`}
                         >
-                          <div className="flex items-start justify-between gap-2 mb-2">
-                            <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug line-clamp-1">
-                              {quiz.title}
-                            </h3>
-                            <div className="flex items-center gap-1.5 flex-shrink-0">
-                              {quiz.isAdaptive && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
-                                  <Sparkles size={10} /> CAT
+                          <div>
+                            <div className="flex items-start justify-between gap-2 mb-2">
+                              <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug line-clamp-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                {quiz.title}
+                              </h3>
+                              <div className="flex items-center gap-1.5 flex-shrink-0">
+                                {quiz.isAdaptive && (
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center gap-1">
+                                    <Sparkles size={10} /> CAT
+                                  </span>
+                                )}
+                                <DifficultyBadge level={quiz.difficulty} />
+                              </div>
+                            </div>
+
+                            {quiz.description && (
+                              <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 leading-relaxed">{quiz.description}</p>
+                            )}
+
+                            <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-100 dark:border-white/5 flex-wrap">
+                              <span className="flex items-center gap-1 font-medium">
+                                <BookOpen size={12} className="text-slate-400" /> {quiz.questions?.length || quiz.questionCount || 0} câu
+                              </span>
+                              <span className="flex items-center gap-1 font-medium">
+                                <Users size={12} className="text-slate-400" /> {quiz.totalAttempts || 0} lượt thi
+                              </span>
+                              {quiz.category && (
+                                <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-[11px] text-slate-600 dark:text-white/60 font-medium">
+                                  {quiz.category}
                                 </span>
                               )}
-                              <DifficultyBadge level={quiz.difficulty} />
                             </div>
                           </div>
 
-                          {quiz.description && (
-                            <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 flex-1">{quiz.description}</p>
-                          )}
+                          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-white/50 pt-2.5 border-t border-slate-100 dark:border-white/5 mt-auto">
+                            <span className="truncate max-w-[120px] text-[11px] font-medium">Bởi: {creatorName}</span>
 
-                          <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-200 dark:border-white/5 flex-wrap">
-                            <span className="flex items-center gap-1 font-medium">
-                              <BookOpen size={11} /> {quiz.questions?.length || quiz.questionCount || 0} câu
-                            </span>
-                            <span className="flex items-center gap-1 font-medium">
-                              <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
-                            </span>
-                            {quiz.category && (
-                              <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-700 dark:text-white/60 border border-slate-200 dark:border-white/5 font-medium">
-                                {quiz.category}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-white/50 pt-2 border-t border-slate-200 dark:border-white/5 mt-auto">
-                            <span className="truncate max-w-[120px] font-medium">Bởi: {creatorName}</span>
-
-                            <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
+                            <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                               {canEdit && (
                                 <Link
                                   to={`/quiz/edit/${qId}`}
-                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                                   title="Chỉnh sửa đề thi"
                                 >
                                   <Edit2 size={13} />
@@ -1248,7 +1250,7 @@ export default function Dashboard() {
                               {canEdit && (
                                 <button
                                   onClick={() => setSubmissionsQuiz(quiz)}
-                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
                                   title="Xem bảng điểm & kết quả làm bài"
                                 >
                                   <Award size={13} />
@@ -1258,7 +1260,7 @@ export default function Dashboard() {
                                 <button
                                   onClick={() => deleteQuiz(qId, quiz.title)}
                                   disabled={deletingId === qId}
-                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                   title="Xóa đề thi"
                                 >
                                   {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
@@ -1266,7 +1268,7 @@ export default function Dashboard() {
                               )}
                               <Link
                                 to={`/quiz/play/${qId}`}
-                                className="btn-primary text-xs py-1 px-3 ml-1 flex items-center gap-1"
+                                className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none"
                               >
                                 <Play size={10} fill="currentColor" /> Thi
                               </Link>
@@ -1379,7 +1381,7 @@ export default function Dashboard() {
 
               {/* TWO-PANEL QUICK INSPECTOR DRAWER (One-Window Drilldown & Property Sheet) */}
               {inspectQuiz && (
-                <div className="lg:col-span-4 panel-sidebar sticky top-20 animate-fade-in space-y-4">
+                <div className="lg:col-span-4 rounded-2xl p-5 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111628] shadow-lg sticky top-20 animate-fade-in space-y-4">
                   <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-white/10">
                     <div>
                       <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-1 font-semibold">Chi tiết đề thi</span>

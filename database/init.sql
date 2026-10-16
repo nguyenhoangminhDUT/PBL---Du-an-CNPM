@@ -8,6 +8,7 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Drop existing tables in reverse order of dependencies
+DROP TABLE IF EXISTS document_chunks CASCADE;
 DROP TABLE IF EXISTS adaptive_sessions CASCADE;
 DROP TABLE IF EXISTS exam_drafts CASCADE;
 DROP TABLE IF EXISTS student_answers CASCADE;
