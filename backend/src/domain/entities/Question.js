@@ -34,6 +34,9 @@ class Question {
     explanation = '',
     timeLimitSeconds = 30,
     difficulty = Question.DIFFICULTY.MEDIUM,
+    difficultyRating = null,
+    timesServed = 0,
+    timesCorrect = 0,
     status = Question.STATUS.APPROVED,
     questionOrder = 0,
     createdAt = new Date()
@@ -48,6 +51,11 @@ class Question {
     this.explanation = explanation?.trim() || '';
     this.timeLimitSeconds = Number(timeLimitSeconds) || 30;
     this.difficulty = difficulty;
+    this.difficultyRating = typeof difficultyRating === 'number' && !isNaN(difficultyRating)
+      ? difficultyRating
+      : (difficulty === Question.DIFFICULTY.EASY ? 950 : (difficulty === Question.DIFFICULTY.HARD ? 1550 : 1200));
+    this.timesServed = Number(timesServed) || 0;
+    this.timesCorrect = Number(timesCorrect) || 0;
     this.status = status;
     this.questionOrder = questionOrder;
     this.createdAt = createdAt;
@@ -95,6 +103,7 @@ class Question {
       explanation: this.explanation,
       timeLimit: this.timeLimitSeconds,
       difficulty: this.difficulty,
+      difficultyRating: this.difficultyRating,
       status: this.status
     };
 

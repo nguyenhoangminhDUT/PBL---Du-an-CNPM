@@ -50,6 +50,9 @@ class PostgresQuizRepository extends IQuizRepository {
         explanation: qRow.explanation,
         timeLimitSeconds: qRow.time_limit_seconds,
         difficulty: qRow.difficulty,
+        difficultyRating: Number(qRow.difficulty_rating) || (qRow.difficulty === 'easy' ? 950 : (qRow.difficulty === 'hard' ? 1550 : 1200)),
+        timesServed: Number(qRow.times_served) || 0,
+        timesCorrect: Number(qRow.times_correct) || 0,
         status: qRow.status,
         questionOrder: qRow.question_order,
         createdAt: qRow.created_at
@@ -79,6 +82,9 @@ class PostgresQuizRepository extends IQuizRepository {
       endTime: row.end_time,
       shuffleQuestions: row.shuffle_questions,
       shuffleOptions: row.shuffle_options,
+      isAdaptive: Boolean(row.is_adaptive),
+      minQuestions: Number(row.min_questions) || 8,
+      maxQuestions: Number(row.max_questions) || 15,
       createdAt: row.created_at,
       updatedAt: row.updated_at
     });
@@ -169,9 +175,10 @@ class PostgresQuizRepository extends IQuizRepository {
       const quizSql = `
         INSERT INTO quizzes (
           title, description, category, difficulty, subject_id, topic_id, created_by,
-          is_published, time_limit_minutes, access_code, start_time, end_time, shuffle_questions, shuffle_options
+          is_published, time_limit_minutes, access_code, start_time, end_time, shuffle_questions, shuffle_options,
+          is_adaptive, min_questions, max_questions
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
         RETURNING *
       `;
       const quizParams = [
@@ -188,7 +195,10 @@ class PostgresQuizRepository extends IQuizRepository {
         quizEntity.startTime || null,
         quizEntity.endTime || null,
         quizEntity.shuffleQuestions || false,
-        quizEntity.shuffleOptions || false
+        quizEntity.shuffleOptions || false,
+        quizEntity.isAdaptive || false,
+        quizEntity.minQuestions || 8,
+        quizEntity.maxQuestions || 15
       ];
 
       const quizRes = await client.query(quizSql, quizParams);
@@ -199,8 +209,11 @@ class PostgresQuizRepository extends IQuizRepository {
       for (let i = 0; i < quizEntity.questions.length; i++) {
         const q = quizEntity.questions[i];
         const qSql = `
-          INSERT INTO questions (quiz_id, topic_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, question_order)
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+          INSERT INTO questions (
+            quiz_id, topic_id, question_text, question_type, correct_answer_index, correct_answers,
+            explanation, time_limit_seconds, difficulty, difficulty_rating, times_served, times_correct, status, question_order
+          )
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
           RETURNING *
         `;
         const qParams = [
@@ -213,6 +226,9 @@ class PostgresQuizRepository extends IQuizRepository {
           q.explanation,
           q.timeLimitSeconds,
           q.difficulty || quizEntity.difficulty,
+          q.difficultyRating || (q.difficulty === 'easy' ? 950 : (q.difficulty === 'hard' ? 1550 : 1200)),
+          q.timesServed || 0,
+          q.timesCorrect || 0,
           q.status || 'APPROVED',
           i + 1
         ];
@@ -321,6 +337,18 @@ class PostgresQuizRepository extends IQuizRepository {
       if (updateData.shuffleOptions !== undefined) {
         fields.push(`shuffle_options = $${idx++}`);
         values.push(Boolean(updateData.shuffleOptions));
+      }
+      if (updateData.isAdaptive !== undefined) {
+        fields.push(`is_adaptive = $${idx++}`);
+        values.push(Boolean(updateData.isAdaptive));
+      }
+      if (updateData.minQuestions !== undefined) {
+        fields.push(`min_questions = $${idx++}`);
+        values.push(Number(updateData.minQuestions) || 8);
+      }
+      if (updateData.maxQuestions !== undefined) {
+        fields.push(`max_questions = $${idx++}`);
+        values.push(Number(updateData.maxQuestions) || 15);
       }
 
       if (fields.length > 0) {

@@ -3,6 +3,7 @@ const express = require('express');
 const createAuthRoutes = require('./authRoutes');
 const createQuizRoutes = require('./quizRoutes');
 const createResultRoutes = require('./resultRoutes');
+const createAdaptiveRoutes = require('./adaptiveRoutes');
 const createAIRoutes = require('./aiRoutes');
 const createSubjectRoutes = require('./subjectRoutes');
 const createUserRoutes = require('./userRoutes');
@@ -14,6 +15,7 @@ function createApiRouter(container) {
   router.use('/users', createUserRoutes(container));
   router.use('/quizzes', createQuizRoutes(container));
   router.use('/results', createResultRoutes(container));
+  router.use('/adaptive', createAdaptiveRoutes(container));
   router.use('/ai', createAIRoutes(container));
   router.use('/subjects', createSubjectRoutes(container));
 

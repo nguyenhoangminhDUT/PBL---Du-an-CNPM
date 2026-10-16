@@ -160,6 +160,13 @@ describe('Advanced Technical Features Unit Tests', () => {
     });
 
     test('evaluates short_answer using LLM-as-a-Judge', async () => {
+      jest.spyOn(llmJudgeService, 'evaluateShortAnswer').mockResolvedValueOnce({
+        scoreFraction: 0.85,
+        isCorrect: true,
+        feedback: 'Bài làm rất tốt, trình bày rõ ràng nguyên lý SRP.',
+        rubricScores: { concepts: 35, examples: 25, logic: 25 }
+      });
+
       mockQuizRepo.findById.mockResolvedValue({
         id: 'quiz-sa',
         isPublished: true,
@@ -292,6 +299,52 @@ describe('Advanced Technical Features Unit Tests', () => {
       const updatedJob = backgroundJobQueue.getJob(job.id);
       expect(updatedJob.status).toBe('completed');
       expect(updatedJob.result.generatedQuestions).toHaveLength(1);
+    });
+  });
+
+  describe('6. Intelligent Document NLP Extractor (No Bogus Fallback)', () => {
+    const GeminiAIService = require('../../infrastructure/services/GeminiAIService');
+    const service = new GeminiAIService(''); // Without external API key
+
+    test('extracts questions directly from real lecture text instead of generic mock templates', async () => {
+      const sampleDoc = `
+        Chương 1: Kiến trúc Clean Architecture trong phát triển ứng dụng
+        1. Clean Architecture là mô hình phân tách các mối quan tâm thành các tầng độc lập.
+        2. Quy tắc phụ thuộc (Dependency Rule) quy định mã nguồn chỉ được phép phụ thuộc hướng vào bên trong.
+        3. Tầng Domain chứa các Enterprise Business Rules bao gồm Entities và Value Objects.
+        4. Tầng Application chứa các Use Cases điều phối luồng dữ liệu của hệ thống.
+        5. Tầng Infrastructure chịu trách nhiệm kết nối Database PostgreSQL và các dịch vụ mạng.
+      `;
+
+      const questions = await service.generateQuestionsFromDocument({
+        documentText: sampleDoc,
+        count: 4,
+        difficulty: 'hard',
+        topic: 'Clean Architecture'
+      });
+
+      expect(questions).toHaveLength(4);
+      expect(questions.source).toBe('document_nlp_extractor');
+      expect(questions.warning).toBeDefined();
+
+      // Check that questions do NOT contain generic dummy placeholder 'Tài liệu bài giảng tải lên'
+      for (const q of questions) {
+        expect(q.question).not.toContain('Tài liệu bài giảng tải lên');
+        expect(q.options).toHaveLength(4);
+        expect(q.correctAnswer).toBeGreaterThanOrEqual(0);
+        expect(q.correctAnswer).toBeLessThan(4);
+        expect(q.explanation).toContain('Trích dẫn từ bài giảng:');
+      }
+
+      // Check that at least one question mentions real terms from the document
+      const allText = questions.map(q => q.question + ' ' + q.options.join(' ')).join(' ');
+      const mentionsDomain = allText.includes('Domain') || allText.includes('Dependency') || allText.includes('Clean Architecture') || allText.includes('Application');
+      expect(mentionsDomain).toBe(true);
+    });
+
+    test('sanitizes dummy placeholder API keys like HOANG_MINH_API_KEY', () => {
+      const dummyService = new GeminiAIService('HOANG_MINH_API_KEY');
+      expect(dummyService.apiKey).toBe('');
     });
   });
 

@@ -21,6 +21,9 @@ class Quiz {
     endTime = null,
     shuffleQuestions = false,
     shuffleOptions = false,
+    isAdaptive = false,
+    minQuestions = 8,
+    maxQuestions = 15,
     createdAt = new Date(),
     updatedAt = new Date()
   }) {
@@ -43,6 +46,9 @@ class Quiz {
     this.endTime = endTime ? new Date(endTime) : null;
     this.shuffleQuestions = Boolean(shuffleQuestions);
     this.shuffleOptions = Boolean(shuffleOptions);
+    this.isAdaptive = Boolean(isAdaptive);
+    this.minQuestions = Number(minQuestions) || 8;
+    this.maxQuestions = Number(maxQuestions) || 15;
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
 
@@ -95,6 +101,9 @@ class Quiz {
       endTime: this.endTime,
       shuffleQuestions: this.shuffleQuestions,
       shuffleOptions: this.shuffleOptions,
+      isAdaptive: this.isAdaptive,
+      minQuestions: this.minQuestions,
+      maxQuestions: this.maxQuestions,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt
     };

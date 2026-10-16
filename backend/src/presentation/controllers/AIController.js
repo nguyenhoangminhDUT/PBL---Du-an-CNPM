@@ -22,8 +22,9 @@ class AIController {
 
   async generate(req, res, next) {
     try {
-      const { topic, count, difficulty } = req.body;
-      const result = await this.generateQuestionsUseCase.execute({ topic, count, difficulty });
+      const { topic, count, difficulty, geminiApiKey } = req.body;
+      const apiKey = geminiApiKey || req.headers['x-gemini-api-key'] || null;
+      const result = await this.generateQuestionsUseCase.execute({ topic, count, difficulty, apiKey });
       res.json({
         success: true,
         ...result
@@ -62,12 +63,14 @@ class AIController {
         });
       }
 
-      const { count, difficulty, topic } = req.body;
+      const { count, difficulty, topic, geminiApiKey } = req.body;
+      const apiKey = geminiApiKey || req.headers['x-gemini-api-key'] || null;
       const result = await this.generateQuestionsUseCase.executeFromDocument({
         documentText: extractedText,
         topic,
         count,
-        difficulty
+        difficulty,
+        apiKey
       });
 
       res.json({

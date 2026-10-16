@@ -19,6 +19,9 @@ class CreateQuizUseCase {
     endTime,
     shuffleQuestions,
     shuffleOptions,
+    isAdaptive = false,
+    minQuestions = 8,
+    maxQuestions = 15,
     timeLimitMinutes,
     isPublished = true
   }) {
@@ -36,6 +39,7 @@ class CreateQuizUseCase {
         explanation: q.explanation || '',
         timeLimitSeconds: q.timeLimit || q.timeLimitSeconds || 30,
         difficulty: q.difficulty || difficulty || 'medium',
+        difficultyRating: q.difficultyRating || null,
         questionOrder: idx + 1
       });
     });
@@ -53,7 +57,10 @@ class CreateQuizUseCase {
       startTime: startTime ? new Date(startTime) : null,
       endTime: endTime ? new Date(endTime) : null,
       shuffleQuestions: Boolean(shuffleQuestions),
-      shuffleOptions: Boolean(shuffleOptions)
+      shuffleOptions: Boolean(shuffleOptions),
+      isAdaptive: Boolean(isAdaptive),
+      minQuestions: Number(minQuestions) || 8,
+      maxQuestions: Number(maxQuestions) || 15
     });
 
     const savedQuiz = await this.quizRepository.create(newQuiz);

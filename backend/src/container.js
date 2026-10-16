@@ -9,6 +9,7 @@ const PostgresUserRepository = require('./infrastructure/repositories/PostgresUs
 const PostgresQuizRepository = require('./infrastructure/repositories/PostgresQuizRepository');
 const PostgresResultRepository = require('./infrastructure/repositories/PostgresResultRepository');
 const PostgresSubjectRepository = require('./infrastructure/repositories/PostgresSubjectRepository');
+const PostgresAdaptiveRepository = require('./infrastructure/repositories/PostgresAdaptiveRepository');
 
 const BcryptPasswordHasher = require('./infrastructure/services/BcryptPasswordHasher');
 const JwtTokenService = require('./infrastructure/services/JwtTokenService');
@@ -31,6 +32,10 @@ const GetTeacherQuizzesUseCase = require('./application/use_cases/quiz/GetTeache
 const UpdateQuizUseCase = require('./application/use_cases/quiz/UpdateQuizUseCase');
 const DeleteQuizUseCase = require('./application/use_cases/quiz/DeleteQuizUseCase');
 
+const StartAdaptiveSessionUseCase = require('./application/use_cases/adaptive/StartAdaptiveSessionUseCase');
+const SubmitAdaptiveAnswerUseCase = require('./application/use_cases/adaptive/SubmitAdaptiveAnswerUseCase');
+const GetAdaptiveSessionUseCase = require('./application/use_cases/adaptive/GetAdaptiveSessionUseCase');
+
 const SubmitQuizUseCase = require('./application/use_cases/result/SubmitQuizUseCase');
 const GetStudentResultsUseCase = require('./application/use_cases/result/GetStudentResultsUseCase');
 const GetQuizResultsUseCase = require('./application/use_cases/result/GetQuizResultsUseCase');
@@ -47,6 +52,7 @@ const AuthController = require('./presentation/controllers/AuthController');
 const UserController = require('./presentation/controllers/UserController');
 const QuizController = require('./presentation/controllers/QuizController');
 const ResultController = require('./presentation/controllers/ResultController');
+const AdaptiveController = require('./presentation/controllers/AdaptiveController');
 const AIController = require('./presentation/controllers/AIController');
 const SubjectController = require('./presentation/controllers/SubjectController');
 
@@ -56,6 +62,7 @@ function createContainer() {
   const quizRepository = new PostgresQuizRepository();
   const resultRepository = new PostgresResultRepository();
   const subjectRepository = new PostgresSubjectRepository();
+  const adaptiveRepository = new PostgresAdaptiveRepository();
 
   const passwordHasher = new BcryptPasswordHasher(12);
   const tokenService = new JwtTokenService();
@@ -83,6 +90,11 @@ function createContainer() {
   const getQuizResultsUseCase = new GetQuizResultsUseCase({ quizRepository, resultRepository });
   const getResultByIdUseCase = new GetResultByIdUseCase({ resultRepository, quizRepository });
   const getTeacherSubmissionsUseCase = new GetTeacherSubmissionsUseCase({ resultRepository });
+
+  // Adaptive Testing Use Cases
+  const startAdaptiveSessionUseCase = new StartAdaptiveSessionUseCase({ quizRepository, adaptiveRepository });
+  const submitAdaptiveAnswerUseCase = new SubmitAdaptiveAnswerUseCase({ quizRepository, adaptiveRepository, resultRepository });
+  const getAdaptiveSessionUseCase = new GetAdaptiveSessionUseCase({ adaptiveRepository, quizRepository });
 
   const generateQuestionsUseCase = new GenerateQuestionsUseCase({ aiService });
 
@@ -124,6 +136,12 @@ function createContainer() {
     resultRepository
   });
 
+  const adaptiveController = new AdaptiveController({
+    startAdaptiveSessionUseCase,
+    submitAdaptiveAnswerUseCase,
+    getAdaptiveSessionUseCase
+  });
+
   const aiController = new AIController({
     generateQuestionsUseCase
   });
@@ -139,6 +157,7 @@ function createContainer() {
     quizRepository,
     resultRepository,
     subjectRepository,
+    adaptiveRepository,
     passwordHasher,
     tokenService,
     aiService,
@@ -147,6 +166,7 @@ function createContainer() {
     userController,
     quizController,
     resultController,
+    adaptiveController,
     aiController,
     subjectController
   };
