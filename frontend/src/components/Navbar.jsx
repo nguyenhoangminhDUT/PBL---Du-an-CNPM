@@ -1,5 +1,5 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from './KeyboardHelpModal'
 import ChangePasswordModal from './ChangePasswordModal'
@@ -12,6 +12,23 @@ export default function Navbar() {
   const location = useLocation()
   const [showHelp, setShowHelp] = useState(false)
   const [showPasswordModal, setShowPasswordModal] = useState(false)
+
+  // KEYBOARD ONLY: Lắng nghe phím tắt '?' toàn hệ thống
+  useEffect(() => {
+    const handleGlobalKeyDown = (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return
+
+      if (e.key === '?' || (e.shiftKey && e.key === '/')) {
+        e.preventDefault()
+        setShowHelp(prev => !prev)
+      } else if (e.key === 'Escape') {
+        setShowHelp(false)
+        setShowPasswordModal(false)
+      }
+    }
+    window.addEventListener('keydown', handleGlobalKeyDown)
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown)
+  }, [])
 
   const handleLogout = () => { logout(); navigate('/') }
 
@@ -99,10 +116,11 @@ export default function Navbar() {
             {/* Keyboard Help Button */}
             <button
               onClick={() => setShowHelp(true)}
-              className="p-2 rounded-xl dark:text-white/50 text-slate-500 hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/10 hover:bg-slate-100 transition-colors border dark:border-white/10 border-slate-200"
+              className="p-2 rounded-xl dark:text-white/50 text-slate-500 hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/10 hover:bg-slate-100 transition-colors border dark:border-white/10 border-slate-200 flex items-center gap-1.5"
               title="Hướng dẫn phím tắt (?)"
             >
               <Keyboard size={15} />
+              <span className="kbd text-[10px] hidden sm:inline-block">?</span>
             </button>
 
             {/* User chip */}
@@ -136,6 +154,15 @@ export default function Navbar() {
           </div>
         ) : (
           <div className="flex items-center gap-2">
+            {/* Keyboard Help Button (Guest) */}
+            <button
+              onClick={() => setShowHelp(true)}
+              className="p-2 rounded-xl dark:text-white/50 text-slate-500 hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/10 hover:bg-slate-100 transition-colors border dark:border-white/10 border-slate-200 flex items-center gap-1.5"
+              title="Hướng dẫn phím tắt (?)"
+            >
+              <Keyboard size={15} />
+              <span className="kbd text-[10px] hidden sm:inline-block">?</span>
+            </button>
             <ThemeToggle />
             <Link to="/login" className="btn-secondary text-sm py-2 px-4">Đăng nhập</Link>
             <Link to="/register" className="btn-primary text-sm py-2 px-4">Đăng ký ngay</Link>

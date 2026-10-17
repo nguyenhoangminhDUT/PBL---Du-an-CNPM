@@ -23,8 +23,9 @@ import {
 function ScoreRing({ pct }) {
   const r = 58
   const circ = 2 * Math.PI * r
-  const dash = circ * (pct / 100)
-  const color = pct >= 80 ? '#10b981' : pct >= 50 ? '#f59e0b' : '#ef4444'
+  const pctNum = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)))
+  const dash = circ * (pctNum / 100)
+  const color = pctNum >= 80 ? '#10b981' : pctNum >= 50 ? '#f59e0b' : '#ef4444'
 
   return (
     <div className="relative w-40 h-40 flex items-center justify-center mx-auto my-3">
@@ -64,6 +65,15 @@ export default function Results() {
   // Extras on demand: Filter review list
   const [filterMode, setFilterMode] = useState('all') // 'all' | 'wrong' | 'correct'
   const [expandAllExplanations, setExpandAllExplanations] = useState(true)
+
+  // Lọc danh sách câu hỏi xem lại (QUY TẮC HOOKS: Phải gọi vô điều kiện ở đầu component trước mọi return)
+  const filteredReview = useMemo(() => {
+    const rev = result?.review
+    if (!Array.isArray(rev)) return []
+    if (filterMode === 'wrong') return rev.filter(item => !item.isCorrect)
+    if (filterMode === 'correct') return rev.filter(item => item.isCorrect)
+    return rev
+  }, [result?.review, filterMode])
 
   useEffect(() => {
     if (!result && resultId) {
@@ -114,8 +124,12 @@ export default function Results() {
     )
   }
 
-  const { score, totalQuestions, percentage, timeTaken, review } = result
-  const wrongCount = totalQuestions - score
+  const score = Number(result.score) || 0
+  const totalQuestions = Number(result.totalQuestions) || 0
+  const percentage = Math.round(Number(result.percentage) || (totalQuestions > 0 ? (score / totalQuestions) * 100 : 0))
+  const timeTaken = Number(result.timeTaken) || 0
+  const review = Array.isArray(result.review) ? result.review : []
+  const wrongCount = Math.max(0, totalQuestions - score)
 
   const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D'
   const gradeColor = percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'
@@ -124,14 +138,6 @@ export default function Results() {
     : percentage >= 60
       ? '👍 Làm tốt lắm! Chỉ cần ôn lại một số câu chưa chính xác.'
       : '📚 Cần cố gắng thêm! Hãy luyện tập lại các câu sai để ghi nhớ tốt hơn.'
-
-  // Lọc danh sách câu hỏi xem lại
-  const filteredReview = useMemo(() => {
-    if (!review) return []
-    if (filterMode === 'wrong') return review.filter(item => !item.isCorrect)
-    if (filterMode === 'correct') return review.filter(item => item.isCorrect)
-    return review
-  }, [review, filterMode])
 
   // Trắc nghiệm Thích ứng (CAT Diagnostics)
   const hasAdaptiveData = Boolean(

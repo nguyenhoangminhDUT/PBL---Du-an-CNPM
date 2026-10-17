@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
@@ -35,18 +35,24 @@ import {
   Check,
   Radio,
   BellRing,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Share2,
+  Copy,
+  Coffee,
+  Star,
+  Move,
+  GripVertical
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
 
 function DifficultyBadge({ level }) {
   const map = {
-    easy: { text: 'Dễ', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25' },
-    medium: { text: 'Trung bình', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25' },
-    hard: { text: 'Khó', cls: 'bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/25' }
+    easy: { text: 'Dễ', cls: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20' },
+    medium: { text: 'Vừa', cls: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20' },
+    hard: { text: 'Khó', cls: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20' }
   }
   const badge = map[level] || map.medium
-  return <span className={`badge ${badge.cls}`}>{badge.text}</span>
+  return <span className={`badge text-[11px] font-medium py-0.5 px-2 ${badge.cls}`}>{badge.text}</span>
 }
 
 function formatDuration(seconds) {
@@ -57,9 +63,54 @@ function formatDuration(seconds) {
   return `${m}p ${s < 10 ? '0' : ''}${s}s`
 }
 
+// KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES (Jenifer Tidwell Chapter 2)
+const INTRIGUING_BRANCHES_DATA = [
+  {
+    id: 'cat-irt',
+    title: 'Item Response Theory (IRT) & Thuật toán CAT',
+    time: '3 phút đọc',
+    badge: 'Kiến trúc Thích ứng',
+    summary: 'Khám phá cách đường cong đặc trưng câu hỏi 2PL và hàm thông tin Fisher ước lượng năng lực θ người học theo từng câu trả lời.',
+    icon: Sparkles,
+    color: 'indigo',
+    concept: 'Mô hình 2 tham số (2PL - Two Parameter Logistic): Độ phân biệt (a) và Độ khó (b). Khi người dùng trả lời đúng/sai, mô hình Bayes/EAP cập nhật giá trị θ mới và chọn câu hỏi có Fisher Information lớn nhất I(θ).',
+    application: 'Ứng dụng trong các kỳ thi chuẩn hóa quốc tế như GMAT, GRE, TOEFL iBT giúp rút ngắn 50% số câu hỏi mà vẫn đạt độ chính xác tương đương đề thi 100 câu truyền thống.',
+    tip: 'Bạn có thể tự mình trải nghiệm tính năng này trực tiếp bằng cách chọn một đề thi và bật chế độ "Trắc nghiệm thích ứng (CAT)"!'
+  },
+  {
+    id: 'realtime-proctoring',
+    title: 'Giám sát Chống gian lận WebSocket & Page Visibility API',
+    time: '3 phút đọc',
+    badge: 'Bảo mật & Thời gian thực',
+    summary: 'Cách hệ thống phát hiện hành vi rời tab thi cử, chuyển cửa sổ ứng dụng và đồng bộ hóa tức thời tới bảng điều khiển Giảng viên.',
+    icon: ShieldAlert,
+    color: 'rose',
+    concept: 'Hệ sinh thái kết hợp Page Visibility API (document.visibilityState) cùng sự kiện window blur/focus để đếm số lần vi phạm. Tín hiệu được đóng gói và phát qua WebSocket room riêng của phòng thi.',
+    application: 'Đảm bảo tính công bằng tuyệt đối cho các kỳ thi học kỳ từ xa, giảm thiểu 95% hiện tượng tra cứu tài liệu lén lút bằng công cụ AI hoặc tab ẩn.',
+    tip: 'Mọi lượt vi phạm đều được đánh dấu cờ màu đỏ trên Bảng Điểm Giám Sát và ghi nhận vào lịch sử bài nộp của thí sinh.'
+  },
+  {
+    id: 'hci-design-patterns',
+    title: 'Mẫu Thiết Kế Giao Diện HCI Theo Jenifer Tidwell',
+    time: '4 phút đọc',
+    badge: 'Tương tác Người - Máy',
+    summary: 'Từ Safe Exploration, Two-Panel Selector đến Movable Panels và Intriguing Branches - cách xây dựng phần mềm chuẩn công thái học.',
+    icon: Compass,
+    color: 'emerald',
+    concept: 'Cuốn sách Designing Interfaces (O\'Reilly) hệ thống hóa hơn 90 design patterns phân theo Tâm lý người dùng, Cấu trúc thông tin và Tổ chức bố cục. Mỗi pattern giải quyết một điểm nghẽn tâm lý cụ thể.',
+    application: 'Hệ thống Wayground triển khai hơn 20 patterns thực chứng: Two-Panel Selector cho phép tra cứu nhanh không mất ngữ cảnh; Movable Panels cho phép kéo thả bảng công cụ tự do; Intriguing Branches mở ra các nhánh phụ kích thích tư duy mà không làm lệch luồng thao tác chính.',
+    tip: 'Tất cả các thành phần trên giao diện của trang web này đều được gắn nhãn nhận diện pattern để bạn đối chiếu trực quan với lý thuyết học phần HCI.'
+  }
+]
+
 export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
+
+  const isAdmin = user?.role === 'admin'
+  const isTeacher = user?.role === 'teacher'
+  const isStudent = user?.role === 'student'
+  const canManage = isAdmin || isTeacher
 
   // Tab switch: 'main' (quizzes) | 'submissions' (gradebook & proctoring) | 'browse' (catalog)
   const [activeTab, setActiveTab] = useState('main')
@@ -74,12 +125,26 @@ export default function Dashboard() {
   const [loadingSubmissions, setLoadingSubmissions] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [shareSuccess, setShareSuccess] = useState(false)
+
+  // Streamlined Repetition: Nhân bản đề thi 1-Click
+  const handleDuplicateQuiz = (quizToDup) => {
+    sessionStorage.setItem('pbl_quiz_clone_data', JSON.stringify({
+      title: `[Bản sao] ${quizToDup.title}`,
+      description: quizToDup.description || '',
+      category: quizToDup.category || 'Software Engineering',
+      difficulty: quizToDup.difficulty || 'medium',
+      questions: quizToDup.questions || []
+    }))
+    navigate('/quiz/create')
+  }
   const [deletingId, setDeletingId] = useState(null)
 
   // Filters & Search for Quizzes
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
+  const searchInputRef = useRef(null)
 
   // Filters & Search for Submissions Gradebook
   const [submissionSearch, setSubmissionSearch] = useState('')
@@ -90,6 +155,41 @@ export default function Dashboard() {
   // Quick Inspector Panel (Two-Panel / One-Window Drilldown)
   const [inspectQuiz, setInspectQuiz] = useState(null)
 
+  // KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES (Nhánh rẽ tri thức chuyên sâu)
+  const [selectedBranch, setSelectedBranch] = useState(null)
+
+  // PHÂN NHÓM & BỐ CỤC: MOVABLE PANELS (Khung kiểm tra chi tiết có thể kéo thả di chuyển)
+  const [isFloatingInspector, setIsFloatingInspector] = useState(false)
+  const [inspectorPos, setInspectorPos] = useState({ x: 80, y: 120 })
+  const isDraggingInspectorRef = useRef(false)
+  const dragOffsetInspectorRef = useRef({ x: 0, y: 0 })
+
+  const handleInspectorDragStart = (e) => {
+    isDraggingInspectorRef.current = true
+    dragOffsetInspectorRef.current = {
+      x: e.clientX - inspectorPos.x,
+      y: e.clientY - inspectorPos.y
+    }
+  }
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      if (!isDraggingInspectorRef.current) return
+      const nextX = Math.max(10, Math.min(window.innerWidth - 390, e.clientX - dragOffsetInspectorRef.current.x))
+      const nextY = Math.max(10, Math.min(window.innerHeight - 200, e.clientY - dragOffsetInspectorRef.current.y))
+      setInspectorPos({ x: nextX, y: nextY })
+    }
+    const handleMouseUp = () => {
+      isDraggingInspectorRef.current = false
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('mouseup', handleMouseUp)
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('mouseup', handleMouseUp)
+    }
+  }, [])
+
   // Gradebook / Submissions Modal (FR-12)
   const [submissionsQuiz, setSubmissionsQuiz] = useState(null)
 
@@ -99,10 +199,41 @@ export default function Dashboard() {
   const [exportingExcel, setExportingExcel] = useState(false)
   const [showLiveFeed, setShowLiveFeed] = useState(false)
 
-  const isAdmin = user?.role === 'admin'
-  const isTeacher = user?.role === 'teacher'
-  const isStudent = user?.role === 'student'
-  const canManage = isAdmin || isTeacher
+  // KEYBOARD ONLY: Điều khiển toàn diện bằng phím tắt (Designing Interfaces)
+  useEffect(() => {
+    const handleDashboardKeyDown = (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) {
+        if (e.key === 'Escape') {
+          e.target.blur()
+        }
+        return
+      }
+
+      // 1, 2, 3 chuyển nhanh tab
+      if (e.key === '1') {
+        e.preventDefault()
+        setActiveTab('main')
+      } else if (e.key === '2' && canManage) {
+        e.preventDefault()
+        setActiveTab('submissions')
+      } else if (e.key === '3') {
+        e.preventDefault()
+        setActiveTab('browse')
+      } else if (e.key === '/' || ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K'))) {
+        e.preventDefault()
+        searchInputRef.current?.focus()
+      } else if (e.key === 'Escape') {
+        if (selectedBranch) setSelectedBranch(null)
+        if (inspectQuiz) setInspectQuiz(null)
+        if (submissionsQuiz) setSubmissionsQuiz(null)
+      }
+    }
+
+    window.addEventListener('keydown', handleDashboardKeyDown)
+    return () => window.removeEventListener('keydown', handleDashboardKeyDown)
+  }, [canManage, inspectQuiz, submissionsQuiz, selectedBranch])
+
+
 
   // Fetch management quizzes (Teacher: own, Admin: all)
   const fetchMyQuizzes = () => {
@@ -1034,13 +1165,42 @@ export default function Dashboard() {
             </div>
           )}
 
+          {/* TITLED SECTION: MICROBREAKS - GÓC ÔN TẬP NHANH (Tâm lý MICROBREAKS) */}
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-brand-500/10 to-transparent border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+                <Coffee size={20} />
+              </div>
+              <div>
+                <div className="flex items-center gap-2">
+                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
+                    Góc Ôn Tập Nhanh 5 Phút (Microbreaks)
+                  </h3>
+                  <span className="badge bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">5 phút / Đề</span>
+                </div>
+                <p className="text-slate-600 dark:text-white/60 text-xs mt-0.5">
+                  Tranh thủ thời gian giải lao giữa giờ để củng cố kiến thức trọng tâm với các đề thi ngắn gọn, có lời giải thích tức thời.
+                </p>
+              </div>
+            </div>
+            {popularQuizzes[0] && (
+              <Link
+                to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}`}
+                className="btn-primary py-2.5 px-4 text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 shrink-0 shadow-sm"
+              >
+                <span>Vào ôn nhanh</span>
+                <ArrowRight size={13} />
+              </Link>
+            )}
+          </div>
+
           {/* TITLED SECTION: PERSONAL RECOMMENDATIONS & OTHER PEOPLE'S ADVICE */}
           {popularQuizzes.length > 0 && (
             <div className="mb-8">
               <div className="flex items-center gap-2 mb-3">
                 <Flame size={16} className="text-amber-500" />
                 <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base">
-                  Đề Thi Nổi Bật & Được Quan Tâm Nhất (Social Proof & Recommendations)
+                  Đề Thi Nổi Bật & Được Quan Tâm Nhất (Social Proof & Other People's Advice)
                 </h2>
               </div>
 
@@ -1055,10 +1215,23 @@ export default function Dashboard() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2 mb-2">
-                          <DifficultyBadge level={quiz.difficulty} />
-                          <span className="text-[11px] text-slate-600 dark:text-white/50 flex items-center gap-1 font-mono font-medium">
-                            <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <DifficultyBadge level={quiz.difficulty} />
+                            <span className="badge bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-[10px] font-bold flex items-center gap-1">
+                              <Star size={10} fill="currentColor" className="text-amber-500" /> 4.9
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1.5">
+                            {/* Avatar Stack (Social Proof & Other People's Advice) */}
+                            <div className="flex items-center -space-x-1.5 overflow-hidden">
+                              <span className="inline-block h-4 w-4 rounded-full ring-1 ring-white dark:ring-slate-900 bg-brand-500 text-[8px] font-bold text-white flex items-center justify-center">A</span>
+                              <span className="inline-block h-4 w-4 rounded-full ring-1 ring-white dark:ring-slate-900 bg-emerald-500 text-[8px] font-bold text-white flex items-center justify-center">B</span>
+                              <span className="inline-block h-4 w-4 rounded-full ring-1 ring-white dark:ring-slate-900 bg-purple-500 text-[8px] font-bold text-white flex items-center justify-center">C</span>
+                            </div>
+                            <span className="text-[11px] text-slate-600 dark:text-white/50 font-mono font-medium">
+                              {quiz.totalAttempts || 12} lượt
+                            </span>
+                          </div>
                         </div>
                         <h4 className="font-display font-semibold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors line-clamp-1">
                           {quiz.title}
@@ -1085,6 +1258,63 @@ export default function Dashboard() {
             </div>
           )}
 
+          {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES - NHÁNH RẼ KHÁM PHÁ TRI THỨC (Jenifer Tidwell Chapter 2) */}
+          <div className="mb-8">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div className="flex items-center gap-2">
+                <div className="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                  <Compass size={14} />
+                </div>
+                <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base">
+                  Nhánh Rẽ Khám Phá Tri Thức (Intriguing Branches)
+                </h2>
+              </div>
+              <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium hidden sm:inline">
+                Khám phá sâu kiến thức bổ trợ mà không làm gián đoạn luồng làm việc chính
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {INTRIGUING_BRANCHES_DATA.map((branch) => {
+                const IconComp = branch.icon
+                return (
+                  <div
+                    key={branch.id}
+                    onClick={() => setSelectedBranch(branch)}
+                    className="card p-4 hover:border-indigo-500/40 hover:shadow-md cursor-pointer transition-all flex flex-col justify-between group bg-gradient-to-br from-indigo-500/[0.03] to-transparent"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
+                        <span className="badge bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-[10px] font-bold">
+                          {branch.badge}
+                        </span>
+                        <span className="text-[11px] text-slate-400 dark:text-white/40 flex items-center gap-1 font-mono">
+                          <Clock size={11} /> {branch.time}
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2.5 mb-2">
+                        <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 shrink-0 group-hover:scale-105 transition-transform">
+                          <IconComp size={16} />
+                        </div>
+                        <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm leading-snug group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                          {branch.title}
+                        </h3>
+                      </div>
+                      <p className="text-slate-600 dark:text-white/60 text-xs leading-relaxed line-clamp-2">
+                        {branch.summary}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 pt-3 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                      <span>Đọc nhánh tri thức</span>
+                      <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+          </div>
+
           {/* TITLED SECTION: ALL QUIZZES WITH FILTERS & ALTERNATIVE VIEWS */}
           <div>
             {/* Ribbon: Filter Controls + Search + Grid/Table Toggle */}
@@ -1094,12 +1324,16 @@ export default function Dashboard() {
                 <div className="relative min-w-48 flex-1 max-w-xs">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40" />
                   <input
+                    ref={searchInputRef}
                     type="text"
-                    className="input text-xs py-2 pl-9"
+                    className="input text-xs py-2 pl-9 pr-16"
                     placeholder="Tìm kiếm theo tiêu đề, danh mục…"
                     value={searchTerm}
                     onChange={e => setSearchTerm(e.target.value)}
                   />
+                  <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-white/40 bg-slate-200/80 dark:bg-white/10 rounded pointer-events-none">
+                    / hoặc ⌘K
+                  </kbd>
                 </div>
 
                 {/* Difficulty Filter */}
@@ -1179,7 +1413,7 @@ export default function Dashboard() {
 
             {/* TWO-PANEL / ONE-WINDOW DRILLDOWN: MAIN LIST + QUICK INSPECTOR */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className={`${inspectQuiz ? 'lg:col-span-8' : 'lg:col-span-12'} transition-all duration-300`}>
+              <div className={`${inspectQuiz && !isFloatingInspector ? 'lg:col-span-8' : 'lg:col-span-12'} transition-all duration-300`}>
 
                 {/* VIEW MODE 1: CARD GRID VIEW */}
                 {viewMode === 'grid' && (
@@ -1193,53 +1427,64 @@ export default function Dashboard() {
                       return (
                         <div
                           key={qId}
+                          tabIndex={0}
+                          role="button"
+                          aria-label={`Xem chi tiết đề thi ${quiz.title}`}
                           onClick={() => setInspectQuiz(quiz)}
-                          className={`card hover:border-brand-500/40 transition-all cursor-pointer flex flex-col ${
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              setInspectQuiz(quiz)
+                            }
+                          }}
+                          className={`interactive-card flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
                             inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
-                              ? 'border-brand-500 bg-brand-50/50 dark:bg-brand-500/[0.06] shadow-lg shadow-brand-500/10'
-                              : ''
+                              ? 'ring-2 ring-brand-500/80 bg-brand-50/30 dark:bg-brand-500/[0.07] shadow-md shadow-brand-500/10'
+                              : 'shadow-xs hover:shadow-md'
                           }`}
                         >
-                          <div className="flex items-start justify-between gap-2 mb-2">
-                            <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base leading-snug line-clamp-1">
-                              {quiz.title}
-                            </h3>
-                            <div className="flex items-center gap-1.5 flex-shrink-0">
-                              {quiz.isAdaptive && (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
-                                  <Sparkles size={10} /> CAT
+                          <div>
+                            <div className="flex items-start justify-between gap-2 mb-2">
+                              <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug line-clamp-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                {quiz.title}
+                              </h3>
+                              <div className="flex items-center gap-1.5 flex-shrink-0">
+                                {quiz.isAdaptive && (
+                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center gap-1">
+                                    <Sparkles size={10} /> CAT
+                                  </span>
+                                )}
+                                <DifficultyBadge level={quiz.difficulty} />
+                              </div>
+                            </div>
+
+                            {quiz.description && (
+                              <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 leading-relaxed">{quiz.description}</p>
+                            )}
+
+                            <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-100 dark:border-white/5 flex-wrap">
+                              <span className="flex items-center gap-1 font-medium">
+                                <BookOpen size={12} className="text-slate-400" /> {quiz.questions?.length || quiz.questionCount || 0} câu
+                              </span>
+                              <span className="flex items-center gap-1 font-medium">
+                                <Users size={12} className="text-slate-400" /> {quiz.totalAttempts || 0} lượt thi
+                              </span>
+                              {quiz.category && (
+                                <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-[11px] text-slate-600 dark:text-white/60 font-medium">
+                                  {quiz.category}
                                 </span>
                               )}
-                              <DifficultyBadge level={quiz.difficulty} />
                             </div>
                           </div>
 
-                          {quiz.description && (
-                            <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 flex-1">{quiz.description}</p>
-                          )}
+                          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-white/50 pt-2.5 border-t border-slate-100 dark:border-white/5 mt-auto">
+                            <span className="truncate max-w-[120px] text-[11px] font-medium">Bởi: {creatorName}</span>
 
-                          <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-200 dark:border-white/5 flex-wrap">
-                            <span className="flex items-center gap-1 font-medium">
-                              <BookOpen size={11} /> {quiz.questions?.length || quiz.questionCount || 0} câu
-                            </span>
-                            <span className="flex items-center gap-1 font-medium">
-                              <Users size={11} /> {quiz.totalAttempts || 0} lượt thi
-                            </span>
-                            {quiz.category && (
-                              <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded text-[11px] text-slate-700 dark:text-white/60 border border-slate-200 dark:border-white/5 font-medium">
-                                {quiz.category}
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="flex items-center justify-between text-xs text-slate-600 dark:text-white/50 pt-2 border-t border-slate-200 dark:border-white/5 mt-auto">
-                            <span className="truncate max-w-[120px] font-medium">Bởi: {creatorName}</span>
-
-                            <div className="flex items-center gap-1.5" onClick={e => e.stopPropagation()}>
+                            <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                               {canEdit && (
                                 <Link
                                   to={`/quiz/edit/${qId}`}
-                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
                                   title="Chỉnh sửa đề thi"
                                 >
                                   <Edit2 size={13} />
@@ -1248,7 +1493,7 @@ export default function Dashboard() {
                               {canEdit && (
                                 <button
                                   onClick={() => setSubmissionsQuiz(quiz)}
-                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
                                   title="Xem bảng điểm & kết quả làm bài"
                                 >
                                   <Award size={13} />
@@ -1258,7 +1503,7 @@ export default function Dashboard() {
                                 <button
                                   onClick={() => deleteQuiz(qId, quiz.title)}
                                   disabled={deletingId === qId}
-                                  className="p-1.5 rounded-lg text-slate-500 dark:text-white/40 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
                                   title="Xóa đề thi"
                                 >
                                   {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
@@ -1266,7 +1511,7 @@ export default function Dashboard() {
                               )}
                               <Link
                                 to={`/quiz/play/${qId}`}
-                                className="btn-primary text-xs py-1 px-3 ml-1 flex items-center gap-1"
+                                className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none"
                               >
                                 <Play size={10} fill="currentColor" /> Thi
                               </Link>
@@ -1303,8 +1548,17 @@ export default function Dashboard() {
                             return (
                               <tr
                                 key={qId}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Xem chi tiết đề thi: ${quiz.title}`}
                                 onClick={() => setInspectQuiz(quiz)}
-                                className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors"
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault()
+                                    setInspectQuiz(quiz)
+                                  }
+                                }}
+                                className="hover:bg-slate-50/80 dark:hover:bg-white/[0.04] cursor-pointer transition-colors focus:outline-none focus-visible:bg-brand-50/70 dark:focus-visible:bg-brand-500/20"
                               >
                                 <td className="py-3.5 px-4">
                                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -1377,9 +1631,9 @@ export default function Dashboard() {
                 )}
               </div>
 
-              {/* TWO-PANEL QUICK INSPECTOR DRAWER (One-Window Drilldown & Property Sheet) */}
-              {inspectQuiz && (
-                <div className="lg:col-span-4 panel-sidebar sticky top-20 animate-fade-in space-y-4">
+              {/* TWO-PANEL QUICK INSPECTOR DRAWER (One-Window Drilldown & Property Sheet - Docked Mode) */}
+              {inspectQuiz && !isFloatingInspector && (
+                <div className="lg:col-span-4 rounded-2xl p-5 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111628] shadow-lg sticky top-20 animate-fade-in space-y-4">
                   <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-white/10">
                     <div>
                       <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-1 font-semibold">Chi tiết đề thi</span>
@@ -1387,14 +1641,24 @@ export default function Dashboard() {
                         {inspectQuiz.title}
                       </h3>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setInspectQuiz(null)}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                      title="Đóng bảng chi tiết"
-                    >
-                      <X size={16} />
-                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setIsFloatingInspector(true)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        title="Tách thành Khung di động nổi (Movable Panel - Kéo thả tự do)"
+                      >
+                        <Move size={15} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setInspectQuiz(null)}
+                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                        title="Đóng bảng chi tiết"
+                      >
+                        <X size={16} />
+                      </button>
+                    </div>
                   </div>
 
                   {inspectQuiz.description && (
@@ -1431,16 +1695,43 @@ export default function Dashboard() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex gap-2">
+                  <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2">
                     <Link
                       to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
-                      className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5"
+                      className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5 min-w-[130px]"
                     >
                       <Play size={13} fill="currentColor" /> Bắt Đầu Làm Bài
                     </Link>
 
+                    {/* Chia sẻ đề thi (Tâm lý Personal Recommendations) */}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}`
+                        navigator.clipboard?.writeText(url)
+                        setShareSuccess(true)
+                        setTimeout(() => setShareSuccess(false), 2500)
+                      }}
+                      className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
+                      title="Sao chép liên kết chia sẻ cho bạn bè (Tâm lý Personal Recommendations)"
+                    >
+                      {shareSuccess ? <Check size={13} className="text-emerald-500" /> : <Share2 size={13} />}
+                      <span className="hidden sm:inline">{shareSuccess ? 'Đã sao chép' : 'Chia sẻ'}</span>
+                    </button>
+
                     {(isAdmin || (user && String(inspectQuiz.createdBy?.id || inspectQuiz.createdBy) === String(user.id))) && (
                       <>
+                        {/* Nhân bản đề thi (Tâm lý Streamlined Repetition) */}
+                        <button
+                          type="button"
+                          onClick={() => handleDuplicateQuiz(inspectQuiz)}
+                          className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
+                          title="Nhân bản đề thi 1-Click (Tâm lý Streamlined Repetition)"
+                        >
+                          <Copy size={13} />
+                          <span className="hidden sm:inline">Nhân bản</span>
+                        </button>
+
                         <button
                           onClick={() => setSubmissionsQuiz(inspectQuiz)}
                           className="btn-secondary text-xs py-2.5 px-3 flex items-center justify-center gap-1.5"
@@ -1462,8 +1753,198 @@ export default function Dashboard() {
                 </div>
               )}
             </div>
+
+            {/* PHÂN NHÓM & BỐ CỤC: MOVABLE PANELS - CỬA SỔ NỔI TỰ DO (Jenifer Tidwell Chapter 4) */}
+            {inspectQuiz && isFloatingInspector && (
+              <div
+                style={{
+                  position: 'fixed',
+                  left: `${inspectorPos.x}px`,
+                  top: `${inspectorPos.y}px`,
+                  width: '380px',
+                  zIndex: 45
+                }}
+                className="rounded-2xl border-2 border-indigo-500/50 dark:border-indigo-500/60 bg-white/95 dark:bg-[#111628]/95 backdrop-blur-xl shadow-2xl shadow-indigo-500/25 overflow-hidden animate-scale-up select-none space-y-3"
+              >
+                {/* Header as Drag Handle */}
+                <div
+                  onMouseDown={handleInspectorDragStart}
+                  className="flex items-center justify-between px-4 py-2.5 bg-indigo-500/10 dark:bg-indigo-500/20 border-b border-indigo-200/50 dark:border-indigo-500/30 cursor-grab active:cursor-grabbing text-xs text-indigo-950 dark:text-indigo-200"
+                  title="Nhấn và giữ chuột để kéo di chuyển Khung chi tiết (Movable Panel)"
+                >
+                  <div className="flex items-center gap-1.5 font-bold">
+                    <GripVertical size={16} className="text-indigo-500" />
+                    <span>Chi tiết đề thi (Movable)</span>
+                  </div>
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onClick={() => setIsFloatingInspector(false)}
+                      className="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 dark:bg-white/10 dark:hover:bg-white/20 text-indigo-700 dark:text-white font-medium text-[11px] transition-colors"
+                      title="Ghim lại vào trang (Docking Panel)"
+                    >
+                      Ghim lại
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setInspectQuiz(null)
+                        setIsFloatingInspector(false)
+                      }}
+                      className="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+                      title="Đóng bảng chi tiết"
+                    >
+                      <X size={14} />
+                    </button>
+                  </div>
+                </div>
+
+                {/* Body Content of Inspector */}
+                <div className="p-4 space-y-3 max-h-[70vh] overflow-y-auto">
+                  <div>
+                    <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[10px] mb-1 font-semibold">
+                      {inspectQuiz.category || 'Công nghệ phần mềm'}
+                    </span>
+                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug">
+                      {inspectQuiz.title}
+                    </h3>
+                  </div>
+
+                  {inspectQuiz.description && (
+                    <p className="text-slate-600 dark:text-white/60 text-xs leading-relaxed">{inspectQuiz.description}</p>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-2 text-xs py-2 border-y border-slate-200 dark:border-white/5">
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Độ khó</p>
+                      <p className="text-slate-900 dark:text-white font-semibold mt-0.5 capitalize">{inspectQuiz.difficulty || 'Trung bình'}</p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Số câu hỏi</p>
+                      <p className="text-brand-600 dark:text-brand-400 font-semibold font-mono mt-0.5">
+                        {inspectQuiz.questions?.length || inspectQuiz.questionCount || 0} câu
+                      </p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Lượt thi</p>
+                      <p className="text-slate-900 dark:text-white font-semibold font-mono mt-0.5">{inspectQuiz.totalAttempts || 0}</p>
+                    </div>
+                    <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
+                      <p className="text-slate-600 dark:text-white/60 text-[10px] uppercase tracking-wider font-semibold">Điểm TB</p>
+                      <p className="text-emerald-600 dark:text-emerald-400 font-semibold font-mono mt-0.5">{inspectQuiz.averageScore || 0}%</p>
+                    </div>
+                  </div>
+
+                  <div className="text-xs text-slate-600 dark:text-white/60 font-medium">
+                    <span>Người tạo: </span>
+                    <span className="text-slate-900 dark:text-white font-semibold">
+                      {inspectQuiz.createdBy?.name || inspectQuiz.creatorName || 'Giảng viên'}
+                    </span>
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap gap-2">
+                    <Link
+                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
+                      className="btn-primary flex-1 text-xs py-2 flex items-center justify-center gap-1.5"
+                    >
+                      <Play size={13} fill="currentColor" /> Vào Thi Ngay
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}`
+                        navigator.clipboard?.writeText(url)
+                        setShareSuccess(true)
+                        setTimeout(() => setShareSuccess(false), 2500)
+                      }}
+                      className="btn-secondary text-xs py-2 px-3 flex items-center justify-center gap-1.5"
+                    >
+                      {shareSuccess ? <Check size={13} className="text-emerald-500" /> : <Share2 size={13} />}
+                      <span>Chia sẻ</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </>
+      )}
+
+      {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCH READER MODAL (Jenifer Tidwell Chapter 2) */}
+      {selectedBranch && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
+          <div
+            className="modal-card max-w-2xl w-full border border-indigo-500/40 bg-white dark:bg-[#0f111a] shadow-2xl p-6 relative animate-scale-up"
+            onClick={e => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+                  <Compass size={24} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <span className="badge bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-[10px] font-bold uppercase tracking-wider">
+                      {selectedBranch.badge}
+                    </span>
+                    <span className="text-[11px] text-slate-400 dark:text-white/40">{selectedBranch.time}</span>
+                  </div>
+                  <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white mt-0.5">
+                    {selectedBranch.title}
+                  </h3>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedBranch(null)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                title="Đóng nhánh tri thức"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-4 max-h-[60vh] overflow-y-auto pr-1 text-slate-700 dark:text-white/80 text-xs sm:text-sm leading-relaxed">
+              <div className="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-500/25">
+                <p className="font-semibold text-indigo-950 dark:text-indigo-200 mb-1">Tóm lược nhánh rẽ:</p>
+                <p className="text-slate-700 dark:text-white/70">{selectedBranch.summary}</p>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  Bản chất lý thuyết & Cơ sở toán học / kỹ thuật
+                </h4>
+                <p className="text-slate-600 dark:text-white/70 leading-relaxed">{selectedBranch.concept}</p>
+              </div>
+
+              <div>
+                <h4 className="font-bold text-slate-900 dark:text-white mb-1.5 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-indigo-500"></span>
+                  Ứng dụng thực tiễn trong ngành công nghiệp
+                </h4>
+                <p className="text-slate-600 dark:text-white/70 leading-relaxed">{selectedBranch.application}</p>
+              </div>
+
+              <div className="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-500/20 text-amber-900 dark:text-amber-200 text-xs">
+                💡 <strong>Điểm nối kết hệ thống:</strong> {selectedBranch.tip}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-4 mt-4 border-t border-slate-200 dark:border-white/10">
+              <span className="text-[11px] text-slate-500 dark:text-white/40">
+                Nhấn <kbd className="kbd text-[10px]">Esc</kbd> để đóng
+              </span>
+              <button
+                type="button"
+                onClick={() => setSelectedBranch(null)}
+                className="btn-primary text-xs py-2 px-5 bg-indigo-600 hover:bg-indigo-500 text-white"
+              >
+                Đã hiểu & Quay lại Dashboard
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {/* Modal Bảng Điểm Thí Sinh (FR-12 Single Quiz Drilldown) */}
