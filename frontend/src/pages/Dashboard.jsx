@@ -892,12 +892,22 @@ export default function Dashboard() {
               <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
                 {liveAlerts.map((alert, aIdx) => (
                   <div key={aIdx} className="p-2.5 rounded-xl bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap">
                       <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
                       <span className="font-bold text-slate-900 dark:text-white">{alert.studentName}</span>
                       <span className="text-slate-500 dark:text-white/40">({alert.quizTitle})</span>
+                      {alert.reason && (
+                        <span className="px-1.5 py-0.5 rounded bg-red-500/10 text-red-500 border border-red-500/20 text-[10px] font-medium font-sans">
+                          {alert.reason === 'loss_of_focus_extension' ? 'Mở Extension / Mất Focus'
+                            : alert.reason === 'extension_injected' ? 'Extension AI tiêm DOM'
+                            : alert.reason === 'exit_fullscreen' ? 'Thoát toàn màn hình'
+                            : alert.reason === 'toolbar_extension_access' ? 'Rê chuột thanh công cụ'
+                            : alert.reason === 'tab_hidden' ? 'Chuyển Tab'
+                            : 'Mất tập trung'}
+                        </span>
+                      )}
                     </div>
-                    <div className="flex items-center gap-3 font-mono">
+                    <div className="flex items-center gap-3 font-mono shrink-0">
                       <span className="text-red-600 dark:text-red-400 font-bold">Vi phạm lần: {alert.tabSwitchCount}</span>
                       <span className="text-slate-400 text-[11px]">{new Date(alert.timestamp).toLocaleTimeString('vi-VN')}</span>
                     </div>

@@ -113,7 +113,9 @@ export default function PlayQuiz() {
   // Giám sát chống gian lận (Anti-Cheat & Tab-Switch Tracking)
   const [tabSwitchCount, setTabSwitchCount] = useState(0)
   const [showTabWarningModal, setShowTabWarningModal] = useState(false)
+  const [violationReason, setViolationReason] = useState('')
   const lastViolationTimeRef = useRef(0)
+  const isFullscreenRef = useRef(false)
 
   // Danh sách câu hỏi hiển thị sau khi áp dụng đảo thứ tự (Shuffle)
   const [displayQuestions, setDisplayQuestions] = useState([])
@@ -434,12 +436,13 @@ export default function PlayQuiz() {
     loadQuiz()
   }, [loadQuiz])
 
-  // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi & Phát sự kiện qua Socket.io
+  // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi, mở Extension & Phát sự kiện qua Socket.io
   const handleViolation = useCallback((reason = 'tab_switch') => {
     const now = Date.now()
-    if (now - lastViolationTimeRef.current < 1500) return // debounce chống đúp sự kiện blur + visibilitychange
+    if (now - lastViolationTimeRef.current < 800) return // debounce chống đúp sự kiện dồn dập
     lastViolationTimeRef.current = now
 
+    setViolationReason(reason)
     setTabSwitchCount(prev => {
       const next = prev + 1
       setShowTabWarningModal(true)
@@ -461,7 +464,7 @@ export default function PlayQuiz() {
     })
   }, [id, quiz?.title, user?.id, user?.name, user?.email])
 
-  // Lắng nghe sự kiện chuyển tab, thu nhỏ hoặc ẩn trình duyệt
+  // Lớp 1: Lắng nghe sự kiện chuyển tab, ẩn cửa sổ hoặc mất tiêu điểm window
   useEffect(() => {
     if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
 
@@ -472,19 +475,133 @@ export default function PlayQuiz() {
     }
 
     const onBlur = () => {
-      handleViolation('window_blur')
+      // Kiểm tra nếu tiêu điểm rơi vào iframe của extension
+      if (document.activeElement instanceof HTMLIFrameElement) {
+        handleViolation('extension_iframe_click')
+      } else {
+        handleViolation('window_blur')
+      }
+    }
+
+    const onFocusIn = (e) => {
+      const rootEl = document.getElementById('root')
+      if (rootEl && !rootEl.contains(e.target)) {
+        handleViolation('foreign_element_focus')
+      }
     }
 
     document.addEventListener('visibilitychange', onVisibilityChange)
     window.addEventListener('blur', onBlur)
+    document.addEventListener('focusin', onFocusIn)
 
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('blur', onBlur)
+      document.removeEventListener('focusin', onFocusIn)
     }
   }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
 
-  // CHỐNG GIAN LẬN NÂNG CAO: Chặn chuột phải, sao chép/dán, phím tắt DevTools, phát hiện thoát toàn màn hình
+  // Lớp 2: Giám sát tiêu điểm liên tục (Focus Polling Heartbeat - Bắt 100% Extension Popup & Chrome Side Panel)
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const focusCheckInterval = setInterval(() => {
+      // Khi người dùng mở Extension trên thanh công cụ hoặc mở Side Panel, document.hasFocus() sẽ ngay lập tức trả về false
+      if (!document.hasFocus() && !showTabWarningModal) {
+        handleViolation('loss_of_focus_extension')
+      }
+    }, 400) // kiểm tra chu kỳ 400ms
+
+    return () => clearInterval(focusCheckInterval)
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, showTabWarningModal, handleViolation])
+
+  // Lớp 3: Bắt và tiêu diệt các Extension can thiệp DOM (Monica, Sider, Merlin, ChatGPT Sidebar, AI Solvers)
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const extensionKeywords = [
+      'chrome-extension', 'moz-extension', 'monica', 'sider', 'harpa',
+      'chatgpt', 'ai-assistant', 'merlin', 'copilot', 'quillbot',
+      'grammarly', 'deepl', 'translater', 'web-assistant', 'ai-solver', 'sidebar'
+    ]
+
+    const observer = new MutationObserver((mutations) => {
+      for (const mutation of mutations) {
+        for (const node of mutation.addedNodes) {
+          if (node.nodeType === 1) { // ELEMENT_NODE
+            const tag = node.tagName.toLowerCase()
+            const id = (node.id || '').toLowerCase()
+            const cls = (typeof node.className === 'string' ? node.className : '').toLowerCase()
+            const src = (node.src || node.getAttribute?.('src') || '').toLowerCase()
+
+            const isExtensionElement =
+              tag === 'iframe' ||
+              extensionKeywords.some(kw =>
+                src.includes(kw) || id.includes(kw) || cls.includes(kw) || tag.includes(kw)
+              )
+
+            if (isExtensionElement) {
+              try {
+                node.remove() // Tiêu diệt ngay phần tử extension vừa tiêm vào DOM
+              } catch {}
+              handleViolation('extension_injected')
+              return
+            }
+          }
+        }
+      }
+    })
+
+    observer.observe(document.documentElement, {
+      childList: true,
+      subtree: true
+    })
+
+    return () => observer.disconnect()
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+
+  // Lớp 4: Giám sát con trỏ chuột rê lên vùng thanh công cụ / Extension puzzle icon
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const handleMouseLeave = (e) => {
+      // e.clientY <= 0: Chuột vượt ra khỏi mép trên trình duyệt (thanh Extension / Tabs)
+      if (e.clientY <= 0) {
+        setTimeout(() => {
+          if (!document.hasFocus()) {
+            handleViolation('toolbar_extension_access')
+          }
+        }, 350)
+      }
+    }
+
+    document.documentElement.addEventListener('mouseleave', handleMouseLeave)
+    return () => {
+      document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
+    }
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+
+  // Lớp 5: Vô hiệu hóa bôi đen văn bản (Chặn Extension AI đọc đề thi)
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const clearSelection = () => {
+      const sel = window.getSelection()
+      if (sel && sel.toString().trim().length > 0) {
+        sel.removeAllRanges()
+      }
+    }
+
+    document.addEventListener('selectionchange', clearSelection)
+    document.addEventListener('mouseup', clearSelection)
+
+    return () => {
+      document.removeEventListener('selectionchange', clearSelection)
+      document.removeEventListener('mouseup', clearSelection)
+    }
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage])
+
+  // Lớp 6: CHỐNG GIAN LẬN NÂNG CAO (Chặn chuột phải, sao chép/dán, phím tắt DevTools, giám sát Toàn màn hình)
   useEffect(() => {
     if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
 
@@ -502,35 +619,30 @@ export default function PlayQuiz() {
 
     // 3. Chặn phím tắt DevTools (F12, Ctrl/Cmd + Shift + I/J/C), View-Source (Ctrl/Cmd + U), Print/Save (Ctrl/Cmd + P/S)
     const handleSecurityKeyCombinations = (e) => {
-      // F12
       if (e.key === 'F12') {
         e.preventDefault()
         showSecurityNotice('🔒 Phím F12 (Developer Tools) bị vô hiệu hóa.')
         return
       }
 
-      // Ctrl / Cmd + Shift + I/J/C
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'I', 'J', 'C'].includes(e.key)) {
         e.preventDefault()
         showSecurityNotice('🔒 Công cụ kiểm tra mã nguồn (DevTools) bị vô hiệu hóa.')
         return
       }
 
-      // Ctrl / Cmd + U (View Source)
       if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U')) {
         e.preventDefault()
         showSecurityNotice('🔒 Xem nguồn trang (View Source) bị vô hiệu hóa.')
         return
       }
 
-      // Ctrl / Cmd + P, S (Print / Save)
       if ((e.ctrlKey || e.metaKey) && ['p', 's', 'P', 'S'].includes(e.key)) {
         e.preventDefault()
         showSecurityNotice('🔒 Phím tắt In và Lưu trang bị vô hiệu hóa.')
         return
       }
 
-      // Ctrl / Cmd + C, V, X (Copy/Paste)
       if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'C', 'V', 'X'].includes(e.key)) {
         if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
           e.preventDefault()
@@ -539,13 +651,14 @@ export default function PlayQuiz() {
       }
     }
 
-    // 4. Phát hiện thoát toàn màn hình (nếu đang ở chế độ toàn màn hình)
+    // 4. Phát hiện thoát toàn màn hình (sử dụng isFullscreenRef để tránh stale closure)
     const handleFullscreenChange = () => {
       const isFull = !!document.fullscreenElement
       setIsFullscreen(isFull)
-      if (!isFull && isFullscreen) {
+      if (!isFull && isFullscreenRef.current) {
         handleViolation('exit_fullscreen')
       }
+      isFullscreenRef.current = isFull
     }
 
     document.addEventListener('contextmenu', handleContextMenu)
@@ -563,7 +676,7 @@ export default function PlayQuiz() {
       window.removeEventListener('keydown', handleSecurityKeyCombinations)
       document.removeEventListener('fullscreenchange', handleFullscreenChange)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, isFullscreen, handleViolation, showSecurityNotice])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, showSecurityNotice])
 
   // Chuyển đổi chế độ toàn màn hình có bảo vệ
   const toggleFullscreen = async () => {
@@ -571,9 +684,11 @@ export default function PlayQuiz() {
       if (!document.fullscreenElement) {
         await document.documentElement.requestFullscreen()
         setIsFullscreen(true)
+        isFullscreenRef.current = true
       } else {
         await document.exitFullscreen()
         setIsFullscreen(false)
+        isFullscreenRef.current = false
       }
     } catch (err) {
       console.warn('Lỗi toàn màn hình:', err)
@@ -2074,31 +2189,74 @@ export default function PlayQuiz() {
         </div>
       )}
 
-      {/* ANTI-CHEAT: Cảnh báo phát hiện rời tab bài thi */}
+      {/* ANTI-CHEAT: Cảnh báo phát hiện rời tab bài thi & mở Extension */}
       {showTabWarningModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="modal-card max-w-md w-full border-2 border-amber-500/50 bg-white dark:bg-[#0f111a] shadow-2xl p-6 text-center animate-scale-up">
-            <div className="w-16 h-16 rounded-3xl bg-amber-500/20 text-amber-500 mx-auto flex items-center justify-center mb-4 ring-8 ring-amber-500/10 animate-bounce">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
+          <div className="modal-card max-w-md w-full border-2 border-red-500/60 bg-white dark:bg-[#0f111a] shadow-2xl p-6 text-center animate-scale-up">
+            <div className="w-16 h-16 rounded-3xl bg-red-500/20 text-red-500 mx-auto flex items-center justify-center mb-4 ring-8 ring-red-500/10 animate-bounce">
               <AlertTriangle size={36} />
             </div>
             <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white">
-              ⚠️ Cảnh Báo Giám Sát Thi
+              {violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access'
+                ? '🚨 Phát Hiện Tiện Ích Mở Rộng / Rời Tiêu Điểm'
+                : violationReason === 'extension_injected'
+                ? '🚨 Phát Hiện Tiện Ích AI Can Thiệp Đề Thi'
+                : violationReason === 'extension_iframe_click' || violationReason === 'foreign_element_focus'
+                ? '⚠️ Tương Tác Cửa Sổ Phụ / Extension'
+                : violationReason === 'exit_fullscreen'
+                ? '⚠️ Thoát Chế Độ Toàn Màn Hình'
+                : '⚠️ Cảnh Báo Giám Sát Thi Trực Tuyến'}
             </h3>
-            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-mono font-bold text-xs border border-amber-500/30">
+            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-xs border border-red-500/30">
               Lần vi phạm: {tabSwitchCount}/3
             </div>
             <p className="text-slate-600 dark:text-white/70 text-xs mt-3 leading-relaxed text-left bg-slate-100/70 dark:bg-white/5 p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10">
-              Bạn vừa rời khỏi tab bài thi hoặc chuyển sang cửa sổ trình duyệt/ứng dụng khác!
+              {violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access' ? (
+                <>
+                  Hệ thống phát hiện tiêu điểm bài thi bị gián đoạn do bạn vừa <strong>kích hoạt Tiện ích mở rộng (Extension / AI Solver)</strong>, thanh công cụ trình duyệt hoặc chuyển sang cửa sổ khác!
+                </>
+              ) : violationReason === 'extension_injected' ? (
+                <>
+                  Hệ thống vừa phát hiện và <strong>tự động chặn/tiêu hủy một Tiện ích mở rộng (Extension)</strong> vừa cố tình can thiệp vào trang thi của bạn!
+                </>
+              ) : violationReason === 'exit_fullscreen' ? (
+                <>
+                  Bạn vừa <strong>thoát chế độ Toàn Màn Hình</strong> hoặc thu nhỏ cửa sổ trình duyệt!
+                </>
+              ) : (
+                <>
+                  Bạn vừa rời khỏi tab bài thi hoặc chuyển sang cửa sổ trình duyệt/ứng dụng khác!
+                </>
+              )}
               <br /><br />
-              <strong>Lưu ý:</strong> Hành vi chuyển màn hình đã được ghi nhận vào hệ thống (lần thứ <strong>{tabSwitchCount}</strong>) và sẽ gửi lên bảng điểm của Giảng viên khi nộp bài. Vui lòng tập trung làm bài thi để tránh bị hủy kết quả.
+              <strong>Lưu ý nghiêm ngặt:</strong> Mọi hành vi vi phạm (lần thứ <strong>{tabSwitchCount}</strong>) đã được phát sóng thời gian thực về Dashboard của Giảng viên. Nếu vượt quá giới hạn cho phép, bài thi có thể bị đánh dấu gian lận và hủy kết quả.
             </p>
-            <button
-              type="button"
-              onClick={() => setShowTabWarningModal(false)}
-              className="w-full btn-primary mt-5 py-2.5 text-xs bg-amber-600 hover:bg-amber-500 text-white font-bold"
-            >
-              Tôi đã hiểu & Cam kết không tái phạm
-            </button>
+            <div className="flex flex-col gap-2 mt-5">
+              {!isFullscreen && (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    setShowTabWarningModal(false)
+                    try {
+                      await document.documentElement.requestFullscreen()
+                      setIsFullscreen(true)
+                      isFullscreenRef.current = true
+                    } catch {}
+                  }}
+                  className="w-full btn-primary py-2.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25"
+                >
+                  <Maximize2 size={15} />
+                  Bật Toàn Màn Hình & Tiếp tục làm bài (Ẩn hoàn toàn Extension)
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setShowTabWarningModal(false)}
+                className="w-full py-2.5 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white font-bold rounded-xl transition"
+              >
+                Tôi đã hiểu & Cam kết không tái phạm
+              </button>
+            </div>
           </div>
         </div>
       )}

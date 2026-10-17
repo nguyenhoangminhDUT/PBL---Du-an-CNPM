@@ -26,7 +26,7 @@ class SocketProctoringService {
         }
       });
 
-      // 3. Real-time Proctoring Alert: Student switches tab or minimizes window
+      // 3. Real-time Proctoring Alert: Student switches tab, opens extension, or minimizes window
       socket.on('student_tab_switch', (payload) => {
         const alertData = {
           quizId: payload.quizId,
@@ -35,6 +35,7 @@ class SocketProctoringService {
           studentName: payload.studentName || 'Thí sinh',
           studentEmail: payload.studentEmail || '',
           tabSwitchCount: Number(payload.tabSwitchCount) || 1,
+          reason: payload.reason || 'tab_switch',
           timestamp: new Date().toISOString()
         };
 
