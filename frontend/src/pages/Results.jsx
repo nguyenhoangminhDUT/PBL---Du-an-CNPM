@@ -17,7 +17,8 @@ import {
   ChevronDown,
   ChevronUp,
   BrainCircuit,
-  Share2
+  Share2,
+  ShieldAlert
 } from 'lucide-react'
 
 function ScoreRing({ pct }) {
@@ -130,6 +131,8 @@ export default function Results() {
   const timeTaken = Number(result.timeTaken) || 0
   const review = Array.isArray(result.review) ? result.review : []
   const wrongCount = Math.max(0, totalQuestions - score)
+  const violations = Number(result.tabSwitchCount) || Number(state?.tabSwitchCount) || 0
+  const isDisqualified = state?.isDisqualified || violations > 3
 
   const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D'
   const gradeColor = percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'
@@ -204,6 +207,23 @@ export default function Results() {
         </h1>
         <p className="text-slate-500 dark:text-white/40 text-xs mt-1">Phân tích kết quả chi tiết & Đề xuất ôn tập cá nhân</p>
       </div>
+
+      {/* THÔNG BÁO ĐÌNH CHỈ THI NẾU VI PHẠM QUÁ 3 LẦN */}
+      {isDisqualified && (
+        <div className="mb-6 p-4.5 rounded-2xl bg-red-500/10 border-2 border-red-500/30 text-red-600 dark:text-red-400 flex items-center gap-3.5 shadow-lg shadow-red-500/5 animate-fade-in">
+          <div className="w-12 h-12 rounded-xl bg-red-500/20 text-red-500 flex items-center justify-center shrink-0">
+            <ShieldAlert size={28} />
+          </div>
+          <div>
+            <p className="font-display font-bold text-base text-slate-900 dark:text-white">
+              Bài thi đã bị đình chỉ và nộp tự động do vi phạm quy chế!
+            </p>
+            <p className="text-xs text-slate-600 dark:text-white/70 mt-0.5 leading-relaxed">
+              Thí sinh đã vi phạm <strong>{violations} lần</strong> (vượt quá giới hạn cho phép là 3 lần). Toàn bộ hành vi đã được hệ thống ghi nhận vào nhật ký giám sát phòng thi của Giảng viên.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* CENTER STAGE: Vòng tròn điểm số & Thống kê kết quả */}
       <div className="card text-center mb-8 p-6 sm:p-8">

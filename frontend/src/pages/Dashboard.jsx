@@ -911,7 +911,13 @@ export default function Dashboard() {
                       )}
                     </div>
                     <div className="flex items-center gap-3 font-mono shrink-0">
-                      <span className="text-red-600 dark:text-red-400 font-bold">Vi phạm lần: {alert.tabSwitchCount}</span>
+                      {alert.tabSwitchCount > 3 || alert.isDisqualified ? (
+                        <span className="px-2 py-0.5 rounded-full bg-red-600 text-white font-bold text-[11px] animate-pulse">
+                          🚨 ĐÃ ĐÌNH CHỈ THI ({alert.tabSwitchCount} lần)
+                        </span>
+                      ) : (
+                        <span className="text-red-600 dark:text-red-400 font-bold">Vi phạm lần: {alert.tabSwitchCount}/3</span>
+                      )}
                       <span className="text-slate-400 text-[11px]">{new Date(alert.timestamp).toLocaleTimeString('vi-VN')}</span>
                     </div>
                   </div>

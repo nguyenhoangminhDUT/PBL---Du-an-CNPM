@@ -36,6 +36,7 @@ class SocketProctoringService {
           studentEmail: payload.studentEmail || '',
           tabSwitchCount: Number(payload.tabSwitchCount) || 1,
           reason: payload.reason || 'tab_switch',
+          isDisqualified: !!payload.isDisqualified,
           timestamp: new Date().toISOString()
         };
 

@@ -111,12 +111,18 @@ export default function PlayQuiz() {
   const [scheduledMessage, setScheduledMessage] = useState('')
 
   // Giám sát chống gian lận (Anti-Cheat & Tab-Switch Tracking)
+  const MAX_ALLOWED_VIOLATIONS = 3 // Giới hạn vi phạm tối đa: quá 3 lần sẽ tự động dừng và nộp bài
   const [tabSwitchCount, setTabSwitchCount] = useState(0)
   const [showTabWarningModal, setShowTabWarningModal] = useState(false)
   const [violationReason, setViolationReason] = useState('')
+  const [isDisqualified, setIsDisqualified] = useState(false)
+  const [disqualifiedCountdown, setDisqualifiedCountdown] = useState(3)
   const lastViolationTimeRef = useRef(0)
   const isFullscreenRef = useRef(false)
   const lastViewportWidthRef = useRef(typeof window !== 'undefined' ? window.innerWidth : 1440)
+  const tabSwitchCountRef = useRef(0)
+  const isSubmittingRef = useRef(false)
+  const doSubmitQuizRef = useRef(null)
 
   // Danh sách câu hỏi hiển thị sau khi áp dụng đảo thứ tự (Shuffle)
   const [displayQuestions, setDisplayQuestions] = useState([])
@@ -439,6 +445,8 @@ export default function PlayQuiz() {
 
   // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi, mở Extension & Phát sự kiện qua Socket.io
   const handleViolation = useCallback((reason = 'tab_switch') => {
+    if (isSubmittingRef.current) return // Đang trong quá trình nộp bài thì không ghi nhận thêm
+
     const now = Date.now()
     if (now - lastViolationTimeRef.current < 800) return // debounce chống đúp sự kiện dồn dập
     lastViolationTimeRef.current = now
@@ -446,7 +454,9 @@ export default function PlayQuiz() {
     setViolationReason(reason)
     setTabSwitchCount(prev => {
       const next = prev + 1
-      setShowTabWarningModal(true)
+      tabSwitchCountRef.current = next
+
+      const isOverLimit = next > MAX_ALLOWED_VIOLATIONS
 
       // BẮN SỰ KIỆN WEBSOCKET NGAY LẬP TỨC VỀ DASHBOARD GIẢNG VIÊN (Live Monitoring)
       if (socketRef.current) {
@@ -457,8 +467,32 @@ export default function PlayQuiz() {
           studentName: user?.name || 'Thí sinh',
           studentEmail: user?.email || '',
           tabSwitchCount: next,
-          reason
+          reason,
+          isDisqualified: isOverLimit
         })
+      }
+
+      // XỬ LÝ KHI VI PHẠM QUÁ 3 LẦN: DỪNG BÀI THI & TỰ ĐỘNG NỘP
+      if (isOverLimit) {
+        setQuizLocked(true) // Dừng bài thi lập tức, khóa mọi thao tác
+        setIsDisqualified(true)
+        setShowTabWarningModal(false) // Đóng modal cảnh báo thường
+
+        // Đếm ngược 3 giây và tự động nộp bài
+        let countdown = 3
+        setDisqualifiedCountdown(countdown)
+        const timer = setInterval(() => {
+          countdown -= 1
+          setDisqualifiedCountdown(countdown)
+          if (countdown <= 0) {
+            clearInterval(timer)
+            if (doSubmitQuizRef.current) {
+              doSubmitQuizRef.current(next, true)
+            }
+          }
+        }, 1000)
+      } else {
+        setShowTabWarningModal(true)
       }
 
       return next
@@ -963,16 +997,22 @@ export default function PlayQuiz() {
   }, [totalQuestions])
 
   // Nộp bài thi chính thức (kèm gửi tabSwitchCount và bắn socket)
-  const doSubmitQuiz = useCallback(async () => {
+  const doSubmitQuiz = useCallback(async (overrideTabCount = null, isDisqualifiedSubmit = false) => {
+    if (isSubmittingRef.current) return
+    isSubmittingRef.current = true
     setSubmitting(true)
+    setQuizLocked(true)
     setSubmitError('')
+
+    const finalTabCount = overrideTabCount !== null ? overrideTabCount : tabSwitchCountRef.current
+
     try {
       const timeTaken = Math.round((Date.now() - startTime) / 1000)
       const res = await api.post('/results/submit', {
         quizId: id,
         answers,
         timeTaken,
-        tabSwitchCount
+        tabSwitchCount: finalTabCount
       })
 
       // Thông báo nộp bài thành công qua WebSocket cho Giảng viên
@@ -984,7 +1024,8 @@ export default function PlayQuiz() {
           studentName: user?.name,
           studentEmail: user?.email,
           score: res.data?.result?.score,
-          tabSwitchCount
+          tabSwitchCount: finalTabCount,
+          isDisqualified: isDisqualifiedSubmit || finalTabCount > MAX_ALLOWED_VIOLATIONS
         })
       }
 
@@ -997,15 +1038,22 @@ export default function PlayQuiz() {
         state: {
           result: res.data.result,
           quizTitle: quiz.title,
-          quizCategory: quiz.category
+          quizCategory: quiz.category,
+          tabSwitchCount: finalTabCount,
+          isDisqualified: isDisqualifiedSubmit || finalTabCount > MAX_ALLOWED_VIOLATIONS
         }
       })
     } catch (e) {
       setSubmitError(e.message || 'Lỗi khi nộp bài thi. Vui lòng thử lại!')
       setSubmitting(false)
+      isSubmittingRef.current = false
       setShowReviewModal(true)
     }
-  }, [id, answers, startTime, tabSwitchCount, navigate, quiz, user?.id, user?.name, user?.email])
+  }, [id, answers, startTime, navigate, quiz, user?.id, user?.name, user?.email])
+
+  useEffect(() => {
+    doSubmitQuizRef.current = doSubmitQuiz
+  }, [doSubmitQuiz])
 
   // Xử lý mở khóa phòng thi bằng PIN
   const handleUnlockWithPin = async (e) => {
@@ -2287,8 +2335,8 @@ export default function PlayQuiz() {
                 ? '⚠️ Thoát Chế Độ Toàn Màn Hình'
                 : '⚠️ Cảnh Báo Giám Sát Thi Trực Tuyến'}
             </h3>
-            <div className="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-500/10 text-red-600 dark:text-red-400 font-mono font-bold text-xs border border-red-500/30">
-              Lần vi phạm: {tabSwitchCount}/3
+            <div className={`mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono font-bold text-xs border ${tabSwitchCount === 3 ? 'bg-red-500/20 text-red-600 dark:text-red-400 border-red-500/50 animate-pulse' : 'bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/30'}`}>
+              {tabSwitchCount === 3 ? '🚨 LẦN VI PHẠM THỨ 3/3 (MỨC TỐI ĐA CHO PHÉP)' : `Lần vi phạm: ${tabSwitchCount}/3`}
             </div>
             <p className="text-slate-600 dark:text-white/70 text-xs mt-3 leading-relaxed text-left bg-slate-100/70 dark:bg-white/5 p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10">
               {violationReason === 'sidebar_opened_violation' ? (
@@ -2323,6 +2371,13 @@ export default function PlayQuiz() {
               <br /><br />
               <strong>Lưu ý nghiêm ngặt:</strong> Mọi hành vi vi phạm (lần thứ <strong>{tabSwitchCount}</strong>) đã được phát sóng thời gian thực về Dashboard của Giảng viên. Nếu vượt quá giới hạn cho phép, bài thi có thể bị đánh dấu gian lận và hủy kết quả.
             </p>
+
+            {tabSwitchCount === 3 && (
+              <div className="mt-3 p-3.5 rounded-xl bg-red-500/15 border-2 border-red-500/40 text-red-600 dark:text-red-400 font-bold text-xs text-left animate-pulse">
+                ⚠️ CẢNH BÁO NGUY CẤP CUỐI CÙNG: Bạn đã chạm giới hạn 3 lần vi phạm. Nếu bạn vi phạm QUÁ 3 LẦN (chỉ cần thêm 1 lần nữa), hệ thống sẽ NGAY LẬP TỨC DỪNG BÀI THI VÀ TỰ ĐỘNG NỘP!
+              </div>
+            )}
+
             <div className="flex flex-col gap-2 mt-5">
               {!isFullscreen && (
                 <button
@@ -2347,6 +2402,52 @@ export default function PlayQuiz() {
                 className="w-full py-2.5 text-xs bg-slate-100 hover:bg-slate-200 dark:bg-white/10 dark:hover:bg-white/15 text-slate-700 dark:text-white font-bold rounded-xl transition"
               >
                 Tôi đã hiểu & Cam kết không tái phạm
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ANTI-CHEAT: MODAL ĐÌNH CHỈ THI KHI VI PHẠM QUÁ 3 LẦN */}
+      {isDisqualified && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-red-950/90 backdrop-blur-xl animate-fade-in">
+          <div className="max-w-lg w-full rounded-3xl border-2 border-red-500 bg-white dark:bg-[#12080a] shadow-2xl shadow-red-500/30 p-8 text-center animate-scale-up">
+            <div className="w-20 h-20 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center mb-5 ring-8 ring-red-500/10 animate-bounce">
+              <ShieldAlert size={44} className="text-red-500" />
+            </div>
+
+            <span className="px-3.5 py-1 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 font-mono font-bold text-xs uppercase tracking-wider border border-red-500/30">
+              Vi phạm quy chế: {tabSwitchCount} lần (Vượt quá giới hạn 3 lần)
+            </span>
+
+            <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white mt-4">
+              🚨 BÀI THI ĐÃ BỊ ĐÌNH CHỈ
+            </h2>
+
+            <p className="text-slate-600 dark:text-white/70 text-sm mt-3 leading-relaxed text-left bg-slate-100/70 dark:bg-white/5 p-4 rounded-xl border border-slate-200/80 dark:border-white/10">
+              Hệ thống ghi nhận bạn đã vi phạm quy chế thi <strong>quá 3 lần</strong> (rời màn hình, mở tiện ích mở rộng hoặc thanh bên)!
+              <br /><br />
+              Theo quy chế phòng thi, bài thi của bạn đã bị <strong>DỪNG NGAY LẬP TỨC</strong>. Toàn bộ câu trả lời hiện tại đang được hệ thống tự động khóa và nộp lên máy chủ.
+            </p>
+
+            <div className="mt-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/25 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <Loader2 size={24} className="animate-spin text-red-500 shrink-0" />
+                <span className="text-xs font-bold text-red-600 dark:text-red-400 text-left">
+                  {submitting ? 'Đang nộp bài thi lên máy chủ...' : `Tự động nộp bài sau ${disqualifiedCountdown}s...`}
+                </span>
+              </div>
+              <button
+                type="button"
+                disabled={submitting}
+                onClick={() => {
+                  if (doSubmitQuizRef.current) {
+                    doSubmitQuizRef.current(tabSwitchCountRef.current, true)
+                  }
+                }}
+                className="btn-primary py-2 px-4 text-xs bg-red-600 hover:bg-red-500 text-white font-bold shrink-0 shadow-lg shadow-red-500/30"
+              >
+                Nộp ngay
               </button>
             </div>
           </div>
