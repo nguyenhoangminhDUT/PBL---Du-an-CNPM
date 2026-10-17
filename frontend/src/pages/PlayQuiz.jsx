@@ -116,6 +116,7 @@ export default function PlayQuiz() {
   const [violationReason, setViolationReason] = useState('')
   const lastViolationTimeRef = useRef(0)
   const isFullscreenRef = useRef(false)
+  const lastViewportWidthRef = useRef(typeof window !== 'undefined' ? window.innerWidth : 1440)
 
   // Danh sách câu hỏi hiển thị sau khi áp dụng đảo thứ tự (Shuffle)
   const [displayQuestions, setDisplayQuestions] = useState([])
@@ -515,9 +516,36 @@ export default function PlayQuiz() {
     return () => clearInterval(focusCheckInterval)
   }, [quiz, quizLocked, loading, submitting, scheduledMessage, showTabWarningModal, handleViolation])
 
-  // Lớp 3: Bắt và tiêu diệt các Extension can thiệp DOM (Monica, Sider, Merlin, ChatGPT Sidebar, AI Solvers)
+  // Lớp 3: Quét chủ động và tiêu diệt Extension can thiệp DOM / Sidebar (Monica, Sider, Merlin, ChatGPT Sidebar, AI Solvers)
   useEffect(() => {
     if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const purgeForeignExtensionElements = () => {
+      // 1. Quét các phần tử con trực tiếp của document.body nằm ngoài #root
+      const bodyChildren = Array.from(document.body.children)
+      for (const el of bodyChildren) {
+        if (el.id !== 'root' && el.tagName !== 'SCRIPT') {
+          try {
+            el.remove()
+          } catch {}
+          handleViolation('extension_sidebar_detected')
+          return
+        }
+      }
+
+      // 2. Quét iframe do extension tiêm vào bất kỳ đâu trong DOM
+      const iframes = document.querySelectorAll('iframe')
+      if (iframes.length > 0) {
+        for (const ifr of iframes) {
+          try { ifr.remove() } catch {}
+        }
+        handleViolation('extension_iframe_detected')
+      }
+    }
+
+    // Quét ngay khi mount
+    purgeForeignExtensionElements()
+    const domScanInterval = setInterval(purgeForeignExtensionElements, 400)
 
     const extensionKeywords = [
       'chrome-extension', 'moz-extension', 'monica', 'sider', 'harpa',
@@ -527,25 +555,27 @@ export default function PlayQuiz() {
 
     const observer = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
-        for (const node of mutation.addedNodes) {
-          if (node.nodeType === 1) { // ELEMENT_NODE
-            const tag = node.tagName.toLowerCase()
-            const id = (node.id || '').toLowerCase()
-            const cls = (typeof node.className === 'string' ? node.className : '').toLowerCase()
-            const src = (node.src || node.getAttribute?.('src') || '').toLowerCase()
+        if (mutation.type === 'childList') {
+          for (const node of mutation.addedNodes) {
+            if (node.nodeType === 1) { // ELEMENT_NODE
+              const tag = node.tagName.toLowerCase()
+              const id = (node.id || '').toLowerCase()
+              const cls = (typeof node.className === 'string' ? node.className : '').toLowerCase()
+              const src = (node.src || node.getAttribute?.('src') || '').toLowerCase()
 
-            const isExtensionElement =
-              tag === 'iframe' ||
-              extensionKeywords.some(kw =>
-                src.includes(kw) || id.includes(kw) || cls.includes(kw) || tag.includes(kw)
-              )
+              const isExtensionElement =
+                tag === 'iframe' ||
+                extensionKeywords.some(kw =>
+                  src.includes(kw) || id.includes(kw) || cls.includes(kw) || tag.includes(kw)
+                )
 
-            if (isExtensionElement) {
-              try {
-                node.remove() // Tiêu diệt ngay phần tử extension vừa tiêm vào DOM
-              } catch {}
-              handleViolation('extension_injected')
-              return
+              if (isExtensionElement) {
+                try {
+                  node.remove() // Tiêu diệt ngay phần tử extension vừa tiêm vào DOM
+                } catch {}
+                handleViolation('extension_injected')
+                return
+              }
             }
           }
         }
@@ -554,10 +584,15 @@ export default function PlayQuiz() {
 
     observer.observe(document.documentElement, {
       childList: true,
-      subtree: true
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['style', 'class', 'hidden']
     })
 
-    return () => observer.disconnect()
+    return () => {
+      clearInterval(domScanInterval)
+      observer.disconnect()
+    }
   }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
 
   // Lớp 4: Giám sát con trỏ chuột rê lên vùng thanh công cụ / Extension puzzle icon
@@ -601,7 +636,7 @@ export default function PlayQuiz() {
     }
   }, [quiz, quizLocked, loading, submitting, scheduledMessage])
 
-  // Lớp 6: CHỐNG GIAN LẬN NÂNG CAO (Chặn chuột phải, sao chép/dán, phím tắt DevTools, giám sát Toàn màn hình)
+  // Lớp 6: CHỐNG GIAN LẬN NÂNG CAO (Chặn phím tắt Sidebar, DevTools, chuột phải, Toàn màn hình)
   useEffect(() => {
     if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
 
@@ -617,33 +652,52 @@ export default function PlayQuiz() {
       showSecurityNotice('🔒 Thao tác Sao chép / Cắt / Dán bị chặn hoàn toàn trong bài thi.')
     }
 
-    // 3. Chặn phím tắt DevTools (F12, Ctrl/Cmd + Shift + I/J/C), View-Source (Ctrl/Cmd + U), Print/Save (Ctrl/Cmd + P/S)
+    // 3. Chặn phím tắt mở Sidebar, Side Panel, DevTools, Print/Save
     const handleSecurityKeyCombinations = (e) => {
+      const keyLower = e.key.toLowerCase()
+
+      // Bắt mọi tổ hợp phím tắt mở Chrome Side Panel, Edge Copilot Sidebar, Monica, Sider, Harpa
+      const isSidebarCombo =
+        // Chrome Side Panel: Cmd + Option + B (Mac) / Alt + Shift + B / Ctrl + Option + B
+        ((e.ctrlKey || e.metaKey) && e.altKey) ||
+        // Edge Copilot Sidebar: Ctrl + Shift + . (hoặc Cmd + Shift + .)
+        ((e.ctrlKey || e.metaKey) && e.shiftKey && ['.', 'b', 'e', 's', 'm', 'p', 'i', 'j', 'c'].includes(keyLower)) ||
+        // Extension hotkeys: Alt + S, Alt + A, Alt + C, Alt + M, Alt + E
+        (e.altKey && ['a', 's', 'c', 'm', 'b', 'e', 'q', 'w'].includes(keyLower)) ||
+        // Hotkeys phổ biến: Cmd + M, Cmd + B, Cmd + J
+        ((e.ctrlKey || e.metaKey) && ['m', 'b', 'j', 'e', 'k'].includes(keyLower))
+
+      if (isSidebarCombo) {
+        e.preventDefault()
+        e.stopPropagation()
+        handleViolation('sidebar_shortcut_blocked')
+        showSecurityNotice('🔒 Phím tắt mở Bảng điều khiển phụ / Sidebar / Extension đã bị vô hiệu hóa!')
+        return
+      }
+
+      // F12
       if (e.key === 'F12') {
         e.preventDefault()
         showSecurityNotice('🔒 Phím F12 (Developer Tools) bị vô hiệu hóa.')
         return
       }
 
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && ['i', 'j', 'c', 'I', 'J', 'C'].includes(e.key)) {
-        e.preventDefault()
-        showSecurityNotice('🔒 Công cụ kiểm tra mã nguồn (DevTools) bị vô hiệu hóa.')
-        return
-      }
-
-      if ((e.ctrlKey || e.metaKey) && (e.key === 'u' || e.key === 'U')) {
+      // View Source (Ctrl/Cmd + U)
+      if ((e.ctrlKey || e.metaKey) && (keyLower === 'u')) {
         e.preventDefault()
         showSecurityNotice('🔒 Xem nguồn trang (View Source) bị vô hiệu hóa.')
         return
       }
 
-      if ((e.ctrlKey || e.metaKey) && ['p', 's', 'P', 'S'].includes(e.key)) {
+      // Print / Save (Ctrl/Cmd + P, S)
+      if ((e.ctrlKey || e.metaKey) && ['p', 's'].includes(keyLower)) {
         e.preventDefault()
         showSecurityNotice('🔒 Phím tắt In và Lưu trang bị vô hiệu hóa.')
         return
       }
 
-      if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x', 'C', 'V', 'X'].includes(e.key)) {
+      // Copy/Paste (Ctrl/Cmd + C, V, X) ngoài ô nhập liệu
+      if ((e.ctrlKey || e.metaKey) && ['c', 'v', 'x'].includes(keyLower)) {
         if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) {
           e.preventDefault()
           showSecurityNotice('🔒 Sao chép nội dung bài thi bị nghiêm cấm.')
@@ -665,7 +719,7 @@ export default function PlayQuiz() {
     document.addEventListener('copy', handleCopyPaste)
     document.addEventListener('paste', handleCopyPaste)
     document.addEventListener('cut', handleCopyPaste)
-    window.addEventListener('keydown', handleSecurityKeyCombinations)
+    window.addEventListener('keydown', handleSecurityKeyCombinations, true) // capture phase để bắt trước browser
     document.addEventListener('fullscreenchange', handleFullscreenChange)
 
     return () => {
@@ -673,10 +727,30 @@ export default function PlayQuiz() {
       document.removeEventListener('copy', handleCopyPaste)
       document.removeEventListener('paste', handleCopyPaste)
       document.removeEventListener('cut', handleCopyPaste)
-      window.removeEventListener('keydown', handleSecurityKeyCombinations)
+      window.removeEventListener('keydown', handleSecurityKeyCombinations, true)
       document.removeEventListener('fullscreenchange', handleFullscreenChange)
     }
   }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, showSecurityNotice])
+
+  // Lớp 7: Giám sát kích thước Viewport (Bắt biến động mở Side Panel của Chrome/Edge hoặc Chia đôi màn hình)
+  useEffect(() => {
+    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+
+    const handleResize = () => {
+      const currentWidth = window.innerWidth
+      const widthShrink = lastViewportWidthRef.current - currentWidth
+
+      // Khi người dùng mở Side Panel của Chrome (Cmd+Option+B) hoặc Edge Copilot (Ctrl+Shift+.),
+      // chiều rộng của viewport web (window.innerWidth) bị thu hẹp đột ngột >= 120px
+      if (widthShrink >= 120 && !document.fullscreenElement) {
+        handleViolation('sidebar_opened_violation')
+      }
+      lastViewportWidthRef.current = currentWidth
+    }
+
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
 
   // Chuyển đổi chế độ toàn màn hình có bảo vệ
   const toggleFullscreen = async () => {
@@ -2197,7 +2271,13 @@ export default function PlayQuiz() {
               <AlertTriangle size={36} />
             </div>
             <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white">
-              {violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access'
+              {violationReason === 'sidebar_opened_violation'
+                ? '🚨 Phát Hiện Mở Bảng Điều Khiển Bên (Side Panel / Sidebar)'
+                : violationReason === 'sidebar_shortcut_blocked'
+                ? '🚨 Chặn Phím Tắt Mở Sidebar / Extension'
+                : violationReason === 'extension_sidebar_detected' || violationReason === 'extension_iframe_detected'
+                ? '🚨 Phát Hiện & Tiêu Hủy Sidebar Extension'
+                : violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access'
                 ? '🚨 Phát Hiện Tiện Ích Mở Rộng / Rời Tiêu Điểm'
                 : violationReason === 'extension_injected'
                 ? '🚨 Phát Hiện Tiện Ích AI Can Thiệp Đề Thi'
@@ -2211,7 +2291,19 @@ export default function PlayQuiz() {
               Lần vi phạm: {tabSwitchCount}/3
             </div>
             <p className="text-slate-600 dark:text-white/70 text-xs mt-3 leading-relaxed text-left bg-slate-100/70 dark:bg-white/5 p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10">
-              {violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access' ? (
+              {violationReason === 'sidebar_opened_violation' ? (
+                <>
+                  Hệ thống phát hiện giao diện phòng thi bị thu hẹp do bạn vừa <strong>mở Bảng điều khiển phụ (Chrome Side Panel, Edge Copilot Sidebar hoặc chia đôi màn hình)</strong>!
+                </>
+              ) : violationReason === 'sidebar_shortcut_blocked' ? (
+                <>
+                  Hệ thống vừa phát hiện và <strong>chặn tổ hợp phím tắt mở Bảng điều khiển phụ (Sidebar / Tiện ích mở rộng AI)</strong>!
+                </>
+              ) : violationReason === 'extension_sidebar_detected' || violationReason === 'extension_iframe_detected' ? (
+                <>
+                  Hệ thống vừa phát hiện và <strong>tự động gỡ bỏ khung tiện ích mở rộng (Sidebar / Iframe)</strong> vừa xuất hiện trên trang thi của bạn!
+                </>
+              ) : violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access' ? (
                 <>
                   Hệ thống phát hiện tiêu điểm bài thi bị gián đoạn do bạn vừa <strong>kích hoạt Tiện ích mở rộng (Extension / AI Solver)</strong>, thanh công cụ trình duyệt hoặc chuyển sang cửa sổ khác!
                 </>

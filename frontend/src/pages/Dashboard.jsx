@@ -898,7 +898,10 @@ export default function Dashboard() {
                       <span className="text-slate-500 dark:text-white/40">({alert.quizTitle})</span>
                       {alert.reason && (
                         <span className="px-1.5 py-0.5 rounded bg-red-500/10 text-red-500 border border-red-500/20 text-[10px] font-medium font-sans">
-                          {alert.reason === 'loss_of_focus_extension' ? 'Mở Extension / Mất Focus'
+                          {alert.reason === 'sidebar_opened_violation' ? 'Mở Side Panel / Chia đôi MH'
+                            : alert.reason === 'sidebar_shortcut_blocked' ? 'Bấm phím tắt Sidebar'
+                            : alert.reason === 'extension_sidebar_detected' || alert.reason === 'extension_iframe_detected' ? 'Sidebar Extension can thiệp'
+                            : alert.reason === 'loss_of_focus_extension' ? 'Mở Extension / Mất Focus'
                             : alert.reason === 'extension_injected' ? 'Extension AI tiêm DOM'
                             : alert.reason === 'exit_fullscreen' ? 'Thoát toàn màn hình'
                             : alert.reason === 'toolbar_extension_access' ? 'Rê chuột thanh công cụ'
