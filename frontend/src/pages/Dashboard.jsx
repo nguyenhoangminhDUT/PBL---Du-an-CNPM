@@ -41,7 +41,8 @@ import {
   Coffee,
   Star,
   Move,
-  GripVertical
+  GripVertical,
+  Lightbulb
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
 
@@ -1184,6 +1185,78 @@ export default function Dashboard() {
             </div>
           )}
 
+          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI GIỮA KỲ CÔNG NGHỆ PHẦN MỀM (SE1, SE2, SE3) */}
+          <div className="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-600/15 via-teal-600/10 to-brand-600/15 border border-emerald-500/30 backdrop-blur-md shadow-lg shadow-emerald-500/5 relative overflow-hidden">
+            <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
+              <div className="max-w-2xl">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                    <BookOpen size={13} /> Ôn Thi Giữa Kỳ Bách Khoa
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
+                    Trích xuất từ 293 ảnh bài thi thực tế
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                    💡 Hiện Đúng/Sai & Giải thích tức thì
+                  </span>
+                </div>
+                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                  Ngân Hàng Ôn Thi Trắc Nghiệm Công Nghệ Phần Mềm
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Giữa kỳ (113 câu):</span> 
+                  <span> SE1 (Tổng quan & Khủng hoảng) • SE2 (Mô hình phát triển & QLDA) • SE3 (Phân tích & Đặc tả SRS).</span>
+                  <br />
+                  <span className="text-slate-500 dark:text-white/50">Phần Cuối kỳ: SE4 (Thiết kế & Kiến trúc - 8 câu) • SE5 (Kiểm thử phần mềm - 29 câu).</span>
+                </p>
+
+                {/* Chuyên đề tags */}
+                <div className="flex flex-wrap gap-2 mt-3 text-xs">
+                  {quizzes.filter(q => q.title.includes('Giữa Kỳ') || q.title.includes('SE1') || q.title.includes('SE2') || q.title.includes('SE3') || q.title.includes('SE4') || q.title.includes('SE5') || q.title.includes('Toàn Diện') || q.title.includes('Toàn diện')).map(q => (
+                    <Link
+                      key={q._id || q.id}
+                      to={`/quiz/play/${q._id || q.id}?mode=practice`}
+                      className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
+                    >
+                      <span>🎯 {q.title.replace('Ôn Thi Giữa Kỳ Công Nghệ Phần Mềm (Trọng Tâm SE1, SE2, SE3)', '⭐ Đề Giữa Kỳ (113 câu)').replace('Chuyên Đề ', '').replace('Ôn Thi Toàn Diện Công Nghệ Phần Mềm ', 'Toàn Diện ')}</span>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Main CTA */}
+              {(() => {
+                const midtermQuiz = quizzes.find(q => q.title.includes('Giữa Kỳ') || q.title.includes('Giữa kỳ'))
+                const allQuiz = quizzes.find(q => q.title.includes('Toàn Diện') || q.title.includes('Toàn diện'))
+                const targetQuiz = midtermQuiz || allQuiz
+                if (!targetQuiz) return null
+                return (
+                  <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                    {midtermQuiz && (
+                      <Link
+                        to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
+                        className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25"
+                      >
+                        <Lightbulb size={16} />
+                        <span>Vào Ôn Thi Giữa Kỳ (113 Câu)</span>
+                      </Link>
+                    )}
+                    {allQuiz && (
+                      <Link
+                        to={`/quiz/play/${allQuiz._id || allQuiz.id}?mode=practice`}
+                        className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <Play size={13} fill="currentColor" />
+                        <span>Ôn Toàn Bộ (150 Câu)</span>
+                      </Link>
+                    )}
+                  </div>
+                )
+              })()}
+            </div>
+          </div>
+
           {/* TITLED SECTION: MICROBREAKS - GÓC ÔN TẬP NHANH (Tâm lý MICROBREAKS) */}
           <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-brand-500/10 to-transparent border border-emerald-500/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
@@ -1204,7 +1277,7 @@ export default function Dashboard() {
             </div>
             {popularQuizzes[0] && (
               <Link
-                to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}`}
+                to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}?mode=practice`}
                 className="btn-primary py-2.5 px-4 text-xs bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center gap-1.5 shrink-0 shadow-sm"
               >
                 <span>Vào ôn nhanh</span>
@@ -1262,13 +1335,23 @@ export default function Dashboard() {
 
                       <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-white/5 text-xs">
                         <span className="text-slate-600 dark:text-white/50 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
-                        <Link
-                          to={`/quiz/play/${qId}`}
-                          onClick={e => e.stopPropagation()}
-                          className="text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1 font-semibold"
-                        >
-                          <span>Vào thi</span> <ArrowRight size={12} />
-                        </Link>
+                        <div className="flex items-center gap-1.5">
+                          <Link
+                            to={`/quiz/play/${qId}?mode=practice`}
+                            onClick={e => e.stopPropagation()}
+                            className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px] flex items-center gap-1"
+                            title="Chế độ Ôn tập: hiện Đúng/Sai và giải thích ngay"
+                          >
+                            <span>🎯 Ôn tập</span>
+                          </Link>
+                          <Link
+                            to={`/quiz/play/${qId}`}
+                            onClick={e => e.stopPropagation()}
+                            className="text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1 font-semibold text-[11px]"
+                          >
+                            <span>Thi</span> <ArrowRight size={11} />
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   )
@@ -1529,6 +1612,13 @@ export default function Dashboard() {
                                 </button>
                               )}
                               <Link
+                                to={`/quiz/play/${qId}?mode=practice`}
+                                className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
+                                title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi chọn"
+                              >
+                                🎯 Ôn tập
+                              </Link>
+                              <Link
                                 to={`/quiz/play/${qId}`}
                                 className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none"
                               >
@@ -1633,6 +1723,13 @@ export default function Dashboard() {
                                       </button>
                                     )}
                                     <Link
+                                      to={`/quiz/play/${qId}?mode=practice`}
+                                      className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
+                                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích"
+                                    >
+                                      🎯 Ôn tập
+                                    </Link>
+                                    <Link
                                       to={`/quiz/play/${qId}`}
                                       className="btn-primary text-xs py-1 px-3 ml-1"
                                     >
@@ -1715,6 +1812,13 @@ export default function Dashboard() {
 
                   {/* Action Buttons */}
                   <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2">
+                    <Link
+                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}?mode=practice`}
+                      className="px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi làm"
+                    >
+                      🎯 Ôn tập
+                    </Link>
                     <Link
                       to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
                       className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5 min-w-[130px]"
@@ -1862,6 +1966,13 @@ export default function Dashboard() {
                   </div>
 
                   <div className="pt-2 flex flex-wrap gap-2">
+                    <Link
+                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}?mode=practice`}
+                      className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích"
+                    >
+                      🎯 Ôn tập
+                    </Link>
                     <Link
                       to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
                       className="btn-primary flex-1 text-xs py-2 flex items-center justify-center gap-1.5"

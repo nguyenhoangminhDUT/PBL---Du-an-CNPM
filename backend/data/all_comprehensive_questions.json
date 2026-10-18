@@ -1,0 +1,2580 @@
+[
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong quá trình phát triển phần mềm, yếu tố nào sau đây được coi là quan trọng và có tính quyết định thành công nhất?",
+    "options": [
+      "Con người",
+      "Quy trình",
+      "Sản phẩm",
+      "Thời gian"
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Con người được xem là tài nguyên quan trọng nhất. Con người tạo ra quy trình, sử dụng quy trình/công nghệ để xây dựng sản phẩm và quản lý các ràng buộc về thời gian.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Kỹ thuật nào sau đây tập trung vào việc xây dựng hệ thống bằng cách lắp ghép các thành phần phần mềm đã được thiết kế sẵn?",
+    "options": [
+      "Extreme programming",
+      "Evolutionary prototyping",
+      "Component architecture",
+      "Open-source development"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Kiến trúc thành phần (Component-based architecture) cho phép xây dựng hệ thống dựa trên việc tái sử dụng và lắp ghép các module/thành phần độc lập đã được chuẩn hóa.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Khi tiến hành Nghiên cứu khả thi (Feasibility Study) cho một dự án phần mềm, những nhóm yếu tố cốt lõi nào sau đây cần được xem xét để quyết định dự án có thể thực hiện được hay không?",
+    "options": [
+      "Nghiệp vụ và tiếp thị",
+      "Phạm vi, ràng buộc và thị trường",
+      "Công nghệ, kinh phí, vận hành",
+      "Kỹ năng và năng lực của nhà phát triển"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Nghiên cứu khả thi thường tập trung vào 3 trụ cột chính: Khả thi về kỹ thuật (Công nghệ), Khả thi về kinh tế (Kinh phí) và Khả thi về tổ chức/sử dụng (Vận hành).",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Dựa trên các số liệu thống kê, giai đoạn nào trong vòng đời phát triển phần mềm thường là nguồn gốc phát sinh nhiều lỗi nhất và gây hậu quả nghiêm trọng nhất?",
+    "options": [
+      "Kiểm tra và bảo trì",
+      "Phân tích yêu cầu",
+      "Thiết kế",
+      "Viết Code"
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Lỗi ở giai đoạn yêu cầu nếu không được phát hiện sẽ kéo theo sai lầm ở thiết kế và cài đặt. Chi phí để sửa chữa lỗi yêu cầu ở các giai đoạn sau thường tăng theo cấp số nhân.",
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong kỹ nghệ yêu cầu (Requirements Engineering), các yêu cầu phần mềm thường được phân chia thành những loại chính nào dưới góc nhìn kỹ thuật để đảm bảo tính đầy đủ?",
+    "options": [
+      "Chức năng, phi chức năng, yêu cầu hệ thống.",
+      "Chức năng, phi chức năng.",
+      "Chức năng, phi chức năng, yêu cầu miền ứng dụng.",
+      "Chức năng, phi chức năng, yêu cầu nghiệp vụ."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Để đảm bảo tính đầy đủ, ngoài các tính năng (chức năng) và ràng buộc hệ thống (phi chức năng), cần xem xét các quy định/đặc thù riêng của lĩnh vực đang làm (domain requirements).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong Kỹ thuật yêu cầu, yêu cầu miền ứng dụng (Domain requirements) có đặc điểm gì?",
+    "options": [
+      "Mô tả những gì hệ thống phải làm.",
+      "Mô tả các đặc tính chất lượng như bảo mật.",
+      "Bắt nguồn từ lĩnh vực cụ thể mà phần mềm phục vụ (y tế, ngân hàng...)",
+      "Là sự chi tiết hóa của yêu cầu người dùng."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Domain requirements là các yêu cầu phản ánh đặc thù của lĩnh vực chuyên môn (nghiệp vụ ngành) mà hệ thống đang vận hành trong đó.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Quy trình Kỹ thuật yêu cầu tiêu chuẩn IEEE thường chia thành 4 giai đoạn theo thứ tự nào?",
+    "options": [
+      "Khảo sát -> Phân tích -> Đặc tả -> Kiểm chứng.",
+      "Phân tích -> Khảo sát -> Đặc tả -> Kiểm chứng.",
+      "Khảo sát -> Đặc tả -> Phân tích -> Kiểm chứng.",
+      "Đặc tả -> Khảo sát -> Phân tích -> Kiểm chứng."
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Quy trình bắt đầu bằng việc thu thập (Khảo sát), sau đó phân loại và thương lượng (Phân tích), tiếp đến là viết tài liệu (Đặc tả) và cuối cùng là xác nhận tính đúng đắn (Kiểm chứng).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Tại sao việc 'Khơi gợi yêu cầu' (Elicitation) lại khó khăn?",
+    "options": [
+      "Vì khách hàng luôn biết quá rõ những gì họ muốn.",
+      "Vì sự khác biệt về ngôn ngữ chuyên môn và khách hàng thường không diễn đạt được hết nhu cầu.",
+      "Vì các lập trình viên không thích nói chuyện với khách hàng.",
+      "Vì tài liệu yêu cầu thường quá ngắn."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Đây là rào cản về giao tiếp (communication gap) khi khách hàng không thạo kỹ thuật và lập trình viên không thạo nghiệp vụ kinh doanh của khách hàng.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong quy trình phân tích hướng đối tượng (OOA), sơ đồ nào mô tả các chức năng của hệ thống dưới góc nhìn của người dùng?",
+    "options": [
+      "Sơ đồ lớp (Class Diagram).",
+      "Sơ đồ trình tự (Sequence Diagram).",
+      "Sơ đồ trường hợp sử dụng (Use Case Diagram).",
+      "Sơ đồ thành phần (Component Diagram)."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Use Case Diagram mô tả sự tương tác giữa tác nhân (người dùng) và hệ thống để thực hiện một mục tiêu/chức năng nào đó.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Thuật ngữ CASE trong công nghệ phần mềm viết tắt của cụm từ nào?",
+    "options": [
+      "Cost Aided Software Engineering",
+      "Computer Aided Software Engineering",
+      "Control Aided Software Engineering",
+      "Computer Analyzing Software Engineering"
+    ],
+    "correct_answer_index": 1,
+    "explanation": "CASE (Công nghệ phần mềm có sự hỗ trợ của máy tính) là việc sử dụng các công cụ phần mềm để hỗ trợ các hoạt động trong vòng đời phát triển phần mềm.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Khi tài liệu hóa các mong muốn của các bên liên quan, yêu cầu thường được trình bày dưới hai hình thức nào để phù hợp với từng đối tượng đọc?",
+    "options": [
+      "Yêu cầu người dùng và yêu cầu hệ thống.",
+      "Yêu cầu chức năng và yêu cầu phi chức năng.",
+      "Yêu cầu chủ động và yêu cầu thụ động.",
+      "Yêu cầu cụ thể và yêu cầu trừu tượng."
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Yêu cầu người dùng (User Requirements) dùng ngôn ngữ tự nhiên/sơ đồ đơn giản cho khách hàng; còn Yêu cầu hệ thống (System Requirements) mô tả chi tiết kỹ thuật cho đội ngũ phát triển.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong giai đoạn Nghiên cứu khả thi (Feasibility Study), khía cạnh nào sau đây KHÔNG được tách riêng thành một loại hình phân tích độc lập?",
+    "options": [
+      "Khả thi về kinh tế",
+      "Khả thi về thực hiện",
+      "Khả thi về kỹ thuật",
+      "Khả thi về chất lượng"
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Nghiên cứu khả thi tập trung vào việc dự án có nên làm hay không (Kinh tế, Kỹ thuật, Vận hành/Thực hiện). Khía cạnh chất lượng là mục tiêu xuyên suốt quy trình nhưng không phải một loại hình nghiên cứu khả thi độc lập trong giai đoạn này.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Khi thực hiện mô hình hóa dữ liệu (Data Modeling) ở giai đoạn Phân tích, đặc tính nào là cần thiết nhất để giúp nhà thiết kế hiểu rõ dữ liệu?",
+    "options": [
+      "Có định hướng thời gian.",
+      "Có giá trị pháp lý.",
+      "Tính mô tả trừu tượng.",
+      "Có thể mô tả bằng toán học."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Mô hình hóa dữ liệu ở bước phân tích cần tính trừu tượng để tập trung vào bản chất, cấu trúc và mối quan hệ giữa các thực thể dữ liệu mà chưa cần quan tâm đến cách cài đặt vật lý cụ thể.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Câu hỏi nào dưới đây phản ánh đúng trọng tâm công việc của giai đoạn Phân tích hệ thống?",
+    "options": [
+      "Thời gian hoàn thành dự án có đủ không?",
+      "Làm thế nào chuyển thiết kế dữ liệu logic sang thiết kế dữ liệu vật lý?",
+      "Các xử lý nào được tiến hành và các thông tin chi tiết liên quan?",
+      "Đâu là phạm vi của hệ thống phần mềm?"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Phân tích hệ thống tập trung vào việc xác định hệ thống \"làm cái gì\" (What), bao gồm các quy trình xử lý và dòng thông tin luân chuyển. Câu A thuộc quản lý dự án, câu B thuộc thiết kế, câu D thuộc khảo sát.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Khi thực hiện Phân tích yêu cầu, đặc tính nào KHÔNG phải là yêu cầu kỹ thuật trực tiếp để định nghĩa dữ liệu?",
+    "options": [
+      "Cấu trúc dữ liệu.",
+      "Đầy đủ.",
+      "Bảo mật.",
+      "Độ lớn."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Cấu trúc, tính đầy đủ và độ lớn (kích thước) là các đặc tính kỹ thuật nội tại của dữ liệu. Bảo mật thường được xếp vào nhóm yêu cầu phi chức năng (ràng buộc hệ thống) thay vì là đặc tính định nghĩa dữ liệu trực tiếp.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Quy trình thực hiện Phân tích yêu cầu bao gồm 3 hoạt động cốt lõi nào và trình tự thực hiện đúng của chúng là gì?",
+    "options": [
+      "Làm tài liệu yêu cầu, thu thập yêu cầu, xem xét yêu cầu.",
+      "Thu thập yêu cầu, xem xét yêu cầu, làm tài liệu yêu cầu.",
+      "Xem xét yêu cầu, làm tài liệu yêu cầu, thu thập yêu cầu.",
+      "Thu thập yêu cầu, làm tài liệu yêu cầu, xem xét yêu cầu."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Quy trình logic là: Tìm hiểu/lấy thông tin (Thu thập) -> Viết ra văn bản/mô hình (Làm tài liệu) -> Kiểm tra lại xem đúng ý khách hàng chưa (Xem xét/Kiểm chứng).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Hoạt động Thu thập yêu cầu (Requirements Elicitation) được hiểu cụ thể là quá trình nào sau đây?",
+    "options": [
+      "Giao tiếp với khách hàng và người sử dụng để xác định các yêu cầu của họ.",
+      "Các yêu cầu được ghi nhận lại theo nhiều hình thức.",
+      "Các yêu cầu được tổng hợp lại theo nhiều hình thức.",
+      "Xem các yêu cầu có ở tình trạng không rõ ràng?"
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Elicitation là hoạt động tương tác, khơi gợi và trích xuất thông tin từ các bên liên quan (stakeholders) để hiểu họ thực sự cần gì.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Đâu là ví dụ chính xác nhất về một Yêu cầu chức năng (Functional Requirement)?",
+    "options": [
+      "Cảnh báo người dùng khi dung lượng trống trên đĩa còn 20%.",
+      "Thực hiện thao tác thêm, xem, xóa, sửa dữ liệu nghiệp vụ.",
+      "Cảnh báo ngày hệ thống bị sai.",
+      "Yêu cầu chỉnh lại ngày giờ hệ thống mỗi khi làm việc."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Yêu cầu chức năng mô tả các dịch vụ/tính năng mà hệ thống phải thực hiện (như CRUD: Create, Read, Update, Delete). Các câu còn lại mang tính chất ràng buộc hoặc thông báo hệ thống.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong ngành Công nghệ phần mềm, chữ viết tắt SRS là ký hiệu chuẩn của thuật ngữ nào?",
+    "options": [
+      "Software Requirement Specification.",
+      "System Requirement Specification.",
+      "Studying Requirement Specification.",
+      "Solve Requirement Specification."
+    ],
+    "correct_answer_index": 0,
+    "explanation": "SRS (Software Requirement Specification) là \"Đặc tả yêu cầu phần mềm\" - tài liệu chính thức liệt kê toàn bộ yêu cầu của dự án.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Phát biểu nào sau đây là SAI khi mô tả về bản chất của quá trình Thu thập yêu cầu (Requirements Elicitation)?",
+    "options": [
+      "Yêu cầu rất khó phát hiện.",
+      "Yêu cầu rất dễ bị thay đổi.",
+      "Yêu cầu phải luôn thống nhất.",
+      "Yêu cầu luôn được biết một cách chính xác."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Trong thực tế, khách hàng thường không biết chính xác mình muốn gì ngay từ đầu hoặc không biết cách diễn đạt chính xác, do đó nói yêu cầu \"luôn được biết chính xác\" là sai.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Sản phẩm đầu ra (deliverable) chính thức, quan trọng nhất của Kỹ nghệ yêu cầu là gì?",
+    "options": [
+      "Bảng ước tính chi phí dự án.",
+      "Tài liệu đặc tả yêu cầu phần mềm.",
+      "Lược đồ ngữ cảnh.",
+      "Lược đồ Use case và các lược đồ khác."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Tài liệu SRS (Software Requirement Specification) là kết quả cuối cùng và quan trọng nhất, làm căn cứ pháp lý và kỹ thuật cho toàn bộ các giai đoạn sau của dự án.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Ai là người chịu trách nhiệm chính trong việc biên soạn và hoàn thiện Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)?",
+    "options": [
+      "Người quản lý dự án.",
+      "Phân tích viên (System Analyst/BA).",
+      "Lập trình viên.",
+      "Khách hàng."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "System Analyst hoặc Business Analyst (BA) là người giữ vai trò cầu nối, thu thập thông tin từ khách hàng để chuyển hóa thành tài liệu đặc tả kỹ thuật.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong giai đoạn Phân tích yêu cầu, thuật ngữ Độ lớn (Volume) thường được dùng để mô tả thông số nào?",
+    "options": [
+      "Là số lượng máy tính chạy phần mềm.",
+      "Là số lượng dữ liệu phát sinh trong một chu kỳ nào đó.",
+      "Là số lượng các nghiệp vụ hệ thống phải tiến hành trong một chu kỳ nào đó.",
+      "Là số lượng người làm việc với phần mềm."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Độ lớn (Volume) trong phân tích yêu cầu ám chỉ tần suất và quy mô xử lý nghiệp vụ của hệ thống (ví dụ: hệ thống xử lý bao nhiêu giao dịch/giây).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Khái niệm 'Technical Debt' (Nợ kỹ thuật) trong phát triển phần mềm ám chỉ điều gì?",
+    "options": [
+      "Số tiền doanh nghiệp nợ khách hàng.",
+      "Hệ quả của việc chọn giải pháp nhanh, tạm thời thay vì giải pháp tối ưu.",
+      "Tổng số lương phải trả cho lập trình viên.",
+      "Các bản quyền phần mềm chưa thanh toán."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Technical Debt là việc chấp nhận làm code \"xấu\" hoặc giải pháp tạm bợ để kịp tiến độ, dẫn đến việc phải tốn nhiều công sức sửa chữa hoặc nâng cấp trong tương lai.",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Khái niệm 'User Story' trong Agile thường được viết theo cấu trúc nào?",
+    "options": [
+      "Nếu A thì làm B.",
+      "Là một [vai trò], tôi muốn [hành động], để [lợi ích].",
+      "Hệ thống phải thực hiện chức năng X.",
+      "Danh sách các thuộc tính cơ sở dữ liệu."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Đây là cấu trúc chuẩn: \"As a [role], I want to [action], so that [benefit]\" giúp tập trung vào nhu cầu và giá trị của người dùng.",
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Kỹ thuật thu thập yêu cầu nào dựa trên việc lấy ý kiến từ nhóm chuyên gia làm việc độc lập và ẩn danh nhằm đạt sự đồng thuận?",
+    "options": [
+      "Interview.",
+      "Observation.",
+      "Expert.",
+      "Delphi."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Phương pháp Delphi sử dụng các vòng khảo sát ẩn danh giữa các chuyên gia để loại bỏ ảnh hưởng cá nhân và đạt được sự thống nhất khách quan nhất.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong mô hình Scrum, vai trò nào chịu trách nhiệm tối đa hóa giá trị sản phẩm và quản lý Product Backlog?",
+    "options": [
+      "Scrum Master.",
+      "Product Owner.",
+      "Development Team.",
+      "Stakeholders."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Product Owner (PO) là người đại diện cho khách hàng, chịu trách nhiệm quyết định thứ tự ưu tiên của các tính năng để đảm bảo đội ngũ phát triển tạo ra giá trị kinh doanh cao nhất.",
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong Scrum, buổi họp nào được tổ chức để đội ngũ xem xét lại quy trình làm việc và tìm cách cải tiến cho Sprint tới?",
+    "options": [
+      "Sprint Planning.",
+      "Daily Scrum.",
+      "Sprint Review.",
+      "Sprint Retrospective."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Sprint Retrospective (Họp cải tiến Sprint) tập trung vào con người và quy trình, giúp đội ngũ nhìn lại những gì đã làm tốt và những gì cần thay đổi để làm việc hiệu quả hơn.",
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Trong quy trình TDD (Test-Driven Development), bước 'Refactor' có ý nghĩa gì?",
+    "options": [
+      "Viết mã mới để vượt qua bài kiểm thử.",
+      "Chỉnh sửa cấu trúc mã nguồn cho tối ưu mà không làm thay đổi hành vi.",
+      "Xóa bỏ hoàn toàn các bài kiểm thử bị lỗi.",
+      "Viết thêm các tính năng mới vào hệ thống."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Tái cấu trúc (Refactoring) là bước làm sạch code, cải thiện thiết kế bên trong nhưng vẫn đảm bảo phần mềm chạy đúng các tính năng cũ đã được test.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Phương pháp đặc tả nào sau đây KHÔNG phù hợp để mô tả yêu cầu trong giai đoạn Phân tích?",
+    "options": [
+      "Đặc tả thao tác.",
+      "Đặc tả mô hình.",
+      "Đặc tả bằng sơ đồ.",
+      "Đặc tả thuật toán."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Đặc tả thuật toán mô tả \"Làm như thế nào\" (How), thuộc về giai đoạn Thiết kế chi tiết thay vì giai đoạn Phân tích (chỉ tập trung vào What - làm cái gì).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Kỹ thuật thu thập yêu cầu nào được thực hiện qua các buổi làm việc tập trung, có người điều phối (facilitator)?",
+    "options": [
+      "Prototyping",
+      "Facilitated Workshops",
+      "Observation",
+      "Questionnaires & Surveys"
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Facilitated Workshops (bao gồm cả JAD - Joint Application Development) tập hợp các bên liên quan để thảo luận trực tiếp, giải quyết xung đột và thống nhất yêu cầu dưới sự dẫn dắt của một người điều phối trung lập.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "6-3-2026.docx",
+    "question_text": "Mục tiêu cốt lõi của kỹ thuật FAST (Facilitated Application Specification Technique) khi đưa nhà phát triển và khách hàng làm việc cùng nhau là gì?",
+    "options": [
+      "Xây dựng một bản mẫu (prototype) hoàn chỉnh để thay thế tài liệu yêu cầu.",
+      "Để khách hàng trực tiếp tham gia vào quá trình viết mã nguồn (coding).",
+      "Thống nhất một tập hợp các yêu cầu ban đầu (danh sách đối tượng, chức năng, ràng buộc).",
+      "Đào tạo kỹ năng lập trình cơ bản cho khách hàng và người dùng."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "FAST tập trung vào việc tạo ra một môi trường cộng tác để các bên nhanh chóng đạt được sự đồng thuận về phạm vi và các yêu cầu cơ bản của hệ thống ngay từ giai đoạn đầu.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 6-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Tài liệu đặc tả yêu cầu phần mềm (SRS) đóng vai trò là cầu nối giữa những nhóm đối tượng nào?",
+    "options": [
+      "Khách hàng và Lập trình viên",
+      "BA/SA và Quản lý dự án",
+      "Khách hàng, Nhóm phát triển và Tester",
+      "Nhóm phát triển và Tester"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "SRS là tài liệu gốc để khách hàng xác nhận, lập trình viên căn cứ để xây dựng và Tester căn cứ để kiểm thử tính đúng đắn.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Ba trụ cột chính cấu thành nên sự hoàn thiện của một Đặc tả phần mềm bao gồm những loại yêu cầu nào?",
+    "options": [
+      "Yêu cầu người dùng, Yêu cầu hệ thống, Yêu cầu thiết kế",
+      "Yêu cầu chức năng, Yêu cầu phi chức năng, Yêu cầu miền ứng dụng",
+      "Yêu cầu chức năng, Yêu cầu hiệu năng, Yêu cầu bảo mật",
+      "Yêu cầu giao diện, Yêu cầu phần cứng, Yêu cầu phần mềm"
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Để một tài liệu đặc tả hoàn thiện, cần có đầy đủ 3 nhóm: Chức năng (hệ thống làm gì), Phi chức năng (ràng buộc chất lượng) và Miền ứng dụng (đặc thù ngành).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Đâu là nguyên lý cốt lõi trong tư duy viết Đặc tả phần mềm (SRS)?",
+    "options": [
+      "Mô tả chi tiết hệ thống làm việc như thế nào (HOW)",
+      "Chỉ mô tả hệ thống làm gì (WHAT), không viết hệ thống làm như thế nào (HOW)",
+      "Mô tả các thuật toán và cấu trúc mã nguồn chi tiết",
+      "Liệt kê các ngôn ngữ lập trình (Pseudo-code)"
+    ],
+    "correct_answer_index": 1,
+    "explanation": "SRS tập trung vào yêu cầu nghiệp vụ và các chức năng hệ thống cần có (WHAT), còn việc thực hiện nó ra sao bằng kỹ thuật là phần của thiết kế (HOW).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Để tránh việc sử dụng các từ ngữ định tính mơ hồ như 'phần lớn', 'nhanh chóng' làm cản trở quá trình kiểm thử, người viết SRS cần áp dụng tiêu chuẩn chất lượng nào?",
+    "options": [
+      "Tính nhất quán (Consistent)",
+      "Tính truy vết (Traceability)",
+      "Không nhập nhằng (Unambiguous)",
+      "Tính định lượng (Quantifiable)"
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Tính định lượng (Quantifiable / Verifiable) đòi hỏi các yêu cầu trong SRS phải được diễn đạt bằng các chỉ số đo lường cụ thể (như thời gian phản hồi, số người dùng đồng thời) để kiểm thử viên có thể đo lường và xác minh tính đúng đắn, tránh dùng các từ cảm tính định tính mơ hồ.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Khả năng theo dõi vòng đời của một yêu cầu, từ nhu cầu khởi thủy của người dùng cho đến mô đun thiết kế và kịch bản kiểm thử, được gọi là gì?",
+    "options": [
+      "Tính nhất quán (Consistent)",
+      "Tính truy vết (Traceability)",
+      "Tính định lượng (Quantifiable)",
+      "Không nhập nhằng (Unambiguous)"
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Traceability (Tính truy vết) cho phép liên kết các yêu cầu với các sản phẩm trung gian trong quá trình phát triển để đảm bảo không bỏ sót yêu cầu nào.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Các công cụ như Use Case Diagram, Activity Diagram, ERD, DFD thuộc về loại kỹ thuật đặc tả nào?",
+    "options": [
+      "Đặc tả hình thức (Formal)",
+      "Đặc tả phi hình thức (Informal)",
+      "Đặc tả bán hình thức (Semi-Formal)",
+      "Đặc tả bằng dữ liệu"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Các sơ đồ này có quy tắc biểu diễn và cú pháp rõ ràng nhưng chưa đạt đến mức độ toán học thuần túy như đặc tả hình thức.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Kỹ thuật đặc tả hình thức (Formal Specification) sử dụng ký pháp toán học chính xác tuyệt đối thường phù hợp nhất với loại dự án nào?",
+    "options": [
+      "Các dự án e-commerce thông thường",
+      "Các ứng dụng quản lý doanh nghiệp vừa và nhỏ",
+      "Hệ thống an toàn cao (y tế, hàng không, quân sự)",
+      "Các website tin tức, giới thiệu công ty"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Đặc tả hình thức giúp loại bỏ hoàn toàn sự nhập nhằng, cực kỳ quan trọng cho các hệ thống mà lỗi có thể gây thiệt hại lớn về người và tài sản.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Tiêu chuẩn hiện đại nào đã chính thức thay thế tiêu chuẩn IEEE 830-1993 để định hình cấu trúc cho một tài liệu SRS?",
+    "options": [
+      "ISO/IEC/IEEE 29148",
+      "ISO 9001",
+      "IEEE 1016",
+      "ISO/IEC 27001"
+    ],
+    "correct_answer_index": 0,
+    "explanation": "ISO/IEC/IEEE 29148 là tiêu chuẩn quốc tế mới nhất quy định về quy trình và cấu trúc tài liệu kỹ thuật yêu cầu.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Trong cấu trúc chuẩn IEEE 29148, phần 'Scope' (Phạm vi) nằm ở Phần 1 có mục đích chính là gì?",
+    "options": [
+      "Nêu rõ mục đích của phần mềm và đối tượng đọc tài liệu.",
+      "Định nghĩa mọi thuật ngữ và chữ viết tắt.",
+      "Định danh sản phẩm, giải thích phần mềm sẽ làm gì, ứng dụng thực tiễn và lợi ích.",
+      "Liệt kê các tài liệu kỹ thuật liên quan."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Scope xác định ranh giới của dự án, làm rõ phần mềm này là gì và giá trị thực tiễn nó mang lại.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Mục 'User Characteristics' (Đặc điểm người dùng) trong Phần 2 của SRS đóng vai trò gì trong việc phân tích?",
+    "options": [
+      "Cung cấp danh sách email người dùng để chạy chiến dịch marketing.",
+      "Đặc tả chi tiết cấu hình phần cứng tối thiểu mà người dùng phải có.",
+      "Hiểu đặc điểm về trình độ, kinh nghiệm và khuyết tật để làm cơ sở biện luận cho các Yêu cầu Phi chức năng.",
+      "Liệt kê các kịch bản kiểm thử người dùng (UAT)."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Hiểu đối tượng người dùng giúp đội ngũ thiết kế đưa ra các yêu cầu phù hợp về độ dễ dùng (Usability) và giao diện.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Theo cấu trúc IEEE 29148, Yêu cầu Giao diện bên ngoài (External Interfaces - Mục 3.1) đặc tả 4 giao diện nào của hệ thống?",
+    "options": [
+      "Giao diện Người dùng, Phần mềm, Phần cứng, Mạng.",
+      "Màn hình, Bàn phím, Chuột, Máy in.",
+      "Cơ sở dữ liệu, API, Website, Mobile App.",
+      "Giao diện phẳng, 3D, Âm thanh, Hình ảnh."
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Mục 3.1 đặc tả logic giao tiếp giữa hệ thống với 4 thực thể: User (UI), Software (API/HĐH), Hardware và Communication (Mạng).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Yêu cầu 'Hệ thống phải chịu tải được tối thiểu 500 người dùng thực hiện thanh toán đồng thời (Concurrent Users)' thuộc về loại yêu cầu nào trong Phần 3?",
+    "options": [
+      "3.2 Yêu cầu chức năng",
+      "3.3 Tính khả dụng",
+      "3.4 Hiệu năng (Performance)",
+      "3.8 Thuộc tính bảo mật"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Các yêu cầu về khả năng chịu tải, thời gian phản hồi hoặc băng thông được phân loại vào nhóm Hiệu năng (Performance).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Yêu cầu 'Hệ thống bắt buộc phát triển trên nền tảng Node.js hoặc Java và sử dụng database PostgreSQL' được phân loại vào mục nào?",
+    "options": [
+      "3.2 Yêu cầu chức năng",
+      "3.5 Cơ sở dữ liệu logic",
+      "3.6 Ràng buộc thiết kế (Design Constraints)",
+      "3.7 Tuân thủ tiêu chuẩn"
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Đây là những giới hạn bắt buộc về mặt kỹ thuật/công nghệ mà đội ngũ phát triển không được phép thay đổi.",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "13-3-2026.docx",
+    "question_text": "Tính năng 'Toàn bộ website phải chạy trên giao thức HTTPS và mật khẩu phải được băm bằng thuật toán BCrypt' là ví dụ của loại yêu cầu nào?",
+    "options": [
+      "3.3 Tính khả dụng",
+      "3.4 Hiệu năng",
+      "3.5 Cơ sở dữ liệu logic",
+      "3.8 Thuộc tính phần mềm (Bảo mật)"
+    ],
+    "correct_answer_index": 3,
+    "explanation": "HTTPS và thuật toán băm (hashing) mật khẩu là các yêu cầu nhằm đảm bảo tính an toàn thông tin (Security).",
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 13-3-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Sự khác biệt cơ bản nhất giữa Verification (Kiểm chứng) và Validation (Xác nhận) trong V&V là gì theo định nghĩa của Boehm?",
+    "options": [
+      "Verification tập trung vào hiệu năng, Validation tập trung vào giao diện.",
+      "Verification: 'Chúng ta có đang xây dựng sản phẩm đúng cách không?'; Validation: 'Chúng ta có đang xây dựng đúng sản phẩm không?'",
+      "Verification do khách hàng làm, Validation do lập trình viên làm.",
+      "Verification tìm lỗi cú pháp, Validation tìm lỗi vận hành."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Theo Boehm, Verification kiểm tra xem sản phẩm có được xây dựng đúng theo đặc tả kỹ thuật không (đúng cách), còn Validation kiểm tra xem sản phẩm có thực sự đáp ứng nhu cầu thực tế của người dùng không (đúng sản phẩm).",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Hãy chỉ ra phát biểu SAI về bản chất, mục tiêu và phạm vi của quy trình V&V (Verification and Validation)?",
+    "options": [
+      "V&V bao gồm đánh giá xem hệ thống có tính khả dụng/dễ sử dụng hay không.",
+      "V&V bao gồm các hoạt động liên quan trực tiếp đến việc gỡ lỗi và đảm bảo bảo mật.",
+      "V&V và Kiểm thử (Testing) là hai lĩnh vực/hoạt động hoàn toàn tách biệt và riêng rẽ nhau.",
+      "Một trong các mục tiêu chính của V&V là kiểm tra xem phần mềm có thực hiện đúng những gì người dùng thực sự cần (Validation)."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Kiểm thử (Testing) là một phần con quan trọng của V&V. V&V là một quy trình quản lý chất lượng tổng thể bao gồm các hoạt động tĩnh (xem xét tài liệu) và hoạt động động (chạy phần mềm để tìm lỗi - testing).",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Trong kỹ thuật kiểm thử phần mềm, Nguyên lý Pareto (Quy tắc 80/20) được phát biểu chính xác như thế nào để giúp tối ưu hóa quá trình tìm lỗi?",
+    "options": [
+      "Khoảng 80% các lỗi được tìm thấy trong phần mềm thường xuất phát từ khoảng 20% số lượng các module (thành phần) của chương trình.",
+      "20% lỗi trong chương trình thường do 80% các lỗi nghiêm trọng gây ra.",
+      "Chi phí sửa một lỗi ở giai đoạn đầu chỉ bằng 1/5 so với chi phí sửa lỗi ở giai đoạn cuối.",
+      "Khoảng 60% tổng số lỗi phải được tìm thấy ở Unit Testing."
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Nguyên lý Pareto áp dụng trong kiểm thử phần mềm cho rằng phần lớn lỗi (khoảng 80%) thường tập trung tại một số ít module (khoảng 20%), giúp đội kiểm thử ưu tiên nguồn lực vào các khu vực có mật độ lỗi cao nhất.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Hãy chỉ ra phát biểu SAI về các đặc điểm và mục tiêu của Quá trình kiểm thử phần mềm (Software Testing Process).",
+    "options": [
+      "Quá trình kiểm thử phải được thiết kế để có khả năng tìm ra lỗi cao.",
+      "Quá trình kiểm thử phải có tính chọn lọc, tập trung vào khu vực rủi ro cao.",
+      "Mục đích của quá trình kiểm thử là nhằm xác định rằng phần mềm hoàn toàn không có lỗi.",
+      "Quy trình và các ca kiểm thử không nên quá phức tạp hoặc dư thừa."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Không thể kiểm thử đầy đủ để chứng minh phần mềm hoàn toàn không có lỗi. Mục tiêu thực sự của kiểm thử là tìm ra càng nhiều lỗi càng tốt, chứ không phải chứng minh sự hoàn hảo tuyệt đối.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Lý do quan trọng nhất của việc sử dụng Nhóm kiểm thử phần mềm độc lập (Independent Test Group - ITG) thay vì để đội ngũ phát triển tự thực hiện toàn bộ kiểm thử là gì?",
+    "options": [
+      "Để các lập trình viên tập trung hoàn toàn vào viết mã mà không cần kiểm thử.",
+      "Vì những người bên ngoài sẽ có cái nhìn khắt khe và công tâm hơn khi đánh giá sản phẩm.",
+      "Để đảm bảo người kiểm thử không biết gì về dự án cho đến khi bắt đầu chạy phần mềm.",
+      "Để loại bỏ mâu thuẫn về lợi ích giữa người phát triển và người kiểm thử, giúp việc phát hiện lỗi khách quan hơn."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Người phát triển thường có xu hướng vô thức bảo vệ sản phẩm của mình và bỏ qua các lỗi. ITG độc lập giúp loại bỏ định kiến này, đảm bảo việc đánh giá chất lượng được thực hiện một cách khách quan và toàn diện hơn.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Sự khác biệt thực sự giữa Kiểm thử (Testing) và Gỡ lỗi (Debugging) là gì?",
+    "options": [
+      "Testing do lập trình viên làm, Debugging do khách hàng làm.",
+      "Testing là quá trình tìm ra các lỗi (bugs), còn Debugging là quá trình theo vết và sửa chữa (solving) các lỗi đó.",
+      "Testing thực hiện trên mã nguồn, Debugging thực hiện trên giao diện.",
+      "Không có sự khác biệt, chúng là một."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Testing và Debugging là hai hoạt động kế tiếp nhau nhưng khác bản chất. Testing phát hiện sự tồn tại của lỗi, còn Debugging là quá trình phân tích nguyên nhân gốc rễ và tiến hành sửa chữa lỗi đó.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Kiểm thử hộp trắng (White-box Testing) đòi hỏi người kiểm thử phải tập trung vào khía cạnh nào của phần mềm?",
+    "options": [
+      "Giao diện đồ họa của người dùng.",
+      "Hiệu năng và tốc độ tải trang.",
+      "Cấu trúc mã nguồn, các nhánh logic và luồng điều khiển bên trong chương trình.",
+      "Yêu cầu nghiệp vụ của khách hàng."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Kiểm thử hộp trắng (còn gọi là Glass-box Testing) yêu cầu người kiểm thử phải có kiến thức về lập trình, xem xét cấu trúc thiết kế nội bộ và mã nguồn để thiết kế các đường dẫn kiểm thử.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Phương pháp Kiểm thử hộp đen (Black-box Testing) tập trung vào việc phát hiện những loại lỗi nào trong hệ thống phần mềm?",
+    "options": [
+      "Các lỗi về logic thuật toán vòng lặp bên trong hàm.",
+      "Tất cả các loại lỗi nêu trong đây.",
+      "Các lỗi liên quan đến cú pháp lập trình.",
+      "Các chức năng bị thiếu, không hoạt động đúng đặc tả, lỗi giao diện hoặc lỗi hiệu năng."
+    ],
+    "correct_answer_index": 3,
+    "explanation": "Black-box Testing kiểm tra phần mềm từ góc độ người dùng, không quan tâm đến cấu trúc bên trong. Do đó nó tập trung phát hiện các lỗi chức năng, giao diện, hành vi sai so với đặc tả, mà không đi sâu vào logic mã nguồn.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Trong quy trình phát triển phần mềm, kỹ thuật thiết kế ca kiểm thử nào nên được ưu tiên sử dụng cho giai đoạn Kiểm thử đơn vị (Unit Testing) để đảm bảo tính đúng đắn của logic mã nguồn?",
+    "options": [
+      "Chỉ dùng kỹ thuật hộp trắng.",
+      "Chỉ dùng kỹ thuật hộp đen.",
+      "Cả hai kỹ thuật hộp đen và trắng.",
+      "Kỹ thuật hồi quy (Regression Testing)."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Unit Testing hiệu quả nhất khi kết hợp cả hai: hộp trắng để kiểm tra logic nội bộ và các nhánh mã nguồn, hộp đen để đảm bảo đơn vị đó hoạt động đúng theo đặc tả chức năng từ góc nhìn bên ngoài.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Kiểm thử điều kiện (Condition Testing) là một kỹ thuật kiểm thử cấu trúc điều khiển mà trong đó các kịch bản kiểm thử được thiết kế nhằm mục đích gì?",
+    "options": [
+      "Dựa vào kiểm thử đường cơ bản.",
+      "Tập trung kiểm tra tính đúng đắn của các biểu thức logic (điều kiện kết hợp) trong module.",
+      "Chọn đường dẫn dựa vào nơi biến được định nghĩa và sử dụng.",
+      "Kiểm tra các giá trị biến của vòng lặp."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Condition Testing thiết kế các ca kiểm thử để đảm bảo mọi điều kiện đơn và điều kiện kết hợp (AND, OR, NOT) trong module đều được kiểm tra đầy đủ các trường hợp đúng/sai, giúp phát hiện lỗi logic ẩn.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Trong các kỹ thuật thiết kế ca kiểm thử sau đây, kỹ thuật nào KHÔNG thuộc nhóm Kiểm thử hộp đen (Black-box Testing)?",
+    "options": [
+      "Kiểm thử điều kiện (Condition Testing).",
+      "Phân tích giá trị biên (Boundary Value Analysis).",
+      "Kiểm thử chuyển đổi trạng thái (State Transition Testing).",
+      "Đoán lỗi (Error Guessing)."
+    ],
+    "correct_answer_index": 0,
+    "explanation": "Condition Testing là kỹ thuật hộp trắng vì nó yêu cầu người kiểm thử biết cấu trúc bên trong và các biểu thức logic của mã nguồn. Các kỹ thuật còn lại (BVA, State Transition, Error Guessing) đều thuộc nhóm hộp đen, chỉ dựa trên đặc tả chức năng.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Kiểm thử luồng dữ liệu (Data Flow Testing) thiết kế các ca kiểm thử dựa trên tiêu chí nào?",
+    "options": [
+      "Thực thi các lộ trình logic độc lập.",
+      "Tính đúng đắn của biểu thức logic.",
+      "Vị trí định nghĩa (Definition) và vị trí sử dụng (Use) của các biến trong chương trình.",
+      "Các giá trị biên tại vòng lặp."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Kiểm thử luồng dữ liệu theo dõi vòng đời của các biến: nơi nó được gán giá trị (Def) và nơi giá trị đó được dùng để tính toán/so sánh (Use), nhằm phát hiện các lỗi như biến dùng trước khi khởi tạo.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Khi thực hiện Kiểm thử vòng lặp (Loop Testing), người kiểm thử cần thiết kế kịch bản để tập trung vào kiểm tra điều gì?",
+    "options": [
+      "Logic của toàn bộ hệ thống phân tán.",
+      "Các giá trị của cấu trúc lặp, đặc biệt tại các điểm biên (ví dụ: lặp 0 lần, lặp 1 lần, lặp N lần, lặp N+1 lần).",
+      "Vòng đời của các biến dùng chung.",
+      "Giao diện đồ họa của danh sách lặp."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Loop Testing tập trung vào các điểm biên của vòng lặp vì đây là nơi dễ xảy ra lỗi nhất, như lặp sai số lần (off-by-one error), không bao giờ thoát vòng lặp, hoặc bỏ qua thân vòng lặp hoàn toàn.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Thuận lợi lớn nhất của chiến lược Kiểm thử tích hợp từ trên xuống (Top-down Integration Testing) là gì?",
+    "options": [
+      "Các module mức thấp sẽ không bao giờ cần phải kiểm thử.",
+      "Các module điều khiển và các điểm quyết định chính của hệ thống được kiểm tra và xác nhận sớm.",
+      "Người kiểm thử không cần phải viết các module giả lập (Stubs).",
+      "Tốc độ chạy test nhanh hơn."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Chiến lược Top-down bắt đầu từ module cấp cao nhất (module điều khiển chính), cho phép phát hiện sớm các lỗi kiến trúc và logic ở tầng điều phối, vốn là các lỗi có mức ảnh hưởng lớn nhất đến toàn hệ thống.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Một trong những nhược điểm lớn nhất của chiến lược Tích hợp từ trên xuống (Top-down Integration) là gì?",
+    "options": [
+      "Không thể áp dụng cho lập trình hướng đối tượng.",
+      "Đòi hỏi phải thiết kế và lập trình rất nhiều module giả lập mức thấp (Stubs) để mô phỏng dữ liệu.",
+      "Không kiểm tra được lỗi giao diện.",
+      "Phải viết nhiều chương trình điều khiển giả (Drivers)."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Vì Top-down bắt đầu từ trên xuống, các module cấp thấp chưa được phát triển xong nên cần viết Stubs để giả lập chúng. Khi hệ thống có nhiều module cấp thấp phức tạp, việc xây dựng Stubs tốn rất nhiều công sức.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "easy",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Thuận lợi chính của chiến lược Kiểm thử tích hợp từ dưới lên (Bottom-up Integration Testing) là gì?",
+    "options": [
+      "Các luồng điều khiển chính được kiểm thử sớm.",
+      "Người kiểm thử không cần phải viết các chương trình điều khiển giả lập (Drivers).",
+      "Không cần phải viết các module giả lập mức thấp (Stubs) cho các thành phần chưa hoàn thiện.",
+      "Loại bỏ hoàn toàn nhu cầu kiểm thử hồi quy."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Bottom-up bắt đầu kiểm thử từ các module cấp thấp nhất (đã hoàn thiện thực sự), nên không cần viết Stubs giả lập. Tuy nhiên, nhược điểm là phải viết các Driver để điều khiển module cấp thấp, và các lỗi kiến trúc tổng thể chỉ được phát hiện muộn.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Hoạt động kiểm thử nào được thực hiện bằng cách cố tình đẩy hệ thống vượt quá giới hạn thiết kế của nó (tải cực đại) để xem cách hệ thống sụp đổ và khả năng phục hồi?",
+    "options": [
+      "Kiểm thử hồi quy (Regression Testing).",
+      "Kiểm thử khả dụng (Usability Testing).",
+      "Kiểm thử áp lực (Stress Testing).",
+      "Kiểm thử bảo mật (Security Testing)."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Stress Testing cố tình vượt ngưỡng tải thiết kế để quan sát hành vi của hệ thống khi bị quá tải, bao gồm cách nó báo lỗi, sụp đổ có kiểm soát hay không, và khả năng tự phục hồi sau đó.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Phát biểu nào sau đây là MỤC ĐÍCH chính của Kiểm thử hồi quy (Regression Testing)?",
+    "options": [
+      "Kiểm tra xem phần mềm có bị quá tải không.",
+      "Đảm bảo rằng những thay đổi, bổ sung mã nguồn mới không làm hỏng (phát sinh lỗi mới) ở các chức năng cũ đang hoạt động tốt.",
+      "Xác định xem người dùng có dễ sử dụng phần mềm không.",
+      "Kiểm tra sự tương thích trên nhiều trình duyệt khác nhau."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Regression Testing được thực hiện sau mỗi lần thay đổi mã nguồn (sửa lỗi, thêm tính năng) nhằm đảm bảo các thay đổi đó không vô tình phá vỡ các chức năng đã hoạt động đúng trước đó.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Hoạt động Kiểm thử chấp nhận (Acceptance Testing) - bước kiểm tra cuối cùng để quyết định hệ thống có sẵn sàng bàn giao hay không - thường được thực hiện chủ yếu bởi đối tượng nào?",
+    "options": [
+      "Đội ngũ lập trình viên (Developers).",
+      "Những người dùng cuối hoặc khách hàng (End-users / Customers).",
+      "Nhóm kiểm thử phần mềm độc lập (ITG).",
+      "Kỹ sư hệ thống."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Acceptance Testing (UAT - User Acceptance Testing) là giai đoạn người dùng thực tế hoặc khách hàng trực tiếp sử dụng và xác nhận phần mềm có đáp ứng đúng nhu cầu nghiệp vụ của họ hay không, trước khi chính thức nghiệm thu.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Sự khác biệt chính giữa Alpha Testing và Beta Testing (thuộc nhóm Kiểm thử chấp nhận) là gì?",
+    "options": [
+      "Alpha do lập trình viên làm, Beta do QA làm.",
+      "Alpha dùng kỹ thuật hộp trắng, Beta dùng hộp đen.",
+      "Alpha được thực hiện tại môi trường của nhà phát triển (có sự giám sát), Beta được thực hiện tại môi trường thực tế của người dùng cuối (không có giám sát).",
+      "Alpha test sớm để lấy yêu cầu, Beta test ở cuối dự án."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "Alpha Testing diễn ra trong môi trường có kiểm soát của nhà phát triển, thường có kỹ sư theo dõi để ghi nhận lỗi. Beta Testing diễn ra hoàn toàn trong môi trường thực tế của người dùng, nhà phát triển không can thiệp trực tiếp, nhằm thu thập phản hồi thực tế trước khi phát hành chính thức.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Khi gỡ lỗi (Debugging), kỹ thuật nào được sử dụng bằng cách dò vết ngược từ điểm phát sinh lỗi, lần ngược lại các dòng lệnh và giá trị biến để tìm nguyên nhân gốc rễ?",
+    "options": [
+      "Brute force (Vét cạn).",
+      "Backtracking (Dò vết ngược).",
+      "Cause elimination (Loại trừ nguyên nhân).",
+      "Smoke testing."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Backtracking là kỹ thuật debug bắt đầu từ vị trí phát hiện lỗi rồi truy ngược dần qua từng bước thực thi, kiểm tra trạng thái biến tại mỗi điểm để xác định chính xác nơi logic bắt đầu sai.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Trong quy trình phát triển, 'Giàn giáo' (Scaffolding) được sử dụng để hỗ trợ Kiểm thử đơn vị (Unit Testing) bao gồm hai thành phần chính nào?",
+    "options": [
+      "Use-case và DFD.",
+      "Trình điều khiển (Drivers) và Mô-đun giả lập (Stubs).",
+      "Front-end và Back-end.",
+      "Debugger và Compiler."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Vì một module đơn lẻ không thể tự chạy, kỹ sư phải viết Driver (chương trình chính giả để gọi module đó) và Stub (module con giả để nhận lệnh gọi từ module đó và trả về kết quả ảo).",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Kiểm thử khói (Smoke Testing) có đặc điểm và vai trò gì trong phát triển phần mềm hiện đại?",
+    "options": [
+      "Là kỹ thuật tìm kiếm các lỗi nhỏ về giao diện.",
+      "Là phương pháp kiểm thử dùng trong tích hợp liên tục (CI) để phát hiện nhanh các lỗi nghiêm trọng (showstopper) làm sập toàn bộ hệ thống.",
+      "Là kỹ thuật chuyên dùng cho phần cứng bị quá nhiệt.",
+      "Là phương pháp chỉ dùng ở cuối dự án."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Smoke Testing là lớp kiểm thử nhanh và nông, chạy các ca kiểm thử cơ bản nhất để xác nhận bản build mới có đủ ổn định để tiếp tục kiểm thử sâu hơn hay không. Trong CI/CD, Smoke Test thường được tự động hóa và chạy ngay sau mỗi lần build.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Phương pháp thiết kế ca kiểm thử hộp đen Phân vùng tương đương (Equivalence Partitioning) dựa trên nguyên lý nào?",
+    "options": [
+      "Kiểm tra từng giá trị một của đầu vào.",
+      "Chia miền giá trị đầu vào thành các nhóm (lớp) tương đương nhau về mặt xử lý logic, chỉ cần chọn một giá trị đại diện từ mỗi nhóm để kiểm thử.",
+      "Dựa vào sơ đồ luồng dữ liệu để tạo test case.",
+      "Dùng mã nguồn để tìm ra các rẽ nhánh if-else."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Equivalence Partitioning giả định rằng mọi giá trị trong cùng một phân vùng sẽ được xử lý theo cùng một cách. Do đó chỉ cần một giá trị đại diện cho mỗi phân vùng là đủ, giúp giảm đáng kể số lượng ca kiểm thử mà vẫn đảm bảo độ bao phủ.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Thuộc tính nào của thiết kế phần mềm ảnh hưởng tiêu cực nhất đến khả năng thực hiện Kiểm thử đơn vị (Unit Testing) một cách dễ dàng và độc lập?",
+    "options": [
+      "Độ kết dính cao (High Cohesion).",
+      "Tính đa hình (Polymorphism).",
+      "Tính liên kết cao (High Coupling).",
+      "Trừu tượng hóa dữ liệu (Data Abstraction)."
+    ],
+    "correct_answer_index": 2,
+    "explanation": "High Coupling (liên kết cao) khiến một module phụ thuộc chặt chẽ vào nhiều module khác, làm cho việc kiểm thử đơn lập (isolate) module đó trở nên rất khó khăn vì phải giả lập (mock/stub) rất nhiều thành phần phụ thuộc.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "source_file": "17-4-2026.docx",
+    "question_text": "Khi kết thúc giai đoạn Lập trình (Coding), hoạt động xem xét lại mã nguồn (Code Walkthrough / Review) mang lại lợi ích chính nào?",
+    "options": [
+      "Tự động sinh ra tài liệu hướng dẫn sử dụng.",
+      "Tìm và loại bỏ các lỗi logic, vi phạm tiêu chuẩn lập trình trước khi bước vào giai đoạn kiểm thử động.",
+      "Biên dịch mã nguồn nhanh hơn 50%.",
+      "Loại bỏ hoàn toàn sự cần thiết của Kiểm thử tích hợp."
+    ],
+    "correct_answer_index": 1,
+    "explanation": "Code Walkthrough/Review là hoạt động kiểm thử tĩnh (static testing), giúp phát hiện sớm các lỗi logic, lỗi thiết kế và vi phạm coding standard ngay trong mã nguồn mà không cần chạy chương trình, từ đó tiết kiệm chi phí sửa lỗi đáng kể so với phát hiện muộn hơn.",
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "hard",
+    "_priority": 3,
+    "_source": "DOCX: 17-4-2026.docx"
+  },
+  {
+    "question_text": "Trong quá trình phát triển phần mềm, giai đoạn lập trình (coding) phần mềm có nghĩa là?",
+    "options": [
+      "Xây dựng không gian giải pháp cho vấn đề.",
+      "Xây dựng một hệ thống thực hiện được dựa vào thiết kế.",
+      "Nhận biết vấn đề, bài toán thực tế, các yêu cầu mà người dùng đặt ra.",
+      "Thẩm định lại tính đúng đắn của giải pháp theo yêu cầu ban đầu đã đặt ra."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "explanation": "Theo giáo trình SE2, hoạt động 'Mã hóa & gỡ rối' (Coding & Debugging) là bước chuyển đổi từ thiết kế (Design) sang mã nguồn thực thi. Mục tiêu là xây dựng hệ thống thực hiện được (executable system) dựa trên các tài liệu thiết kế đã được phê duyệt. Đáp án A là thiết kế, C là phân tích yêu cầu, D là kiểm thử/bảo trì.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Để xây dựng mô hình hệ thống, kỹ sư phần mềm phải quan tâm tới những nhân tố hạn chế (constraints) nào sau đây?",
+    "options": [
+      "Những đối tượng và những hoạt động.",
+      "Ngân sách và phí tổn.",
+      "Lịch biểu và các mốc sự kiện.",
+      "Những giả định và những ràng buộc."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "hard",
+    "explanation": "Trong phân tích và đặc tả yêu cầu (SE3), khi xây dựng mô hình hệ thống, kỹ sư cần xác định rõ các 'Giả định' (Assumptions) và 'Ràng buộc' (Constraints). Ràng buộc bao gồm các yếu tố hạn chế như ngân sách, thời gian, công nghệ, quy định pháp luật... Các đáp án khác như đối tượng/hoạt động là thành phần của mô hình, không phải là nhân tố hạn chế chính.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong mô hình phát triển phần mềm Waterfall, rủi ro lớn nhất khi khách hàng yêu cầu thay đổi tính năng ở giai đoạn cuối dự án là gì?",
+    "options": [
+      "Các tài liệu kỹ thuật sẽ trở nên quá dài và khó đọc cho khách hàng.",
+      "Chi phí sửa đổi tăng cao và ảnh hưởng toàn bộ cấu trúc hệ thống.",
+      "Hệ thống sẽ mất đi tính thẩm mỹ của giao diện người dùng ban đầu.",
+      "Đội ngũ lập trình viên sẽ không có đủ thời gian để học ngôn ngữ mới."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "explanation": "Mô hình Waterfall (Thác nước) là mô hình tuần tự, các pha diễn ra lần lượt. Nhược điểm lớn nhất là khó thay đổi yêu cầu ở các giai đoạn sau (đặc biệt là khi đã vào giai đoạn mã hóa hoặc kiểm thử). Việc thay đổi yêu cầu ở giai đoạn cuối đòi hỏi phải quay lại các pha trước đó (phân tích, thiết kế), dẫn đến chi phí sửa đổi (rework cost) tăng vọt và có thể phá vỡ cấu trúc hệ thống đã xây dựng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Cách tốt nhất để thực hiện việc xem xét và đánh giá yêu cầu (Requirements Validation) là gì?",
+    "options": [
+      "Dùng danh sách các câu hỏi kiểm tra để kiểm tra mỗi yêu cầu.",
+      "Gửi họ tới đội thiết kế và xem họ có sự quan tâm nào không.",
+      "Nhờ khách hàng kiểm tra yêu cầu.",
+      "Kiểm tra lỗi mô hình hệ thống."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo SE3, kỹ thuật thẩm định yêu cầu (Requirements Validation) bao gồm xem xét lại (Review), bản mẫu (Prototyping), kiểm thử (Testing) và phân tích CASE. Việc sử dụng 'danh sách các câu hỏi kiểm tra' (checklist) là một phương pháp hệ thống và khách quan để đảm bảo mỗi yêu cầu đều đáp ứng các tiêu chí về tính đầy đủ, nhất quán, khả thi và đo lường được. Việc chỉ nhờ khách hàng kiểm tra (C) là không đủ vì khách hàng thường thiếu kiến thức kỹ thuật để đánh giá tính nhất quán nội tại của tài liệu.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong phát triển phần mềm, yếu tố nào được coi là quan trọng nhất?",
+    "options": [
+      "Thời gian thực hiện.",
+      "Quy trình.",
+      "Con người.",
+      "Sản phẩm."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "explanation": "Trong SE1, khi nói về bản chất của Công nghệ phần mềm, 'Con người' (People) luôn được nhấn mạnh là yếu tố quan trọng nhất. Phần mềm là sản phẩm trí tuệ, do con người tạo ra và bảo trì. Dù công cụ (Tools) và phương pháp (Methods) có tốt đến đâu, nếu đội ngũ phát triển (con người) không có năng lực, đạo đức và kỹ năng phù hợp, dự án vẫn sẽ thất bại. Đây là một trong những đặc trưng cốt lõi của ngành.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Thiết kế phần mềm cần hướng đến sự thay đổi, lý do chính là vì?",
+    "options": [
+      "Kiểm thử cần phải dựa trên thiết kế.",
+      "Sự thay đổi là tính chất đặc trưng của phần mềm.",
+      "Thiết kế đòi hỏi sự sáng tạo.",
+      "Có thể lập trình bằng nhiều ngôn ngữ khác nhau."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Theo SE1, một trong những đặc tính cơ bản của phần mềm là nó 'thoái hóa theo thời gian' và luôn phải đối mặt với sự thay đổi (do thay đổi yêu cầu người dùng, thay đổi môi trường phần cứng, hoặc lỗi phát sinh). Do đó, nguyên tắc thiết kế 'Phòng ngừa thay đổi' (Design for change) và 'Tổng quát hóa' là cực kỳ quan trọng để hệ thống có khả năng thích ứng và dễ bảo trì.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Chọn lựa nào sau đây mô tả một yêu cầu phi chức năng?",
+    "options": [
+      "Hệ thống phải cho phép những người sử dụng nhập vào chi tiết các khách hàng.",
+      "Hệ thống phải nhập được danh sách sản phẩm từ tập tin Excel.",
+      "Hệ thống phải phát sinh ra một báo cáo về tất cả các chiến dịch quảng cáo cho một khách hàng cụ thể.",
+      "Hệ thống phải có khả năng lưu trữ ban đầu là 500MB dữ liệu, mỗi năm tăng lên 100MB."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo bài giảng SE3, yêu cầu chức năng (Functional Requirements) trả lời câu hỏi 'Hệ thống làm gì?' (WHAT), ví dụ như nhập liệu, xuất báo cáo. Yêu cầu phi chức năng (Non-functional Requirements) là các ràng buộc về hiệu năng, bộ nhớ, bảo mật, độ tin cậy... Ví dụ D nói về khả năng lưu trữ (bộ nhớ) và tốc độ tăng trưởng dữ liệu, đây là ràng buộc về tài nguyên/hệ thống, thuộc nhóm phi chức năng. Các đáp án A, B, C đều mô tả các tính năng nghiệp vụ cụ thể (chức năng).",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong lược đồ use case sau, phát biểu nào là sai?",
+    "options": [
+      "\"Kiểm tra ngân quỹ chiến dịch\" là use case mở rộng được mở rộng từ use case \"In tóm tắt chiến dịch\".",
+      "\"Tìm kiếm chiến dịch theo tháng\" là use case mở rộng được mở rộng từ use case \"Tìm kiếm chiến dịch\".",
+      "\"Thống kê doanh thu chiến dịch theo quý\" là use case cơ bản.",
+      "\"Quản lý chiến dịch\" là use case cơ bản."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Câu hỏi này dựa trên logic của sơ đồ Use Case (thường đi kèm trong đề thi). Trong các mối quan hệ Use Case:\n- 'Tìm kiếm theo tháng' là một trường hợp cụ thể (mở rộng) của 'Tìm kiếm chung' -> Đúng.\n- 'Thống kê' và 'Quản lý' thường là các chức năng độc lập hoặc cấp cao, có thể coi là use case cơ bản trong ngữ cảnh này.\n- Tuy nhiên, 'Kiểm tra ngân quỹ' thường là một bước kiểm tra điều kiện (precondition) hoặc một use case độc lập, ít khi được mô tả là 'mở rộng' (extend) từ hành động 'In tóm tắt'. Việc in tóm tắt không nhất thiết phải kích hoạt việc kiểm tra ngân quỹ như một phần mở rộng logic. Do đó, phát biểu A là phát biểu sai về mặt logic quan hệ trong sơ đồ use case chuẩn.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mô hình phát triển phần mềm lặp lại tăng thêm (Incremental) được áp dụng khi nào?",
+    "options": [
+      "Khi yêu cầu được xác định rõ ràng ngay từ đầu.",
+      "Khi dự án có những nhóm phát triển lớn.",
+      "Khi cần tạo nhanh một sản phẩm thực thi lõi (core product).",
+      "Khi sử dụng một mô hình mạng nhưng không được dùng cho sản phẩm thương mại."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "hard",
+    "explanation": "Theo bài giảng SE2, mô hình Lặp lại tăng thêm (Incremental) chia phần mềm thành các phần nhỏ (increments). Ưu điểm lớn nhất là cho phép bàn giao một phần chức năng cốt lõi (core functionality) sớm nhất có thể để khách hàng sử dụng và phản hồi. Đáp án A thường áp dụng cho Waterfall. Đáp án B không phải là điều kiện tiên quyết đặc trưng. Đáp án D không liên quan. Đáp án C đúng với đặc trưng 'bàn giao từng vòng, ưu tiên cao làm trước' của mô hình Incremental.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong quá trình phát triển phần mềm, các hoạt động nào quan trọng nhất?",
+    "options": [
+      "Hoạt động kiểm thử và bảo hành.",
+      "Hoạt động đặc tả và thiết kế.",
+      "Hoạt động thiết kế và lập trình.",
+      "Hoạt động lập trình."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "explanation": "Trong Công nghệ phần mềm (SE), đặc biệt nhấn mạnh qua các bài học về 'Khủng hoảng phần mềm' và các nguyên tắc cơ bản, giai đoạn Đặc tả (Specification) và Thiết kế (Design) là nền tảng quyết định chất lượng phần mềm. Nếu đặc tả sai hoặc thiết kế kém, việc lập trình và kiểm thử sau này sẽ vô nghĩa hoặc tốn kém để sửa chữa. Do đó, đây là hai hoạt động quan trọng nhất để đảm bảo phần mềm đúng đắn và dễ bảo trì.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "SRS là viết tắt của?",
+    "options": [
+      "Software Requirement Specification",
+      "Studying Requirement Specification",
+      "Solve Requirement Specification",
+      "System Requirement Specification"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "Theo chuẩn IEEE và bài giảng SE3, SRS là viết tắt của Software Requirements Specification (Tài liệu đặc tả yêu cầu phần mềm). Đây là tài liệu chính thức mô tả các yêu cầu chức năng và phi chức năng của hệ thống.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Ai là người viết tài liệu SRS?",
+    "options": [
+      "Người quản lý dự án.",
+      "Phân tích viên.",
+      "Lập trình viên.",
+      "Khách hàng."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo bài giảng SE3, vai trò chính trong giai đoạn Phân tích và Đặc tả yêu cầu là Phân tích viên (System Analyst/Requirements Analyst). Người này chịu trách nhiệm thu thập, phân tích và viết tài liệu SRS. Khách hàng cung cấp yêu cầu, Quản lý dự án giám sát tiến độ, và Lập trình viên thực hiện mã hóa dựa trên thiết kế, không phải người viết SRS.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Giải thích nào sau đây là phù hợp nhất với mô hình phát triển phần mềm Thác nước (Waterfall Model)?",
+    "options": [
+      "Việc phát triển hệ thống được thực hiện theo thứ tự tuần tự, kết quả của công việc ở giai đoạn trước là đầu vào cho giai đoạn sau, không có sự quay ngược (feedback) lên các giai đoạn trước.",
+      "Mỗi ứng dụng được chia thành các phần nhỏ (sub-unit), sau đó mỗi đơn vị được thiết kế và lập trình một cách tuần tự, cái nọ sau cái kia.",
+      "Thời gian phát triển được rút ngắn đáng kể nhờ sự tham gia sớm của người dùng và việc áp dụng hiệu quả các công cụ CASE.",
+      "Một hệ thống thực nghiệm đang khai thác được khởi tạo và việc kiểm tra đặc tả, đánh giá yêu cầu người dùng được thực hiện ở giai đoạn trước."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo giáo trình SE2, mô hình Thác nước (Waterfall) là mô hình tuần tự (sequential). Đặc trưng cốt lõi là các pha (Yêu cầu -> Thiết kế -> Mã hóa -> Kiểm thử -> Bảo trì) diễn ra lần lượt, kết quả của pha trước là đầu vào của pha sau. Mô hình này giả định yêu cầu phải rõ ràng từ đầu và hạn chế sự quay ngược (feedback) giữa các pha. Đáp án A mô tả chính xác đặc điểm tuần tự và tính một chiều này. Các đáp án khác mô tả các khía cạnh của mô hình khác hoặc không chính xác về bản chất Waterfall.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mô hình phát triển phần mềm dựa trên mẫu thử (Prototype Model) phù hợp nhất trong trường hợp nào?",
+    "options": [
+      "Một phương pháp thích hợp được sử dụng khi các yêu cầu đã được xác định rõ ràng và ổn định.",
+      "Một mô hình rất rủi ro, khó đưa ra được một sản phẩm tốt nếu không có quy trình kiểm soát chặt chẽ.",
+      "Phương pháp tốt nhất được sử dụng trong các dự án có quy mô lớn với nhiều thành viên tham gia.",
+      "Một phương pháp hữu ích khi khách hàng không thể xác định yêu cầu một cách rõ ràng ngay từ đầu."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "hard",
+    "explanation": "Theo SE2, mô hình Prototype (Mẫu thử) được sử dụng khi yêu cầu chưa rõ ràng hoặc khách hàng chưa hình dung được hệ thống cần gì. Việc xây dựng một mẫu thử nhanh giúp khách hàng tương tác, phản hồi và làm rõ yêu cầu. Đáp án D đúng vì đây là điều kiện tiên quyết để chọn Prototype. Đáp án A sai vì nếu yêu cầu rõ ràng, Waterfall hoặc Incremental thường hiệu quả hơn. Đáp án B và C không phải là đặc điểm định nghĩa chính của mô hình này trong ngữ cảnh lựa chọn.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Cách tốt nhất để thực hiện việc thẩm định yêu cầu (Requirements Validation) là gì?",
+    "options": [
+      "Gửi tài liệu yêu cầu tới đội thiết kế và xem họ có sự quan tâm hay không.",
+      "Nhờ khách hàng kiểm tra và xác nhận lại các yêu cầu đã được đặc tả.",
+      "Kiểm tra lỗi trong mô hình hệ thống (System Model) đã xây dựng.",
+      "Dùng danh sách các câu hỏi kiểm tra (checklist) để rà soát từng yêu cầu một cách thủ công."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo SE3, Thẩm định yêu cầu (Requirements Validation) là quá trình đảm bảo rằng các yêu cầu được đặc tả đúng với mong đợi của khách hàng và các bên liên quan. Kỹ thuật quan trọng nhất là sự tham gia của khách hàng (Customer) để xem xét lại (Review) và xác nhận. Đáp án B đúng vì khách hàng là người sở hữu yêu cầu và có quyền quyết định cuối cùng. Đáp án A sai vì đội thiết kế không phải là người thẩm định yêu cầu gốc. Đáp án C là bước kiểm tra thiết kế, không phải thẩm định yêu cầu. Đáp án D là một kỹ thuật hỗ trợ (checklist) nhưng không thay thế được việc xác nhận từ khách hàng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Giai đoạn 'Phân tích yêu cầu' (Requirement Analysis) trong vòng đời phát triển phần mềm (SDLC) thất bại thường dẫn đến hệ quả tiêu cực nào sau đây?",
+    "options": [
+      "Hệ thống phần mềm chạy quá nhanh khiến người dùng không theo kịp.",
+      "Lập trình viên không biết sử dụng ngôn ngữ lập trình nào để mã hóa.",
+      "Hệ thống bị lỗi bảo mật nghiêm trọng ngay sau khi triển khai.",
+      "Sản phẩm hoàn thành không giải quyết đúng nhu cầu thực tế của người dùng."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Mục tiêu cốt lõi của giai đoạn Phân tích yêu cầu là xác định chính xác hệ thống cần làm gì (WHAT). Nếu giai đoạn này thất bại (sai yêu cầu, thiếu yêu cầu, hiểu sai yêu cầu), hậu quả trực tiếp và nghiêm trọng nhất là sản phẩm cuối cùng không đáp ứng được nhu cầu thực tế, dẫn đến thất bại dự án. Các đáp án A, B, C là các vấn đề kỹ thuật cụ thể (hiệu năng, kỹ năng lập trình, bảo mật) nhưng không phải là hệ quả trực tiếp và phổ biến nhất của việc sai lệch yêu cầu gốc.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong một hệ thống đa người dùng, bạn cần đảm bảo rằng dữ liệu của người dùng A tuyệt đối không bao giờ được hiển thị cho người dùng B. Trong quá trình phân tích và thiết kế, tài liệu nào quan trọng nhất để đặc tả các ràng buộc về quyền hạn (Authorization) này?",
+    "options": [
+      "Sơ đồ biểu đồ Use Case (Use Case Diagram).",
+      "Tài liệu đặc tả yêu cầu phi chức năng (Non-functional Requirements).",
+      "Tài liệu đặc tả giao diện người dùng (UI Mockups).",
+      "Sơ đồ kiến trúc phần cứng (Hardware Diagram)."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "Theo SE3, Yêu cầu được chia thành Chức năng (Functional - WHAT) và Phi chức năng (Non-functional - HOW/Constraints). Các ràng buộc về bảo mật, quyền truy cập (Authorization), hiệu năng, độ tin cậy đều thuộc nhóm Yêu cầu Phi chức năng. Việc đảm bảo dữ liệu không bị lộ giữa các user là một ràng buộc về bảo mật (Security), do đó phải được đặc tả trong tài liệu Yêu cầu Phi chức năng. Use Case Diagram chủ yếu mô tả chức năng (hành động), UI Mockups mô tả giao diện, và Hardware Diagram mô tả phần cứng, không phải là nơi đặc tả chính cho các ràng buộc logic bảo mật này.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Phát biểu nào sau đây là sai khi nói về thiết kế?",
+    "options": [
+      "Thiết kế không là code, code không là thiết kế.",
+      "Mô hình thiết kế cung cấp chi tiết về kiến trúc, giao diện và thành phần cần thiết để cài đặt phần mềm.",
+      "Thiết kế phải chỉ ra được hệ thống thực thi như thế nào, các yêu cầu được hiện thực hóa ra sao.",
+      "Thiết kế phải được đánh giá chất lượng khi nó đang được tạo, không chỉ khi có vấn đề."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Trong các nguyên tắc thiết kế, việc đánh giá chất lượng thiết kế nên diễn ra liên tục trong suốt quá trình thiết kế, không chỉ khi phát hiện vấn đề. Tuy nhiên câu này diễn đạt không chính xác vì nó ngụ ý rằng việc đánh giá chỉ diễn ra khi thiết kế đang được tạo, bỏ qua việc kiểm tra sau khi hoàn thiện. Các câu còn lại đều đúng theo định nghĩa và vai trò của thiết kế trong phần mềm.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Một công ty muốn phát triển ứng dụng di động cần thay đổi tính năng liên tục dựa trên phản hồi của người dùng. Mô hình nào tối ưu?",
+    "options": [
+      "Mô hình V‑model với các bước kiểm tra nghiêm",
+      "Mô hình Rational Unified Process (RUP) theo kiểu ngặt",
+      "Mô hình Waterfall truyền thống đã được chuẩn cũ",
+      "Mô hình Agile (Scrum hoặc Kanban) để đáp ứng nhanh"
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Agile (Scrum, Kanban) cho phép phát triển lặp lại, phản hồi nhanh và thay đổi tính năng liên tục, phù hợp với yêu cầu của ứng dụng di động. Các mô hình Waterfall, V‑model và RUP nghiêm ngặt hơn và không thích hợp cho môi trường thay đổi nhanh.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Phân tích yêu cầu bao gồm 3 hoạt động theo đúng thứ tự nào?",
+    "options": [
+      "Làm rõ yêu cầu, xem xét yêu cầu, làm tài liệu yêu cầu",
+      "Xem xét yêu cầu, làm tài liệu yêu cầu, làm rõ yêu cầu",
+      "Làm tài liệu yêu cầu, làm rõ yêu cầu, xem xét yêu cầu",
+      "Làm rõ yêu cầu, làm tài liệu yêu cầu, xem xét yêu cầu"
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Quy trình chuẩn của phân tích yêu cầu: 1) Làm rõ (Elicit/Clarify) yêu cầu từ các bên liên quan; 2) Lập tài liệu yêu cầu (Document) – viết SRS; 3) Xem xét (Review) tài liệu để xác nhận tính đầy đủ và đúng đắn. Vì vậy thứ tự đúng là \"Làm rõ, làm tài liệu, xem xét\".",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Điều nào là đặc trưng của một thiết kế phần mềm tốt?",
+    "options": [
+      "Bao gồm các trường hợp thử nghiệm cho tất cả các thành phần",
+      "Thể hiện kết nối mạnh mẽ giữa các mô-đun của nó",
+      "Cung cấp một bức tranh hoàn chỉnh của phần mềm",
+      "Thực hiện tất cả các yêu cầu trong mô hình phân tích"
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Một thiết kế tốt phải cung cấp một cái nhìn tổng thể, rõ ràng về kiến trúc, các thành phần và cách chúng tương tác – tức là \"bức tranh hoàn chỉnh\". Các lựa chọn khác liên quan tới kiểm thử, độ kết nối (cực độ coupling) hoặc triển khai, không phải là tiêu chí đánh giá chất lượng thiết kế.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong quá trình phát triển phần mềm, hoạt động đặc tả phần mềm có nghĩa là gì?",
+    "options": [
+      "Xây dựng một hệ thống thực hiện được dựa vào thiết kế.",
+      "Xây dựng không gian giải pháp cho vấn đề.",
+      "Nhận biết vấn đề, bài toán thực tế, các yêu cầu mà người dùng đặt ra.",
+      "Thẩm định lại tính đúng đắn của giải pháp theo yêu cầu ban đầu đã đặt ra."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "Đặc tả phần mềm là bước mô tả chi tiết cách hệ thống sẽ được thực hiện dựa trên các yêu cầu đã thu thập, tức là tạo ra một mô tả có thể hiện thực hoá được. Vì vậy đáp án A là đúng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Hệ thống phần mềm phải tuân thủ các ràng buộc về thời gian, tốc độ xử lý. Đây là loại yêu cầu nào?",
+    "options": [
+      "Chức năng I",
+      "Chức năng và phi chức năng",
+      "Hệ thống phần cứng",
+      "Phi chức năng"
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Các ràng buộc về thời gian, tốc độ xử lý là các yêu cầu phi chức năng (non‑functional requirements) như hiệu năng, thời gian đáp ứng. Do đó đáp án D là đúng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Xác định yêu cầu chức năng nghĩa là gì?",
+    "options": [
+      "Mô tả trừu tượng các dịch vụ mà hệ thống phải cung cấp.",
+      "Đặc tả các yêu cầu của người dùng.",
+      "Đặc tả trừu tượng các ràng buộc mà hệ thống phải tuân theo.",
+      "Đặc tả trừu tượng các nhu cầu của người dùng mà hệ thống phải cung cấp."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "Yêu cầu chức năng mô tả các dịch vụ, chức năng mà hệ thống phải thực hiện. Vì vậy đáp án A là mô tả chính xác nhất.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Các bước thực hiện phát triển hệ thống được mô tả như sau: (a) Khảo sát, phân tích các bài toán thực tế và xác định yêu cầu cho hệ thống; (f) Dựa vào đặc tả, xác định các chức năng cần thiết; (b) Các chức năng được làm rõ hơn và chia thành các chương trình; (e) Thiết kế cấu trúc của mỗi chương trình dựa trên tài liệu thiết kế; (c) Thiết kế chi tiết, lập trình và gỡ lỗi; (d) Thực hiện kiểm thử. Hãy chọn trình tự đúng của các bước này.",
+    "options": [
+      "a-f-b-c-e-d",
+      "a-f-e-b-c-d",
+      "a-f-b-e-c-d",
+      "a-f-e-c-b-d"
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo quy trình phát triển phần mềm truyền thống (Waterfall) và các mô hình hiện đại, các giai đoạn được thực hiện theo thứ tự: 1) Khảo sát, phân tích và xác định yêu cầu (a); 2) Dựa trên yêu cầu, xác định các chức năng hệ thống (f); 3) Làm rõ các chức năng và phân chia thành các chương trình (b); 4) Thiết kế kiến trúc, cấu trúc của từng chương trình (e); 5) Thiết kế chi tiết, lập trình và gỡ lỗi (c); 6) Kiểm thử (d). Vì vậy chuỗi \"a-f-b-e-c-d\" là đúng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Dữ liệu hệ thống hiện có 100 MB và tăng 100 MB mỗi năm. Trong các mô tả yêu cầu sau, yêu cầu nào là yêu cầu chức năng?",
+    "options": [
+      "Hệ thống phải tự động tạo báo cáo doanh thu định kỳ hàng tháng cho từng phòng ban.",
+      "Hệ thống phải có dung lượng lưu trữ dự phòng tối thiểu 10 GB trong 5 năm tới.",
+      "Thời gian phản hồi của truy vấn cơ sở dữ liệu không vượt quá 2 giây.",
+      "Giao diện người dùng phải hiển thị tốt trên màn hình độ phân giải Full HD."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Yêu cầu tự động tạo báo cáo định kỳ là một chức năng/dịch vụ mà hệ thống phần mềm cần cung cấp (Functional requirement - slide SE3 trang 12-14). Các yêu cầu về dung lượng lưu trữ, thời gian phản hồi và chuẩn giao diện là các yêu cầu phi chức năng (Non-functional requirements).",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Đặc tả yêu cầu phần mềm (SRS) dành cho ai?",
+    "options": [
+      "Người lập trình và người kiểm thử.",
+      "Khách hàng và người phát triển phần mềm.",
+      "Người thiết kế phần mềm.",
+      "Người quản lý dự án phần mềm."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo chuẩn IEEE 830, tài liệu SRS được viết để cung cấp thông tin chi tiết cho khách hàng (để xác nhận yêu cầu) và cho các nhà phát triển (để thiết kế, lập trình và kiểm thử). Do đó đáp án đúng là \"Khách hàng và người phát triển phần mềm\".",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Đặc tả hệ thống mô tả gì?",
+    "options": [
+      "Chi tiết giải thuật và cấu trúc hệ thống.",
+      "Việc thi hành của mỗi thành phần hệ thống được chi tiết.",
+      "Thời gian đòi hỏi cho việc giả lập hệ thống.",
+      "Chức năng và hành vi của hệ thống dựa vào máy tính."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Đặc tả hệ thống (System Specification) tập trung mô tả các chức năng mà hệ thống phải thực hiện và hành vi của chúng khi tương tác với người dùng và môi trường. Nó không đi sâu vào giải thuật chi tiết (đó là đặc tả thiết kế) mà chỉ nêu các yêu cầu chức năng và phi chức năng. Vì vậy đáp án D là đúng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Phần mềm quản lý sinh viên http://sv.dut.udn.vn/ của Trường Đại học Bách Khoa là?",
+    "options": [
+      "Phần mềm hệ thống (System software).",
+      "Phần mềm nghiệp vụ (Business software).",
+      "Phần mềm thời gian thực (Real time software).",
+      "Phần mềm trí tuệ nhân tạo (Artificial Intelligence Software)."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Phần mềm quản lý sinh viên là một ứng dụng hỗ trợ các nghiệp vụ quản lý sinh viên (đăng ký, điểm, lịch học,…) của nhà trường. Theo phân loại phần mềm, đây là phần mềm nghiệp vụ (Business software) vì nó phục vụ một quy trình kinh doanh/hoạt động cụ thể của tổ chức, không phải là phần mềm hệ thống, thời gian thực hay trí tuệ nhân tạo.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Phát biểu nào là hợp lý nhất khi nói về mô hình phát triển phần mềm tuần tự tuyến tính?",
+    "options": [
+      "Một hướng tốt khi cần tạo nhanh một chương trình thực thi",
+      "Một hướng hợp lý khi những yêu cầu được xác định rõ",
+      "Hướng tốt nhất để dùng cho những dự án với những nhóm phát triển lớn",
+      "Một mô hình cũ phổ biến mà bây giờ hiếm khi dùng nữa"
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Mô hình phát triển phần mềm tuần tự (Waterfall) yêu cầu các yêu cầu phải được xác định và thống nhất rõ ràng ngay từ đầu, vì các giai đoạn được thực hiện một cách tuyến tính và khó thay đổi sau khi đã hoàn thành. Do đó, phát biểu đúng nhất là \"Một hướng hợp lý khi những yêu cầu được xác định rõ\".",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Yêu cầu nào là yêu cầu chức năng?",
+    "options": [
+      "Cảnh báo ngày hệ thống bị sai.",
+      "Cảnh báo người dùng khi dung lượng trống trên đĩa còn 20%.",
+      "Thực hiện thao tác thêm, xem, xóa, sửa dữ liệu bảng danh mục.",
+      "Yêu cầu chỉnh lại ngày giờ hệ thống mỗi khi làm việc."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Yêu cầu chức năng mô tả những hành vi, chức năng mà hệ thống phải thực hiện. Trong các lựa chọn, thao tác thêm, xem, xóa, sửa dữ liệu bảng danh mục là một hành vi cụ thể của hệ thống, do đó là yêu cầu chức năng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Kết quả của giai đoạn thu thập yêu cầu là?",
+    "options": [
+      "Lược đồ ngữ cảnh",
+      "Bằng ước tính chi phí dự án",
+      "Lược đồ Use case và các được đồ khác.",
+      "Tài liệu đặc tả yêu cầu phần mềm."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Giai đoạn thu thập yêu cầu nhằm xác định và ghi nhận các yêu cầu của khách hàng. Kết quả cuối cùng là tài liệu đặc tả yêu cầu phần mềm (SRS), trong đó tổng hợp các yêu cầu chức năng, phi chức năng và các tài liệu liên quan.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mô hình Prototyping? Mô tả nào sau đây là phù hợp nhất của mô hình chế thử?",
+    "options": [
+      "Phần mềm được phân thành 2 loại: loại các đặc tả yêu cầu đã được cố định không cần thay đổi và loại các đặc tả cần thay đổi. Sau đó loại phần mềm mà đặc tả yêu cầu cần thay đổi thì quá trình hành lặp, phát triển, xem xét lại và thay đổi sẽ được tiến.",
+      "Một ứng dụng lớn sẽ được phân thành các phần nhỏ (sub unit) có tính độc lập cao. Sau đó, mỗi phần nhỏ được thiết kế, lập trình và kiểm thử lặp đi.",
+      "Một sản phẩm thực nghiệm được tạo ra trong 1 giai đoạn trước của phát triển hệ thống, cho phép loại bỏ những nhập nhằng và hiểu khác nhau giữa người dùng và tổ chức phát triển hệ thống.",
+      "Công việc được thực hiện theo trình tự: lập kế hoạch cơ bản, thiết kế ngoài, thiết kế trong, thiết kế chương trình, lập trình, kiểm thử. Do đó, với kỹ thuật này, viễn cảnh của công việc như một hệ thống đầy đủ nhận được làm cho việc xác định lịch trình và..."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Mô hình Prototyping (chế thử) tạo ra một nguyên mẫu (prototype) sớm trong quá trình phát triển để thu thập phản hồi, làm rõ yêu cầu và giảm rủi ro hiểu lầm giữa khách hàng và nhà phát triển. Trong các đáp án, mô tả (c) là mô tả đúng nhất: một sản phẩm thực nghiệm được tạo ra trong giai đoạn đầu, giúp loại bỏ nhập nhằng và hiểu sai giữa người dùng và nhà phát triển.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Kỹ sư phần mềm không cần gì?",
+    "options": [
+      "Lập trình thành thạo bằng một ngôn ngữ lập trình.",
+      "Kiến thức về phân tích thiết kế hệ thống.",
+      "Kiến thức về cơ sở dữ liệu.",
+      "Kinh nghiệm quản lý dự án phần mềm."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Theo giáo trình, một kỹ sư phần mềm cần có kiến thức lập trình, thiết kế hệ thống và cơ sở dữ liệu. Kinh nghiệm quản lý dự án thường là bổ sung, không phải là yêu cầu bắt buộc trong giai đoạn đầu.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Tính khả thi của phần mềm dựa vào các yếu tố nào?",
+    "options": [
+      "Kỹ năng và năng lực của nhà phát triển.",
+      "Công nghệ, tài chính, thời gian và tài nguyên.",
+      "Nghiệp vụ và tiếp thị thương mại.",
+      "Phạm vi, ràng buộc và thị hiếu thị trường."
+    ],
+    "difficulty": "easy",
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "correct_answer_index": 1,
+    "explanation": "Theo bài giảng SE3 (slide 58, 67): Xác định tính khả thi của hệ thống tập trung vào 3 trụ cột cốt lõi: Khả thi về Kinh tế (Kinh phí/Tài chính), Khả thi về Kỹ thuật (Công nghệ) và Khả thi về Vận hành (Thời gian, tài nguyên).",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Yêu cầu nào sau đây không phải là yêu cầu chức năng?",
+    "options": [
+      "Bảo mật.",
+      "Các báo cáo kết xuất",
+      "Các chỉ tiết về dữ liệu mà được tổ chức trong hệ thống.",
+      "Những mô tả về qui trình mà hệ thống được yêu cầu xử lý."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "explanation": "Bảo mật (Security) là một trong những yêu cầu phi chức năng (Non-functional requirement) quan trọng nhất của hệ thống, không phải là yêu cầu chức năng (Functional requirement). Các báo cáo và quy trình xử lý là yêu cầu chức năng (slide SE3 trang 18-20).",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Làm rõ yêu cầu (Eliciting requirements) là gì?",
+    "options": [
+      "Giao tiếp với khách hàng và người sử dụng để xác định các yêu cầu của họ.",
+      "Các yêu cầu được tổng hợp lại theo nhiều hình thức.",
+      "Các yêu cầu được ghỉ nhận lại theo nhiều hình thức.",
+      "Xem các yêu cầu có ở"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Eliciting requirements là quá trình thu thập, khám phá và làm rõ các yêu cầu của hệ thống thông qua giao tiếp với khách hàng và người dùng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong sơ đồ Use Case, mối quan hệ giữa \"Mượn sách\" và \"Đăng nhập\" nên được thể hiện như thế nào?",
+    "options": [
+      "Mối quan hệ Include (Bao gồm).",
+      "Mỗi quan hệ Extend (Mở rộng).",
+      "Mối quan hệ Association (Kết hợp).",
+      "Mối quan hệ Generalization (Tổng quát hóa)."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong mô hình Use Case, khi một hành động (use case) luôn phải được thực hiện trước khi thực hiện một hành động khác, ta dùng quan hệ <<include>>. \"Đăng nhập\" là tiền đề bắt buộc trước khi \"Mượn sách\" hoặc \"Trả sách\" được thực hiện, vì vậy \"Mượn sách\" (và các use case khác) sẽ <<include>> \"Đăng nhập\".",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "CASE là từ viết tắt của?",
+    "options": [
+      "Computer Analyzing Software Engineering",
+      "Computer Aided Software Engineering",
+      "Cost Aided Software Engineering",
+      "Control Aided Software Engineering"
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "CASE (Computer Aided Software Engineering) là tập hợp các công cụ hỗ trợ quy trình phát triển phần mềm, giúp tăng năng suất và chất lượng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Tài liệu nào sau đây sẽ được tạo ra trong pha thiết kế hệ thống?",
+    "options": [
+      "Thiết kế chi tiết",
+      "Kế hoạch kiểm thử",
+      "Lập kế hoạch",
+      "Mã lệnh"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Trong giai đoạn thiết kế hệ thống, các tài liệu thường được tạo ra bao gồm thiết kế chi tiết, mô hình dữ liệu, sơ đồ luồng, v.v. Các tài liệu như kế hoạch kiểm thử, lập kế hoạch và mã lệnh thuộc các giai đoạn khác.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Hai (02) hình thức dùng mô tả yêu cầu là:",
+    "options": [
+      "Yêu cầu cụ thể và yêu cầu trừu tượng",
+      "Yêu cầu chủ động và yêu cầu thụ động",
+      "Yêu cầu người dùng và yêu cầu hệ thống",
+      "Yêu cầu chức năng và yêu cầu phi chức năng"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Các hình thức mô tả yêu cầu thường được phân thành yêu cầu chức năng và phi chức năng, hoặc yêu cầu người dùng và yêu cầu hệ thống, tùy vào mức độ chi tiết và khái niệm trừu tượng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Tác vụ nào không được biểu diễn như là một phần của phân tích yêu cầu phần mềm?",
+    "options": [
+      "Đặc tả và xem xét",
+      "Định giá và tổng hợp",
+      "Lập kế hoạch và lịch biểu",
+      "Mô hình hóa và thừa nhận vấn đề"
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong quá trình phân tích yêu cầu phần mềm, các tác vụ chính bao gồm đặc tả, xem xét, lập kế hoạch, lịch biểu và mô hình hóa. Định giá và tổng hợp thường thuộc giai đoạn quản lý dự án, không phải là phần của phân tích yêu cầu.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mối quan tâm chính của công nghệ phần mềm là gì?",
+    "options": [
+      "Phần mềm có thể dùng lại.",
+      "Sản xuất phần cứng.",
+      "Sản xuất phần mềm.",
+      "Câu hình mạng."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong các tiêu chí chất lượng phần mềm (đúng đắn, tin cậy, dễ bảo trì, tái sử dụng, hiệu quả, thân thiện) yếu tố \"tái sử dụng\" (reusability) là một trong những mối quan tâm chính. Các đáp án còn lại không phản ánh mục tiêu cốt lõi của công nghệ phần mềm.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mỗi mệnh đề sau đây mô tả công việc cho một tiền trình phát triển hệ thống. Hãy chỉ ra trình tự phát triển đúng:",
+    "options": [
+      "Các bài toán thực tế được khảo sát, phân tích, sau đó các yêu cầu cho hệ thống đích được xác định",
+      "Các chức năng được yêu cầu cho phát triển hệ thống được phân chia thành các chương trình tạo cho luồng tiến trình được rõ hơn.",
+      "Các thủ tục xử lý chi tiết được thiết kế, mã hóa và hiệu chỉnh",
+      "Kiểm thử được tiến hành"
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong quy trình phát triển theo mô hình Thác nước, các bước thường là: 1) Thu thập và phân tích yêu cầu (a), 2) Xác định các chức năng cần thiết (f), 3) Phân chia chức năng thành các chương trình (b), 4) Thiết kế cấu trúc chương trình (e), 5) Mã hóa và hiệu chỉnh (c), 6) Kiểm thử (d). Do đó trình tự đúng là a‑f‑b‑e‑c‑d.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Cách tốt nhất để đưa tới việc xem xét việc đánh giá yêu cầu là?",
+    "options": [
+      "Gửi họ tới đội thiết kế và xem họ có sự quan tâm P Fag nào không",
+      "Nhờ khách hàng kiểm tra yêu cầu",
+      "Kiểm tra lỗi mô hình hệ thống.",
+      "Dùng danh sách các câu hỏi kiểm tra để kiểm tra mỗi yêu cầu."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong quá trình đánh giá yêu cầu, việc sử dụng một danh sách các câu hỏi kiểm tra (requirement checklist) giúp kiểm tra tính đầy đủ, chính xác và khả thi của từng yêu cầu. Phương pháp này giúp phát hiện sớm các thiếu sót, sai sót và đảm bảo rằng yêu cầu đáp ứng đúng nhu cầu thực tế của khách hàng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Theo thống kê từ những thách thức đối với công nghệ phần mềm thì lỗi nhiều nhất là do?",
+    "options": [
+      "Thiết kế.",
+      "Phân tích yêu cầu.",
+      "Kiểm thử.",
+      "Kiểm tra và bảo trì. Not yet"
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Nhiều nghiên cứu cho thấy lỗi phần mềm xuất phát chủ yếu từ việc phân tích yêu cầu không đầy đủ hoặc sai lệch, dẫn đến thiết kế và triển khai sai hướng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mô tả nào sau đây là phù hợp nhất của mô hình bản mẫu (Prototyping Model)?",
+    "options": [
+      "Một sản phẩm thực nghiệm được lạo ra trong giai đoạn trước của phát triển hệ thống, cho phép loại bỏ những nhập nhằng và hiểu khác nhau giữa",
+      "Một ứng dụng lớn sẽ được phân thành các phần người dùng và tổ chức phát triển hệ thống. Các phần nhỏ (sub‑unit) có tính độc lập cao. Sau đó, mỗi phần nhỏ được thiết kế, lập trình và kiểm thử lặp đi",
+      "Phần mềm quản lý sinh viên là phần mềm nghiệp vụ (Business software).",
+      "Phần mềm được phân thành 2 loại: loại các đặc tả yêu cầu đã được cố định không cần thay đổi và loại các đặc tả cần thay đổi. Khi yêu cầu cần thay đổi, quá trình phát triển, xem xét lại và thay đổi sẽ được tiến hành lặp."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Mô hình Prototyping (bản mẫu) tập trung vào việc xây dựng một nguyên mẫu nhanh để thu thập phản hồi, làm rõ yêu cầu và giảm sự nhập nhằng. Đáp án A mô tả đúng nhất quá trình này, trong khi các đáp án còn lại mô tả các mô hình khác (phân chia hệ thống, phần mềm nghiệp vụ, hoặc mô hình thay đổi yêu cầu).",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Yêu cầu là? Kết quả cuối cùng của giai đoạn xác định và phân tích",
+    "options": [
+      "Tài liệu SRS.",
+      "Sơ đồ DFD.",
+      "Sơ đồ ERD.",
+      "Sơ đồ Use case."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong giai đoạn xác định và phân tích, kết quả cuối cùng là tài liệu SRS (Software Requirements Specification). SRS ghi nhận đầy đủ các yêu cầu chức năng và phi chức năng, là tài liệu tham chiếu cho các giai đoạn tiếp theo.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Bạn đang xây dựng hệ thống thanh toán ngân hàng có yêu cầu độ tin cậy cực cao và tài liệu kiểm chứng chặt chẽ. Mô hình nào phù hợp nhất?",
+    "options": [
+      "Mô hình Prototype để lấy ý kiến khách hàng hàng tuần.",
+      "Mô hình V-model để kiểm thử song hành với các giai đoạn phát triển.",
+      "Mô hình Agile Scrum để tăng tốc độ ra mắt thị trường.",
+      "Mô hình Spiral để ưu tiên các tính năng phụ trước khi làm chính."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "explanation": "Đối với hệ thống thanh toán ngân hàng yêu cầu độ tin cậy cao và tài liệu kiểm chứng chặt chẽ, mô hình V‑model là lựa chọn thích hợp vì nó nhấn mạnh việc kiểm thử song hành với mỗi giai đoạn phát triển, giúp phát hiện lỗi sớm và tạo ra tài liệu chi tiết cho từng bước.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong yêu cầu phi chức năng, phát biểu \"Yêu cầu về hệ thống được phát triển như tốc độ, bộ nhớ, độ tin cậy, tính di chuyển được, tính dùng lại được ...\" là?",
+    "options": [
+      "Yêu cầu về phương pháp thiết kế và lập trình.",
+      "Các yêu cầu ngoại lai.",
+      "Các yêu cầu về sản phẩm.",
+      "Yêu cầu về quá trình phát triển phần mềm."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Các tiêu chí như tốc độ, bộ nhớ, độ tin cậy, khả năng di chuyển và khả năng tái sử dụng là các yêu cầu phi chức năng thuộc nhóm \"yêu cầu về sản phẩm\" (product quality attributes) theo chuẩn IEEE 830.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Mục nào sau đây không bao gồm trong tài liệu SRS?",
+    "options": [
+      "Hướng dân sử dụng.",
+      "Mục tiêu thực hiện.",
+      "Yêu cầu chức năng.",
+      "Yêu cầu phi chức năng."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "explanation": "Trong tài liệu SRS (Software Requirements Specification) thường bao gồm các yêu cầu chức năng, yêu cầu phi chức năng, mục tiêu thực hiện, v.v., nhưng không bao gồm phần hướng dẫn sử dụng cho người dùng cuối; phần này thuộc tài liệu hướng dẫn (User Manual) riêng.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Phát biểu nào sau đây là không đúng khi nói đến quá trình thu thập yêu cầu?",
+    "options": [
+      "Yêu cầu luôn được biết một cách chính xác.",
+      "Yêu cầu phải luôn thống nhất.",
+      "Yêu cầu rất dễ bị thay đổi.",
+      "Yêu cầu rất khó phát hiện."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "hard",
+    "explanation": "Trong quá trình thu thập yêu cầu, thông tin thường chưa đầy đủ và có thể thay đổi. Vì vậy tuyên bố \"Yêu cầu luôn được biết một cách chính xác\" là sai. Các yêu cầu phải được thống nhất, có thể thay đổi và thường khó phát hiện.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Trong thiết kế hướng đối tượng, nguyên tắc \"Loose answered coupling\" mang lại lợi ích gì cho việc bảo trì hệ thống phần mềm?",
+    "options": [
+      "Cho phép sử dụng các biền toàn cục để truyền dữ liệu nhanh hơn.",
+      "Giúp giảm sự phụ thuộc giữa các module, dễ dàng thay đổi độc lập.",
+      "Tăng cường số lượng hàm trong mỗi lớp (Class) để xử lý tác vụ.",
+      "Hợp nhất toàn bộ các lớp (Class) thành một cấu trúc duy nhất."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Nguyên tắc loose coupling (kết nối lỏng) giúp các module không phụ thuộc lẫn nhau, do đó khi một module thay đổi thì ít ảnh hưởng đến các module khác. Điều này làm giảm chi phí bảo trì, tăng tính mở rộng và khả năng tái sử dụng. Các lựa chọn khác không phản ánh đúng lợi ích của loose coupling.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Not yet SRS là viết tắt của?",
+    "options": [
+      "System Requirement Specification.",
+      "Studying Requirement Specification.",
+      "Software Requirement Specification.",
+      "Solve Requirement Specification."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "SRS (Software Requirement Specification) là tài liệu mô tả chi tiết các yêu cầu chức năng và phi chức năng của phần mềm. Các yêu cầu này được thống nhất giữa khách hàng và nhà phát triển, là cơ sở để thiết kế, lập trình và kiểm thử. Các đáp án khác không phản ánh đúng khái niệm chuẩn của SRS.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Phần mềm có nghĩa là?",
+    "options": [
+      "Thẩm định lại tính đúng đắn của giải pháp theo yêu cầu ban đầu đã đặt ra.",
+      "Xây dựng một hệ thống thực hiện được dựa vào thiết kế.",
+      "Xây dựng không gian giải pháp cho vấn đề.",
+      "Nhận biết vấn đề, bài toán thực tế, các yêu cầu mà người dùng đặt ra."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "explanation": "Phần mềm (software) là tập hợp các chương trình, dữ liệu và tài liệu hướng dẫn thực hiện các chức năng được thiết kế dựa trên yêu cầu của người dùng. Vì vậy, định nghĩa gần nhất trong các lựa chọn là \"Xây dựng một hệ thống thực hiện được dựa vào thiết kế\" (đáp án B). Các đáp án còn lại mô tả các hoạt động liên quan đến phân tích, đánh giá hoặc xác định yêu cầu, không phải là định nghĩa trực tiếp của phần mềm.",
+    "_priority": 2,
+    "_source": "Ảnh Đợt 1"
+  },
+  {
+    "question_text": "Để xây dựng mô hình hệ thống, kỹ sư phải quan tâm tới một trong những nhân tố hạn chế sau?",
+    "options": [
+      "Những đối tượng và những hoạt động",
+      "Lịch biểu và các mốc sự kiện",
+      "Ngân sách và phí tổn",
+      "Những giả định và những ràng buộc"
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Khi mô hình hoá hệ thống, các yếu tố hạn chế (constraints) như giả định và ràng buộc phải được xem xét để đảm bảo mô hình khả thi và phù hợp với môi trường thực tế. Đây là nội dung cơ bản trong phân tích yêu cầu, do đó đáp án D là đúng. Các lựa chọn A, B, C là các yếu tố quan trọng nhưng không thuộc nhóm \"nhân tố hạn chế\" trong ngữ cảnh mô hình hệ thống.",
+    "sourceImages": [
+      "Hi/Hi (8).jpg",
+      "Hiếu/Hiếu (9).jpg",
+      "Hu/Hu (14).jpg",
+      "Hu/Hu (2).jpg",
+      "Hu/Hu (24).jpg",
+      "Hu/Hu (32).jpg",
+      "THỦY VÔ NGÂN/Thi thử (1).jpg",
+      "TVN/TVN (16).jpg",
+      "Th/Th (11).jpg",
+      "Tr/Tr (19).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Loại hình đặc tả nào được dùng phổ biến trong tài liệu SRS?",
+    "options": [
+      "Đặc tả bằng sơ đồ.",
+      "Đặc tả chức năng.",
+      "Đặc tả đối tượng.",
+      "Đặc tả cấu trúc dữ liệu."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "Trong tài liệu SRS (Software Requirements Specification) phần quan trọng nhất là mô tả các chức năng mà hệ thống phải thực hiện. Do đó, \"đặc tả chức năng\" là loại hình đặc tả được sử dụng phổ biến nhất. Các dạng đặc tả khác như sơ đồ, đối tượng hay cấu trúc dữ liệu thường chỉ là phụ trợ.",
+    "sourceImages": [
+      "Hu/Hu (19).jpg",
+      "Hu/Hu (23).jpg",
+      "Hu/Hu (59).jpg",
+      "THỦY VÔ NGÂN/Thi thử (14).jpg",
+      "THỦY VÔ NGÂN/Thi thử (2).jpg",
+      "TVN/TVN (1).jpg",
+      "TVN/TVN (13).jpg",
+      "To/To (13).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Xác nhận yêu cầu (Requirements Validation) được thực hiện bởi",
+    "options": [
+      "Phân tích viên và người dùng.",
+      "Phân tích viên và lập trình viên.",
+      "Phân tích viên và các bên có liên quan.",
+      "Phân tích viên và khách hàng."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong quá trình Requirements Validation, mục tiêu là xác nhận rằng các yêu cầu đã được ghi nhận đúng và đầy đủ. Việc này thường được thực hiện bởi người phân tích (Business Analyst) cùng với các bên liên quan (stakeholders) như người dùng, khách hàng, và các bộ phận liên quan. Các lựa chọn khác (lập trình viên, người dùng, khách hàng) không bao gồm đầy đủ các bên liên quan cần tham gia đánh giá toàn diện.",
+    "sourceImages": [
+      "Hu/Hu (24).jpg",
+      "Hu/Hu (37).jpg",
+      "Hu/Hu (57).jpg",
+      "Ph/Ph (9).jpg",
+      "THỦY VÔ NGÂN/Thi thử (1).jpg",
+      "TVN/TVN (16).jpg",
+      "Tr/Tr (8).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Yêu cầu có thể chia ra thành các loại nào sau đây?",
+    "options": [
+      "Chức năng, phi chức năng, yêu cầu miền ứng dụng.",
+      "Chức năng, phi chức năng.",
+      "Chức năng, phi chức năng, yêu cầu hệ thống.",
+      "Chức năng, phi chức năng, yêu cầu nghiệp vụ."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong phân tích yêu cầu, các yêu cầu thường được phân thành ba nhóm chính: (1) Yêu cầu chức năng – mô tả các hành vi mà hệ thống phải thực hiện; (2) Yêu cầu phi chức năng – các thuộc tính chất lượng như hiệu năng, bảo mật, khả năng mở rộng; (3) Yêu cầu nghiệp vụ (hoặc yêu cầu miền) – các ràng buộc, quy tắc và mục tiêu kinh doanh đặc thù của lĩnh vực ứng dụng. Vì vậy đáp án đúng là \"Chức năng, phi chức năng, yêu cầu nghiệp vụ\".",
+    "sourceImages": [
+      "Ho/Ho (3).jpg",
+      "Hu/Hu (23).jpg",
+      "Hu/Hu (57).jpg",
+      "THỦY VÔ NGÂN/Thi thử (2).jpg",
+      "TVN/TVN (1).jpg",
+      "To/To (18).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Khi dữ liệu tăng lên 100 MB mỗi năm, hệ thống phải đáp ứng yêu cầu nào sau đây?",
+    "options": [
+      "Hệ thống phải có khả năng mở rộng để đáp ứng tăng trưởng dữ liệu",
+      "Hệ thống phải thực hiện sao lưu định kỳ",
+      "Hệ thống phải phát sinh ra một báo cáo về tất cả các chiến dịch quảng cáo cho một khách hàng cụ thể",
+      "Hệ thống phải cho phép những người sử dụng nhập vào chi tiết các khách hàng"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Khi dữ liệu tăng liên tục, một yêu cầu quan trọng trong phân tích yêu cầu là thiết kế hệ thống có khả năng mở rộng (scalable) để đáp ứng khối lượng dữ liệu lớn hơn trong tương lai. Các yêu cầu khác như sao lưu, báo cáo, nhập dữ liệu cũng quan trọng, nhưng trong ngữ cảnh tăng trưởng dữ liệu, khả năng mở rộng là ưu tiên hàng đầu.",
+    "sourceImages": [
+      "Ho/Ho (4).jpg",
+      "Hu/Hu (17).jpg",
+      "THỦY VÔ NGÂN/Thi thử (10).jpg",
+      "TVN/TVN (9).jpg",
+      "Ta/Ta (3).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Đặc tả: Hệ thống quản lý thư viện cần cho phép \"Thủ thư\" thực hiện \"Mượn sách\", \"Trả sách\" và \"Tra cứu sách\". Ngoài 1.0 Marked out of ra, \"Thủ thư\" cũng cần thực hiện \"Đăng nhập\" trước khi làm bất kỳ việc gì. Trong sơ đồ Use Case, mối quan hệ giữa \"Mượn sách\" và \"Đăng nhập\" nên được thể hiện như thế nào?",
+    "options": [
+      "Mối quan hệ Include (Bao gồm).",
+      "Mỗi quan hệ Extend (Mở rộng).",
+      "Mối quan hệ Association (Kết hợp).",
+      "Mối quan hệ Generalization (Tổng quát hóa)."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong UML, mối quan hệ Include được dùng khi một use case luôn bao gồm một use case khác. \"Đăng nhập\" là một điều kiện tiên quyết cho \"Mượn sách\"; do đó \"Mượn sách\" luôn bao gồm \"Đăng nhập\". Mối quan hệ Extend dùng khi một use case có thể mở rộng tùy chọn, không phải lúc nào cũng xảy ra. Association chỉ biểu thị mối liên kết giữa các actor và use case. Generalization dùng cho các use case cha-con. Vì vậy, mối quan hệ đúng là Include.",
+    "sourceImages": [
+      "Hu/Hu (29).jpg",
+      "Hu/Hu (51).jpg",
+      "THỦY VÔ NGÂN/Thi thử (7).jpg",
+      "TVN/TVN (6).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Mỗi mục dưới đây mô tả công việc cho một tiến trình phát triển hệ thống. Hãy chỉ ra trình tự phát triển đúng:",
+    "options": [
+      "a-f-e-b-c-d",
+      "a-f-b-e-c-d",
+      "a-f-b-c-e-d",
+      "a-f-e-c-b-d"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Quy trình phát triển hệ thống thường diễn ra theo các bước: \n(a) Khảo sát, phân tích các bài toán thực tế và xác định yêu cầu hệ thống; \n(f) Dựa trên đặc tả, xác định các chức năng cần thiết; \n(e) Thiết kế cấu trúc (kiến trúc) của mỗi chương trình; \n(b) Phân chia các chức năng thành các chương trình, làm rõ luồng tiến trình; \n(c) Thiết kế chi tiết, mã hoá và hiệu chỉnh các thủ tục xử lý; \n(d) Thực hiện kiểm thử. \nTrình tự này tương ứng với chuỗi a‑f‑e‑b‑c‑d, là đáp án A.",
+    "sourceImages": [
+      "Hu/Hu (16).jpg",
+      "THỦY VÔ NGÂN/Thi thử (11).jpg",
+      "TVN/TVN (10).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Mô hình phát triển phần mềm dựa trên mẫu thử (prototype) là?",
+    "options": [
+      "Một phương pháp thích hợp được sử dụng khi các yêu cầu đã được xác định rõ ràng.",
+      "Một mô hình rất rủi ro, khó đưa ra được một sản phẩm tốt",
+      "Phương pháp tốt nhất được sử dụng trong các dự án có nhiều thành viên.",
+      "Một phương pháp hữu ích khi khách hàng không thể xác định yêu cầu một cách rõ ràng."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Mô hình Prototype được thiết kế để giải quyết tình huống khi yêu cầu chưa rõ ràng. Bằng cách xây dựng một mẫu thử nhanh, khách hàng có thể trực quan hóa và điều chỉnh yêu cầu trước khi triển khai toàn bộ hệ thống. Các lựa chọn khác không phản ánh đúng mục tiêu của mô hình Prototype.",
+    "sourceImages": [
+      "Hu/Hu (47).jpg",
+      "Ta/Ta (18).jpg",
+      "Th/Th (11).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Phần mềm dự báo thời tiết thu thập các số liệu về nhiệt độ, độ ẩm và thực hiện tính toán để cho ra các dự báo thời tiết là một ví dụ của loại phần mềm nào?",
+    "options": [
+      "Phần mềm thời gian thực (Real‑time software).",
+      "Phần mềm hệ thống (System software).",
+      "Phần mềm trí tuệ nhân tạo (Artificial Intelligence).",
+      "Phần mềm ứng dụng (Application software)."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Phần mềm dự báo thời tiết phải thu thập dữ liệu môi trường và xử lý chúng trong thời gian ngắn để cung cấp kết quả kịp thời cho người dùng. Đây là đặc điểm của phần mềm thời gian thực, nơi mà thời gian đáp ứng (deadline) là yếu tố quan trọng. Các lựa chọn khác (phần mềm hệ thống, AI, ứng dụng) không nhấn mạnh yêu cầu đáp ứng thời gian như trong mô tả.",
+    "sourceImages": [
+      "Hu/Hu (9).jpg",
+      "Tr/Tr (18).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Yêu cầu nào sau đây mô tả một yêu cầu chức năng?",
+    "options": [
+      "Hệ thống phải có khả năng trả lời tất cả các truy vấn trong 5 giây.",
+      "Hệ thống phải cho phép người sử dụng nhập vào các chi tiết của các chiến dịch quảng cáo.",
+      "Hàng tháng, báo cáo phải nộp lên giám đốc trước ngày 5 của tháng sau đó.",
+      "Các người sử dụng của hệ thống sẽ gây ra ít lỗi hơn 50% so với hệ thống hiện tại."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Yêu cầu chức năng mô tả những gì hệ thống phải làm. Trong các lựa chọn, câu \"Hệ thống phải cho phép người sử dụng nhập vào các chi tiết của các chiến dịch quảng cáo\" mô tả một hành vi cụ thể của hệ thống – cho phép nhập dữ liệu – do đó là yêu cầu chức năng. Các câu còn lại liên quan tới thời gian đáp ứng (phi chức năng), lịch trình (phi chức năng) hoặc mức độ lỗi (đặc tính chất lượng), không phải mô tả hành vi trực tiếp.",
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Kiểm thử phần mềm cần dựa trên thiết kế vì:",
+    "options": [
+      "Kiểm thử chỉ kiểm tra các chức năng đã được triển khai.",
+      "Thiết kế cung cấp các điểm kiểm soát và kịch bản kiểm thử cần thiết.",
+      "Sự thay đổi là tính chất đặc trưng của phần mềm.",
+      "Có thể lập trình bằng nhiều ngôn ngữ khác nhau."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE5",
+    "topic_name": "SE5: Lập trình & Kiểm thử phần mềm",
+    "difficulty": "medium",
+    "explanation": "Kiểm thử dựa trên thiết kế (design‑based testing) nghĩa là các trường hợp kiểm thử được xây dựng dựa trên các artefact thiết kế như sơ đồ lớp, sơ đồ tuần tự, mô tả giao diện và các yêu cầu phi chức năng. Nhờ có thiết kế, người kiểm thử biết được các điểm quan trọng cần kiểm tra, các ràng buộc và luồng dữ liệu, từ đó tạo ra các kịch bản kiểm thử có tính bao phủ cao. Các đáp án A, C và D không giải thích lý do tại sao thiết kế là nền tảng cho kiểm thử; do đó đáp án B là đúng.",
+    "sourceImages": [
+      "A Á/Thi (12).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Mô hình nào sau đây mô tả đúng nhất mô hình Prototyping?",
+    "options": [
+      "Yêu cầu phần mềm được chia thành hai loại: các đặc tả không cần thay đổi và các đặc tả cần thay đổi; sau đó phần mềm được phát triển, kiểm tra lại và thay đổi cho đến khi đáp ứng yêu cầu.",
+      "Một ứng dụng lớn được chia thành các phần nhỏ (sub‑unit) có tính độc lập cao; mỗi phần nhỏ được thiết kế, lập trình và kiểm thử riêng biệt.",
+      "Công việc được thực hiện theo kế hoạch cố định, thiết kế trước và triển khai tuần tự.",
+      "Sản phẩm được tạo ra dựa trên một bộ các mô hình thử nghiệm, cho phép người dùng và nhà phát triển thay đổi thiết kế trong quá trình phát triển."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Mô hình Prototyping tập trung vào việc xây dựng một nguyên mẫu (prototype) nhanh chóng để thu thập và làm rõ yêu cầu, sau đó lặp lại việc sửa đổi và kiểm thử cho đến khi đáp ứng được nhu cầu người dùng. Đáp án A nêu rõ việc phân loại các đặc tả yêu cầu thành những phần không cần thay đổi và những phần cần thay đổi, rồi lặp lại quá trình phát triển và kiểm thử – đây là mô tả đúng nhất của mô hình Prototyping. Các đáp án B, C và D mô tả các khái niệm khác (modularization, Waterfall, và một mô hình thử nghiệm không đặc trưng cho Prototyping).",
+    "sourceImages": [
+      "A Á/Thi (13).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Xác nhận yêu cầu (Requirements Validation) được tiến hành bởi",
+    "options": [
+      "Phân tích viên và lập trình viên.",
+      "Phân tích viên và người dùng.",
+      "Phân tích viên và khách hàng.",
+      "Phân tích viên và các bên có liên quan."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Requirements Validation là quá trình xác nhận rằng các yêu cầu đã được hiểu đúng và đáp ứng nhu cầu của tất cả các bên liên quan. Do đó, người thực hiện thường là phân tích viên cùng với các bên có liên quan (stakeholders) bao gồm khách hàng, người dùng cuối, và các bộ phận liên quan khác. Việc tham gia của lập trình viên, người dùng hay khách hàng riêng lẻ không đủ để đảm bảo tính toàn diện của quá trình xác nhận.",
+    "sourceImages": [
+      "A Á/Thi (2).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Trong thiết kế hướng đối tượng, nguyên lý Loose Coupling mang lại lợi ích gì cho việc bảo trì hệ thống phần mềm? Giúp giảm sự phụ thuộc giữa các module, cho phép thay đổi độc lập.",
+    "options": [
+      "Tăng tính tái sử dụng của các thành phần.",
+      "Cho phép sử dụng các biến toàn cục để truyền dữ liệu.",
+      "Hợp nhất toàn bộ các lớp thành một cấu trúc duy nhất, giảm số lượng lớp.",
+      "Giúp thay đổi độc lập, giảm sự phụ thuộc giữa các module, hỗ trợ bảo trì."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Loose Coupling (độ kết nối lỏng) là nguyên tắc thiết kế nhằm giảm tối đa sự phụ thuộc giữa các module. Khi các module ít phụ thuộc vào nhau, việc thay đổi, bảo trì hoặc mở rộng một module không ảnh hưởng tới các module khác, do đó giảm chi phí bảo trì và rủi ro lỗi. Các đáp án A, B, C không phản ánh nguyên tắc này; chỉ đáp án D mô tả đúng lợi ích của Loose Coupling.",
+    "sourceImages": [
+      "A Á/Thi (4).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "mềm có nghĩa là? Trong quá trình phát triền phần mềm, hoạt động thiết kế phần",
+    "options": [
+      "Thẩm định lại tính đúng đắn của giải pháp theo yêu cầu ban đầu đã đặt ra.",
+      "Phân tích yêu cầu và thiết kế kiến trúc hệ thống",
+      "Xây dựng không gian giải pháp cho vấn đề Xây dựng một hệ thống thực hiện được dựa vào thiết kế.",
+      "Nhận biết vấn đề, bài toán thực tế, các yêu cầu mà người dùng đặt ra."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong quá trình phát triển phần mềm, hoạt động thiết kế phần mềm chủ yếu là thẩm định lại tính đúng đắn của giải pháp so với yêu cầu ban đầu. Các hoạt động khác như xây dựng không gian giải pháp, nhận biết vấn đề, hoặc phân tích yêu cầu là các bước trước hoặc đồng thời, nhưng không phải là mục tiêu chính của thiết kế.",
+    "sourceImages": [
+      "Hu/Hu (31).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "SRS là việt tắt của? 1.0 Marked out of Software Requirement Specification.",
+    "options": [
+      "Software Requirements Specification.",
+      "Solve Requirement Specification.",
+      "Studying Requirement Specification.",
+      "System Requirement Specification."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "easy",
+    "explanation": "SRS là viết tắt của Software Requirements Specification, tài liệu mô tả chi tiết các yêu cầu của hệ thống. Các lựa chọn khác không đúng với định nghĩa chuẩn của SRS.",
+    "sourceImages": [
+      "Hu/Hu (37).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Yêu cầu nào là yêu cầu chức năng? Not yet answered Marked out of",
+    "options": [
+      "Thực hiện thao tác thêm, xem, xóa, sửa dữ liệu 1.0 bảng danh mục.",
+      "Yêu cầu chỉnh lại ngày giờ hệ thống mỗi khi làm việc.",
+      "Cảnh báo ngày hệ thống bị sai.",
+      "Cảnh báo người dùng khi dung lượng trống trên đĩa còn 20%.",
+      "Clear my choice"
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Yêu cầu chức năng mô tả những hành động mà hệ thống phải thực hiện. Việc thực hiện thao tác CRUD trên bảng danh mục là một yêu cầu chức năng. Các lựa chọn khác liên quan đến cấu hình hệ thống hoặc cảnh báo, mặc dù là hành vi, nhưng thường được phân loại là yêu cầu phi chức năng hoặc yêu cầu bảo trì.",
+    "sourceImages": [
+      "Hu/Hu (41).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Thẩm định là công việc chỉ được thực hiện sau?",
+    "options": [
+      "Các giai đoạn phát triển phần mềm như: đặc tả, thiết kế, lập trình.",
+      "Tất cả các giai đoạn phát triển phần mềm như: đặc tả, thiết kế, lập trình.",
+      "Giai đoạn thiết kế và lập trình.",
+      "Giai đoạn đặc tả."
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong mô hình kiểm soát chất lượng phần mềm, \"thẩm định\" (appraisal) là hoạt động kiểm tra và đánh giá sản phẩm dựa trên các tiêu chuẩn đã được xác định. Hoạt động này chỉ có ý nghĩa sau khi các yêu cầu phần mềm (đặc tả) đã được hoàn thiện, vì chỉ khi có đặc tả rõ ràng mới có thể so sánh sản phẩm với tiêu chuẩn. Do đó, thẩm định được thực hiện sau giai đoạn đặc tả, chứ không phải sau các giai đoạn thiết kế hay lập trình.",
+    "sourceImages": [
+      "Hu/Hu (52).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Thiết kế hướng đến sự thay đổi quan trọng, vì?",
+    "options": [
+      "kiểm thử cần phải dựa trên thiết kế. 1.0",
+      "sự thay đổi là tính chất đặc trưng của phần mềm.",
+      "có thể lập trình bằng nhiều ngôn ngữ khác nhau.",
+      "thiết kế đòi hỏi sự sáng tạo."
+    ],
+    "correct_answer_index": 1,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Thiết kế phần mềm phải hướng tới khả năng thích ứng với thay đổi vì phần mềm luôn thay đổi theo yêu cầu, môi trường và công nghệ. Do đó, mục tiêu chính của thiết kế là tạo ra kiến trúc có thể mở rộng và sửa đổi dễ dàng, tránh việc phải viết lại toàn bộ hệ thống khi có yêu cầu mới.",
+    "sourceImages": [
+      "Ph/Ph (13).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Vô hình gia tăng (Incremental Model) khác mô hình xoăn (Spiral Model) như thế nào?",
+    "options": [
+      "Tất cả phương án đều đúng",
+      "Tiến độ có thể đo lường được cho mô hình gia tăng.",
+      "Người dùng có thể sớm nhìn thấy hệ thống trong Incremental Model.",
+      "Các yêu cầu thay đổi có thể được giải quyết trong Incremental Model."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE2",
+    "topic_name": "SE2: Quản lý dự án & Các mô hình phát triển phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong mô hình Incremental, tiến độ được chia thành các phần (increments) có thể đo lường, người dùng có thể xem và đánh giá sớm, và các yêu cầu thay đổi được xử lý trong từng increment. Mô hình Spiral tập trung vào phân tích rủi ro và lặp lại các vòng, không nhất thiết cung cấp các tính năng sớm như Incremental. Do đó, tất cả các tuyên bố đều đúng khi so sánh hai mô hình.",
+    "sourceImages": [
+      "Th/Th (10).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Một yêu cầu phần mềm cần đáp ứng tiêu chí nào sau đây?",
+    "options": [
+      "Yêu cầu phải được mô tả chi tiết.",
+      "Yêu cầu phải được kiểm tra tính khả thi.",
+      "Yêu cầu phải luôn thống nhất.",
+      "Yêu cầu rất khó phát hiện."
+    ],
+    "correct_answer_index": 2,
+    "topic_code": "SE3",
+    "topic_name": "SE3: Phân tích & Đặc tả yêu cầu phần mềm",
+    "difficulty": "medium",
+    "explanation": "Trong quá trình thu thập và mô tả yêu cầu, tính thống nhất (đồng nhất) của yêu cầu là yếu tố bắt buộc để tránh mâu thuẫn và lỗi trong thiết kế. Các yêu cầu phải không mâu thuẫn với nhau và phải được duy trì ở trạng thái nhất quán trong suốt vòng đời dự án. Các lựa chọn A và B là các hoạt động hỗ trợ, còn D là một nhận xét không đúng vì yêu cầu không nhất thiết luôn khó phát hiện nếu được khai thác đúng cách.",
+    "sourceImages": [
+      "Th/Th (4).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "% so với hệ thống hiện tại",
+    "options": [
+      "Hệ thống phải cho phép người dùng đăng nhập bằng tài khoản cá nhân",
+      "Hệ thống phải lưu trữ thông tin khách hàng trong cơ sở dữ liệu",
+      "Hệ thống phải cho phép người sử dụng nhập vào các chi tiết của các chiến dịch quảng cáo",
+      "Hệ thống phải có khả năng trả lời tất cả các truy vấn trong 5 giây"
+    ],
+    "correct_answer_index": 3,
+    "topic_code": "SE1",
+    "topic_name": "SE1: Tổng quan Công nghệ phần mềm",
+    "difficulty": "easy",
+    "explanation": "Trong các đáp án, chỉ có đáp án D mô tả một yêu cầu phi chức năng về hiệu suất (thời gian phản hồi ≤ 5 giây). Các đáp án A, B và C là các yêu cầu chức năng (đăng nhập, lưu trữ dữ liệu, nhập chi tiết chiến dịch). Vì câu hỏi yêu cầu chọn yêu cầu phi chức năng % so với hệ thống hiện tại, đáp án đúng là D.",
+    "sourceImages": [
+      "To/To (17).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  },
+  {
+    "question_text": "Câu hỏi 8: Thiết kế hướng đến sự thay đổi",
+    "options": [
+      "Sự thay đổi là tính chất đặc trưng của phần mềm.",
+      "Kiểm thử cần phải dựa trên thiết kế.",
+      "Có thể lập trình bằng nhiều ngôn ngữ khác nhau.",
+      "Thiết kế đòi hỏi sự sáng tạo."
+    ],
+    "correct_answer_index": 0,
+    "topic_code": "SE4",
+    "topic_name": "SE4: Thiết kế phần mềm & Kiến trúc hệ thống",
+    "difficulty": "medium",
+    "explanation": "Trong kỹ thuật phần mềm, tính chất thay đổi (changeability) là một đặc trưng quan trọng của phần mềm. Do đó, thiết kế phần mềm cần được hướng tới khả năng thích ứng và thay đổi dễ dàng. Các đáp án còn lại không phản ánh nguyên tắc này.",
+    "sourceImages": [
+      "Đ/Đ (8).jpg"
+    ],
+    "_priority": 1,
+    "_source": "Ảnh Đợt 2"
+  }
+]

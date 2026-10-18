@@ -11,6 +11,8 @@
     "db:down": "docker compose down",
     "db:migrate": "cd backend && pnpm db:migrate",
     "db:seed": "cd backend && pnpm db:seed",
+    "db:seed:questions": "cd backend && pnpm db:seed:questions",
+    "db:setup": "cd backend && pnpm db:setup",
     "db:reset": "docker compose down -v && docker compose up -d postgres adminer"
   },
   "devDependencies": {

@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from '../components/KeyboardHelpModal'
@@ -31,7 +31,11 @@ import {
   Compass,
   BookOpen,
   ExternalLink,
-  X
+  X,
+  RefreshCw,
+  Lightbulb,
+  Check,
+  Award
 } from 'lucide-react'
 
 function ProgressBar({ current, total, answeredCount }) {
@@ -95,7 +99,14 @@ function TimerRing({ seconds, max = 30 }) {
 export default function PlayQuiz() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
+
+  // Chế độ Ôn tập (Practice Mode) vs Chế độ Thi thử (Exam Mode)
+  const initialIsPractice = searchParams.get('mode') === 'practice' || searchParams.get('practice') === 'true'
+  const [isPracticeMode, setIsPracticeMode] = useState(initialIsPractice)
+  const [practiceDifficulty, setPracticeDifficulty] = useState('all') // 'all' | 'easy' | 'medium' | 'hard'
+  const [practiceTopic, setPracticeTopic] = useState('all') // 'all' | 'SE1' | 'SE2' | 'SE3'
 
   const [quiz, setQuiz] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -224,7 +235,10 @@ export default function PlayQuiz() {
         questionText: q.questionText || q.question,
         questionType: qType,
         correctAnswers: q.correctAnswers || q.correct_answers,
-        difficulty: q.difficulty,
+        correctAnswer: q.correctAnswer !== undefined ? q.correctAnswer : (q.correct_answer_index !== undefined ? q.correct_answer_index : 0),
+        explanation: q.explanation || '',
+        topicName: q.topicName || q.topic_name || '',
+        difficulty: q.difficulty || 'medium',
         difficultyRating: q.difficultyRating || 1200,
         timeLimitSeconds: q.timeLimitSeconds || q.timeLimit || 30,
         options: finalOpts
@@ -301,13 +315,16 @@ export default function PlayQuiz() {
       })
   }, [id, user?.id])
 
-  // Tải thông tin đề thi (hỗ trợ nhập mã PIN)
-  const loadQuiz = useCallback(async (pinCode = '') => {
+  // Tải thông tin đề thi (hỗ trợ nhập mã PIN và chế độ Ôn tập)
+  const loadQuiz = useCallback(async (pinCode = '', practiceModeOverride = isPracticeMode) => {
     setLoading(true)
     setError('')
     setPinError('')
     try {
-      const url = `/quizzes/${id}${pinCode ? `?accessCode=${encodeURIComponent(pinCode)}` : ''}`
+      const modeParam = practiceModeOverride ? 'mode=practice' : 'mode=exam'
+      const pinParam = pinCode ? `accessCode=${encodeURIComponent(pinCode)}` : ''
+      const qParams = [modeParam, pinParam].filter(Boolean).join('&')
+      const url = `/quizzes/${id}${qParams ? `?${qParams}` : ''}`
       const r = await api.get(url)
       const qData = r.data.quiz
 
@@ -445,6 +462,7 @@ export default function PlayQuiz() {
 
   // Giám sát chống gian lận: Lắng nghe sự kiện rời màn hình thi, mở Extension & Phát sự kiện qua Socket.io
   const handleViolation = useCallback((reason = 'tab_switch') => {
+    if (isPracticeMode) return // Chế độ ôn tập: cho phép tự do tra cứu, không phạt gian lận
     if (isSubmittingRef.current) return // Đang trong quá trình nộp bài thì không ghi nhận thêm
 
     const now = Date.now()
@@ -497,11 +515,11 @@ export default function PlayQuiz() {
 
       return next
     })
-  }, [id, quiz?.title, user?.id, user?.name, user?.email])
+  }, [id, quiz?.title, user?.id, user?.name, user?.email, isPracticeMode])
 
   // Lớp 1: Lắng nghe sự kiện chuyển tab, ẩn cửa sổ hoặc mất tiêu điểm window
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const onVisibilityChange = () => {
       if (document.visibilityState === 'hidden') {
@@ -534,11 +552,11 @@ export default function PlayQuiz() {
       window.removeEventListener('blur', onBlur)
       document.removeEventListener('focusin', onFocusIn)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
 
   // Lớp 2: Giám sát tiêu điểm liên tục (Focus Polling Heartbeat - Bắt 100% Extension Popup & Chrome Side Panel)
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const focusCheckInterval = setInterval(() => {
       // Khi người dùng mở Extension trên thanh công cụ hoặc mở Side Panel, document.hasFocus() sẽ ngay lập tức trả về false
@@ -548,11 +566,11 @@ export default function PlayQuiz() {
     }, 400) // kiểm tra chu kỳ 400ms
 
     return () => clearInterval(focusCheckInterval)
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, showTabWarningModal, handleViolation])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, showTabWarningModal, handleViolation, isPracticeMode])
 
   // Lớp 3: Quét chủ động và tiêu diệt Extension can thiệp DOM / Sidebar (Monica, Sider, Merlin, ChatGPT Sidebar, AI Solvers)
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const purgeForeignExtensionElements = () => {
       // 1. Quét các phần tử con trực tiếp của document.body nằm ngoài #root
@@ -627,11 +645,11 @@ export default function PlayQuiz() {
       clearInterval(domScanInterval)
       observer.disconnect()
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
 
   // Lớp 4: Giám sát con trỏ chuột rê lên vùng thanh công cụ / Extension puzzle icon
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const handleMouseLeave = (e) => {
       // e.clientY <= 0: Chuột vượt ra khỏi mép trên trình duyệt (thanh Extension / Tabs)
@@ -648,11 +666,11 @@ export default function PlayQuiz() {
     return () => {
       document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
 
   // Lớp 5: Vô hiệu hóa bôi đen văn bản (Chặn Extension AI đọc đề thi)
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const clearSelection = () => {
       const sel = window.getSelection()
@@ -668,11 +686,11 @@ export default function PlayQuiz() {
       document.removeEventListener('selectionchange', clearSelection)
       document.removeEventListener('mouseup', clearSelection)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, isPracticeMode])
 
   // Lớp 6: CHỐNG GIAN LẬN NÂNG CAO (Chặn phím tắt Sidebar, DevTools, chuột phải, Toàn màn hình)
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     // 1. Chặn hoàn toàn chuột phải (Context menu)
     const handleContextMenu = (e) => {
@@ -764,11 +782,11 @@ export default function PlayQuiz() {
       window.removeEventListener('keydown', handleSecurityKeyCombinations, true)
       document.removeEventListener('fullscreenchange', handleFullscreenChange)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, showSecurityNotice])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, showSecurityNotice, isPracticeMode])
 
   // Lớp 7: Giám sát kích thước Viewport (Bắt biến động mở Side Panel của Chrome/Edge hoặc Chia đôi màn hình)
   useEffect(() => {
-    if (!quiz || quizLocked || loading || submitting || scheduledMessage) return
+    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const handleResize = () => {
       const currentWidth = window.innerWidth
@@ -784,7 +802,7 @@ export default function PlayQuiz() {
 
     window.addEventListener('resize', handleResize)
     return () => window.removeEventListener('resize', handleResize)
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
 
   // Chuyển đổi chế độ toàn màn hình có bảo vệ
   const toggleFullscreen = async () => {
@@ -875,9 +893,50 @@ export default function PlayQuiz() {
     }
   }, [id, answers, flags, currentIdx, tabSwitchCount, quiz, loading, submitting, quizLocked, scheduledMessage])
 
-  const totalQuestions = displayQuestions.length
-  const currentQ = displayQuestions[currentIdx]
+  // Lọc câu hỏi trong Chế độ Ôn tập (Practice Mode)
+  const activeQuestions = useMemo(() => {
+    if (!isPracticeMode) return displayQuestions
+    return displayQuestions.filter(q => {
+      // Lọc theo độ khó
+      if (practiceDifficulty !== 'all' && q.difficulty !== practiceDifficulty) {
+        return false
+      }
+      // Lọc theo chương kiến thức thi giữa kỳ & chuyên đề (SE1 - SE5)
+      if (practiceTopic !== 'all') {
+        const top = ((q.topicName || '') + ' ' + (q.questionText || '')).toUpperCase()
+        if (practiceTopic === 'midterm') {
+          if (!top.includes('SE1') && !top.includes('SE2') && !top.includes('SE3')) return false
+        } else {
+          if (!top.includes(practiceTopic)) return false
+        }
+      }
+      return true
+    })
+  }, [displayQuestions, isPracticeMode, practiceDifficulty, practiceTopic])
+
+  const totalQuestions = activeQuestions.length
+  const currentQ = activeQuestions[currentIdx] || activeQuestions[0]
   const questionTimeLimit = currentQ?.timeLimitSeconds || 30
+
+  // Thống kê kết quả ôn tập trực tiếp (Practice Stats)
+  const practiceStats = useMemo(() => {
+    let answered = 0
+    let correct = 0
+    let wrong = 0
+    activeQuestions.forEach(q => {
+      const ans = answers[q.origQIdx]
+      if (ans !== undefined && ans !== -1 && ans !== null && ans !== '') {
+        answered++
+        if (ans === q.correctAnswer) {
+          correct++
+        } else {
+          wrong++
+        }
+      }
+    })
+    const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0
+    return { answered, correct, wrong, accuracy, total: activeQuestions.length }
+  }, [activeQuestions, answers])
 
   // Đếm số câu đã trả lời
   const answeredCount = useMemo(() => {
@@ -890,13 +949,13 @@ export default function PlayQuiz() {
 
   // Reset timer khi chuyển câu
   useEffect(() => {
-    if (!quiz || submitting || quizLocked || scheduledMessage) return
+    if (isPracticeMode || !quiz || submitting || quizLocked || scheduledMessage) return
     setTimeLeft(questionTimeLimit)
-  }, [currentIdx, quiz, questionTimeLimit, submitting, quizLocked, scheduledMessage])
+  }, [currentIdx, quiz, questionTimeLimit, submitting, quizLocked, scheduledMessage, isPracticeMode])
 
-  // Countdown timer
+  // Countdown timer (chỉ chạy trong chế độ Thi thử)
   useEffect(() => {
-    if (!quiz || submitting || timeLeft <= 0 || quizLocked || scheduledMessage) return
+    if (isPracticeMode || !quiz || submitting || timeLeft <= 0 || quizLocked || scheduledMessage) return
 
     const timer = setInterval(() => {
       setTimeLeft(t => Math.max(0, t - 1))
@@ -1381,19 +1440,48 @@ export default function PlayQuiz() {
 
           {/* Quick Action Buttons */}
           <div className="flex items-center gap-3">
-            {/* Button Toàn Màn Hình Khóa Chống Gian Lận */}
+            {/* Chuyển Đổi Chế Độ Ôn Tập (Instant Feedback & Explanations) vs Thi Thử */}
             <button
-              onClick={toggleFullscreen}
-              className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
-                isFullscreen
-                  ? 'bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
-                  : 'dark:bg-white/5 dark:border-white/10 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+              type="button"
+              onClick={() => {
+                const nextMode = !isPracticeMode
+                setIsPracticeMode(nextMode)
+                setSearchParams(prev => {
+                  const p = new URLSearchParams(prev)
+                  if (nextMode) p.set('mode', 'practice')
+                  else p.delete('mode')
+                  return p
+                })
+                if (nextMode && (!quiz?.questions?.[0]?.correctAnswer && quiz?.questions?.[0]?.correctAnswer !== 0)) {
+                  loadQuiz('', true)
+                }
+              }}
+              className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-sm ${
+                isPracticeMode
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-emerald-500/20 ring-2 ring-emerald-500/30'
+                  : 'dark:bg-white/5 dark:border-white/10 dark:text-white/70 dark:hover:text-emerald-400 bg-slate-100 border-slate-200 text-slate-700 hover:text-emerald-600'
               }`}
-              title="Toàn màn hình phòng thi chống gian lận"
+              title="Chuyển đổi giữa Chế độ Ôn tập (hiện đúng/sai và giải thích ngay) và Chế độ Thi thử"
             >
-              {isFullscreen ? <ShieldCheck size={15} className="text-emerald-300" /> : <Maximize2 size={15} />}
-              <span className="hidden sm:inline">{isFullscreen ? 'Toàn màn hình (Bật)' : 'Toàn màn hình'}</span>
+              <Lightbulb size={15} className={isPracticeMode ? 'text-amber-200 animate-pulse' : 'text-slate-400'} />
+              <span>{isPracticeMode ? '🎯 Đang Ôn Tập' : 'Chuyển sang Ôn tập'}</span>
             </button>
+
+            {/* Button Toàn Màn Hình Khóa Chống Gian Lận (ẩn khi ôn tập) */}
+            {!isPracticeMode && (
+              <button
+                onClick={toggleFullscreen}
+                className={`p-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                  isFullscreen
+                    ? 'bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-500/20'
+                    : 'dark:bg-white/5 dark:border-white/10 dark:text-white/60 dark:hover:text-white dark:hover:bg-white/10 bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+                }`}
+                title="Toàn màn hình phòng thi chống gian lận"
+              >
+                {isFullscreen ? <ShieldAlert size={15} className="text-emerald-300" /> : <Maximize2 size={15} />}
+                <span className="hidden sm:inline">{isFullscreen ? 'Toàn màn hình (Bật)' : 'Toàn màn hình'}</span>
+              </button>
+            )}
 
             <button
               onClick={() => setIsFocusMode(f => !f)}
@@ -1457,22 +1545,119 @@ export default function PlayQuiz() {
               <span className="hidden sm:inline">Tạm dừng</span>
             </button>
 
-            {/* Minimalist High-Contrast Countdown Pill */}
-            <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all ${
-              timeLeft <= 5
-                ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse shadow-sm shadow-rose-500/20'
-                : timeLeft <= 10
-                  ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
-                  : 'bg-slate-100 dark:bg-white/5 border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-white/80'
-            }`}>
-              <Clock size={14} className={timeLeft <= 5 ? 'text-rose-500' : 'text-brand-500'} />
-              <div className="flex items-baseline gap-1 font-mono">
-                <span className="text-sm font-bold leading-none">{timeLeft}</span>
-                <span className="text-[10px] font-semibold opacity-70">s</span>
+            {/* Minimalist High-Contrast Countdown Pill (chỉ hiện khi thi thật) */}
+            {!isPracticeMode ? (
+              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all ${
+                timeLeft <= 5
+                  ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse shadow-sm shadow-rose-500/20'
+                  : timeLeft <= 10
+                    ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                    : 'bg-slate-100 dark:bg-white/5 border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-white/80'
+              }`}>
+                <Clock size={14} className={timeLeft <= 5 ? 'text-rose-500' : 'text-brand-500'} />
+                <div className="flex items-baseline gap-1 font-mono">
+                  <span className="text-sm font-bold leading-none">{timeLeft}</span>
+                  <span className="text-[10px] font-semibold opacity-70">s</span>
+                </div>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                <BookOpen size={14} className="text-emerald-500" />
+                <span className="hidden sm:inline">Không giới hạn thời gian</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Practice Mode Toolbar: Lọc theo Độ khó & Lọc theo Chương SE1, SE2, SE3 & Thống kê trực tiếp */}
+        {isPracticeMode && (
+          <div className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-emerald-500/10 via-teal-500/5 to-brand-500/10 border border-emerald-500/25 shadow-sm backdrop-blur-md">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              {/* Left: Filters */}
+              <div className="flex flex-wrap items-center gap-4">
+                {/* Topic / Chapter Filter */}
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="font-semibold text-slate-700 dark:text-white/80 flex items-center gap-1">
+                    <BookOpen size={14} className="text-emerald-600 dark:text-emerald-400" />
+                    Chuyên đề ôn tập:
+                  </span>
+                  <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-white/10 p-1 border border-slate-300 dark:border-white/10 flex-wrap">
+                    {[
+                      { key: 'all', label: 'Tất cả (150 câu)' },
+                      { key: 'midterm', label: '⭐ Giữa kỳ (SE1-3)' },
+                      { key: 'SE1', label: 'SE1: Tổng quan' },
+                      { key: 'SE2', label: 'SE2: Mô hình PM' },
+                      { key: 'SE3', label: 'SE3: Yêu cầu SRS' },
+                      { key: 'SE4', label: 'SE4: Thiết kế' },
+                      { key: 'SE5', label: 'SE5: Kiểm thử' }
+                    ].map(t => (
+                      <button
+                        key={t.key}
+                        type="button"
+                        onClick={() => { setPracticeTopic(t.key); setCurrentIdx(0); }}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+                          practiceTopic === t.key
+                            ? 'bg-white dark:bg-slate-800 text-emerald-600 dark:text-emerald-400 font-bold shadow-sm'
+                            : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Difficulty Filter */}
+                <div className="flex items-center gap-2 text-xs">
+                  <span className="font-semibold text-slate-700 dark:text-white/80">Độ khó:</span>
+                  <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-white/10 p-1 border border-slate-300 dark:border-white/10">
+                    {[
+                      { key: 'all', label: 'Tất cả' },
+                      { key: 'easy', label: '🟢 Dễ' },
+                      { key: 'medium', label: '🟡 Trung bình' },
+                      { key: 'hard', label: '🔴 Khó' }
+                    ].map(d => (
+                      <button
+                        key={d.key}
+                        type="button"
+                        onClick={() => { setPracticeDifficulty(d.key); setCurrentIdx(0); }}
+                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
+                          practiceDifficulty === d.key
+                            ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-bold shadow-sm'
+                            : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {d.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Right: Live Practice Stats */}
+              <div className="flex items-center gap-2.5 text-xs flex-wrap">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                  <span className="text-slate-500 dark:text-white/50">Đã làm:</span>
+                  <strong className="font-mono text-slate-900 dark:text-white">{practiceStats.answered}/{practiceStats.total} câu</strong>
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+                  <span>Đúng: <strong>{practiceStats.correct}</strong></span>
+                </div>
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-500/30 text-red-700 dark:text-red-300 font-semibold">
+                  <span className="w-2 h-2 rounded-full bg-red-500"></span>
+                  <span>Sai: <strong>{practiceStats.wrong}</strong></span>
+                </div>
+                {practiceStats.answered > 0 && (
+                  <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-300 dark:border-brand-500/30 text-brand-700 dark:text-brand-300 font-bold">
+                    <Award size={14} />
+                    <span>{practiceStats.accuracy}%</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Global Progress Bar hoặc Adaptive HUD */}
         <div className="mb-6">
@@ -1707,21 +1892,64 @@ export default function PlayQuiz() {
                     const isSelected = selectedAnswerForCurrent === oi
                     const optionChar = String.fromCharCode(65 + oi)
 
+                    // Phản hồi Đúng/Sai tức thì trong Chế độ Ôn tập
+                    const isPracticeChecked = isPracticeMode && rawAnswerForCurrent !== -1 && rawAnswerForCurrent !== undefined && rawAnswerForCurrent !== null
+                    const isThisCorrect = opt.origOptIdx === currentQ?.correctAnswer
+                    const isUserPick = isSelected
+
+                    let optionBtnStyle = ''
+                    let statusBadge = null
+
+                    if (isPracticeChecked) {
+                      if (isUserPick) {
+                        if (isThisCorrect) {
+                          optionBtnStyle = 'border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-500/50 shadow-md shadow-emerald-500/10'
+                          statusBadge = (
+                            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                              <CheckCircle2 size={16} /> Chính xác! ✓
+                            </span>
+                          )
+                        } else {
+                          optionBtnStyle = 'border-red-500 bg-red-50 dark:bg-red-950/40 text-red-950 dark:text-red-100 ring-2 ring-red-500/50 shadow-md shadow-red-500/10'
+                          statusBadge = (
+                            <span className="text-xs font-bold text-red-600 dark:text-red-400 flex items-center gap-1">
+                              <AlertCircle size={16} /> Chưa chính xác ✗
+                            </span>
+                          )
+                        }
+                      } else if (isThisCorrect) {
+                        optionBtnStyle = 'border-dashed border-2 border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20 text-emerald-900 dark:text-emerald-200 ring-1 ring-emerald-500/30'
+                        statusBadge = (
+                          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                            <Lightbulb size={14} /> Đáp án đúng
+                          </span>
+                        )
+                      } else {
+                        optionBtnStyle = 'border-slate-200 dark:border-white/10 opacity-50 bg-white dark:bg-white/[0.02] text-slate-400'
+                      }
+                    } else {
+                      optionBtnStyle = isSelected
+                        ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-500/15 text-slate-900 dark:text-white shadow-md shadow-brand-500/10 scale-[1.008]'
+                        : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-brand-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+                    }
+
                     return (
                       <button
                         key={oi}
                         type="button"
                         onClick={() => selectOption(oi)}
-                        className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${
-                          isSelected
-                            ? 'border-brand-600 dark:border-brand-500 bg-brand-50 dark:bg-brand-500/15 text-slate-900 dark:text-white shadow-md shadow-brand-500/10 scale-[1.008]'
-                            : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-brand-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
-                        }`}
+                        className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${optionBtnStyle}`}
                       >
                         <span className={`w-8 h-8 rounded-xl border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${
-                          isSelected
-                            ? 'border-brand-500 bg-brand-600 text-white shadow'
-                            : 'border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 group-hover:border-brand-300 dark:group-hover:border-white/30 group-hover:text-brand-600 dark:group-hover:text-white'
+                          isPracticeChecked && isUserPick
+                            ? isThisCorrect
+                              ? 'border-emerald-500 bg-emerald-600 text-white'
+                              : 'border-red-500 bg-red-600 text-white'
+                            : isPracticeChecked && isThisCorrect
+                              ? 'border-emerald-500 bg-emerald-600 text-white'
+                              : isSelected
+                                ? 'border-brand-500 bg-brand-600 text-white shadow'
+                                : 'border-slate-200 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40'
                         }`}>
                           {optionChar}
                         </span>
@@ -1730,12 +1958,87 @@ export default function PlayQuiz() {
                           {optText}
                         </span>
 
-                        <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
-                          Phím {oi + 1} / {optionChar}
-                        </span>
+                        {statusBadge || (
+                          <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
+                            Phím {oi + 1} / {optionChar}
+                          </span>
+                        )}
                       </button>
                     )
                   })}
+                </div>
+              )}
+
+              {/* HỘP THOẠI GIẢI THÍCH CHI TIẾT & BÀI GIẢNG (Hiển thị ngay khi chọn đáp án trong Chế độ Ôn tập) */}
+              {isPracticeMode && rawAnswerForCurrent !== -1 && rawAnswerForCurrent !== undefined && rawAnswerForCurrent !== null && (
+                <div className="mb-8 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-white to-slate-50 dark:from-white/[0.06] dark:to-white/[0.02] border border-slate-200 dark:border-white/10 shadow-lg backdrop-blur-md animate-fadeIn">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 mb-3 border-b border-slate-200 dark:border-white/10">
+                    <div className="flex items-center gap-2.5">
+                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                        rawAnswerForCurrent === currentQ?.correctAnswer
+                          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                          : 'bg-red-500/15 text-red-600 dark:text-red-400'
+                      }`}>
+                        <Lightbulb size={18} />
+                      </div>
+                      <div>
+                        <h4 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                          <span>Giải thích chi tiết & Cơ sở lý thuyết</span>
+                          <span className={`text-[10px] py-0.5 px-2 rounded-full font-bold uppercase tracking-wider ${
+                            rawAnswerForCurrent === currentQ?.correctAnswer
+                              ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                              : 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300'
+                          }`}>
+                            {rawAnswerForCurrent === currentQ?.correctAnswer ? '✓ Đúng' : '✗ Chưa đúng'}
+                          </span>
+                        </h4>
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-white/50 mt-0.5">
+                          {currentQ?.topicName && (
+                            <span className="font-semibold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40 px-2 py-0.5 rounded-md border border-brand-500/20">
+                              🏷️ {currentQ.topicName}
+                            </span>
+                          )}
+                          <span className="capitalize px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-medium">
+                            Độ khó: {currentQ?.difficulty === 'easy' ? '🟢 Dễ' : currentQ?.difficulty === 'hard' ? '🔴 Nâng cao' : '🟡 Trung bình'}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAnswers(prev => {
+                          const next = [...prev]
+                          next[currentQ.origQIdx] = -1
+                          return next
+                        })
+                      }}
+                      className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
+                      title="Chọn lại phương án khác"
+                    >
+                      <RefreshCw size={13} />
+                      <span>Làm lại câu này</span>
+                    </button>
+                  </div>
+
+                  <div className="text-sm text-slate-700 dark:text-white/85 leading-relaxed bg-brand-500/[0.03] p-4 rounded-xl border border-brand-500/10">
+                    <p className="whitespace-pre-line">{currentQ?.explanation || 'Nội dung kiến thức thuộc bài giảng slide môn Công nghệ phần mềm của Cô Lê Thị Mỹ Hạnh.'}</p>
+                  </div>
+
+                  <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-white/40">
+                    <span>Nội dung thi giữa kỳ: SE1 (Tổng quan), SE2 (Mô hình phát triển), SE3 (Đặc tả yêu cầu)</span>
+                    {currentIdx + 1 < totalQuestions && (
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        className="font-semibold text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1"
+                      >
+                        <span>Sang câu kế tiếp</span>
+                        <ChevronRight size={14} />
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
 
@@ -1906,34 +2209,70 @@ export default function PlayQuiz() {
 
               {/* Status Legend */}
               <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-600 dark:text-white/50 mb-4 pb-3 border-b border-slate-200 dark:border-white/5">
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đã chọn
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Đã gắn cờ
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Đang làm
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/20"></span> Chưa làm
-                </span>
+                {isPracticeMode ? (
+                  <>
+                    <span className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Trả lời Đúng
+                    </span>
+                    <span className="flex items-center gap-1.5 text-red-600 dark:text-red-400 font-semibold">
+                      <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span> Trả lời Sai
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Đang xem
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/20"></span> Chưa làm
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Đã chọn
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-amber-400"></span> Đã gắn cờ
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-brand-500"></span> Đang làm
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-white/20"></span> Chưa làm
+                    </span>
+                  </>
+                )}
               </div>
 
               {/* Spatial Grid: Nút bấm trực quan các câu 1..N */}
               <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[48vh] overflow-y-auto pr-1">
-                {displayQuestions.map((dq, qIdx) => {
-                  const isAnswered = isAnswerComplete(answers[dq.origQIdx])
+                {activeQuestions.map((dq, qIdx) => {
+                  const ans = answers[dq.origQIdx]
+                  const isAnswered = isAnswerComplete(ans)
                   const isFlagged = flags[qIdx]
                   const isCurrent = currentIdx === qIdx
 
                   let btnStyle = 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/40 hover:border-slate-300 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white'
-                  if (isCurrent) {
-                    btnStyle = 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
-                  } else if (isFlagged) {
-                    btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
-                  } else if (isAnswered) {
-                    btnStyle = 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+
+                  if (isPracticeMode) {
+                    const isCorrect = isAnswered && ans === dq.correctAnswer
+                    if (isCurrent) {
+                      btnStyle = isAnswered
+                        ? (isCorrect
+                            ? 'border-emerald-500 bg-emerald-600 text-white font-bold ring-2 ring-emerald-300 shadow-md'
+                            : 'border-red-500 bg-red-600 text-white font-bold ring-2 ring-red-300 shadow-md')
+                        : 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
+                    } else if (isAnswered) {
+                      btnStyle = isCorrect
+                        ? 'border-emerald-400 dark:border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold'
+                        : 'border-red-400 dark:border-red-500/50 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-bold'
+                    }
+                  } else {
+                    if (isCurrent) {
+                      btnStyle = 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
+                    } else if (isFlagged) {
+                      btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
+                    } else if (isAnswered) {
+                      btnStyle = 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+                    }
                   }
 
                   return (
@@ -2070,18 +2409,35 @@ export default function PlayQuiz() {
                 </div>
 
                 <div className="grid grid-cols-5 gap-1.5 max-h-[40vh] overflow-y-auto pr-1">
-                  {displayQuestions.map((dq, qIdx) => {
-                    const isAnswered = isAnswerComplete(answers[dq.origQIdx])
+                  {activeQuestions.map((dq, qIdx) => {
+                    const ans = answers[dq.origQIdx]
+                    const isAnswered = isAnswerComplete(ans)
                     const isFlagged = flags[qIdx]
                     const isCurrent = currentIdx === qIdx
 
                     let btnStyle = 'border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-white/40 hover:border-slate-300 dark:hover:border-white/25 hover:text-slate-900 dark:hover:text-white'
-                    if (isCurrent) {
-                      btnStyle = 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
-                    } else if (isFlagged) {
-                      btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
-                    } else if (isAnswered) {
-                      btnStyle = 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+
+                    if (isPracticeMode) {
+                      const isCorrect = isAnswered && ans === dq.correctAnswer
+                      if (isCurrent) {
+                        btnStyle = isAnswered
+                          ? (isCorrect
+                              ? 'border-emerald-500 bg-emerald-600 text-white font-bold ring-2 ring-emerald-300 shadow-md'
+                              : 'border-red-500 bg-red-600 text-white font-bold ring-2 ring-red-300 shadow-md')
+                          : 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
+                      } else if (isAnswered) {
+                        btnStyle = isCorrect
+                          ? 'border-emerald-400 dark:border-emerald-500/50 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 font-bold'
+                          : 'border-red-400 dark:border-red-500/50 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300 font-bold'
+                      }
+                    } else {
+                      if (isCurrent) {
+                        btnStyle = 'border-brand-500 bg-brand-600 text-white font-bold ring-2 ring-brand-400/50 shadow-md'
+                      } else if (isFlagged) {
+                        btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
+                      } else if (isAnswered) {
+                        btnStyle = 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+                      }
                     }
 
                     return (
@@ -2312,7 +2668,7 @@ export default function PlayQuiz() {
       )}
 
       {/* ANTI-CHEAT: Cảnh báo phát hiện rời tab bài thi & mở Extension */}
-      {showTabWarningModal && (
+      {!isPracticeMode && showTabWarningModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in">
           <div className="modal-card max-w-md w-full border-2 border-red-500/60 bg-white dark:bg-[#0f111a] shadow-2xl p-6 text-center animate-scale-up">
             <div className="w-16 h-16 rounded-3xl bg-red-500/20 text-red-500 mx-auto flex items-center justify-center mb-4 ring-8 ring-red-500/10 animate-bounce">
@@ -2409,7 +2765,7 @@ export default function PlayQuiz() {
       )}
 
       {/* ANTI-CHEAT: MODAL ĐÌNH CHỈ THI KHI VI PHẠM QUÁ 3 LẦN */}
-      {isDisqualified && (
+      {!isPracticeMode && isDisqualified && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-red-950/90 backdrop-blur-xl animate-fade-in">
           <div className="max-w-lg w-full rounded-3xl border-2 border-red-500 bg-white dark:bg-[#12080a] shadow-2xl shadow-red-500/30 p-8 text-center animate-scale-up">
             <div className="w-20 h-20 rounded-full bg-red-500/20 text-red-500 mx-auto flex items-center justify-center mb-5 ring-8 ring-red-500/10 animate-bounce">

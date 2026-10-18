@@ -8,7 +8,11 @@ class PostgresQuizRepository extends IQuizRepository {
   async _loadQuestionsForQuiz(quizId, client = null) {
     const qRunner = client ? client.query.bind(client) : query;
     const questionsRes = await qRunner(
-      'SELECT * FROM questions WHERE quiz_id = $1 ORDER BY question_order ASC, created_at ASC',
+      `SELECT q.*, t.name as topic_name 
+       FROM questions q 
+       LEFT JOIN topics t ON q.topic_id = t.id 
+       WHERE q.quiz_id = $1 
+       ORDER BY q.question_order ASC, q.created_at ASC`,
       [quizId]
     );
 
@@ -42,6 +46,7 @@ class PostgresQuizRepository extends IQuizRepository {
         id: qRow.id,
         quizId: qRow.quiz_id,
         topicId: qRow.topic_id,
+        topicName: qRow.topic_name,
         questionText: qRow.question_text,
         questionType: qRow.question_type || 'single_choice',
         options: qOptions,

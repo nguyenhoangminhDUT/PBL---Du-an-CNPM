@@ -60,7 +60,8 @@ class QuizController {
   async getById(req, res, next) {
     try {
       const accessCode = req.query.accessCode || req.headers['x-access-code'];
-      const quiz = await this.getQuizByIdUseCase.execute(req.params.id, req.user, accessCode);
+      const mode = req.query.mode;
+      const quiz = await this.getQuizByIdUseCase.execute(req.params.id, req.user, accessCode, mode);
       res.json({ success: true, quiz });
     } catch (error) {
       next(error);

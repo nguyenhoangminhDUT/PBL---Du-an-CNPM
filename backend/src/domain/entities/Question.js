@@ -26,6 +26,7 @@ class Question {
     id,
     quizId,
     topicId = null,
+    topicName = null,
     questionText,
     questionType = Question.TYPES.SINGLE_CHOICE,
     options = [], // array of strings or QuestionOption objects
@@ -43,6 +44,8 @@ class Question {
   }) {
     this.id = id;
     this.quizId = quizId;
+    this.topicId = topicId;
+    this.topicName = topicName;
     this.questionText = questionText?.trim();
     this.questionType = questionType || Question.TYPES.SINGLE_CHOICE;
     this.options = Array.isArray(options) ? options : [];
@@ -104,6 +107,8 @@ class Question {
       timeLimit: this.timeLimitSeconds,
       difficulty: this.difficulty,
       difficultyRating: this.difficultyRating,
+      topicId: this.topicId,
+      topicName: this.topicName,
       status: this.status
     };
 

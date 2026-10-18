@@ -1,5 +1,3 @@
-# PBL---Du-an-CNPM
-
 # 🧠 AI-Powered Quiz & Exam Platform (PBL3 - Công Nghệ Phần Mềm)
 
 > **Hệ thống Quản lý Ngân hàng Câu hỏi và Tự động Sinh Đề thi Sử dụng Trí tuệ Nhân tạo (AI Exam / Quiz Platform)**  
@@ -8,42 +6,98 @@
 
 ---
 
-## ⚡ 1. Khởi Động Nhanh (Quick Start)
+## 🎯 Ngân Hàng Câu Hỏi Trắc Nghiệm Môn Công Nghệ Phần Mềm (150 Câu Độc Bản)
+
+Hệ thống tích hợp sẵn ngân hàng **150 câu hỏi trắc nghiệm thực tế độc bản**, được trích xuất nguyên vẹn từ đề thi và slide bài giảng chuẩn của giảng viên (Khoa CNTT - ĐHBK Đà Nẵng), phân loại chính xác theo 5 chuyên đề:
+
+| Chuyên đề | Tên Chuyên Đề | Nội Dung Trọng Tâm | Số Lượng Câu | Phạm Vi Kỳ Thi |
+|:---:|:---|:---|:---:|:---:|
+| **SE1** | **Tổng quan Công nghệ phần mềm** | Khái niệm phần mềm, Khủng hoảng PM (1968), Đặc tính phần mềm, Chi phí bảo trì vòng đời, Tiêu chí chất lượng, Nghiên cứu khả thi | **25 câu** | ⭐ **ÔN GIỮA KỲ** |
+| **SE2** | **Quản lý dự án & Các mô hình phát triển** | Thác nước (Waterfall), Bản mẫu (Prototype), Chữ V, Xoắn ốc (Spiral), Lặp tăng dần (Incremental), Agile/Scrum, WBS, Lập lịch, Quản lý rủi ro, SCM | **16 câu** | ⭐ **ÔN GIỮA KỲ** |
+| **SE3** | **Phân tích & Đặc tả yêu cầu phần mềm** | Kỹ nghệ yêu cầu, Yêu cầu chức năng / phi chức năng / miền, Đặc tả SRS chuẩn IEEE 830/29148, Biểu đồ Use Case, Thẩm định yêu cầu | **72 câu** | ⭐ **ÔN GIỮA KỲ** |
+| **SE4** | **Thiết kế phần mềm & Kiến trúc hệ thống** | Thiết kế mô-đun, Độ gắn kết Cohesion, Độ ghép nối Coupling, 4+1 View, Mẫu kiến trúc: MVC, Phân lớp (Layered), Repository, Client-Server, Pipe & Filter, Thiết kế UI/UX (8 Golden Rules) | **8 câu** | 🎓 **ÔN CUỐI KỲ** |
+| **SE5** | **Lập trình & Kiểm thử phần mềm** | Verification & Validation (Boehm), Các mức kiểm thử (Unit, Integration [Stub/Driver], System, Regression), Kỹ thuật Hộp đen (Biên, Tương đương), Hộp trắng (ĐTLĐK, McCabe Cyclomatic) | **29 câu** | 🎓 **ÔN CUỐI KỲ** |
+
+> 📌 **LƯU Ý QUAN TRỌNG:**  
+> - **Bộ đề Ôn thi Giữa kỳ:** Bao gồm trọn vẹn **113 câu hỏi** thuộc **SE1, SE2, SE3**.  
+> - **Bộ đề Ôn thi Toàn diện:** Bao gồm cả **150 câu hỏi** (SE1 đến SE5).  
+> - Hệ thống hỗ trợ chế độ **Ôn tập tức thì (Instant Feedback)**: hiển thị ngay đáp án đúng/sai và phần giải thích chi tiết khi chọn phương án.
+
+---
+
+## ⚡ 1. Hướng Dẫn Chạy Hệ Thống Trên Máy Mới (Cho Người Pull Về)
+
+Bất kỳ ai kéo code từ nhánh `main` về chỉ cần làm theo **4 bước nhanh** sau:
 
 ### Yêu Cầu Cài Đặt
 - **Node.js**: v18+ (khuyến nghị v20+)
 - **pnpm**: v9+ (khuyên dùng, cài qua `npm install -g pnpm` hoặc `brew install pnpm`)
-- **Docker & Docker Compose** (để chạy PostgreSQL 16 và Adminer UI)
+- **PostgreSQL**: v14+ (cài trực tiếp trên máy hoặc chạy qua Docker)
 
-### Bước 1: Khởi động Cơ sở dữ liệu PostgreSQL
-Tại thư mục gốc dự án:
-```bash
-# Khởi động PostgreSQL 16 và Adminer web database manager
-pnpm run db:up
-# hoặc: docker compose up -d postgres adminer
-```
-*Cơ sở dữ liệu sẽ tự động nạp bảng (`database/init.sql`) và dữ liệu mẫu (`database/seed.sql`) ngay khi container khởi động!*
-- **Database URL**: `postgresql://postgres:postgres_password@localhost:5432/pbl_quiz_db`
-- **Web Quản lý CSDL (Adminer)**: Truy cập [http://localhost:8080](http://localhost:8080) (Hệ thống: `PostgreSQL`, Máy chủ: `postgres`, Người dùng: `postgres`, Mật khẩu: `postgres_password`, CSDL: `pbl_quiz_db`).
+---
 
-### Bước 2: Cài Đặt Dependencies
+### Bước 1: Kéo Code & Cài Đặt Thư Viện
 ```bash
-# Cài đặt đồng thời cho toàn bộ Workspace (Root, Backend và Frontend) qua pnpm siêu tốc
+git clone <URL_REPO_CUA_BAN>
+cd "PBL - Công nghệ phần mềm"
+
+# Cài đặt toàn bộ dependencies cho Root, Backend và Frontend
 pnpm install
 ```
 
-### Bước 3: Cấu Hình Biến Môi Trường (Optional)
-File cấu hình mặc định đã được tạo sẵn tại `backend/.env`:
-- Thêm `GEMINI_API_KEY` từ [Google AI Studio](https://aistudio.google.com/app/apikey) nếu muốn sử dụng tính năng sinh câu hỏi trực tiếp từ Gemini 1.5 Flash.
-- *Lưu ý: Nếu không điền key, hệ thống tích hợp sẵn cơ chế Mock Generator thông minh để đảm bảo demo luôn hoạt động ổn định khi báo cáo.*
+---
 
-### Bước 4: Chạy Ứng Dụng
+### Bước 2: Cấu Hình Biến Môi Trường Backend
+Tạo file `backend/.env` từ file mẫu `backend/.env.example`:
 ```bash
-# Khởi động đồng thời cả Backend (port 5000) và Frontend (port 5173)
-pnpm run dev
+cd backend
+cp .env.example .env
+```
+Mở file `backend/.env`, kiểm tra và điều chỉnh thông tin kết nối PostgreSQL của máy bạn (nếu mật khẩu khác `postgres_password`):
+```env
+PORT=5001
+CLIENT_URL=http://localhost:5173
+
+# Cấu hình kết nối PostgreSQL trên máy bạn:
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=pbl_quiz_db
+DB_USER=postgres
+DB_PASSWORD=mật_khẩu_postgres_của_bạn
+DATABASE_URL=postgresql://postgres:mật_khẩu_postgres_của_bạn@localhost:5432/pbl_quiz_db
+
+JWT_SECRET=super_secret_jwt_key_for_pbl_development_2026
+JWT_EXPIRE=7d
 ```
 
-Mở trình duyệt và truy cập: **[http://localhost:5173](http://localhost:5173)** 🎉
+---
+
+### Bước 3: Khởi Tạo Database & Nạp 150 Câu Hỏi (Chỉ 1 Lệnh Duy Nhất)
+Đảm bảo đã tạo database `pbl_quiz_db` trên PostgreSQL (hoặc nếu dùng Docker thì chạy `pnpm db:up`):
+```sql
+CREATE DATABASE pbl_quiz_db;
+```
+
+Sau đó, tại thư mục gốc dự án, chạy lệnh **`db:setup`**:
+```bash
+pnpm db:setup
+# (Hoặc nếu đứng ở thư mục backend: npm run db:setup)
+```
+*Lệnh này sẽ tự động chạy liên hoàn 3 bước:*
+1. `db:migrate`: Tạo toàn bộ cấu trúc bảng 3NF, Trigger, Foreign Key.
+2. `db:seed`: Tạo người dùng mẫu (`student`, `teacher`, `admin`) và môn học.
+3. `db:seed:questions`: Nạp toàn bộ **150 câu hỏi độc bản SE1 - SE5** và tạo sẵn **9 bộ đề thi** (bao gồm Bộ đề Ôn thi Giữa kỳ 113 câu và các Chuyên đề SE1-SE5).
+
+---
+
+### Bước 4: Khởi Động Ứng Dụng
+Tại thư mục gốc dự án:
+```bash
+pnpm dev
+```
+*(Lệnh sẽ khởi động đồng thời cả Backend cổng `5001` và Frontend cổng `5173`).*
+
+Mở trình duyệt truy cập: **[http://localhost:5173](http://localhost:5173)** 🎉
 
 ---
 

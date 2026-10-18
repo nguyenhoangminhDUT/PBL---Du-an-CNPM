@@ -11,9 +11,10 @@ class GetQuizByIdUseCase {
   /**
    * @param {string} id                 - ID đề thi
    * @param {object} currentUser        - { id, role, status }
-   * @param {string} providedAccessCode - Mã PIN học sinh nhập vào (nếu có)
+   * @param {string} providedAccessCode - Mã PIN phòng thi (nếu có)
+   * @param {string} mode               - 'practice' (chế độ ôn tập) hoặc 'exam' (thi chính thức)
    */
-  async execute(id, currentUser, providedAccessCode) {
+  async execute(id, currentUser, providedAccessCode, mode = 'exam') {
     const quiz = await this.quizRepository.findById(id);
     if (!quiz) {
       throw new NotFoundError('Không tìm thấy đề thi');
@@ -25,8 +26,8 @@ class GetQuizByIdUseCase {
     // ABAC: chỉ người tạo / admin mới thấy đáp án đúng
     const isTeacherOrAdmin = AccessPolicy.can(currentUser, ACTIONS.QUIZ_READ_ANSWERS, quiz);
 
-    // Giáo viên chủ sở hữu hoặc Admin có toàn quyền xem không bị giới hạn bởi PIN hay giờ thi
-    if (isTeacherOrAdmin) {
+    // Chế độ ôn tập (Practice Mode) hoặc Giáo viên/Admin: hiển thị đầy đủ đáp án & giải thích
+    if (isTeacherOrAdmin || mode === 'practice') {
       return quiz.toJSON(true);
     }
 
