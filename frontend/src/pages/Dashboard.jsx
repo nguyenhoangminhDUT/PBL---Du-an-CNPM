@@ -42,7 +42,12 @@ import {
   Star,
   Move,
   GripVertical,
-  Lightbulb
+  Lightbulb,
+  GraduationCap,
+  ChevronDown,
+  ChevronUp,
+  Layers,
+  FolderOpen
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
 
@@ -146,6 +151,7 @@ export default function Dashboard() {
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
   const searchInputRef = useRef(null)
+  const [isCnpmExpanded, setIsCnpmExpanded] = useState(false)
 
   // Filters & Search for Submissions Gradebook
   const [submissionSearch, setSubmissionSearch] = useState('')
@@ -375,6 +381,60 @@ export default function Dashboard() {
     const cats = new Set(displayedList.map(q => q.category).filter(Boolean))
     return Array.from(cats)
   }, [displayedList])
+
+  // Phân loại và gộp các đề thi thuộc Môn Học: Công Nghệ Phần Mềm
+  const isCnpmQuiz = (quiz) => {
+    const title = (quiz?.title || '').toLowerCase()
+    const cat = (quiz?.category || '').toLowerCase()
+    return (
+      cat.includes('công nghệ phần mềm') ||
+      title.includes('công nghệ phần mềm') ||
+      title.includes('se1') ||
+      title.includes('se2') ||
+      title.includes('se3') ||
+      title.includes('se4') ||
+      title.includes('se5') ||
+      title.includes('luyện đề')
+    )
+  }
+
+  const getCnpmOrder = (title) => {
+    const t = (title || '').toLowerCase()
+    if (t.includes('toàn diện') || t.includes('cuối kỳ')) return 1
+    if (t.includes('giữa kỳ')) return 2
+    if (t.includes('se1')) return 3
+    if (t.includes('se2')) return 4
+    if (t.includes('se3')) return 5
+    if (t.includes('se4')) return 6
+    if (t.includes('se5')) return 7
+    if (t.includes('nâng cao') || t.includes('hard')) return 8
+    if (t.includes('căn bản') || t.includes('easy')) return 9
+    return 10
+  }
+
+  const { cnpmQuizzes, otherQuizzes, finalExamQuiz, midtermQuiz } = useMemo(() => {
+    const cnpm = []
+    const others = []
+    filteredQuizzes.forEach(q => {
+      if (isCnpmQuiz(q)) {
+        cnpm.push(q)
+      } else {
+        others.push(q)
+      }
+    })
+    cnpm.sort((a, b) => getCnpmOrder(a.title) - getCnpmOrder(b.title))
+
+    const finalExam = cnpm.find(q => 
+      (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) && !q.title.includes('Chuyên Đề')
+    ) || cnpm[0]
+
+    const midterm = cnpm.find(q =>
+      q.title.includes('Trọng Tâm SE1, SE2, SE3') ||
+      (q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề') && !q.title.includes('Cuối Kỳ'))
+    )
+
+    return { cnpmQuizzes: cnpm, otherQuizzes: others, finalExamQuiz: finalExam, midtermQuiz: midterm }
+  }, [filteredQuizzes])
 
   // Personal Recommendations & Social Proof
   const popularQuizzes = useMemo(() => {
@@ -1185,20 +1245,19 @@ export default function Dashboard() {
             </div>
           )}
 
-          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI GIỮA KỲ CÔNG NGHỆ PHẦN MỀM (SE1, SE2, SE3) */}
+          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI CUỐI KỲ CÔNG NGHỆ PHẦN MỀM (SE1 -> SE5) */}
           <div className="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-600/15 via-teal-600/10 to-brand-600/15 border border-emerald-500/30 backdrop-blur-md shadow-lg shadow-emerald-500/5 relative overflow-hidden">
             <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
               {(() => {
-                // Find comprehensive midterm quiz (strictly prioritizes full SE1, SE2, SE3 exam and avoids Chuyên Đề, Toàn Diện, Cuối Kỳ)
+                const finalExamQuiz = quizzes.find(q => 
+                  (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) && !q.title.includes('Chuyên Đề')
+                ) || quizzes.find(q => q.title.includes('Công Nghệ Phần Mềm'))
+                
                 const midtermQuiz = quizzes.find(q => 
                   q.title.includes('Trọng Tâm SE1, SE2, SE3') || 
                   (q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề') && !q.title.includes('Cuối Kỳ'))
                 ) || quizzes.find(q => q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề'))
-                
-                const allQuiz = quizzes.find(q => 
-                  (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện')) && !q.title.includes('Chuyên Đề')
-                )
 
                 const se1Quiz = quizzes.find(q => q.title.includes('SE1'))
                 const se2Quiz = quizzes.find(q => q.title.includes('SE2'))
@@ -1206,8 +1265,8 @@ export default function Dashboard() {
                 const se4Quiz = quizzes.find(q => q.title.includes('SE4'))
                 const se5Quiz = quizzes.find(q => q.title.includes('SE5'))
 
+                const allCount = finalExamQuiz?.questions?.length || 133
                 const midtermCount = midtermQuiz?.questions?.length || 99
-                const allCount = allQuiz?.questions?.length || 133
                 const se1Count = se1Quiz?.questions?.length || 21
                 const se2Count = se2Quiz?.questions?.length || 13
                 const se3Count = se3Quiz?.questions?.length || 65
@@ -1215,18 +1274,18 @@ export default function Dashboard() {
                 const se5Count = se5Quiz?.questions?.length || 28
 
                 const getTopicOrder = (title) => {
-                  if (title.includes('Trọng Tâm SE1, SE2, SE3') || (title.includes('Giữa Kỳ') && !title.includes('Chuyên Đề') && !title.includes('Toàn Diện') && !title.includes('Cuối Kỳ'))) return 1
-                  if (title.includes('SE1')) return 2
-                  if (title.includes('SE2')) return 3
-                  if (title.includes('SE3')) return 4
-                  if (title.includes('SE4')) return 5
-                  if (title.includes('SE5')) return 6
-                  if (title.includes('Toàn Diện') || title.includes('Toàn diện')) return 7
+                  if (title.includes('Toàn Diện') || title.includes('Toàn diện') || title.includes('Cuối Kỳ')) return 1
+                  if (title.includes('Giữa Kỳ')) return 2
+                  if (title.includes('SE1')) return 3
+                  if (title.includes('SE2')) return 4
+                  if (title.includes('SE3')) return 5
+                  if (title.includes('SE4')) return 6
+                  if (title.includes('SE5')) return 7
                   return 99
                 }
 
                 const topicQuizzes = quizzes
-                  .filter(q => q.title.includes('Giữa Kỳ') || q.title.includes('SE1') || q.title.includes('SE2') || q.title.includes('SE3') || q.title.includes('SE4') || q.title.includes('SE5') || q.title.includes('Toàn Diện') || q.title.includes('Toàn diện'))
+                  .filter(q => q.title.includes('Giữa Kỳ') || q.title.includes('SE1') || q.title.includes('SE2') || q.title.includes('SE3') || q.title.includes('SE4') || q.title.includes('SE5') || q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ'))
                   .sort((a, b) => getTopicOrder(a.title) - getTopicOrder(b.title))
 
                 return (
@@ -1234,23 +1293,23 @@ export default function Dashboard() {
                     <div className="max-w-2xl">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                          <BookOpen size={13} /> Ôn Thi Giữa Kỳ Bách Khoa
+                          <GraduationCap size={13} /> Ôn Thi Cuối Kỳ Bách Khoa
                         </span>
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
-                          Trích xuất từ 293 ảnh bài thi thực tế
+                          Trọn bộ 133 câu hỏi chuẩn hóa SE1–SE5
                         </span>
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
                           💡 Hiện Đúng/Sai & Giải thích tức thì
                         </span>
                       </div>
                       <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
-                        Ngân Hàng Ôn Thi Trắc Nghiệm Công Nghệ Phần Mềm
+                        Ngân Hàng Ôn Thi Cuối Kỳ: Công Nghệ Phần Mềm
                       </h2>
                       <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Giữa kỳ ({midtermCount} câu):</span> 
-                        <span> SE1 (Tổng quan & Khủng hoảng - {se1Count} câu) • SE2 (Mô hình phát triển & QLDA - {se2Count} câu) • SE3 (Phân tích & Đặc tả SRS - {se3Count} câu).</span>
+                        <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Cuối kỳ Toàn diện ({allCount} câu):</span> 
+                        <span> Bao gồm 5 chuyên đề: SE1 (Tổng quan & Khủng hoảng - {se1Count} câu) • SE2 (Mô hình phát triển & QLDA - {se2Count} câu) • SE3 (Phân tích & Đặc tả SRS - {se3Count} câu) • SE4 (Thiết kế & Kiến trúc - {se4Count} câu) • SE5 (Kiểm thử phần mềm - {se5Count} câu).</span>
                         <br />
-                        <span className="text-slate-500 dark:text-white/50">Phần Cuối kỳ: SE4 (Thiết kế & Kiến trúc - {se4Count} câu) • SE5 (Kiểm thử phần mềm - {se5Count} câu).</span>
+                        <span className="text-slate-500 dark:text-white/50">Kèm đề thi trọng tâm Giữa kỳ ({midtermCount} câu) và 2 bộ luyện đề phân hóa Dễ/Khó.</span>
                       </p>
 
                       {/* Chuyên đề tags */}
@@ -1258,10 +1317,10 @@ export default function Dashboard() {
                         {topicQuizzes.map(q => {
                           const count = q.questions?.length || 0
                           let label = q.title
-                          if (q.title.includes('Trọng Tâm SE1, SE2, SE3') || (q.title.includes('Giữa Kỳ') && !q.title.includes('Chuyên Đề') && !q.title.includes('Toàn Diện') && !q.title.includes('Cuối Kỳ'))) {
-                            label = `⭐ Đề Giữa Kỳ (${count} câu)`
-                          } else if (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện')) {
-                            label = `Toàn Diện (${count} câu)`
+                          if (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) {
+                            label = `🌟 Đề Cuối Kỳ (${count} câu)`
+                          } else if (q.title.includes('Trọng Tâm SE1, SE2, SE3') || (q.title.includes('Giữa Kỳ') && !q.title.includes('Chuyên Đề'))) {
+                            label = `📘 Đề Giữa Kỳ (${count} câu)`
                           } else {
                             label = q.title.replace('Chuyên Đề ', '').replace(' (Ôn Giữa Kỳ)', ` (${count} câu)`).replace(' (Ôn Cuối Kỳ)', ` (${count} câu)`)
                           }
@@ -1280,22 +1339,22 @@ export default function Dashboard() {
 
                     {/* Main CTA */}
                     <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
-                      {midtermQuiz && (
+                      {finalExamQuiz && (
                         <Link
-                          to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
+                          to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
                           className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25"
                         >
                           <Lightbulb size={16} />
-                          <span>Vào Ôn Thi Giữa Kỳ ({midtermCount} Câu)</span>
+                          <span>Vào Ôn Thi Cuối Kỳ ({allCount} Câu)</span>
                         </Link>
                       )}
-                      {allQuiz && (
+                      {midtermQuiz && (
                         <Link
-                          to={`/quiz/play/${allQuiz._id || allQuiz.id}?mode=practice`}
+                          to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
                           className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
                         >
-                          <Play size={13} fill="currentColor" />
-                          <span>Ôn Toàn Bộ ({allCount} Câu)</span>
+                          <BookOpen size={13} />
+                          <span>Ôn Trọng Tâm Giữa Kỳ ({midtermCount} Câu)</span>
                         </Link>
                       )}
                     </div>
@@ -1567,116 +1626,340 @@ export default function Dashboard() {
 
                 {/* VIEW MODE 1: CARD GRID VIEW */}
                 {viewMode === 'grid' && (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                    {filteredQuizzes.map(quiz => {
-                      const qId = quiz._id || quiz.id
-                      const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
-                      const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
-                      const canEdit = isAdmin || isOwner
-
-                      return (
-                        <div
-                          key={qId}
-                          tabIndex={0}
-                          role="button"
-                          aria-label={`Xem chi tiết đề thi ${quiz.title}`}
-                          onClick={() => setInspectQuiz(quiz)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Enter' || e.key === ' ') {
-                              e.preventDefault()
-                              setInspectQuiz(quiz)
-                            }
-                          }}
-                          className={`interactive-card flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
-                            inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
-                              ? 'ring-2 ring-brand-500/80 bg-brand-50/30 dark:bg-brand-500/[0.07] shadow-md shadow-brand-500/10'
-                              : 'shadow-xs hover:shadow-md'
-                          }`}
-                        >
-                          <div>
-                            <div className="flex items-start justify-between gap-2 mb-2">
-                              <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug line-clamp-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
-                                {quiz.title}
-                              </h3>
-                              <div className="flex items-center gap-1.5 flex-shrink-0">
-                                {quiz.isAdaptive && (
-                                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center gap-1">
-                                    <Sparkles size={10} /> CAT
+                  <div>
+                    {/* MASTER SUBJECT HUB: CÔNG NGHỆ PHẦN MỀM (GỘP TOÀN BỘ 9 ĐỀ THI & CHUYÊN ĐỀ VÀO 1 MỤC DUY NHẤT) */}
+                    {cnpmQuizzes.length > 0 && (
+                      <div className="mb-6 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white via-emerald-500/[0.03] to-teal-500/[0.06] dark:from-slate-900 dark:via-emerald-950/[0.12] dark:to-teal-950/[0.15] border-2 border-emerald-500/30 dark:border-emerald-500/25 shadow-lg shadow-emerald-500/5 hover:border-emerald-500/50 transition-all overflow-hidden">
+                        {/* Subject Header */}
+                        <div className="p-5 sm:p-6">
+                          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                            <div className="flex items-start gap-4">
+                              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">
+                                <GraduationCap size={28} />
+                              </div>
+                              <div>
+                                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                                    <Sparkles size={11} /> Môn Học Trọng Tâm
                                   </span>
-                                )}
-                                <DifficultyBadge level={quiz.difficulty} />
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
+                                    🎓 Ôn Thi Cuối Kỳ
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                                    133 Câu Độc Bản • 9 Bộ Đề
+                                  </span>
+                                </div>
+                                <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-lg sm:text-xl leading-tight">
+                                  Môn Học: Công Nghệ Phần Mềm
+                                </h3>
+                                <p className="text-slate-600 dark:text-white/70 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
+                                  Tổng hợp toàn diện ngân hàng câu hỏi ôn thi cuối kỳ được chuẩn hóa từ tài liệu chính khóa và đề thi thực tế (133 câu trắc nghiệm độc bản). Đầy đủ 5 chuyên đề từ SE1 đến SE5 kèm lời giải chi tiết tức thì.
+                                </p>
                               </div>
                             </div>
 
-                            {quiz.description && (
-                              <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 leading-relaxed">{quiz.description}</p>
-                            )}
-
-                            <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-100 dark:border-white/5 flex-wrap">
-                              <span className="flex items-center gap-1 font-medium">
-                                <BookOpen size={12} className="text-slate-400" /> {quiz.questions?.length || quiz.questionCount || 0} câu
-                              </span>
-                              <span className="flex items-center gap-1 font-medium">
-                                <Users size={12} className="text-slate-400" /> {quiz.totalAttempts || 0} lượt thi
-                              </span>
-                              {quiz.category && (
-                                <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-[11px] text-slate-600 dark:text-white/60 font-medium">
-                                  {quiz.category}
-                                </span>
-                              )}
-                            </div>
-                          </div>
-
-                          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-white/50 pt-2.5 border-t border-slate-100 dark:border-white/5 mt-auto">
-                            <span className="truncate max-w-[120px] text-[11px] font-medium">Bởi: {creatorName}</span>
-
-                            <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
-                              {canEdit && (
+                            {/* Quick Actions */}
+                            <div className="flex flex-wrap items-center gap-2 sm:self-start lg:self-center shrink-0">
+                              {finalExamQuiz && (
                                 <Link
-                                  to={`/quiz/edit/${qId}`}
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                                  title="Chỉnh sửa đề thi"
+                                  to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
+                                  className="btn-primary py-2.5 px-4 text-xs sm:text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center gap-1.5 shadow-md shadow-emerald-600/25"
+                                  title="Vào luyện đề thi cuối kỳ toàn diện 133 câu ở chế độ ôn tập"
                                 >
-                                  <Edit2 size={13} />
+                                  <Lightbulb size={15} />
+                                  <span>Vào Ôn Cuối Kỳ (133 Câu)</span>
                                 </Link>
                               )}
-                              {canEdit && (
-                                <button
-                                  onClick={() => setSubmissionsQuiz(quiz)}
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
-                                  title="Xem bảng điểm & kết quả làm bài"
+                              {finalExamQuiz && (
+                                <Link
+                                  to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}`}
+                                  className="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white/10 dark:hover:bg-white/15 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                                  title="Vào thi thử tính giờ"
                                 >
-                                  <Award size={13} />
-                                </button>
+                                  <Play size={12} fill="currentColor" />
+                                  <span>Thi Thử</span>
+                                </Link>
                               )}
-                              {canEdit && (
-                                <button
-                                  onClick={() => deleteQuiz(qId, quiz.title)}
-                                  disabled={deletingId === qId}
-                                  className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
-                                  title="Xóa đề thi"
-                                >
-                                  {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
-                                </button>
-                              )}
-                              <Link
-                                to={`/quiz/play/${qId}?mode=practice`}
-                                className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
-                                title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi chọn"
+                              <button
+                                type="button"
+                                onClick={() => setIsCnpmExpanded(!isCnpmExpanded)}
+                                className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-white/80 font-medium text-xs flex items-center gap-1.5 transition-colors shadow-xs"
                               >
-                                🎯 Ôn tập
-                              </Link>
-                              <Link
-                                to={`/quiz/play/${qId}`}
-                                className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none"
-                              >
-                                <Play size={10} fill="currentColor" /> Thi
-                              </Link>
+                                <FolderOpen size={13} className="text-emerald-500" />
+                                <span>{isCnpmExpanded ? 'Thu gọn 9 đề thi' : 'Xem 9 đề thi & chuyên đề'}</span>
+                                {isCnpmExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                              </button>
                             </div>
                           </div>
+
+                          {/* Topics Summary Chips */}
+                          <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-white/60">
+                              <span className="font-semibold text-slate-800 dark:text-white/80 mr-1">Bao gồm 9 bộ đề:</span>
+                              <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">Cuối Kỳ (133 câu)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold">Giữa Kỳ (99 câu)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">SE1 (21)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">SE2 (13)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">SE3 (65)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">SE4 (6)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">SE5 (28)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 font-mono">Khó (25)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 font-mono">Dễ (22)</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setIsCnpmExpanded(!isCnpmExpanded)}
+                              className="text-xs text-emerald-600 dark:text-emerald-400 hover:underline font-semibold flex items-center gap-1"
+                            >
+                              <span>{isCnpmExpanded ? 'Thu gọn danh sách đề' : 'Mở rộng 9 đề con để chọn'}</span>
+                              {isCnpmExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                            </button>
+                          </div>
                         </div>
-                      )
-                    })}
+
+                        {/* Sub-Quizzes Nested List (when expanded or when searching) */}
+                        {(isCnpmExpanded || searchTerm.trim().length > 0) && (
+                          <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-black/25 border-t border-slate-200/80 dark:border-white/10 animate-fade-in">
+                            <div className="flex items-center justify-between mb-3.5">
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/60 flex items-center gap-1.5">
+                                <Layers size={14} className="text-emerald-500" /> Các bộ đề & chuyên đề môn Công Nghệ Phần Mềm ({cnpmQuizzes.length})
+                              </h4>
+                              <span className="text-[11px] text-slate-500 dark:text-white/40">Chọn đề để ôn tập tức thì hoặc thi thử</span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                              {cnpmQuizzes.map(quiz => {
+                                const qId = quiz._id || quiz.id
+                                const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                                const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                                const canEdit = isAdmin || isOwner
+                                const isMaster = quiz.title.includes('Toàn Diện') || quiz.title.includes('Cuối Kỳ') || quiz.title.includes('Giữa Kỳ')
+
+                                return (
+                                  <div
+                                    key={qId}
+                                    tabIndex={0}
+                                    role="button"
+                                    aria-label={`Xem chi tiết đề thi ${quiz.title}`}
+                                    onClick={() => setInspectQuiz(quiz)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault()
+                                        setInspectQuiz(quiz)
+                                      }
+                                    }}
+                                    className={`card p-3.5 flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 cursor-pointer transition-all ${
+                                      inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
+                                        ? 'ring-2 ring-emerald-500/80 bg-emerald-50/40 dark:bg-emerald-500/[0.08] shadow-md shadow-emerald-500/10'
+                                        : isMaster
+                                        ? 'border-emerald-500/40 bg-white/95 dark:bg-white/[0.04] shadow-sm hover:shadow-md hover:border-emerald-500/60'
+                                        : 'hover:border-slate-300 dark:hover:border-white/20 bg-white/80 dark:bg-white/[0.02]'
+                                    }`}
+                                  >
+                                    <div>
+                                      <div className="flex items-start justify-between gap-2 mb-1.5">
+                                        <h4 className="font-display font-bold text-slate-900 dark:text-white text-xs sm:text-sm leading-snug line-clamp-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
+                                          {quiz.title}
+                                        </h4>
+                                        <DifficultyBadge level={quiz.difficulty} />
+                                      </div>
+
+                                      {quiz.description && (
+                                        <p className="text-slate-600 dark:text-white/60 text-[11px] mb-2.5 line-clamp-2 leading-relaxed">
+                                          {quiz.description}
+                                        </p>
+                                      )}
+
+                                      <div className="flex items-center gap-2.5 text-[11px] text-slate-500 dark:text-white/50 mb-2.5 pt-2 border-t border-slate-100 dark:border-white/5">
+                                        <span className="flex items-center gap-1 font-semibold text-slate-700 dark:text-white/70">
+                                          <BookOpen size={11} className="text-emerald-500" /> {quiz.questions?.length || quiz.questionCount || 0} câu
+                                        </span>
+                                        <span className="flex items-center gap-1">
+                                          <Users size={11} className="text-slate-400" /> {quiz.totalAttempts || 0} lượt thi
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-white/50 pt-2 border-t border-slate-100 dark:border-white/5 mt-auto">
+                                      <span className="truncate max-w-[90px] text-[10px]">Bởi: {creatorName}</span>
+
+                                      <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+                                        {canEdit && (
+                                          <Link
+                                            to={`/quiz/edit/${qId}`}
+                                            className="p-1 rounded text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
+                                            title="Chỉnh sửa"
+                                          >
+                                            <Edit2 size={12} />
+                                          </Link>
+                                        )}
+                                        {canEdit && (
+                                          <button
+                                            onClick={() => setSubmissionsQuiz(quiz)}
+                                            className="p-1 rounded text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                                            title="Bảng điểm"
+                                          >
+                                            <Award size={12} />
+                                          </button>
+                                        )}
+                                        {canEdit && (
+                                          <button
+                                            onClick={() => deleteQuiz(qId, quiz.title)}
+                                            disabled={deletingId === qId}
+                                            className="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
+                                            title="Xóa"
+                                          >
+                                            {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                                          </button>
+                                        )}
+                                        <Link
+                                          to={`/quiz/play/${qId}?mode=practice`}
+                                          className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[10px] flex items-center gap-0.5"
+                                          title="Chế độ Ôn tập: Hiện đáp án và giải thích ngay"
+                                        >
+                                          🎯 Ôn tập
+                                        </Link>
+                                        <Link
+                                          to={`/quiz/play/${qId}`}
+                                          className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-white/10 text-white hover:bg-slate-800 dark:hover:bg-white/20 font-semibold text-[10px] flex items-center gap-0.5"
+                                        >
+                                          <Play size={9} fill="currentColor" /> Thi
+                                        </Link>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* OTHER QUIZZES (NẾU CÓ CÁC ĐỀ KHÁC NGOÀI CNPM) */}
+                    {otherQuizzes.length > 0 && (
+                      <div>
+                        {cnpmQuizzes.length > 0 && (
+                          <div className="flex items-center gap-2 mb-3 mt-2">
+                            <BookOpen size={14} className="text-slate-400" />
+                            <h3 className="font-display font-semibold text-slate-800 dark:text-white/80 text-sm">
+                              Các Đề Thi Khác ({otherQuizzes.length})
+                            </h3>
+                          </div>
+                        )}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                          {otherQuizzes.map(quiz => {
+                            const qId = quiz._id || quiz.id
+                            const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                            const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                            const canEdit = isAdmin || isOwner
+
+                            return (
+                              <div
+                                key={qId}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Xem chi tiết đề thi ${quiz.title}`}
+                                onClick={() => setInspectQuiz(quiz)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault()
+                                    setInspectQuiz(quiz)
+                                  }
+                                }}
+                                className={`interactive-card flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                                  inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
+                                    ? 'ring-2 ring-brand-500/80 bg-brand-50/30 dark:bg-brand-500/[0.07] shadow-md shadow-brand-500/10'
+                                    : 'shadow-xs hover:shadow-md'
+                                }`}
+                              >
+                                <div>
+                                  <div className="flex items-start justify-between gap-2 mb-2">
+                                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-base leading-snug line-clamp-1 group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                      {quiz.title}
+                                    </h3>
+                                    <div className="flex items-center gap-1.5 flex-shrink-0">
+                                      {quiz.isAdaptive && (
+                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 flex items-center gap-1">
+                                          <Sparkles size={10} /> CAT
+                                        </span>
+                                      )}
+                                      <DifficultyBadge level={quiz.difficulty} />
+                                    </div>
+                                  </div>
+
+                                  {quiz.description && (
+                                    <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-2 leading-relaxed">{quiz.description}</p>
+                                  )}
+
+                                  <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/50 mb-3 pt-2.5 border-t border-slate-100 dark:border-white/5 flex-wrap">
+                                    <span className="flex items-center gap-1 font-medium">
+                                      <BookOpen size={12} className="text-slate-400" /> {quiz.questions?.length || quiz.questionCount || 0} câu
+                                    </span>
+                                    <span className="flex items-center gap-1 font-medium">
+                                      <Users size={12} className="text-slate-400" /> {quiz.totalAttempts || 0} lượt thi
+                                    </span>
+                                    {quiz.category && (
+                                      <span className="bg-slate-100 dark:bg-white/5 px-2 py-0.5 rounded-md text-[11px] text-slate-600 dark:text-white/60 font-medium">
+                                        {quiz.category}
+                                      </span>
+                                    )}
+                                  </div>
+                                </div>
+
+                                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-white/50 pt-2.5 border-t border-slate-100 dark:border-white/5 mt-auto">
+                                  <span className="truncate max-w-[120px] text-[11px] font-medium">Bởi: {creatorName}</span>
+
+                                  <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+                                    {canEdit && (
+                                      <Link
+                                        to={`/quiz/edit/${qId}`}
+                                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+                                        title="Chỉnh sửa đề thi"
+                                      >
+                                        <Edit2 size={13} />
+                                      </Link>
+                                    )}
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => setSubmissionsQuiz(quiz)}
+                                        className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
+                                        title="Xem bảng điểm & kết quả làm bài"
+                                      >
+                                        <Award size={13} />
+                                      </button>
+                                    )}
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => deleteQuiz(qId, quiz.title)}
+                                        disabled={deletingId === qId}
+                                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
+                                        title="Xóa đề thi"
+                                      >
+                                        {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
+                                      </button>
+                                    )}
+                                    <Link
+                                      to={`/quiz/play/${qId}?mode=practice`}
+                                      className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
+                                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi chọn"
+                                    >
+                                      🎯 Ôn tập
+                                    </Link>
+                                    <Link
+                                      to={`/quiz/play/${qId}`}
+                                      className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none"
+                                    >
+                                      <Play size={10} fill="currentColor" /> Thi
+                                    </Link>
+                                  </div>
+                                </div>
+                              </div>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -1687,7 +1970,7 @@ export default function Dashboard() {
                       <table className="w-full text-left text-xs">
                         <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/50 uppercase tracking-wider font-semibold">
                           <tr>
-                            <th className="py-3 px-4">Tiêu đề đề thi</th>
+                            <th className="py-3 px-4">Tiêu đề đề thi / Môn học</th>
                             <th className="py-3 px-4">Độ khó</th>
                             <th className="py-3 px-4">Số câu</th>
                             <th className="py-3 px-4">Lượt thi</th>
@@ -1696,7 +1979,157 @@ export default function Dashboard() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-white/5">
-                          {filteredQuizzes.map(quiz => {
+                          {/* Master Subject Row for CNPM */}
+                          {cnpmQuizzes.length > 0 && (
+                            <tr className="bg-emerald-500/[0.08] dark:bg-emerald-500/[0.06] border-y-2 border-emerald-500/25">
+                              <td className="py-3.5 px-4" colSpan={2}>
+                                <div className="flex items-center gap-2.5">
+                                  <div className="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <GraduationCap size={16} />
+                                  </div>
+                                  <div>
+                                    <div className="flex items-center gap-2">
+                                      <p className="font-bold text-slate-900 dark:text-white text-xs">
+                                        Môn Học: Công Nghệ Phần Mềm (Trọn Bộ 9 Đề Ôn Thi Cuối Kỳ)
+                                      </p>
+                                      <span className="badge bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold">
+                                        133 câu
+                                      </span>
+                                    </div>
+                                    <p className="text-slate-500 dark:text-white/50 text-[11px]">
+                                      5 chuyên đề SE1-SE5 • Đề Toàn Diện Cuối Kỳ • Đề Trọng Tâm Giữa Kỳ
+                                    </p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-3.5 px-4 font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                                133 câu
+                              </td>
+                              <td className="py-3.5 px-4 font-mono">
+                                {cnpmQuizzes.reduce((acc, q) => acc + (q.totalAttempts || 0), 0)}
+                              </td>
+                              <td className="py-3.5 px-4 text-slate-500 font-medium">
+                                9 bộ đề
+                              </td>
+                              <td className="py-3.5 px-4 text-right">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  {finalExamQuiz && (
+                                    <Link
+                                      to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
+                                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
+                                    >
+                                      🎯 Ôn Cuối Kỳ
+                                    </Link>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setIsCnpmExpanded(!isCnpmExpanded)}
+                                    className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-white/10 text-slate-700 dark:text-white/80 font-semibold text-xs flex items-center gap-1 transition-colors"
+                                  >
+                                    <span>{isCnpmExpanded ? 'Thu gọn' : 'Xem 9 đề'}</span>
+                                    {isCnpmExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+
+                          {/* Sub-rows for CNPM when expanded */}
+                          {(isCnpmExpanded || searchTerm.trim().length > 0) && cnpmQuizzes.map(quiz => {
+                            const qId = quiz._id || quiz.id
+                            const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                            const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                            const canEdit = isAdmin || isOwner
+                            const isMaster = quiz.title.includes('Toàn Diện') || quiz.title.includes('Cuối Kỳ') || quiz.title.includes('Giữa Kỳ')
+
+                            return (
+                              <tr
+                                key={qId}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Xem chi tiết đề thi: ${quiz.title}`}
+                                onClick={() => setInspectQuiz(quiz)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault()
+                                    setInspectQuiz(quiz)
+                                  }
+                                }}
+                                className={`cursor-pointer transition-colors focus:outline-none ${
+                                  isMaster ? 'bg-emerald-50/20 dark:bg-emerald-950/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.04]'
+                                }`}
+                              >
+                                <td className="py-3 px-4 pl-8">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-emerald-500 font-bold">↳</span>
+                                    <div>
+                                      <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
+                                      <p className="text-slate-500 dark:text-white/40 text-[10px] truncate max-w-xs">{quiz.description}</p>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4">
+                                  <DifficultyBadge level={quiz.difficulty} />
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.questions?.length || quiz.questionCount || 0}
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.totalAttempts || 0}
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/60 font-medium">
+                                  {creatorName}
+                                </td>
+                                <td className="py-3 px-4 text-right" onClick={e => e.stopPropagation()}>
+                                  <div className="flex items-center justify-end gap-1.5">
+                                    {canEdit && (
+                                      <Link
+                                        to={`/quiz/edit/${qId}`}
+                                        className="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
+                                        title="Chỉnh sửa"
+                                      >
+                                        <Edit2 size={12} />
+                                      </Link>
+                                    )}
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => setSubmissionsQuiz(quiz)}
+                                        className="p-1 rounded text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                                        title="Bảng điểm"
+                                      >
+                                        <Award size={12} />
+                                      </button>
+                                    )}
+                                    {canEdit && (
+                                      <button
+                                        onClick={() => deleteQuiz(qId, quiz.title)}
+                                        disabled={deletingId === qId}
+                                        className="p-1 rounded text-slate-500 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
+                                        title="Xóa"
+                                      >
+                                        {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                                      </button>
+                                    )}
+                                    <Link
+                                      to={`/quiz/play/${qId}?mode=practice`}
+                                      className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px]"
+                                    >
+                                      🎯 Ôn tập
+                                    </Link>
+                                    <Link
+                                      to={`/quiz/play/${qId}`}
+                                      className="btn-primary text-[11px] py-0.5 px-2.5 ml-1"
+                                    >
+                                      Thi
+                                    </Link>
+                                  </div>
+                                </td>
+                              </tr>
+                            )
+                          })}
+
+                          {/* Rows for other quizzes */}
+                          {otherQuizzes.map(quiz => {
                             const qId = quiz._id || quiz.id
                             const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
                             const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))

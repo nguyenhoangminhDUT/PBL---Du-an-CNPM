@@ -3,13 +3,20 @@ const path = require('path');
 const { Pool } = require('pg');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
-const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'pbl_quiz_db',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres'
-});
+const isRemote = process.env.DATABASE_URL && !process.env.DATABASE_URL.includes('localhost') && !process.env.DATABASE_URL.includes('127.0.0.1');
+
+const pool = process.env.DATABASE_URL
+  ? new Pool({
+      connectionString: process.env.DATABASE_URL,
+      ssl: isRemote ? { rejectUnauthorized: false } : false
+    })
+  : new Pool({
+      host: process.env.DB_HOST || 'localhost',
+      port: process.env.DB_PORT || 5432,
+      database: process.env.DB_NAME || 'pbl_quiz_db',
+      user: process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || 'postgres'
+    });
 
 async function run() {
   console.log("=== BẮT ĐẦU NẠP DỮ LIỆU ĐỀ THI VÀ PHÂN LOẠI CHÍNH XÁC VÀO CSDL ===");
@@ -129,8 +136,8 @@ async function run() {
       questions: midtermQuestions
     },
     {
-      title: 'Ôn Thi Toàn Diện Công Nghệ Phần Mềm (Tất Cả 133 Câu - Giữa Kỳ & Cuối Kỳ)',
-      description: `Ngân hàng đầy đủ ${uniqueQuestions.length} câu hỏi trắc nghiệm độc bản từ DOCX và đề thi thực tế (SE1, SE2, SE3, SE4, SE5). Ôn tập toàn diện cả chương trình học.`,
+      title: 'Ôn Thi Cuối Kỳ Toàn Diện - Công Nghệ Phần Mềm (Trọn Bộ 133 Câu SE1-SE5)',
+      description: `Ngân hàng đầy đủ ${uniqueQuestions.length} câu hỏi trắc nghiệm ôn thi cuối kỳ độc bản từ DOCX và đề thi thực tế (SE1, SE2, SE3, SE4, SE5). Có giải thích chi tiết tức thì từng câu.`,
       category: 'Công nghệ phần mềm',
       difficulty: 'medium',
       topic_id: null,
@@ -194,56 +201,74 @@ async function run() {
     }
   ];
 
-  for (const qz of quizzesToCreate) {
-    if (qz.questions.length === 0) continue;
+  const client = await pool.connect();
+  try {
+    for (const qz of quizzesToCreate) {
+      if (qz.questions.length === 0) continue;
 
-    const qzCheck = await pool.query("SELECT id FROM quizzes WHERE title = $1", [qz.title]);
-    let quizId;
-    if (qzCheck.rows.length > 0) {
-      quizId = qzCheck.rows[0].id;
-      await pool.query("DELETE FROM questions WHERE quiz_id = $1", [quizId]);
-      await pool.query(
-        "UPDATE quizzes SET description = $1, difficulty = $2, topic_id = $3 WHERE id = $4",
-        [qz.description, qz.difficulty, qz.topic_id, quizId]
-      );
-      console.log(`\nCập nhật đề thi có sẵn: "${qz.title}" (${quizId})`);
-    } else {
-      const qzIns = await pool.query(
-        `INSERT INTO quizzes (
-          title, description, category, difficulty, subject_id, topic_id, created_by,
-          is_published, time_limit_minutes, shuffle_questions, shuffle_options
-        ) VALUES ($1, $2, $3, $4, $5, $6, $7, true, 0, false, false) RETURNING id`,
-        [qz.title, qz.description, qz.category, qz.difficulty, subjectId, qz.topic_id, creatorId]
-      );
-      quizId = qzIns.rows[0].id;
-      console.log(`\nTạo mới đề thi: "${qz.title}" (${quizId})`);
-    }
+      await client.query("BEGIN");
 
-    let qOrder = 1;
-    for (const q of qz.questions) {
-      const tCode = q.topic_code ? q.topic_code.toUpperCase() : 'SE1';
-      const questionTopicId = topicMap[tCode] || topicMap['SE1'];
-      const diff = q.difficulty || 'medium';
-
-      const qIns = await pool.query(
-        `INSERT INTO questions (
-          quiz_id, topic_id, question_text, question_type, correct_answer_index,
-          explanation, difficulty, status, image_url, question_order, time_limit_seconds
-        ) VALUES ($1, $2, $3, 'single_choice', $4, $5, $6, 'APPROVED', $7, $8, 60) RETURNING id`,
-        [quizId, questionTopicId, q.question_text, q.correct_answer_index, q.explanation, diff, q.imageUrl || null, qOrder++]
-      );
-      const questionId = qIns.rows[0].id;
-
-      for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
-        const isCorrect = oIdx === q.correct_answer_index;
-        await pool.query(
-          `INSERT INTO question_options (question_id, option_index, option_text, is_correct)
-           VALUES ($1, $2, $3, $4)`,
-          [questionId, oIdx, q.options[oIdx], isCorrect]
+      const qzCheck = await client.query("SELECT id FROM quizzes WHERE title = $1", [qz.title]);
+      let quizId;
+      if (qzCheck.rows.length > 0) {
+        quizId = qzCheck.rows[0].id;
+        await client.query("DELETE FROM questions WHERE quiz_id = $1", [quizId]);
+        await client.query(
+          "UPDATE quizzes SET description = $1, difficulty = $2, topic_id = $3 WHERE id = $4",
+          [qz.description, qz.difficulty, qz.topic_id, quizId]
         );
+        console.log(`\nCập nhật đề thi có sẵn: "${qz.title}" (${quizId})`);
+      } else {
+        const qzIns = await client.query(
+          `INSERT INTO quizzes (
+            title, description, category, difficulty, subject_id, topic_id, created_by,
+            is_published, time_limit_minutes, shuffle_questions, shuffle_options
+          ) VALUES ($1, $2, $3, $4, $5, $6, $7, true, 0, false, false) RETURNING id`,
+          [qz.title, qz.description, qz.category, qz.difficulty, subjectId, qz.topic_id, creatorId]
+        );
+        quizId = qzIns.rows[0].id;
+        console.log(`\nTạo mới đề thi: "${qz.title}" (${quizId})`);
       }
+
+      let qOrder = 1;
+      for (const q of qz.questions) {
+        const tCode = q.topic_code ? q.topic_code.toUpperCase() : 'SE1';
+        const questionTopicId = topicMap[tCode] || topicMap['SE1'];
+        const diff = q.difficulty || 'medium';
+
+        const qIns = await client.query(
+          `INSERT INTO questions (
+            quiz_id, topic_id, question_text, question_type, correct_answer_index,
+            explanation, difficulty, status, image_url, question_order, time_limit_seconds
+          ) VALUES ($1, $2, $3, 'single_choice', $4, $5, $6, 'APPROVED', $7, $8, 60) RETURNING id`,
+          [quizId, questionTopicId, q.question_text, q.correct_answer_index, q.explanation, diff, q.imageUrl || null, qOrder++]
+        );
+        const questionId = qIns.rows[0].id;
+
+        if (q.options && q.options.length > 0) {
+          const optValues = [];
+          const optParams = [];
+          for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
+            const isCorrect = oIdx === q.correct_answer_index;
+            const base = oIdx * 4;
+            optValues.push(`($${base + 1}, $${base + 2}, $${base + 3}, $${base + 4})`);
+            optParams.push(questionId, oIdx, q.options[oIdx], isCorrect);
+          }
+          await client.query(
+            `INSERT INTO question_options (question_id, option_index, option_text, is_correct) VALUES ${optValues.join(', ')}`,
+            optParams
+          );
+        }
+      }
+
+      await client.query("COMMIT");
+      console.log(`  -> Đã nạp ${qz.questions.length} câu hỏi vào đề "${qz.title}"`);
     }
-    console.log(`  -> Đã nạp ${qz.questions.length} câu hỏi vào đề "${qz.title}"`);
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
   }
 
   console.log("\n🎉 HOÀN THÀNH SEEDING TOÀN DIỆN CSDL!");
