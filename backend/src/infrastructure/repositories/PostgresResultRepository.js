@@ -152,7 +152,7 @@ class PostgresResultRepository extends IResultRepository {
     // Load detailed student answers and question options to rebuild review
     const answersSql = `
       SELECT sa.*,
-             q.question_text, q.correct_answer_index, q.explanation
+             q.question_text, q.correct_answer_index, q.explanation, q.image_url
       FROM student_answers sa
       LEFT JOIN questions q ON sa.question_id = q.id
       WHERE sa.result_id = $1
@@ -178,6 +178,7 @@ class PostgresResultRepository extends IResultRepository {
 
     const review = answersRes.rows.map(ans => ({
       question: ans.question_text || `Câu hỏi ${ans.question_index + 1}`,
+      imageUrl: ans.image_url || null,
       options: optionsMap[ans.question_id] || [],
       correctAnswer: ans.correct_answer_index,
       selectedAnswer: ans.selected_answer_index,

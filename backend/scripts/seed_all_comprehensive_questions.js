@@ -129,7 +129,7 @@ async function run() {
       questions: midtermQuestions
     },
     {
-      title: 'Ôn Thi Toàn Diện Công Nghệ Phần Mềm (Tất Cả 150 Câu - Giữa Kỳ & Cuối Kỳ)',
+      title: 'Ôn Thi Toàn Diện Công Nghệ Phần Mềm (Tất Cả 133 Câu - Giữa Kỳ & Cuối Kỳ)',
       description: `Ngân hàng đầy đủ ${uniqueQuestions.length} câu hỏi trắc nghiệm độc bản từ DOCX và đề thi thực tế (SE1, SE2, SE3, SE4, SE5). Ôn tập toàn diện cả chương trình học.`,
       category: 'Công nghệ phần mềm',
       difficulty: 'medium',
@@ -228,9 +228,9 @@ async function run() {
       const qIns = await pool.query(
         `INSERT INTO questions (
           quiz_id, topic_id, question_text, question_type, correct_answer_index,
-          explanation, difficulty, status, question_order, time_limit_seconds
-        ) VALUES ($1, $2, $3, 'single_choice', $4, $5, $6, 'APPROVED', $7, 60) RETURNING id`,
-        [quizId, questionTopicId, q.question_text, q.correct_answer_index, q.explanation, diff, qOrder++]
+          explanation, difficulty, status, image_url, question_order, time_limit_seconds
+        ) VALUES ($1, $2, $3, 'single_choice', $4, $5, $6, 'APPROVED', $7, $8, 60) RETURNING id`,
+        [quizId, questionTopicId, q.question_text, q.correct_answer_index, q.explanation, diff, q.imageUrl || null, qOrder++]
       );
       const questionId = qIns.rows[0].id;
 

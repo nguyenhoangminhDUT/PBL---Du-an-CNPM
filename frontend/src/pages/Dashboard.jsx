@@ -1189,69 +1189,117 @@ export default function Dashboard() {
           <div className="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-600/15 via-teal-600/10 to-brand-600/15 border border-emerald-500/30 backdrop-blur-md shadow-lg shadow-emerald-500/5 relative overflow-hidden">
             <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-              <div className="max-w-2xl">
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                    <BookOpen size={13} /> Ôn Thi Giữa Kỳ Bách Khoa
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
-                    Trích xuất từ 293 ảnh bài thi thực tế
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
-                    💡 Hiện Đúng/Sai & Giải thích tức thì
-                  </span>
-                </div>
-                <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
-                  Ngân Hàng Ôn Thi Trắc Nghiệm Công Nghệ Phần Mềm
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Giữa kỳ (113 câu):</span> 
-                  <span> SE1 (Tổng quan & Khủng hoảng) • SE2 (Mô hình phát triển & QLDA) • SE3 (Phân tích & Đặc tả SRS).</span>
-                  <br />
-                  <span className="text-slate-500 dark:text-white/50">Phần Cuối kỳ: SE4 (Thiết kế & Kiến trúc - 8 câu) • SE5 (Kiểm thử phần mềm - 29 câu).</span>
-                </p>
-
-                {/* Chuyên đề tags */}
-                <div className="flex flex-wrap gap-2 mt-3 text-xs">
-                  {quizzes.filter(q => q.title.includes('Giữa Kỳ') || q.title.includes('SE1') || q.title.includes('SE2') || q.title.includes('SE3') || q.title.includes('SE4') || q.title.includes('SE5') || q.title.includes('Toàn Diện') || q.title.includes('Toàn diện')).map(q => (
-                    <Link
-                      key={q._id || q.id}
-                      to={`/quiz/play/${q._id || q.id}?mode=practice`}
-                      className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
-                    >
-                      <span>🎯 {q.title.replace('Ôn Thi Giữa Kỳ Công Nghệ Phần Mềm (Trọng Tâm SE1, SE2, SE3)', '⭐ Đề Giữa Kỳ (113 câu)').replace('Chuyên Đề ', '').replace('Ôn Thi Toàn Diện Công Nghệ Phần Mềm ', 'Toàn Diện ')}</span>
-                    </Link>
-                  ))}
-                </div>
-              </div>
-
-              {/* Main CTA */}
               {(() => {
-                const midtermQuiz = quizzes.find(q => q.title.includes('Giữa Kỳ') || q.title.includes('Giữa kỳ'))
-                const allQuiz = quizzes.find(q => q.title.includes('Toàn Diện') || q.title.includes('Toàn diện'))
-                const targetQuiz = midtermQuiz || allQuiz
-                if (!targetQuiz) return null
+                // Find comprehensive midterm quiz (strictly prioritizes full SE1, SE2, SE3 exam and avoids Chuyên Đề, Toàn Diện, Cuối Kỳ)
+                const midtermQuiz = quizzes.find(q => 
+                  q.title.includes('Trọng Tâm SE1, SE2, SE3') || 
+                  (q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề') && !q.title.includes('Cuối Kỳ'))
+                ) || quizzes.find(q => q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề'))
+                
+                const allQuiz = quizzes.find(q => 
+                  (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện')) && !q.title.includes('Chuyên Đề')
+                )
+
+                const se1Quiz = quizzes.find(q => q.title.includes('SE1'))
+                const se2Quiz = quizzes.find(q => q.title.includes('SE2'))
+                const se3Quiz = quizzes.find(q => q.title.includes('SE3'))
+                const se4Quiz = quizzes.find(q => q.title.includes('SE4'))
+                const se5Quiz = quizzes.find(q => q.title.includes('SE5'))
+
+                const midtermCount = midtermQuiz?.questions?.length || 99
+                const allCount = allQuiz?.questions?.length || 133
+                const se1Count = se1Quiz?.questions?.length || 21
+                const se2Count = se2Quiz?.questions?.length || 13
+                const se3Count = se3Quiz?.questions?.length || 65
+                const se4Count = se4Quiz?.questions?.length || 6
+                const se5Count = se5Quiz?.questions?.length || 28
+
+                const getTopicOrder = (title) => {
+                  if (title.includes('Trọng Tâm SE1, SE2, SE3') || (title.includes('Giữa Kỳ') && !title.includes('Chuyên Đề') && !title.includes('Toàn Diện') && !title.includes('Cuối Kỳ'))) return 1
+                  if (title.includes('SE1')) return 2
+                  if (title.includes('SE2')) return 3
+                  if (title.includes('SE3')) return 4
+                  if (title.includes('SE4')) return 5
+                  if (title.includes('SE5')) return 6
+                  if (title.includes('Toàn Diện') || title.includes('Toàn diện')) return 7
+                  return 99
+                }
+
+                const topicQuizzes = quizzes
+                  .filter(q => q.title.includes('Giữa Kỳ') || q.title.includes('SE1') || q.title.includes('SE2') || q.title.includes('SE3') || q.title.includes('SE4') || q.title.includes('SE5') || q.title.includes('Toàn Diện') || q.title.includes('Toàn diện'))
+                  .sort((a, b) => getTopicOrder(a.title) - getTopicOrder(b.title))
+
                 return (
-                  <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
-                    {midtermQuiz && (
-                      <Link
-                        to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
-                        className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25"
-                      >
-                        <Lightbulb size={16} />
-                        <span>Vào Ôn Thi Giữa Kỳ (113 Câu)</span>
-                      </Link>
-                    )}
-                    {allQuiz && (
-                      <Link
-                        to={`/quiz/play/${allQuiz._id || allQuiz.id}?mode=practice`}
-                        className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
-                      >
-                        <Play size={13} fill="currentColor" />
-                        <span>Ôn Toàn Bộ (150 Câu)</span>
-                      </Link>
-                    )}
-                  </div>
+                  <>
+                    <div className="max-w-2xl">
+                      <div className="flex flex-wrap items-center gap-2 mb-2">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                          <BookOpen size={13} /> Ôn Thi Giữa Kỳ Bách Khoa
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
+                          Trích xuất từ 293 ảnh bài thi thực tế
+                        </span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                          💡 Hiện Đúng/Sai & Giải thích tức thì
+                        </span>
+                      </div>
+                      <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                        Ngân Hàng Ôn Thi Trắc Nghiệm Công Nghệ Phần Mềm
+                      </h2>
+                      <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
+                        <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Giữa kỳ ({midtermCount} câu):</span> 
+                        <span> SE1 (Tổng quan & Khủng hoảng - {se1Count} câu) • SE2 (Mô hình phát triển & QLDA - {se2Count} câu) • SE3 (Phân tích & Đặc tả SRS - {se3Count} câu).</span>
+                        <br />
+                        <span className="text-slate-500 dark:text-white/50">Phần Cuối kỳ: SE4 (Thiết kế & Kiến trúc - {se4Count} câu) • SE5 (Kiểm thử phần mềm - {se5Count} câu).</span>
+                      </p>
+
+                      {/* Chuyên đề tags */}
+                      <div className="flex flex-wrap gap-2 mt-3 text-xs">
+                        {topicQuizzes.map(q => {
+                          const count = q.questions?.length || 0
+                          let label = q.title
+                          if (q.title.includes('Trọng Tâm SE1, SE2, SE3') || (q.title.includes('Giữa Kỳ') && !q.title.includes('Chuyên Đề') && !q.title.includes('Toàn Diện') && !q.title.includes('Cuối Kỳ'))) {
+                            label = `⭐ Đề Giữa Kỳ (${count} câu)`
+                          } else if (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện')) {
+                            label = `Toàn Diện (${count} câu)`
+                          } else {
+                            label = q.title.replace('Chuyên Đề ', '').replace(' (Ôn Giữa Kỳ)', ` (${count} câu)`).replace(' (Ôn Cuối Kỳ)', ` (${count} câu)`)
+                          }
+                          return (
+                            <Link
+                              key={q._id || q.id}
+                              to={`/quiz/play/${q._id || q.id}?mode=practice`}
+                              className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
+                            >
+                              <span>🎯 {label}</span>
+                            </Link>
+                          )
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Main CTA */}
+                    <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                      {midtermQuiz && (
+                        <Link
+                          to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
+                          className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25"
+                        >
+                          <Lightbulb size={16} />
+                          <span>Vào Ôn Thi Giữa Kỳ ({midtermCount} Câu)</span>
+                        </Link>
+                      )}
+                      {allQuiz && (
+                        <Link
+                          to={`/quiz/play/${allQuiz._id || allQuiz.id}?mode=practice`}
+                          className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
+                        >
+                          <Play size={13} fill="currentColor" />
+                          <span>Ôn Toàn Bộ ({allCount} Câu)</span>
+                        </Link>
+                      )}
+                    </div>
+                  </>
                 )
               })()}
             </div>

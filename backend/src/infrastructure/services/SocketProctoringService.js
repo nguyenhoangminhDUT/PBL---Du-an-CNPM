@@ -8,7 +8,7 @@ class SocketProctoringService {
   initialize(httpServer, corsOrigin) {
     this.io = new Server(httpServer, {
       cors: {
-        origin: corsOrigin,
+        origin: (origin, callback) => callback(null, true),
         credentials: true
       }
     });

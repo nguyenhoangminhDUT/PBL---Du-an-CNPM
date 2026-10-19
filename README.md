@@ -8,19 +8,19 @@
 
 ## 🎯 Ngân Hàng Câu Hỏi Trắc Nghiệm Môn Công Nghệ Phần Mềm (150 Câu Độc Bản)
 
-Hệ thống tích hợp sẵn ngân hàng **150 câu hỏi trắc nghiệm thực tế độc bản**, được trích xuất nguyên vẹn từ đề thi và slide bài giảng chuẩn của giảng viên (Khoa CNTT - ĐHBK Đà Nẵng), phân loại chính xác theo 5 chuyên đề:
+Hệ thống tích hợp sẵn ngân hàng **133 câu hỏi trắc nghiệm thực tế độc bản**, được trích xuất nguyên vẹn từ đề thi và slide bài giảng chuẩn của giảng viên (Khoa CNTT - ĐHBK Đà Nẵng), phân loại chính xác theo 5 chuyên đề:
 
 | Chuyên đề | Tên Chuyên Đề | Nội Dung Trọng Tâm | Số Lượng Câu | Phạm Vi Kỳ Thi |
 |:---:|:---|:---|:---:|:---:|
-| **SE1** | **Tổng quan Công nghệ phần mềm** | Khái niệm phần mềm, Khủng hoảng PM (1968), Đặc tính phần mềm, Chi phí bảo trì vòng đời, Tiêu chí chất lượng, Nghiên cứu khả thi | **25 câu** | ⭐ **ÔN GIỮA KỲ** |
-| **SE2** | **Quản lý dự án & Các mô hình phát triển** | Thác nước (Waterfall), Bản mẫu (Prototype), Chữ V, Xoắn ốc (Spiral), Lặp tăng dần (Incremental), Agile/Scrum, WBS, Lập lịch, Quản lý rủi ro, SCM | **16 câu** | ⭐ **ÔN GIỮA KỲ** |
-| **SE3** | **Phân tích & Đặc tả yêu cầu phần mềm** | Kỹ nghệ yêu cầu, Yêu cầu chức năng / phi chức năng / miền, Đặc tả SRS chuẩn IEEE 830/29148, Biểu đồ Use Case, Thẩm định yêu cầu | **72 câu** | ⭐ **ÔN GIỮA KỲ** |
-| **SE4** | **Thiết kế phần mềm & Kiến trúc hệ thống** | Thiết kế mô-đun, Độ gắn kết Cohesion, Độ ghép nối Coupling, 4+1 View, Mẫu kiến trúc: MVC, Phân lớp (Layered), Repository, Client-Server, Pipe & Filter, Thiết kế UI/UX (8 Golden Rules) | **8 câu** | 🎓 **ÔN CUỐI KỲ** |
-| **SE5** | **Lập trình & Kiểm thử phần mềm** | Verification & Validation (Boehm), Các mức kiểm thử (Unit, Integration [Stub/Driver], System, Regression), Kỹ thuật Hộp đen (Biên, Tương đương), Hộp trắng (ĐTLĐK, McCabe Cyclomatic) | **29 câu** | 🎓 **ÔN CUỐI KỲ** |
+| **SE1** | **Tổng quan Công nghệ phần mềm** | Khái niệm phần mềm, Khủng hoảng PM (1968), Đặc tính phần mềm, Chi phí bảo trì vòng đời, Tiêu chí chất lượng, Nghiên cứu khả thi | **21 câu** | ⭐ **ÔN GIỮA KỲ** |
+| **SE2** | **Quản lý dự án & Các mô hình phát triển** | Thác nước (Waterfall), Bản mẫu (Prototype), Chữ V, Xoắn ốc (Spiral), Lặp tăng dần (Incremental), Agile/Scrum, WBS, Lập lịch, Quản lý rủi ro, SCM | **13 câu** | ⭐ **ÔN GIỮA KỲ** |
+| **SE3** | **Phân tích & Đặc tả yêu cầu phần mềm** | Kỹ nghệ yêu cầu, Yêu cầu chức năng / phi chức năng / miền, Đặc tả SRS chuẩn IEEE 830/29148, Biểu đồ Use Case, Thẩm định yêu cầu | **65 câu** | ⭐ **ÔN GIỮA KỲ** |
+| **SE4** | **Thiết kế phần mềm & Kiến trúc hệ thống** | Thiết kế mô-đun, Độ gắn kết Cohesion, Độ ghép nối Coupling, 4+1 View, Mẫu kiến trúc: MVC, Phân lớp (Layered), Repository, Client-Server, Pipe & Filter, Thiết kế UI/UX (8 Golden Rules) | **6 câu** | 🎓 **ÔN CUỐI KỲ** |
+| **SE5** | **Lập trình & Kiểm thử phần mềm** | Verification & Validation (Boehm), Các mức kiểm thử (Unit, Integration [Stub/Driver], System, Regression), Kỹ thuật Hộp đen (Biên, Tương đương), Hộp trắng (ĐTLĐK, McCabe Cyclomatic) | **28 câu** | 🎓 **ÔN CUỐI KỲ** |
 
 > 📌 **LƯU Ý QUAN TRỌNG:**  
-> - **Bộ đề Ôn thi Giữa kỳ:** Bao gồm trọn vẹn **113 câu hỏi** thuộc **SE1, SE2, SE3**.  
-> - **Bộ đề Ôn thi Toàn diện:** Bao gồm cả **150 câu hỏi** (SE1 đến SE5).  
+> - **Bộ đề Ôn thi Giữa kỳ:** Bao gồm trọn vẹn **99 câu hỏi** thuộc **SE1, SE2, SE3** (kèm hình ảnh sơ đồ Use Case và đáp án chuẩn).  
+> - **Bộ đề Ôn thi Toàn diện:** Bao gồm cả **133 câu hỏi độc bản** (SE1 đến SE5).  
 > - Hệ thống hỗ trợ chế độ **Ôn tập tức thì (Instant Feedback)**: hiển thị ngay đáp án đúng/sai và phần giải thích chi tiết khi chọn phương án.
 
 ---
@@ -86,7 +86,7 @@ pnpm db:setup
 *Lệnh này sẽ tự động chạy liên hoàn 3 bước:*
 1. `db:migrate`: Tạo toàn bộ cấu trúc bảng 3NF, Trigger, Foreign Key.
 2. `db:seed`: Tạo người dùng mẫu (`student`, `teacher`, `admin`) và môn học.
-3. `db:seed:questions`: Nạp toàn bộ **150 câu hỏi độc bản SE1 - SE5** và tạo sẵn **9 bộ đề thi** (bao gồm Bộ đề Ôn thi Giữa kỳ 113 câu và các Chuyên đề SE1-SE5).
+3. `db:seed:questions`: Nạp toàn bộ **133 câu hỏi độc bản SE1 - SE5** và tạo sẵn **8 bộ đề thi** (bao gồm Bộ đề Ôn thi Giữa kỳ 99 câu và các Chuyên đề SE1-SE5).
 
 ---
 

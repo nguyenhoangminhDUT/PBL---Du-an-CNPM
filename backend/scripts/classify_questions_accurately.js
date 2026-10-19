@@ -50,6 +50,11 @@ function determineTopic(q, index) {
     return 'SE3';
   }
 
+  // Process Sequence & SDLC Steps -> SE2
+  if (qText.includes('tiến trình phát triển hệ thống') || qText.includes('trình tự phát triển đúng')) {
+    return 'SE2';
+  }
+
   // Rule 1: Testing & V&V (SE5)
   if (
     qText.includes('kiểm thử') ||

@@ -486,9 +486,21 @@ export default function Results() {
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed">
+                    <p className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed whitespace-pre-line">
                       {item.question}
                     </p>
+                    {item.imageUrl && (
+                      <div className="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 flex flex-col items-center">
+                        <img
+                          src={item.imageUrl}
+                          alt="Lược đồ minh họa"
+                          className="max-h-60 w-auto object-contain rounded-lg shadow-sm"
+                        />
+                        <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
+                          📐 Lược đồ minh họa đi kèm câu hỏi
+                        </span>
+                      </div>
+                    )}
                   </div>
                 </div>
 

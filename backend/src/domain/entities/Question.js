@@ -39,6 +39,7 @@ class Question {
     timesServed = 0,
     timesCorrect = 0,
     status = Question.STATUS.APPROVED,
+    imageUrl = null,
     questionOrder = 0,
     createdAt = new Date()
   }) {
@@ -47,6 +48,7 @@ class Question {
     this.topicId = topicId;
     this.topicName = topicName;
     this.questionText = questionText?.trim();
+    this.imageUrl = imageUrl || null;
     this.questionType = questionType || Question.TYPES.SINGLE_CHOICE;
     this.options = Array.isArray(options) ? options : [];
     this.correctAnswerIndex = Number(correctAnswerIndex) || 0;
@@ -109,6 +111,7 @@ class Question {
       difficultyRating: this.difficultyRating,
       topicId: this.topicId,
       topicName: this.topicName,
+      imageUrl: this.imageUrl,
       status: this.status
     };
 

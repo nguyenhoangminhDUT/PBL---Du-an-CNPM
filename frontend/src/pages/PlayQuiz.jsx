@@ -241,6 +241,7 @@ export default function PlayQuiz() {
         difficulty: q.difficulty || 'medium',
         difficultyRating: q.difficultyRating || 1200,
         timeLimitSeconds: q.timeLimitSeconds || q.timeLimit || 30,
+        imageUrl: q.imageUrl || q.image_url || null,
         options: finalOpts
       }
     })
@@ -903,7 +904,7 @@ export default function PlayQuiz() {
       }
       // Lọc theo chương kiến thức thi giữa kỳ & chuyên đề (SE1 - SE5)
       if (practiceTopic !== 'all') {
-        const top = ((q.topicName || '') + ' ' + (q.questionText || '')).toUpperCase()
+        const top = ((q.topicName || '') + ' ' + (q.questionText || '') + ' ' + (q.question || '')).toUpperCase()
         if (practiceTopic === 'midterm') {
           if (!top.includes('SE1') && !top.includes('SE2') && !top.includes('SE3')) return false
         } else {
@@ -1583,7 +1584,7 @@ export default function PlayQuiz() {
                   </span>
                   <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-white/10 p-1 border border-slate-300 dark:border-white/10 flex-wrap">
                     {[
-                      { key: 'all', label: 'Tất cả (150 câu)' },
+                      { key: 'all', label: `Tất cả (${displayQuestions.length} câu)` },
                       { key: 'midterm', label: '⭐ Giữa kỳ (SE1-3)' },
                       { key: 'SE1', label: 'SE1: Tổng quan' },
                       { key: 'SE2', label: 'SE2: Mô hình PM' },
@@ -1777,10 +1778,26 @@ export default function PlayQuiz() {
 
               {/* Question Content (Center Stage Focus) */}
               <div className="mb-5">
-                <p className="text-slate-900 dark:text-white font-medium text-lg sm:text-xl leading-relaxed tracking-normal font-sans">
+                <p className="text-slate-900 dark:text-white font-medium text-lg sm:text-xl leading-relaxed tracking-normal font-sans whitespace-pre-line">
                   {currentQ?.questionText || currentQ?.question}
                 </p>
               </div>
+
+              {/* Lược đồ / Hình minh họa câu hỏi nếu có */}
+              {currentQ?.imageUrl && (
+                <div className="mb-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-white/10 flex flex-col items-center justify-center shadow-sm">
+                  <div className="w-full max-w-2xl bg-white dark:bg-slate-950 p-2 rounded-xl border border-slate-100 dark:border-white/5 shadow-inner">
+                    <img
+                      src={currentQ.imageUrl}
+                      alt="Lược đồ / Sơ đồ minh họa"
+                      className="w-full h-auto max-h-80 object-contain mx-auto rounded-lg"
+                    />
+                  </div>
+                  <span className="mt-2.5 text-xs text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
+                    <span>📐</span> Lược đồ minh họa cho câu hỏi (Quan sát kỹ các quan hệ &lt;&lt;extend&gt;&gt; và use case cơ bản)
+                  </span>
+                </div>
+              )}
 
               {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES (Nhánh rẽ khám phá chuyên sâu) */}
               <div className="mb-7 p-3 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/20 border border-indigo-200/80 dark:border-indigo-500/25 flex flex-wrap items-center justify-between gap-3 text-xs animate-fade-in">

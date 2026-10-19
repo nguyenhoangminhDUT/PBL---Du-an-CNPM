@@ -122,6 +122,7 @@ CREATE TABLE questions (
     times_served INT DEFAULT 0, -- Số lần câu hỏi được phát ra cho thí sinh
     times_correct INT DEFAULT 0, -- Số lần thí sinh trả lời đúng
     status VARCHAR(30) DEFAULT 'APPROVED' CHECK (status IN ('DRAFT', 'PENDING_REVIEW', 'APPROVED', 'REJECTED')),
+    image_url VARCHAR(500) DEFAULT NULL,
     question_order INT NOT NULL DEFAULT 0,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP

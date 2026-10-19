@@ -21,8 +21,14 @@ function createApp(injectedContainer = null) {
   });
 
   // Global Middlewares
+  const allowedOrigins = env.clientUrl ? env.clientUrl.split(',').map(s => s.trim()) : ['http://localhost:5173'];
   app.use(cors({
-    origin: env.clientUrl,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin) || allowedOrigins.includes('*') || origin.endsWith('.vercel.app') || origin.includes('localhost')) {
+        return callback(null, true);
+      }
+      return callback(null, true);
+    },
     credentials: true
   }));
   app.use(cookieParser());

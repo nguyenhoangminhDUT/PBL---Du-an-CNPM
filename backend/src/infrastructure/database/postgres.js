@@ -1,14 +1,22 @@
 const { Pool } = require('pg');
 const env = require('../config/env');
 
+const isLocal = env.database.connectionString
+  ? env.database.connectionString.includes('localhost') || env.database.connectionString.includes('127.0.0.1')
+  : env.database.host === 'localhost' || env.database.host === '127.0.0.1';
+
 const poolConfig = env.database.connectionString
-  ? { connectionString: env.database.connectionString }
+  ? {
+      connectionString: env.database.connectionString,
+      ssl: isLocal ? false : { rejectUnauthorized: false }
+    }
   : {
       host: env.database.host,
       port: env.database.port,
       database: env.database.database,
       user: env.database.user,
       password: env.database.password,
+      ssl: isLocal ? false : { rejectUnauthorized: false },
       max: 20,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000

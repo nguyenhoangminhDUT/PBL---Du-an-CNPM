@@ -59,6 +59,7 @@ class PostgresQuizRepository extends IQuizRepository {
         timesServed: Number(qRow.times_served) || 0,
         timesCorrect: Number(qRow.times_correct) || 0,
         status: qRow.status,
+        imageUrl: qRow.image_url,
         questionOrder: qRow.question_order,
         createdAt: qRow.created_at
       });
@@ -216,9 +217,9 @@ class PostgresQuizRepository extends IQuizRepository {
         const qSql = `
           INSERT INTO questions (
             quiz_id, topic_id, question_text, question_type, correct_answer_index, correct_answers,
-            explanation, time_limit_seconds, difficulty, difficulty_rating, times_served, times_correct, status, question_order
+            explanation, time_limit_seconds, difficulty, difficulty_rating, times_served, times_correct, status, image_url, question_order
           )
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15)
           RETURNING *
         `;
         const qParams = [
@@ -235,6 +236,7 @@ class PostgresQuizRepository extends IQuizRepository {
           q.timesServed || 0,
           q.timesCorrect || 0,
           q.status || 'APPROVED',
+          q.imageUrl || null,
           i + 1
         ];
 
@@ -369,8 +371,8 @@ class PostgresQuizRepository extends IQuizRepository {
         for (let i = 0; i < updateData.questions.length; i++) {
           const q = updateData.questions[i];
           const qSql = `
-            INSERT INTO questions (quiz_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, question_order)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+            INSERT INTO questions (quiz_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, image_url, question_order)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
             RETURNING id
           `;
           const qParams = [
@@ -383,6 +385,7 @@ class PostgresQuizRepository extends IQuizRepository {
             q.timeLimit || q.timeLimitSeconds || 30,
             q.difficulty || updateData.difficulty || 'medium',
             q.status || 'APPROVED',
+            q.imageUrl || q.image || null,
             i + 1
           ];
           const qRes = await client.query(qSql, qParams);
