@@ -1320,7 +1320,7 @@ export default function Dashboard() {
                 >
                   <Sparkles size={13} />
                   <span>🎓 Quản Lý Dự Án CNTT (Ôn Giữa Kỳ)</span>
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">446 câu</span>
+                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">{qldaMidtermMaster?.questions?.length || 385} câu</span>
                 </button>
 
                 <button
@@ -1355,14 +1355,14 @@ export default function Dashboard() {
                       Bám sát 3 Slide: 1.TongQuanQLDA • 2.ProjectDefinition • 3.Project planning
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
-                      🎯 446 Câu Giữa Kỳ • 27 Bộ Đề
+                      🎯 {qldaMidtermMaster?.questions?.length || 385} Câu Giữa Kỳ • 27 Bộ Đề
                     </span>
                   </div>
                   <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
                     Ngân Hàng Ôn Thi Giữa Kỳ: Quản Lý Dự Án CNTT
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
-                    <span className="font-bold text-sky-600 dark:text-sky-400">⭐ Trọng tâm Giữa kỳ Toàn diện (446 câu):</span>
+                    <span className="font-bold text-sky-600 dark:text-sky-400">⭐ Trọng tâm Giữa kỳ Toàn diện ({qldaMidtermMaster?.questions?.length || 385} câu):</span>
                     <span> Bao quát toàn bộ kiến thức: Tam giác sắt • WBS 100% • Sơ đồ mạng AON & CPM Đường găng (Float=0) • PERT 3 điểm • Cân bằng tải & Định luật Brooks • EVM (PV, EV, AC, CV, SV, CPI, SPI) • Ma trận rủi ro P-I & Risk Register • Quản lý chất lượng (QA/QC, Ishikawa, Pareto 80/20) • 3 loại hợp đồng (FP, CR, T&M).</span>
                   </p>
 
@@ -1373,7 +1373,7 @@ export default function Dashboard() {
                         to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
                         className="px-3 py-1.5 rounded-xl bg-white/95 dark:bg-white/10 hover:bg-sky-50 dark:hover:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-sky-700 dark:text-sky-300 font-bold transition-all flex items-center gap-1.5 shadow-sm"
                       >
-                        <span>🌟 Toàn Diện Giữa Kỳ ({qldaMidtermMaster.questions?.length || 446} câu)</span>
+                        <span>🌟 Toàn Diện Giữa Kỳ ({qldaMidtermMaster.questions?.length || 385} câu)</span>
                       </Link>
                     )}
                     {qldaQuizzes.filter(q => q.title.includes('Trọng Tâm') || q.title.includes('Chuyên Đề')).slice(0, 5).map(q => (
@@ -1396,7 +1396,7 @@ export default function Dashboard() {
                       className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-600/25"
                     >
                       <Lightbulb size={16} />
-                      <span>Vào Ôn Thi Giữa Kỳ (446 Câu)</span>
+                      <span>Vào Ôn Thi Giữa Kỳ ({qldaMidtermMaster?.questions?.length || 385} Câu)</span>
                     </Link>
                   )}
                   {qldaMidtermTest && (
@@ -1791,14 +1791,14 @@ export default function Dashboard() {
                                     🎓 Ôn Thi Giữa Kỳ
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
-                                    676 Câu Độc Bản • 446 Câu Giữa Kỳ • 27 Bộ Đề
+                                    629 Câu Độc Bản • {qldaMidtermMaster?.questions?.length || 385} Câu Giữa Kỳ • 27 Bộ Đề
                                   </span>
                                 </div>
                                 <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-lg sm:text-xl leading-tight">
                                   Môn Học: Quản Lý Dự Án CNTT
                                 </h3>
                                 <p className="text-slate-600 dark:text-white/70 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
-                                  Tổng hợp ngân hàng trắc nghiệm ôn thi giữa kỳ chuẩn hóa từ 3 tài liệu chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning) và đề thi đại học thực tế (301 câu độc bản từ 123DOC & IS208 Review). Đầy đủ lời giải thích chi tiết tức thì từng câu.
+                                  Tổng hợp ngân hàng trắc nghiệm ôn thi giữa kỳ chuẩn hóa từ 3 tài liệu chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning) và đề thi đại học thực tế (319 câu độc bản từ 123DOC & IS208 Review). Đầy đủ lời giải thích chi tiết tức thì từng câu.
                                 </p>
                               </div>
                             </div>
@@ -1809,10 +1809,10 @@ export default function Dashboard() {
                                 <Link
                                   to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
                                   className="btn-primary py-2.5 px-4 text-xs sm:text-sm bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold flex items-center gap-1.5 shadow-md shadow-sky-600/25"
-                                  title="Vào luyện đề thi giữa kỳ toàn diện 446 câu ở chế độ ôn tập"
+                                  title="Vào luyện đề thi giữa kỳ toàn diện ở chế độ ôn tập"
                                 >
                                   <Lightbulb size={15} />
-                                  <span>Vào Ôn Giữa Kỳ (446 Câu)</span>
+                                  <span>Vào Ôn Giữa Kỳ ({qldaMidtermMaster?.questions?.length || 385} Câu)</span>
                                 </Link>
                               )}
                               {qldaMidtermTest && (
@@ -1841,7 +1841,7 @@ export default function Dashboard() {
                           <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
                             <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-white/60">
                               <span className="font-semibold text-slate-800 dark:text-white/80 mr-1">Bao gồm 27 bộ đề:</span>
-                              <span className="px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 font-semibold">Giữa Kỳ Toàn Diện (446 câu)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 font-semibold">Giữa Kỳ Toàn Diện ({qldaMidtermMaster?.questions?.length || 385} câu)</span>
                               <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-semibold">3 Đề Thi Thử (120 câu)</span>
                               <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">Slide 1: Tổng quan (15)</span>
                               <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">Slide 2: Xác lập & Rủi ro (73)</span>
@@ -2313,7 +2313,7 @@ export default function Dashboard() {
                                         Môn Học: Quản Lý Dự Án CNTT (Trọn Bộ 27 Đề Ôn Thi Giữa Kỳ)
                                       </p>
                                       <span className="badge bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/20 text-[10px] font-bold">
-                                        446 câu GK • 27 đề
+                                        {qldaMidtermMaster?.questions?.length || 385} câu GK • 27 đề
                                       </span>
                                     </div>
                                     <p className="text-slate-500 dark:text-white/50 text-[11px]">
@@ -2323,7 +2323,7 @@ export default function Dashboard() {
                                 </div>
                               </td>
                               <td className="py-3.5 px-4 font-mono font-bold text-sky-600 dark:text-sky-400">
-                                446 câu
+                                {qldaMidtermMaster?.questions?.length || 385} câu
                               </td>
                               <td className="py-3.5 px-4 font-mono">
                                 {qldaQuizzes.reduce((acc, q) => acc + (q.totalAttempts || 0), 0)}

@@ -1,0 +1,581 @@
+{
+  "total_duplicates_found": 72,
+  "duplicates": [
+    {
+      "type": "FUZZY",
+      "similarity": 0.882,
+      "kept": "Trong phương pháp Đường găng (Critical Path Method), đặc điểm của một hoạt động nằm trên đường găng là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong phương pháp Đường găng (Critical Path Method - CPM), một hoạt động nằm trên đường găng có đặc điểm gì?",
+      "discarded_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.884,
+      "kept": "Vai trò chính của Hội đồng kiểm soát thay đổi (CCB - Change Control Board) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Vai trò chính của Ban kiểm soát thay đổi (Change Control Board - CCB) là gì?",
+      "discarded_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.851,
+      "kept": "Chiến lược ứng phó rủi ro nào đang được áp dụng khi một công ty mua bảo hiểm cho hệ thống máy chủ của dự án?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Chiến lược rủi ro nào đang được áp dụng khi một công ty mua bảo hiểm cho các thiết bị máy chủ quan trọng của dự án?",
+      "discarded_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.84,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong mô hình Scrum, ai là người chịu trách nhiệm chính trong việc tối đa hóa giá trị của sản phẩm và quản lý Product Backlog?",
+      "discarded_source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.928,
+      "kept": "Sự khác biệt chính giữa 'San bằng nguồn lực' (Resource Leveling) và 'Làm mịn nguồn lực' (Resource Smoothing) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt cơ bản giữa kỹ thuật San bằng nguồn lực (Resource Leveling) và Làm mịn nguồn lực (Resource Smoothing) là gì?",
+      "discarded_source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 1.0,
+      "kept": "Sự khác biệt chính giữa 'San bằng nguồn lực' (Resource Leveling) và 'Làm mịn nguồn lực' (Resource Smoothing) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt chính giữa 'Resource Leveling' (San bằng nguồn lực) và 'Resource Smoothing' (Làm mịn nguồn lực) là gì?",
+      "discarded_source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.854,
+      "kept": "Tài liệu nào chính thức phê duyệt sự tồn tại của dự án và trao quyền cho người quản lý dự án sử dụng các nguồn lực của tổ chức?",
+      "kept_source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Tài liệu nào chính thức phê duyệt sự tồn tại của dự án và cung cấp cho Quản lý dự án quyền lực để sử dụng nguồn lực của tổ chức?",
+      "discarded_source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.858,
+      "kept": "Khi một quản lý dự án quyết định mua bảo hiểm cho các thiết bị phần cứng đắt tiền của dự án, họ đang áp dụng chiến lược ứng phó rủi ro nào?",
+      "kept_source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Khi một nhà quản lý dự án quyết định mua bảo hiểm cho các thiết bị máy chủ quan trọng, họ đang áp dụng chiến lược ứng phó rủi ro nào?",
+      "discarded_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.921,
+      "kept": "Mục đích chính của việc xây dựng Cấu trúc phân chia công việc (Work Breakdown Structure - WBS) là gì?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Mục đích chính của cấu trúc phân chia công việc (Work Breakdown Structure - WBS) là gì?",
+      "discarded_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "discarded_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.9,
+      "kept": "Khái niệm 'Triple Constraint' (Ràng buộc ba) truyền thống trong quản lý dự án bao gồm những yếu tố nào?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Ràng buộc ba (Triple Constraint) truyền thống trong quản lý dự án bao gồm những yếu tố nào?",
+      "discarded_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 1.0,
+      "kept": "Vai trò chính của Hội đồng kiểm soát thay đổi (CCB - Change Control Board) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Vai trò chính của Hội đồng kiểm soát thay đổi (Change Control Board - CCB) là gì?",
+      "discarded_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.891,
+      "kept": "Trong phương pháp Đường găng (Critical Path Method), đặc điểm của một hoạt động nằm trên đường găng là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong phương pháp Đường găng (Critical Path Method - CPM), đặc điểm nào xác định một hoạt động nằm trên đường găng?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.923,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong mô hình Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý Product Backlog?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.908,
+      "kept": "Tài liệu nào chính thức phê duyệt sự tồn tại của dự án và trao quyền cho người quản lý dự án sử dụng các nguồn lực của tổ chức?",
+      "kept_source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Tài liệu nào chính thức phê duyệt sự tồn tại của dự án và cung cấp cho người quản lý dự án quyền hạn sử dụng các nguồn lực của tổ chức?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.943,
+      "kept": "Trong bảng Kanban, mục đích chính của việc giới hạn 'Work In Progress' (WIP) là gì?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong mô hình Kanban, mục đích chính của việc giới hạn 'Work In Progress' (WIP) là gì?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.886,
+      "kept": "Thuật ngữ 'Gold Plating' (Mạ vàng) trong quản lý phạm vi dự án CNTT ám chỉ điều gì?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Thuật ngữ 'Gold Plating' trong quản lý dự án CNTT ám chỉ điều gì?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.938,
+      "kept": "Vai trò chính của Hội đồng kiểm soát thay đổi (CCB - Change Control Board) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Vai trò của Hội đồng kiểm soát thay đổi (Change Control Board - CCB) là gì?",
+      "discarded_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.881,
+      "kept": "Khái niệm 'Nợ kỹ thuật' (Technical Debt) trong dự án phần mềm thường ám chỉ điều gì?",
+      "kept_source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Khái niệm 'Nợ kỹ thuật' (Technical Debt) trong phát triển phần mềm thường dùng để chỉ điều gì?",
+      "discarded_source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.899,
+      "kept": "Trong ma trận Quyền hạn/Sự quan tâm (Power/Interest Grid), nhóm đối tượng có quyền hạn cao và sự quan tâm cao nên được quản lý như thế nào?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong ma trận Quyền hạn/Mức độ quan tâm (Power/Interest Grid), nhóm đối tượng có 'Quyền hạn cao' và 'Mức độ quan tâm cao' nên được quản lý theo cách nào?",
+      "discarded_source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Sự khác biệt chính giữa Đảm bảo chất lượng (Quality Assurance - QA) và Kiểm soát chất lượng (Quality Control - QC) là gì?",
+      "kept_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt chính giữa Đảm bảo chất lượng (Quality Assurance - QA) và Kiểm soát chất lượng (Quality Control - QC) là gì?",
+      "discarded_source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 1.0,
+      "kept": "Kỹ thuật 'Resource Leveling' (San bằng nguồn lực) thường dẫn đến hệ quả nào sau đây?",
+      "kept_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Kỹ thuật 'San bằng nguồn lực' (Resource Leveling) thường dẫn đến hệ quả nào sau đây?",
+      "discarded_source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý Product Backlog?",
+      "discarded_source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.846,
+      "kept": "Tài liệu nào chính thức cho phép dự án bắt đầu và cung cấp cho giám đốc dự án quyền hạn sử dụng nguồn lực tổ chức?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Tài liệu nào chính thức phê duyệt sự tồn tại của dự án và cung cấp cho giám đốc dự án quyền hạn sử dụng nguồn lực tổ chức?",
+      "discarded_source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.828,
+      "kept": "Mục đích chính của Điều lệ dự án (Project Charter) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Mục đích chính của Bản hiến chương dự án (Project Charter) là gì?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.883,
+      "kept": "Sự khác biệt cơ bản giữa Đảm bảo chất lượng (QA) và Kiểm soát chất lượng (QC) trong dự án phần mềm là gì?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt cơ bản giữa Đảm bảo chất lượng (QA) và Kiểm soát chất lượng (QC) là gì?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.943,
+      "kept": "Trong một tổ chức có cấu trúc 'Ma trận mạnh' (Strong Matrix), quyền lực cao nhất đối với việc quản lý dự án thuộc về ai?",
+      "kept_source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong một tổ chức có cấu trúc ma trận mạnh (Strong Matrix), quyền lực cao nhất đối với các nguồn lực dự án thuộc về ai?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.872,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong Scrum, ai là người chịu trách nhiệm chính về việc tối ưu hóa giá trị của sản phẩm và quản lý Product Backlog?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.896,
+      "kept": "Trong ma trận Quyền hạn/Sự quan tâm (Power/Interest Grid), nhóm đối tượng có quyền hạn cao và sự quan tâm cao nên được quản lý như thế nào?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trên Ma trận Quyền hạn và Sự quan tâm (Power/Interest Grid), những đối tác có quyền lực cao và sự quan tâm cao cần được quản lý như thế nào?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.89,
+      "kept": "Nguyên lý Pareto (Quy tắc 80/20) trong quản lý chất lượng dự án CNTT thường được hiểu là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Nguyên lý Pareto (Quy tắc 80/20) trong kiểm soát chất lượng dự án thường được hiểu là gì?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 1.0,
+      "kept": "Kỹ thuật 'Resource Leveling' (San bằng nguồn lực) thường dẫn đến hệ quả gì đối với tiến độ dự án?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Kỹ thuật San bằng nguồn lực (Resource Leveling) thường dẫn đến hệ quả gì đối với tiến độ dự án?",
+      "discarded_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.883,
+      "kept": "Sự khác biệt cơ bản giữa Đảm bảo chất lượng (QA) và Kiểm soát chất lượng (QC) trong dự án phần mềm là gì?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt cơ bản giữa Đảm bảo chất lượng (QA) và Kiểm soát chất lượng (QC) là gì?",
+      "discarded_source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.908,
+      "kept": "Quy tắc '100%' trong việc xây dựng Cấu trúc phân chia công việc (WBS) có ý nghĩa cốt lõi là gì?",
+      "kept_source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Quy tắc 100% trong xây dựng Cấu trúc phân chia công việc (WBS) có nghĩa là gì?",
+      "discarded_source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.843,
+      "kept": "Quản lý cấu hình (Configuration Management) trong dự án CNTT chủ yếu nhằm mục đích gì?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Quản lý cấu hình (Configuration Management) trong dự án CNTT có vai trò chủ yếu là gì?",
+      "discarded_source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.859,
+      "kept": "Việc ghi lại Bài học kinh nghiệm (Lessons Learned) nên được thực hiện vào thời điểm nào trong dự án?",
+      "kept_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Việc ghi chép các 'Bài học kinh nghiệm' (Lessons Learned) nên được thực hiện vào lúc nào trong dự án CNTT?",
+      "discarded_source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.881,
+      "kept": "Theo PMBOK Guide phiên bản thứ 7, sự thay đổi lớn nhất trong phương pháp tiếp cận quản lý dự án là gì?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Theo PMBOK Guide phiên bản thứ 7, sự thay đổi lớn nhất trong phương pháp tiếp cận quản lý dự án so với các phiên bản trước là gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.995,
+      "kept": "Trong Quản lý giá trị thu được (EVM), nếu chỉ số hiệu suất chi phí (CPI) của dự án là 0.85, điều này có nghĩa là gì?",
+      "kept_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong quản lý giá trị thu được (EVM), nếu chỉ số hiệu suất chi phí (CPI) của dự án là 0.8, điều này có nghĩa là gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.905,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong mô hình Scrum, ai là người chịu trách nhiệm tối đa hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.848,
+      "kept": "Đặc điểm chính của đường găng (Critical Path) trong sơ đồ mạng dự án là gì?",
+      "kept_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Đường găng (Critical Path) trong sơ đồ mạng dự án là gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.852,
+      "kept": "Quy tắc '100%' trong việc xây dựng Cấu trúc phân chia công việc (WBS) có ý nghĩa cốt lõi là gì?",
+      "kept_source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Quy tắc 100% trong xây dựng Cấu trúc chia nhỏ công việc (WBS) có nghĩa là gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 1.0,
+      "kept": "Mục đích chính của Điều lệ dự án (Project Charter) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Mục đích chính của 'Project Charter' (Điều lệ dự án) là gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.861,
+      "kept": "Khi sử dụng Ma trận Quyền hạn/Mức độ quan tâm (Power/Interest Grid), nhóm stakeholder có 'Quyền hạn cao' và 'Mức độ quan tâm thấp' nên được quản lý như thế nào?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Theo ma trận Quyền hạn/Mức độ quan tâm (Power/Interest Grid), nhóm đối tác có quyền hạn cao và mức độ quan tâm cao cần được quản lý như thế nào?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Kỹ thuật 'Resource Leveling' (San bằng nguồn lực) thường dẫn đến hệ quả gì đối với tiến độ dự án?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Kỹ thuật 'Resource Leveling' (San bằng nguồn lực) thường dẫn đến hệ quả gì đối với tiến độ dự án?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.843,
+      "kept": "Trong phương pháp Kanban, mục đích chính của việc áp dụng 'Giới hạn công việc đang thực hiện' (WIP Limits) là gì?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong phương pháp Kanban, mục đích chính của việc thiết lập 'WIP Limits' (Giới hạn công việc đang thực hiện) là gì?",
+      "discarded_source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.952,
+      "kept": "Khái niệm 'Triple Constraint' (Ràng buộc ba) truyền thống trong quản lý dự án bao gồm những yếu tố nào?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Khái niệm 'Ràng buộc ba' (Triple Constraint) truyền thống trong quản lý dự án CNTT bao gồm những yếu tố nào?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.939,
+      "kept": "Trong Quản lý giá trị thu được (EVM), nếu chỉ số hiệu suất chi phí (CPI) của dự án là 0.85, điều này có nghĩa là gì?",
+      "kept_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong quản lý giá trị thu được (EVM), nếu chỉ số hiệu quả chi phí (CPI) của dự án là 0,7, điều này có ý nghĩa gì?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.92,
+      "kept": "Hiện tượng 'Scope Creep' (Phình vi phạm vi) trong dự án phần mềm thường được hiểu là gì?",
+      "kept_source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Hiện tượng 'Scope Creep' (Phình đại phạm vi) trong dự án CNTT thường được hiểu là gì?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Sự khác biệt cơ bản giữa Đảm bảo chất lượng (QA) và Kiểm soát chất lượng (QC) trong dự án phần mềm là gì?",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt cơ bản giữa Đảm bảo chất lượng (QA) và Kiểm soát chất lượng (QC) trong dự án phần mềm là gì?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.863,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong khung làm việc Scrum, vai trò nào chịu trách nhiệm chính trong việc tối ưu hóa giá trị sản phẩm và quản lý Product Backlog?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.875,
+      "kept": "Mục đích chính của Điều lệ dự án (Project Charter) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Mục đích chính của 'Hiến chương dự án' (Project Charter) là gì?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.859,
+      "kept": "Vai trò chính của Hội đồng kiểm soát thay đổi (CCB - Change Control Board) là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Vai trò của Hội đồng kiểm soát thay đổi (CCB - Change Control Board) trong dự án CNTT là gì?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.886,
+      "kept": "Nguyên lý Pareto (Quy tắc 80/20) trong quản lý chất lượng dự án CNTT thường được hiểu là gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Nguyên lý Pareto (Quy tắc 80/20) trong quản lý chất lượng dự án CNTT gợi ý điều gì?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.882,
+      "kept": "Loại hợp đồng nào mang lại rủi ro cao nhất cho Người mua (Buyer) trong dự án CNTT?",
+      "kept_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Loại hợp đồng nào mang lại rủi ro cao nhất cho nhà thầu (người bán) trong dự án CNTT?",
+      "discarded_source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.933,
+      "kept": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+      "kept_source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Định luật Brooks (Brooks' Law) trong quản lý dự án phần mềm phát biểu điều gì?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.913,
+      "kept": "Trong khung làm việc Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý 'Product Backlog'?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong phương pháp Agile/Scrum, ai là người chịu trách nhiệm tối ưu hóa giá trị của sản phẩm và quản lý Product Backlog?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.864,
+      "kept": "Trong quản lý chất lượng phần mềm, sự khác biệt giữa 'Verification' (Kiểm chứng) và 'Validation' (Xác nhận) là gì?",
+      "kept_source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Sự khác biệt chính giữa 'Verification' (Kiểm tra) và 'Validation' (Xác nhận) trong quản lý chất lượng phần mềm là gì?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.865,
+      "kept": "Hiện tượng 'Scope Creep' (Phình đại phạm vi) trong dự án phần mềm thường xuất phát từ nguyên nhân nào?",
+      "kept_source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Hiện tượng 'Scope Creep' (Phình đại phạm vi) trong dự án IT thường do nguyên nhân nào?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.924,
+      "kept": "Trong Scrum, sự kiện nào được tổ chức để nhóm kiểm điểm lại quy trình làm việc và tìm cách cải tiến cho Sprint tiếp theo?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong Scrum, sự kiện nào được tổ chức để nhóm xem xét lại quy trình làm việc và tìm cách cải tiến trong Sprint tiếp theo?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.934,
+      "kept": "Vai trò của 'Change Control Board' (CCB) trong dự án IT là gì?",
+      "kept_source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Vai trò của Change Control Board (CCB) trong quản lý dự án IT là gì?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.969,
+      "kept": "Đơn vị công việc thấp nhất trong Cấu trúc phân chia công việc (WBS) được gọi là gì?",
+      "kept_source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Đơn vị công việc nhỏ nhất trong Cấu trúc phân chia công việc (WBS) được gọi là gì?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.835,
+      "kept": "Nguyên lý Pareto (Quy tắc 80/20) áp dụng trong quản lý chất lượng dự án CNTT có nghĩa là:",
+      "kept_source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Nguyên tắc Pareto (80/20) áp dụng trong quản lý chất lượng IT có nghĩa là gì?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.855,
+      "kept": "Loại hợp đồng nào mang lại rủi ro cao nhất cho Người mua (Buyer) trong dự án CNTT?",
+      "kept_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Loại hợp đồng nào mang lại rủi ro cao nhất cho nhà thầu (người bán) trong dự án IT?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.868,
+      "kept": "Trong quản lý cấu hình (Configuration Management), mục đích của việc thiết lập 'Baseline' là gì?",
+      "kept_source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+      "discarded": "Trong quản lý cấu hình (Configuration Management), mục đích chính của việc xác định các 'Baseline' là gì?",
+      "discarded_source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.872,
+      "kept": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập dự toán về kinh phí",
+      "kept_source": "PDF1_123DOC_p5",
+      "discarded": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập lịch biểu",
+      "discarded_source": "PDF1_123DOC_p5"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.882,
+      "kept": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập dự toán về kinh phí",
+      "kept_source": "PDF1_123DOC_p5",
+      "discarded": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập báo cáo",
+      "discarded_source": "PDF1_123DOC_p5"
+    },
+    {
+      "type": "EXACT",
+      "similarity": 1.0,
+      "kept": "Cách thức thích hợp nhất để xác định thời đoạn dự án trước khi thực thi là gì?",
+      "kept_source": "PDF1_123DOC_p12",
+      "discarded": "Cách thức thích hợp nhất để xác định thời đoạn dự án trước khi thực thi là gì?",
+      "discarded_source": "PDF1_123DOC_p13"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.851,
+      "kept": "________ là một nỗ lực tạm thời được tiến hành để tạo ra một sản phẩm hoặc dịch vụ duy nhất.",
+      "kept_source": "PDF2_Review_p2",
+      "discarded": "Dự án là ____________ tạm thời được tiến hành để tạo ra một sản phẩm hoặc dịch vụ duy nhất.",
+      "discarded_source": "PDF2_Review_p3"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.848,
+      "kept": "Điều nào sau đây thuộc lĩnh vực kiến thức quản lý thời gian?",
+      "kept_source": "PDF2_Review_p6",
+      "discarded": "Điều nào sau đây không thuộc lĩnh vực kiến thức quản lý chất lượng?",
+      "discarded_source": "PDF2_Review_p6"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.87,
+      "kept": "Điều nào sau đây không phải là một phần của quản lý tích hợp?",
+      "kept_source": "PDF2_Review_p6",
+      "discarded": "Quy trình nào sau đây không phải là một phần của quản lý tích hợp dự án?",
+      "discarded_source": "PDF2_Review_p28"
+    },
+    {
+      "type": "FUZZY",
+      "similarity": 0.917,
+      "kept": "Câu nào sau đây SAI khi nói về mục đích của quản lý dự án?",
+      "kept_source": "PDF2_Review_p4",
+      "discarded": "Phát biểu nào sau đây SAI khi nói về mục đích của Quản lý dự án?",
+      "discarded_source": "PDF2_Review_p41"
+    }
+  ]
+}

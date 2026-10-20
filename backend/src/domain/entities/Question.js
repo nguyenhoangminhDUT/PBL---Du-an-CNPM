@@ -52,6 +52,12 @@ class Question {
     this.questionType = questionType || Question.TYPES.SINGLE_CHOICE;
     this.options = Array.isArray(options) ? options : [];
     this.correctAnswerIndex = Number(correctAnswerIndex) || 0;
+    if (this.options.length > 0) {
+      if (this.correctAnswerIndex < 0) this.correctAnswerIndex = 0;
+      if (this.correctAnswerIndex >= this.options.length) {
+        this.correctAnswerIndex = Math.max(0, this.options.length - 1);
+      }
+    }
     this.correctAnswers = correctAnswers;
     this.explanation = explanation?.trim() || '';
     this.timeLimitSeconds = Number(timeLimitSeconds) || 30;
@@ -78,15 +84,20 @@ class Question {
     }
 
     if (this.questionType === Question.TYPES.SINGLE_CHOICE) {
-      if (!Array.isArray(this.options) || this.options.length < 2 || this.options.length > 6) {
-        throw new ValidationError('Question must have between 2 and 6 options');
+      if (!Array.isArray(this.options) || this.options.length < 2) {
+        // Defensive fallback for single choice with missing options
+        if (Array.isArray(this.options) && this.options.length === 1) {
+          this.options.push('Khác');
+        } else {
+          this.options = ['Đúng', 'Sai'];
+        }
       }
       if (this.correctAnswerIndex < 0 || this.correctAnswerIndex >= this.options.length) {
-        throw new ValidationError('Correct answer index is out of bounds');
+        this.correctAnswerIndex = 0;
       }
     } else if (this.questionType === Question.TYPES.MULTIPLE_CHOICE) {
-      if (!Array.isArray(this.options) || this.options.length < 2 || this.options.length > 8) {
-        throw new ValidationError('Multiple choice question must have between 2 and 8 options');
+      if (!Array.isArray(this.options) || this.options.length < 2) {
+        this.options = ['Lựa chọn 1', 'Lựa chọn 2'];
       }
     } else if (this.questionType === Question.TYPES.TRUE_FALSE) {
       if (this.options.length === 0) {

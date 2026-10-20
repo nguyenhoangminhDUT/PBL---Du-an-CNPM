@@ -1,0 +1,1306 @@
+=== PAGE 1 ===
+Trắc nghiệm ôn tập QLDA
+ Quản lý dự án CNTT (Trường Đại học Công nghệ thông tin, Đại học Quốc gia Thành
+ phố Hồ Chí Minh)
+ Trắc nghiệm ôn tập QLDA
+ Quản lý dự án CNTT (Trường Đại học Công nghệ thông tin, Đại học Quốc gia Thành
+ phố Hồ Chí Minh)
+
+
+=== PAGE 2 ===
+1 
+ 
+TRẮC NGHIỆM QUẢN LÝ DỰ ÁN CNTT – IS208 
+ 
+CHƯƠNG 1: TỔNG QUAN VỀ QUẢN LÝ DỰ ÁN 
+2. Điều nào sau đây không phải là ưu điểm của việc sử dụng quản lý dự án tốt? 
+a. Rút ngắn thời gian phát triền 
+b. Tinh thần làm việc tốt hơn 
+c. Chi phí vốn thấp hơn 
+d. Lợi nhuận cao hơn 
+ 
+3. ________ là một nỗ lực tạm thời được tiến hành để tạo ra một sản phẩm hoặc dịch vụ 
+duy nhất. 
+a. Quản lý dự án 
+b. Quá trình 
+c. Dự án 
+d. Danh mục đầu tư 
+ 
+4. Thuộc tính nào sau đây không phải là thuộc tính của dự án? 
+a. Có mục đích rõ ràng, duy nhất 
+b. Cần nhiều tài nguyên của nhiều lĩnh vực khác nhau 
+c. Nhiều ng ười v à tổ chức kh ác nhau c ùng tham gia: c ó kh ách h àng v à/hoặc ng ười t ổ 
+chức 
+d. Có ràng buộc về phạm vi, chi phí, thời gian. 
+ 
+6.______ là việc áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật vào các hoạt động của 
+dự án để đáp ứng các yêu cầu của dự án. 
+a. Quản lý dự án 
+b. Quản lý chương trình 
+
+
+=== PAGE 3 ===
+2 
+ 
+c. Quản lý danh mục dự án 
+d. Quản lý yêu cầu 
+ 
+11. QLDA là vi ệc áp d ụng  ________________________ vào ho ạt động của một dự án 
+nhằm đáp ứng các yêu cầu của dự án 
+kiến thức (knowledge), kỹ năng (skills), công cụ (tools) và kỹ thuật (techniques) 
+ 
+12. Tài liệu nào KHÔNG phải là kết quả của giai đoạn xác định yêu cầu? 
+a. Đề cương dự án 
+b. Kế hoạch quản lý dự án ban đầu 
+c. Danh sách rủi ro 
+d. Kế hoạch triển khai 
+ 
+13. Hoạt động nào KHÔNG thuộc giai đoạn kiểm thử chấp nhận? 
+a. Tích hợp và kiểm thử toàn bộ hệ thống 
+b. Demo cho khách hàng 
+c. Viết báo cáo kết quả kiểm thử 
+d. Hiệu chỉnh theo yêu cầu 
+ 
+14. Dự án là  ____________ t ạm thời được tiến hành đ ể tạo ra m ột sản phẩm hoặc dịch 
+vụ duy nhất. 
+a. hoạt động 
+b. nỗ lực 
+c. công việc 
+d. qui trình 
+ 
+
+
+=== PAGE 4 ===
+3 
+ 
+15. Tài liệu đặc tả chức năng được viết trong giai đoạn nào? 
+a. Xác định yêu cầu 
+b. Phân tích 
+c. Thiết kế 
+d. Thực hiện 
+ 
+16. Câu nào sau đây SAI khi nói về mục đích của quản lý dự án? 
+a. Khách hàng hài lòng 
+b. Hoàn thành dự án trong thời gian quy định 
+c. Giảm chi phí phát triển dự án 
+d. Đáp ứng đầy đủ mục tiêu đề ra 
+ 
+17. Mục tiêu của giai đoạn phân tích là gì? 
+a. Xác định đầy đủ yêu cầu chức năng của hệ thống 
+b. Xác định các bộ phận, chức năng, và mối liên hệ giữa chúng 
+c. Xác định cách thức hoạt động của hệ thống 
+d. Ước lượng giá thành 
+ 
+18. Hoạt động biên soạn tài liệu hướng dẫn được bắt đầu thực hiện trong giai đoạn nào? 
+a. Thiết kế 
+b. Thực hiện 
+c. Kiểm thử hệ thống 
+d. Kiểm thử chấp nhận 
+ 
+19. Chọn phát biểu đúng về stakeholder  
+a. Stakeholder là chủ đầu tư của dự án. 
+
+
+=== PAGE 5 ===
+4 
+ 
+b. Stakeholder bao gồm chủ dự án, người quản lý dự án, khách hàng. 
+c. Stakeholder bao gồm tất cả những người liên quan có tác động đến dự án hoặc bị dự án 
+tác động đến. 
+d. Stakeholder là những bên liên quan trực tiếp đến dự án. 
+ 
+20. Phát biểu nào sau đây SAI? 
+a. Dự án có tính duy nhất. 
+b. Dự án có một khách hàng và chủ đầu tư chính. 
+c. Dự án liên quan tới sự không chắc chắn. 
+d. Dự án bị ràng buộc bởi thời gian, chi phí, nhân sự. 
+ 
+CHƯƠNG 2: CÁC LĨNH VỰC KIẾN THỨC 
+5. Điều nào sau đây không phải là một phần của trong ba ràng buộc của quản lý dự án? 
+(c1) 
+a. đáp ứng các mục tiêu phạm vi 
+b. đáp ứng các mục tiêu thời gian  
+c. đáp ứng các mục tiêu truyền thông 
+d. đáp ứng các mục tiêu chi phí 
+ 
+Các lĩnh vực kiến thức cơ bản trong quản lý dự án là 
+a. nguồn nhân lực, truyền thông, rủi ro, mua sắm 
+b. phạm vi, thời gian, chi phí, chất lượng 
+c. chi phí, thời gian, chất lượng, tích hợp 
+d. tích hợp, nguồn nhân lực, truyền thông, rủi ro 
+ 
+
+
+=== PAGE 6 ===
+5 
+ 
+Điều nào sau đây thuộc lĩnh vực kiến thức quản lý thời gian? 
+a. Xác định sản phẩm giao nộp 
+b. Triển khai lịch trình thực hiện theo tiến độ 
+c. Xây dựng kế hoạch huy động tài nguyên thực hiện dự án 
+d. Xác định cách tổ chức thực hiện một giai đoạn nào đó của dự án 
+ 
+Điều nào sau đây không thuộc lĩnh vực kiến thức quản lý chất lượng? 
+a. Xác định các chuẩn mực về chất lượng của mỗi sản phẩm giao nộp 
+b. Bảo đảm chất lượng của mỗi sản phẩm giao nộp 
+c. Quản lý về sự thay đổi chất lượng 
+d. Xác định cách tổ chức thực hiện một giai đoạn nào đó của dự án 
+ 
+Điều nào sau đây không phải là một phần của quản lý tích hợp? 
+a. Đảm bảo các thành phần khác nhau trong dự án được phối hợp hài hòa, nhất quán. 
+b. Xây dựng và hoàn thiện kế hoạch dự án 
+c. Triển khai kế hoạch dự án 
+d. Phát triển nghiệp vụ dự án 
+e. Kiểm soát các thay đổi tổng thể trong quá trình thực hiện dự án. 
+ 
+CHƯƠNG 3: QUY TRÌNH QUẢN LÝ DỤ ÁN 
+6. Giai đoạn nào sau đây không phải là một trong các giai đoạn của dự án CNTT? (c2) 
+a. phân tích  
+b. xác định 
+c. phát triển 
+d. thực hiện 
+ 
+
+
+=== PAGE 7 ===
+6 
+ 
+2. Quy trình ______ thường chiếm nhiều thời gian và tài nguyên nhất để thực thi dự án vì 
+sản phẩm của dự án được tạo ra trong giai đoạn này. 
+a. Khởi động dự án (Initiating) 
+b. Lập kế hoạch dự án (Planning) 
+c. Thực thi dự án (Executing) 
+d. Kiểm soát và điều khiển (Monitoring and controlling) 
+e. Kết thúc dự án (Closing) 
+ 
+5. Kết quả nào sau đây thường được hoàn thành trong quy trình khởi động dự án? 
+a. Đăng ký các bên liên quan 
+b. Hoàn tất các nghiệp vụ 
+c. Điều lệ dự án 
+d. Cuộc họp khởi động 
+ 
+6. Biểu đồ phân rã công việc (WBS), phát biểu về phạm vi dự án và danh sách các rủi ro 
+là kết quả đầu ra của quy trình ______. 
+a. Khởi động dự án (Initiating) 
+b. Lập kế hoạch dự án (Planning) 
+c. Thực thi dự án (Executing) 
+d. Kiểm soát và điều khiển (Monitoring and controlling) 
+e. Kết thúc dự án (Closing) 
+ 
+8. ______ bao gồm việc đo tiến độ đạt được các mục tiêu của dự án, theo dõi độ lệch so 
+với kế hoạch và thực hiện các hoạt động chỉnh sửa cho phù hợp. 
+a. Khởi động dự án (Initiating) 
+b. Lập kế hoạch dự án (Planning) 
+c. Thực thi dự án (Executing) 
+
+
+=== PAGE 8 ===
+7 
+ 
+d. Kiểm soát và điều khiển (Monitoring and controlling) 
+e. Kết thúc dự án (Closing) 
+ 
+Chọn mệnh đề sai 
+a. Qui trình kiểm soát và điều khiển xảy ra trong t ất cả các giai đoạn của chu trình số dự 
+án 
+b. Qui trình thực thi tác động đến tất cả các nhóm quy trình khác 
+c. Một trong các kết quả của quá trình khởi động là hoàn tất các nghiệp vụ (business case) 
+d. Quy trình lập kế hoạch không bao gồm việc hoàn tất tuyên bố dự án 
+ 
+CHƯƠNG 4: QUẢN LÝ PHẠM VI 
+6. ____________ là tài li ệu chí nh th ức xác nh ận sự tồn t ại c ủa dự án và đưa ra định 
+hượng để thực hiện về các mục tiêu của dự án và quản lý dự án. (c4) 
+a. Tuyên bố dự án (Project charter) 
+b. Hợp đồng 
+c. Nghiệp vụ 
+d. Kế hoạch quản lý dự án 
+ 
+7. Nội dung nào sau đây thường không có trong tuyên bố dự án? (c4) 
+a. Tên của người quản lý dự án 
+b. Thông tin ngân sách 
+c. Chữ ký của các bên liên quan 
+d. Biểu đồ Gantt 
+ 
+Tài liệu nền tảng trong quản lý dự án là gì? WBS  
+(c5) 
+ 
+
+
+=== PAGE 9 ===
+8 
+ 
+1. _________ là những sản phẩm được tạo ra như là một phần của dự án, như phần cứng, 
+phần mềm, tài liệu đào tạo, chuyển giao, bảo hành,… 
+a. Các sản phẩm trung gian (deliverables) 
+b. Các mốc quan trọng 
+c. Phạm vi (scope) 
+d. Phát triển sản phẩm 
+ 
+3. ___________ là cây phân cấp các nhóm công việc cần thực hiện trong d ự án, nó xác 
+định phạm vi tổng thể của dự án. 
+a. Tuyên bố phạm vi 
+b. Cấu trúc phân rã công việc (WBS) 
+c. Từ điển WBS 
+d. Gói công việc 
+ 
+4. Cách ti ếp cận nào đ ể phát triển một WBS liên quan đến việc viết ra ho ặc vẽ ra các ý 
+tưởng ở định dạng phi tuyến tính? 
+a. Từ trên xuống (top-down) 
+b. Từ dưới lên (bottom-up) 
+c. Tiếp cận tương tự (analogy) 
+d. Mind – Mapping 
+ 
+5. Giả sử bạn có một dự án với các hạng mục chính được gọi là lập kế hoạch, phân tích, 
+thiết kế và thử nghiệm. Các mục này sẽ nằm ở cấp độ nào của WBS? 
+a. 0 
+b. 1 
+c. 2 
+d. 3 
+ 
+
+
+=== PAGE 10 ===
+9 
+ 
+Kế hoạch quản lý phạm vi được bao gồm trong tài liệu nào sau đây? 
+a. Kế hoạch dự án 
+b. Cơ cấu phân chia công việc (WBS) 
+c. Phát biểu phạm vi (Scope Statement) 
+d. Tuyên bố dự án (Project Charter) 
+  
+Điều sau đây không đúng về tuyên bố phạm vi dự án (Scope Statement) 
+a. Nó là một đầu ra của xác định phạm vi. 
+b. Nó mô tả chi tiết các sản phẩm của dự án và công việc cần thiết để tạo ra các sản phẩm 
+đó. 
+c. Nó cung cấp sự hiểu biết chung về phạm vi dự án giữa tất cả các bên liên quan. 
+d. Nó mô tả các mục tiêu chính của dự án 
+ 
+Phát biểu nào sau đây là đúng về WBS? 
+a. WBS là cơ sở để ước lượng chi phí 
+b. WBS là một danh sách các hoạt động không có cấu trúc 
+c. WBS cũng giống như cấu trúc phân tích tổ chức 
+d. WBS đề cập đến hóa đơn nguyên vật liệu 
+ 
+CHƯƠNG 5: QUẢN LÝ THỜI GIAN 
+(c6) 
+1. Quy trình đầu tiên trong việc quản lý thời gian dự án là gì? 
+a. xác định các mốc quan trọng 
+b. xác định các hoạt động 
+c. ước lượng thời gian cho mỗi hoạt động 
+d. sắp xếp thứ tự các hoạt động 
+ 
+
+
+=== PAGE 11 ===
+10 
+ 
+3. Là người quản lý dự án của một dự án phát triển phần mềm, bạn đang giúp phát tr iển 
+lịch trình của dự án. Bạn quyết định rằng việc viết mã cho hệ thống không nên b ắt đầu 
+cho đến khi người dùng đăng nhập vào công việc phân tích. Loại phụ thuộc này là gì? 
+a. kỹ thuật 
+b. bắt buộc 
+c. tùy chọn  
+d. bên ngoài 
+ 
+4. Bạn không thể bắt đầu chỉnh sửa báo cáo k ỹ thuật cho đến khi người khác hoàn thành 
+bản thảo đầu tiên. Điều này đại diện cho loại phụ thuộc tác vụ nào? 
+a. finish-to-start 
+b. start-to-start 
+c. finish-to-finish 
+d. start-to-finish 
+ 
+5. Mệnh đề nào sau đây là sai? 
+a. Cấu trúc phân tích tài  nguyên là c ấu trúc phân cấp xác định các tài nguyên c ủa dự án 
+theo danh mục và loại. 
+b. Thời gian tiêu tốn (duration) và nỗ lực (effort) là những thuật ngữ đồng nghĩa. 
+c. Ước tính ba trường hợp (kỹ thuật PERT) là ước lượng bao gồm ước lượng lạc quan 
+nhất, ước lượng trung bình và ước lượng bi quan nhất. 
+d. Sơ đồ Gantt là một công cụ phổ biến để hiển thị thông tin về lịch biểu của dự án. 
+ 
+6. Biểu tượng nào trên biểu đồ Gantt đại diện cho một cột mốc bị trượt? 
+a. một mũi tên đen 
+b. một mũi tên trắng 
+c. một viên kim cương đen 
+d. một viên kim cương trắng 
+
+
+=== PAGE 12 ===
+11 
+ 
+ 
+7. Loại biểu đồ nào thể hiện thông tin về lịch trình dự án đã lên kế hoạch và thực tế? 
+a. Network diagram 
+b. Gantt chart 
+c. Tracking Gantt chart 
+d. Milestone chart 
+ 
+8. ___________ là m ột kỹ thuật phân tích dùng để ước lượng thời gian tổng thể lượng 
+của dự án. 
+a. PERT 
+b. Biểu đồ Gantt 
+c. Phương pháp đường găng (Critical path method) 
+d. Va chạm (Crashing) 
+ 
+Phương pháp sơ đồ ưu tiên (PDM) cung cấp cho các nhà quản lý dự án kiến thức về 
+a. Tất cả các cấp độ của cấu trúc phân chia công việc 
+b. Các hoạt động có thể liên quan đến chức năng tích hợp và phân bổ nguồn lực của dự 
+án 
+c. Mối quan hệ giữa các công việc 
+d. Ngày hoàn thành dự án 
+ 
+Các quy trình quản lý thời gian dự án bao gồm 
+a. Xác định hoạt động → Kiểm soát lịch biểu → Sắp xếp thứ tự hoạt động → Phát triển 
+lịch biểu → Ước tính thời gian hoạt động. 
+b. Xác định hoạt động → Sắp xếp thứ tự hoạt động → Phát triển lịch biểu → Ước tính 
+thời gian hoạt động → Kiểm soát lịch biểu. 
+c. Xác định hoạt động → Sắp xếp thứ tự hoạt động → Ước tính thời gian hoạt động  → 
+Phát triển lịch biểu → Kiểm soát lịch biểu. 
+
+
+=== PAGE 13 ===
+12 
+ 
+d. Xác định hoạt động → Sắp xếp thứ tự hoạt động → Phát triển lịch biểu → Kiểm soát 
+lịch biểu → Ước tính thời gian hoạt động. 
+ 
+Một phụ thuộc yêu cầu thiết kế phải được hoàn thành trước khi có thể bắt đầu sản xuất là 
+một ví dụ về 
+a. Phụ thuộc tùy chọn 
+b. Phụ thuộc bên ngoài 
+c. Phụ thuộc bắt buộc 
+d. Phụ thuộc bên trong 
+ 
+Điều nào sau đây được minh họa tốt hơn bằng biểu đồ Gantt so với biểu đồ Mạng? 
+a. Mối quan hệ logic giữa các công việc 
+b. Đường găng 
+c. Trình tự các hoạt động  
+d. Tiến độ hoặc trạng thái công việc 
+ 
+CHƯƠNG 6: QUẢN LÝ CHI PHÍ 
+1. ___________ là tài nguyên được hy sinh hay được tính trước để đạt được một mục tiêu 
+rõ ràng hay để trao đổi cái gì đó. 
+a. Tiền bạc 
+b. Trách nhiệm pháp lý 
+c. Buôn bán 
+d. Chi phí 
+ 
+2. Mục tiêu chính của quản lý chi phí dự án là gì? 
+a. đảm bảo cho dự án hoàn tất với chi phí ít nhất có thể 
+b. đảm bảo cho dự án hoàn tất trong ngân sách cho phép 
+
+
+=== PAGE 14 ===
+13 
+ 
+c. cung cấp thông tin chi phí trung thực và chính xác về các dự án 
+d. để đảm bảo rằng tiền của một tổ chức được sử dụng một cách khôn ngoan 
+ 
+6. Bạn đang chu ẩn bị ước tính chi phí cho m ột tòa n hà dựa trên v ị trí, mục đích, s ố bộ 
+vuông và các đặc điểm khác của nó. Bạn đang sử dụng kỹ thuật ước tính chi phí nào? 
+a. Mô hình tham số 
+b. Ước lượng tương tự (Ước lượng từ trên xuống) 
+c. Ước lượng từ dưới lên 
+d. Ước lượng ba trường hợp 
+ 
+7. _________________ là phân bổ chi phí ước tính vào từng hạng mục công việc để thiết 
+lập một baseline cho việc kiểm soát 
+a. Ước lượng chi phí 
+b. Lập kế hoạch quản lý chi phí 
+c. Dự toán chi phí 
+d. Kiểm soát - điều chỉnh ngân sách 
+ 
+8. __________________ là một kỹ thuật đo lường sự thực hiện dự án thông qua việc tích 
+hợp dữ liệu phạm vi, thời gian và chi phí dự án. 
+a. Kiểm soát - điều chỉnh ngân sách 
+b. Ước lượng chi phí 
+c. Lập ngân sách chi phí dự án 
+d. Quản lý chi phí thu được (EVM) 
+ 
+9. Nếu chi phí thực tế (AC) cho một mặt hàng WBS là $1500 và giá trị kiếm được của nó 
+(EV) là $2000, thì CV là bao nhiêu và nó thấp hơn hay vượt quá ngân sách? 
+a. CV =  $500, vượt quá ngân sách 
+b. CV =  $500, dưới ngân sách 
+
+
+=== PAGE 15 ===
+14 
+ 
+c. CV =  - $500, vượt quá ngân sách 
+d. CV =  - $500, dưới ngân sách 
+ 
+10. Nếu một dự án hoàn thành m ột nửa và chỉ số hiệu suất theo lịch trình (SPI) là 110% 
+và chỉ số hiệu suất chi phí (CPI) là 95%, thì nó tiến triển như thế nào? 
+a. vượt trước kế hoạch và dưới ngân sách 
+b. vượt trước kế hoạch và vượt quá ngân sách  
+c. chậm tiến độ và dưới ngân sách 
+d. chậm tiến độ và vượt quá ngân sách 
+ 
+Sự khác bi ệt giữa chi ph í kế hoạch v à th ực t ế của c ác công vi ệc đã ho àn th ành (Cost 
+variance) được tính bằng biểu thức nào sau đây?  
+a. CV = BCWP – BCWS 
+b. CV = BCWP – ACWP 
+c. CV = SV / BCWS 
+d. A và C 
+ 
+Lập kế hoạch quản lý chi phí có thể được mô tả tốt nhất bằng điều nào sau đây?  
+A. Quá trình ước lượng gần đúng cho những tài nguyên cần thiết để hoàn thành dự án. 
+B. Quá trình tập hợp và dự đoán chi phí của một dự án trong vòng đời của nó 
+C. Quá trình quyết định chính sách, quy trình, tài liệu được sử dụng cho việc thực thi và 
+điều khiển chi phí 
+D. Quá trình p hân b ổ chi ph í ước t ính v ào t ừng h ạng m ục c ông vi ệc để thiết l ập m ột 
+baseline cho việc kiểm soát 
+ 
+Chi phí nào sau đây là chi phí dự án trực tiếp?  
+A. Chiếu sáng và sưởi ấm cho văn phòng công ty 
+B. Bảo hiểm bồi thường cho người lao động 
+
+
+=== PAGE 16 ===
+15 
+ 
+C. Đặt đường ống cho một dự án thủy lợi 
+D. A và B 
+ 
+Công cụ nào sau đây là công công cụ để xác định thời gian dài nhất mà dự án sẽ mất? 
+a. WBS 
+b. Sơ đồ mạng 
+c. Biểu đồ Gantt 
+d. Tuyên bố dự án 
+ 
+Điều nào sau đây là đúng 
+a. Đường găng có thể thay đổi trong quá trình thực hiện dự án 
+b. Chỉ có thể có một đường găng 
+c. Sơ đồ mạng sẽ thay đổi mỗi khi ngày kết thúc thay đổi 
+d. Một dự án không thể có số dư âm 
+ 
+Nếu ước tính lạc quan cho m ột nhiệm vụ là 12 ngày, bi quan l à 18 ngày, thì ước tính có 
+khả năng xảy ra nhất là bao nhiêu? 
+a. 15 ngày 
+b. 13 ngày 
+c. 16 ngày 
+d. Không xác định được 
+ 
+CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10) 
+1. ___________ là một sự tổng hợp tất cả các đặc tính của một sản phẩm mà có khả năng 
+thỏa mãn mọi yêu cầu về sản phẩm đó. 
+a. Chất lượng 
+b. Sự phù hợp với yêu cầu 
+
+
+=== PAGE 17 ===
+16 
+ 
+c. Chi phí 
+d. Độ tin cậy 
+ 
+2. Mục đích của quản lý chất lượng dự án là gì? 
+a. để sản xuất các sản phẩm và dịch vụ chất lượng cao nhất có thể 
+b. để đảm bảo rằng các tiêu chuẩn chất lượng thích hợp được đáp ứng 
+c. để đảm bảo rằng dự án thỏa mãn mọi yêu cầu đề ra 
+d. Tất cả những đáp án trên 
+ 
+4. Bạn có thể sử dụng công cụ nào để xem liệu có mối quan hệ giữa hai biến không? 
+a. một sơ đồ nguyên nhân và kết quả (xương cá) 
+b. một biểu đồ kiểm soát (Control Diagram) 
+c. một biểu đồ Pareto 
+d. một biểu đồ phân tán (Scatter diagram) 
+ 
+5. Bạn có th ể sử dụng công cụ nào để xác định một quy trình n ằm trong t ầm kiểm soát 
+hay ngoài tầm kiểm soát? 
+a. một sơ đồ nguyên nhân và kết quả (xương cá) 
+b. một biểu đồ kiểm soát (Control Diagram) 
+c. một biểu đồ Pareto 
+d. một biểu đồ phân tán (Scatter diagram) 
+ 
+8. Thứ tự ưu tiên để thực hiện kiểm thử các dự án công nghệ thông tin là gì? 
+a. thử nghiệm đơn vị, thử nghiệm tích hợp, thử nghiệm hệ thống, thử nghiệm chấp nhận 
+người dùng 
+b. thử nghiệm đơn vị, thử nghiệm hệ thống, thử nghiệm tích hợp, thử nghiệm chấp nhận 
+người dùng 
+
+
+=== PAGE 18 ===
+17 
+ 
+c. kiểm thử đơn vị, kiểm thử hệ thống, kiểm thử chấp nhận người dùng, kiểm thử tích hợp 
+d. th ử nghiệm đơn v ị, th ử nghiệm tích h ợp, th ử nghiệm ch ấp nh ận ngư ời dùng, th ử 
+nghiệm hệ thống 
+ 
+9. Ai là người được biết đến với công việc của mình về quản lý chất lượng ở Nhật Bản và 
+phát triển 14 nguyên tắc quản lý chất lượng? 
+a. Juran 
+b. Deming 
+c. Crosby 
+d. Ishikawa 
+ 
+Điều này sau đây đúng? 
+a. Six Sigma là một tiêu chuẩn về quản lý chất lượng 
+b. Six Sigma là một mô hình về quản lý chất lượng 
+c. ISO 9001 là một bộ tiêu chuẩn về quản lý chất lượng 
+d. ISO 9001 là một mô hình về quản lý chất lượng 
+(Six Sigma: hệ phương pháp,  ISO 9001: bộ tiêu chuẩn, CMMI: mô hình) 
+ 
+Biểu đồ nào dùng dể xác định, khoanh vùng nguyên nhân chính gây ra lỗi hệ thống? 
+a. Biểu đồ nguyên nhân kết quả 
+b. Biểu đồ tiến trình 
+c. Biểu đồ Pareto 
+d. Biểu đồ tần suất 
+ 
+Biểu đồ tiến trình (Flowcharts) dùng để làm gì? 
+a. Tìm ra tất cả nguyên nhân của một vấn đề nào đó trong hệ thống 
+b. Xác định mối quan hệ tương quan giữa hai đại lượng trong hệ thống 
+
+
+=== PAGE 19 ===
+18 
+ 
+c. Theo dõi và kiểm soát một tham số mang tính chất quyết định của hệ thống 
+d. Minh họa các bước thực hiện theo đúng chuẩn 
+ 
+Quyết định ch ấp nh ận (Acceptance decisions) , l àm l ại (rework), s ửa đổi q uy trình 
+(process adjustments) là kết quả của quy trình nào trong quản lý chất lượng? 
+a. Lập kế hoạch 
+b. Thực hiện đảm bảo chất lượng 
+c. Điều chỉnh chất lượng 
+d. Kiểm soát chất lượng 
+ 
+Điều nào sau đây đúng? 
+a. Chất lượng được xem ngang hàng với phạm vi dự án, thời gian và chi phí 
+b. Quản lý chất lượng gồm 4 quy trình 
+c. Lợi ích của quy trình kiểm soát chất lượng là cung cấp hưỡng dẫn và định hướng cho 
+việc chất lượng sẽ được quản lý và công nhận như thế nào 
+d. Quản lý chất lượng thuộc lĩnh vực kiến thức hỗ trợ 
+ 
+CHƯƠNG 7: QUẢN LÝ RỦI RO (11) 
+1. _____________ là các sự kiện xảy ra có tính ngẫu nhiên tác động bất lợi cho dự án và 
+sản phẩm. 
+a. Phân tích rủi ro 
+b. Chấp nhận rủi ro 
+c. Quản lý rủi ro 
+d. Rủi ro 
+ 
+3. Quy trình qu ản lý rủi ro nào l iên quan đến việc ưu tiên các rủi ro dựa trên xác suất và 
+tác động xuất hiện của chúng? 
+a. Lập kế hoạch quản lý rủi ro 
+
+
+=== PAGE 20 ===
+19 
+ 
+b. Xác định rủi ro 
+c. Thực hiện phân tích rủi ro định tính 
+d. Thực hiện phân tích rủi ro định lượng 
+ 
+5. Công cụ xác định rủi ro nào liên quan đến việc đạt được sự đồng thuận giữa một nhóm 
+chuyên gia bằng cách sử dụng lặp lại nhiều lời bảng câu hỏi? 
+a. Phân tích nguyên nhân hậu quả 
+b. Động não tập thể (Brainstorming) 
+c. Phỏng vấn 
+d. Kỹ thuật Delphi 
+ 
+6. ______ là một tài li ệu chứa các k ết quả của các quá trình q uản lý rủi ro khá c nhau, 
+thường được hiển thị dưới dạng bảng hoặc bảng tính. 
+a. Kế hoạch quản lý 
+b. Bảng đăng kí rủi ro 
+c. WBS 
+d. Bảng ma trận xác suất / tác động 
+ 
+8. Gi ả sử có 30% kh ả năng b ạn sẽ mất $10000 và 70% kh ả năng b ạn s ẽ kiếm đư ợc 
+$100000 cho một dự án cụ thể. Giá trị tiền tệ ước tính của dự án là bao nhiêu? 
+a. - $30000 
+b. $70000  
+c. $67000 
+d. - $67000 
+ 
+
+
+=== PAGE 21 ===
+20 
+ 
+9. _____________ là m ột công c ụ phân tích r ủi ro định lượng sử dụng mô hình c ủa hệ 
+thống để phân tích hành vi hoặc hiệu suất dự kiến của hệ thống. 
+a. Kỹ thuật Mô phỏng 
+b. Phân tích độ nhạy 
+c. Phân tích Monte Carlo 
+d. EMV 
+ 
+10. Nhóm d ự án của bạn đã quy ết định không s ử dụng bản phát hành s ắp tới của phần 
+mềm vì nó có thể khiến lịch trình của bạn bị trễ. Bạn đang sử dụng chiến lược phản ứng 
+rủi ro tiêu cực nào? 
+a. Tránh rủi ro 
+b. Chấp thuận rủi ro 
+c. Chuyển rủi ro đi nơi khác 
+d. Làm giảm nhẹ rủi ro 
+ 
+Cây quyết định được sử dụng tốt nhất cho việc 
+A. Xác định sự tương tác của số tiền đang bị đe dọa và giá trị tiền tệ mong đợi 
+B. Xem mét mối liên hệ giữa các xác suất với các sự kiện rủi ro 
+C. Lựa chọn hành động tốt nhất trong các trường hợp cho kết quả không chắc chắn trong 
+tương lai 
+D. Xác định độ lệch chuẩn của sự kiện rủi ro 
+ 
+Điều nào sau đây là đặc điểm chính của Kỹ thuật Delphi 
+a. Ngoại suy từ các ghi chép lịch sử 
+b. Ý kiến chuyên gia 
+c. Hệ thống phân tích 
+d. Cách tiếp cận từ dưới lên 
+ 
+
+
+=== PAGE 22 ===
+21 
+ 
+CHƯƠNG 9: QUẢN LÝ NHÂN LỰC 
+7. Bạn có th ể sử dụng công cụ nào để giúp quản lý các bên liên q uan theo ph ạm vi x ếp 
+hạng, thời gian và mục tiêu chi phí theo thứ tự tầm quan trọng và cung cấp hướng dẫn về 
+việc cân bằng các ràng buộc này? 
+a. ma trận ràng buộc ba 
+b. ma trận kỳ vọng 
+c. nhật ký phát hành 
+d. nhật ký ưu tiên 
+ 
+8. Bạn có hai bên liên quan đ ến dự án không h ề hòa hợp với nhau. B ạn biết cả hai đều 
+thích đi du lịch, vì vậy bạn thảo luận về các điểm đến du lịch tuyệt vời khi cả hai ở trong 
+phòng cùng nhau để đánh lạc hướng họ khỏi tranh cãi với nhau. Chế độ xử lý xung đột là 
+gì bạn đang sử dụng? 
+a. đối đầu 
+b. thỏa hiệp 
+c. làm mịn 
+d. rút tiền 
+ 
+1. Nội dung nào sau đây không thuộc quản lý nguồn nhân lực của dự án? 
+a. Ước tính nguồn lực 
+b. Thu nhận nhân viên 
+c. Phát triển nhóm dự án 
+d. Quản lý nhóm dự án 
+ 
+3. Ở dưới cùng của kim tự tháp hoặc hệ thống phân cấp nhu cầu của Maslow là nhu c ầu 
+___________. 
+a. thể hiện mình 
+b. kính trọng 
+
+
+=== PAGE 23 ===
+22 
+ 
+c. an toàn 
+d. sinh lý  
+ 
+4. Theo lý thuyết nhu cầu có được của McClelland, những người mong muốn quan hệ hài 
+hòa với những người khác và cần cảm thấy được chấp nhận có nhu cầu __________ cao. 
+a. xã hội 
+b. thành tựu 
+c. sự liên kết 
+d. bên ngoài 
+ 
+6. Một ___________ ánh x ạ công việc của một dự án như đư ợc mô t ả trong WBS cho 
+những người chịu trách nhiệm thực hiện công việc. 
+a. sơ đồ tổ chức dự án 
+b. xác định công việc và quy trình phân công 
+c. biểu đồ tài nguyên 
+d. ma trận phân công trách nhiệm 
+ 
+7. Kế hoạch quản lý nhân s ự thường bao g ồm ___________, là bi ểu đồ cột thể hiện số 
+lượng tài nguyên được giao cho dự án theo thời gian. 
+a. đồ thị tài nguyên 
+b. đồ thị tài nguyên quá tải 
+c. biểu đồ tài nguyên 
+d. mốc thời gian 
+ 
+8. Bạn có th ể sử dụng kỹ thuật nào đ ể giải quyết xung đ ột về tài nguyên b ằng cách trì 
+hoãn công việc? 
+a. Tải tài nguyên (resource loading) 
+b. Cân đối tài nguyên (resource leveling) 
+
+
+=== PAGE 24 ===
+23 
+ 
+c. Phân tích đường găng (CPA) 
+d. Quá tải (Overallocation) 
+ 
+9. Năm giai đo ạn trong mô hình phát triển nhóm của Tuckman, theo trình tự thời gian là 
+gì? 
+a. hình thành, xung đột, ổn định, hoạt động và tan rã 
+b. xung đột, hình thành, ổn định, hoạt động và tan rã 
+c. ổn định, hình thành, xung đột, hoạt động và tan rã 
+d. hình thành, xung đột, hoạt động, ổn định và tan rã 
+ 
+10. Công cụ nào sau đây không phải là công cụ hoặc kỹ thuật để quản lý nhóm dự án? 
+a. Quan sát và trò chuyện 
+b. Đánh giá hiệu suất dự án 
+c. Quản lý xung đột 
+d. Phong cách xã hội 
+ 
+Để thúc đẩy thành công m ột nhóm trong môi trư ờng công ngh ệ cao - nhu cầu cao ngày 
+nay, PM nên sử dụng lý thuyết động lực nào để duy trì một nhóm vui vẻ, hiệu quả?  
+a. Thuyết động cơ và Thuyết X 
+b. Thuyết Y và lý thuyết Thứ bậc nhu cầu của A.Maslow 
+c. Thuyết Y, học thuyết động cơ – duy trì của F.Herzberg 
+d. Học thuyết động cơ – duy trì của F.Herzberg 
+ 
+Kỹ thuật nào được sử dụng để giải quyết các xung đột về tài nguyên? 
+a. Resource loading 
+b. Overallocation 
+c. Resource leveling 
+
+
+=== PAGE 25 ===
+24 
+ 
+d. Resource histogram 
+ 
+Theo lý thuyết duy trì – thúc đẩy của F.Herzberg, yếu tố nào sau đây là yếu tổ thúc đẩy? 
+a. Môi trường làm việc 
+b. Quan hệ đồng nghiệp 
+c. Tiền lương 
+d. Sự công nhận thành tích 
+ 
+Kỹ thuật giải quyết xung đột nào cung cấp cho người quản lý dự án lựa chọn tốt nhất? 
+a. Làm mịn 
+b. Đối đầu 
+c. Ép buộc 
+d. Cộng tác 
+ 
+Quy trình nào không thuộc quản lý nhân lực? 
+a. Phát triển nhóm 
+b. Ước lượng nguồn lực 
+c. Thu nhận nhân viên 
+d. Quản lý nhóm dự án 
+ 
+Điều gì khiến con người làm việc với sự thích thú 
+a. Động lực xã hội 
+b. Động lực bên ngoài  
+c. Động lực bên trong 
+d. Tự thể hiện 
+ 
+
+
+=== PAGE 26 ===
+25 
+ 
+Điều gì đúng về học thuyết Y? 
+a. Con người được thúc đẩy bởi tiền, quyền lực 
+b. Con người sẽ thực hiện tốt nhất công việc khi được tạo động lực và kỳ vọng thích hợp 
+c. Đạt được năng lực cao hơn là động lực cho con người 
+d. Con người chỉ làm tốt khi bị kiểm soát 
+ 
+CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG 
+1. Nhiều chuyên gia cho rằng điều gì là m ối đe d ọa lớn nhất đối với sự thành công c ủa 
+bất kỳ dự án nào? 
+a. thiếu kinh phí hợp lý 
+b. thất bại về truyền thông 
+c. kỹ năng nghe kém 
+d. nhân sự không đủ 
+ 
+2. Kỹ năng giao t iếp nào là quan t rọng nhất đối với các chu yên gia công nghệ thông tin 
+để thăng tiến trong nghề nghiệp? 
+a. viết 
+b. nghe 
+c. nói 
+d. sử dụng công nghệ truyền thông 
+ 
+3. Điều nào sau đây không phải là một quy trình trong quản lý truyền thông dự án? 
+a. Lập kế hoạch quản lý truyền thông  
+b. Quản lý truyền thông 
+c. Kiểm soát truyền thông 
+d. Quản lý các bên liên quan 
+
+
+=== PAGE 27 ===
+26 
+ 
+5. Nếu bạn thêm ba ngư ời nữa vào m ột nhóm d ự án gồm năm người, bạn sẽ thêm bao 
+nhiêu kênh liên lạc nữa? 
+a. 2 
+b. 12 
+c. 15 
+d. 18 
+ 
+6. Báo cáo _______ _________ mô t ả tình trạng của dự án tại một thời điểm cụ thể về 
+phạm vi, thời gian, chi phí. 
+a. trạng thái 
+b. hiệu suất 
+c. dự báo 
+d. giá trị thu được 
+ 
+9. Điều nào sau đây không phải là phương châm giúp cải thiện thời gian họp? 
+a. Xác định xem có thể tránh được một cuộc họp hay không. 
+b. Mời thêm những người hỗ trợ dự án của bạn để dự án hoạt động trơn tru hơn. 
+c. Xác định mục đích và kết quả dự kiến của cuộc họp. 
+d. Xây dựng các mối quan hệ. 
+ 
+10. Báo cáo ________________ là một tuyên bố phản ánh ghi lại những điều quan trọng 
+mà mọi người đã học được từ quá trình làm việc trong dự án. 
+a. dự án cuối cùng 
+b. bài học kinh nghiệm 
+c. kho lưu trữ dự án 
+d. tiến triển 
+ 
+
+
+=== PAGE 28 ===
+27 
+ 
+Các phương thức quản lý truyền thông bao gồm  
+a. Clone, Push, Pull 
+b. Clone, Interactive , Push 
+c. Interactive, Clone, Pull 
+d. Interactive, Push, Pull 
+ 
+CHƯƠNG 11: QUẢN LÝ TÍCH HỢP 
+1. Quy trình nào sau đây không phải là một phần của quản lý tích hợp dự án? 
+a. Phát triển quy trình nghiệp vụ 
+b. Phát triển project charter 
+c. Xây dựng kế hoạch quản lý dự án 
+d. Đóng dự án hoặc giai đoạn 
+ 
+NỘI DUNG SCRUM 
+1. Ai chịu trách nhiệm chính trên thành công của sản phẩm, dự án trong Scrum? 
+a. Developers 
+b. Product Owner 
+c. Product Owner and Scrum Master 
+d. Scrum Master 
+ 
+2. Scrum được áp dụng ở đâu? 
+a. Tất cả các dự án ở các lĩnh vực khác nhau 
+b. Chỉ áp dụng bên lĩnh vực phần mềm 
+ 
+3. Mục đích cuộc họp cuộc họp Sprint Retrospective là gì? 
+a. Để Product Owner khen tặng, phê bình thành viên trong nhóm 
+
+
+=== PAGE 29 ===
+28 
+ 
+b. Để Scrum Master khen tặng, phê bình thành viên trong nhóm 
+c. Để các thành viên nhóm Scrum tự đánh giá bản thân và rút kinh nghiệm 
+d. Để nhóm Scrum tìm kiếm cải tiến cho Sprint kế tiếp 
+ 
+4. Thứ tự đúng của các sự kiện Scrum diễn ra trong một Sprint 
+a. Sprint Planning → Daily Scrum  → Sprint Review → Sprint Retrospective 
+a. Daily Scrum  → Sprint Planning → Sprint Review → Sprint Retrospective 
+a. Sprint Planning → Sprint Review → Daily Scrum  → Sprint Retrospective 
+a. Sprint Planning → Sprint Retrospective  → Sprint Review → Daily Scrum   
+ 
+5. Scrum giúp  chuyển giao giá tr ị sớm cho khách hàng. Hai l ựa chọn nào sau đây giúp 
+Scrum đạt được điều này? (Chọn 2 đáp án) 
+a. Làm việc theo các Sprint tối đa không quá 1 tháng 
+b. Xây dựng các nhóm liên chức năng 
+c. Loại bỏ bước kiểm thử 
+d. Có chuyên gia ở mỗi nhóm Scrum 
+ 
+6. Các hạng mục ở phía trên của Product Backlog thì thư ờng nhỏ hơn các hạng mục bên 
+dưới 
+a. FALSE 
+b. TRUE 
+ 
+7. Hai điều nào dưới đây có thể được xem là kết quả sau mỗi Sprint? 
+a. Các tính năng mới sẵn sàng cho kiểm thử tích hợp 
+b. Bản kế hoạch cho các Sprint sắp tới 
+c. Vài tính năng hoàn thiện đã được tích hợp vào phần sản phẩm có sẵn 
+d. Phần sản phẩm tăng trưởng thêm có thể phát hành đến khách hàng  
+
+
+=== PAGE 30 ===
+29 
+ 
+ 
+8. Ai tham gia cuộc họp Sprint Planning? 
+a. Scrum Team 
+b. Product Owner và Scrum Master 
+c. Product Owner và Developers 
+d. Chỉ có Developers 
+ 
+9. Câu chuyện người dùng (User Story) là gì? (Chọn 2 lựa chọn đúng) 
+a. Nhóm Scrum phải sử dụng User story để làm hài lòng khách hàng 
+b. Là một công cụ để mô tả tính năng sản phẩm mà khách hàng cần 
+c. Là bản mô t ả ngắn gọn, đơn gi ản về một tính năng đư ợc kể từ quan điểm của người 
+mong muốn tính năng mới. 
+d. Là b ản mô t ả đầy đủ về hành vi và th ói quen s ử dụng sản phẩm, dịch vụ của khách 
+hàng 
+ 
+10. Mục đích cuộc họp Daily Scrum là gì? 
+a. Để Developers tự chia sẻ với nhau tiến độ công việc và khó khăn nếu có 
+b. Để Scrum Master giao việc cho các Developers 
+c. Để Developers báo cáo công việc cho Scrum Master 
+d. Để Developers báo cáo công việc cho Product Owner 
+ 
+11. Nhóm Scrum có các vai trò nào sau đây? 
+a. Product Owner, Tester, Business Analyst 
+b. Developers, Product Owner, Project Manager 
+c. Scrum Master, Product Owner, Tester 
+d. Scrum Master, Developers, Product Owner 
+ 
+
+
+=== PAGE 31 ===
+30 
+ 
+12. Sự kiện lập kế hoạch cho 1 sprint (Sprint Planning) trong Scrum nhằm mục đích gì? 
+a. Để Product Owner đưa ra thời hạn hoàn thành sản phẩm 
+b. Để cả nhóm xác định các hạng mục, công việc cần thực hiện cho Sprint 
+c. Để Product Owner giao việc cho Developers 
+d. Để Scrum Master giao việc cho Developers 
+ 
+13. Ai chịu trách nhiệm quản lý Sprint Backlog? 
+a. Scrum Master 
+b. Product Owner 
+c. Scrum Team 
+d. Developers 
+ 
+14. Product Owner có các trách nhiệm nào sau đây? 
+a. Phân công công việc cho Developers 
+b. Theo dõi công việc của Developers 
+c. Hỗ trợ kỹ thuật cho Developers 
+d. Quản lý Product Backlog 
+ 
+15. Các hoạt động phát triển phần mềm theo Scrum di ễn ra trong m ột chu trình ng ắn và 
+lặp lại, gọi là gì? 
+a. Increment 
+b. Iteration 
+c. Sprint 
+d. Cycle 
+ 
+
+
+=== PAGE 32 ===
+31 
+ 
+16. Sprint Backlog có đặc điểm nào sau đây? 
+a. Được quản lý bởi Scrum Master 
+b. Toàn bộ Developers cùng chịu trách nhiệm trên Sprint Backlog 
+c. Không được thay đổi trong suốt Sprint 
+d. Cuối Sprint, các công việc trong Sprint Backlog phải được hoàn tất 
+ 
+17. Ý nghĩa nhóm liên chức năng theo định nghĩa Scrum là gì? 
+a. Mỗi thành viên trong nhóm có đủ các kỹ năng như code, test, design 
+b. Nhóm phát triển sản phẩm theo tính năng 
+c. Nhóm làm nhiều tính năng khác nhau tại một thời điểm 
+d. Nhóm gồm các thành viên với các kỹ năng bổ sung để hoàn thành mọi công việc trong 
+nhóm 
+ 
+18. Product Backlog trong Scrum có đặc điểm nào sau đây? (Chọn 2 lựa chọn) 
+a. Được thiết lập lúc bắt đầu dự án và hạn chế thay đổi 
+b. Được cập nhật thường xuyên 
+c. Được quản lý bởi Product Owner 
+d. Chỉ chứa các yêu cầu từ khách hàng 
+ 
+19. Các công việc của Scrum Developers trong một Sprint được quản lý ở đâu? 
+a. Product Backlog 
+b. Mỗi developer có một bảng công việc riêng 
+c. Sprint Backlog 
+d. Trong thư mục quản lý công việc của Scrum Master 
+ 
+
+
+=== PAGE 33 ===
+32 
+ 
+20. Vai trò nào của Scrum Master sau đây là sai? 
+a. Giúp nhóm tự tổ chức các công việc trong Sprint 
+b. Phân công công việc cho Developers 
+c. Hỗ trợ tháo gỡ khó khăn, trở ngại cho nhóm 
+d. Bảo vệ nhóm, giúp nhóm tập trung làm việc đạt hiệu suất cao 
+ 
+21. Time-box cho cuộc họp Daily Scrum là bao nhiêu? 
+a. 15 phút 
+b. 30 phút 
+c. Không quy định, tùy từng nhóm 
+d. 15 phút và có thể lâu hơn nếu nhóm đông thành viên 
+ 
+22. Mục đích cuộc họp Sprint Review là gì? 
+a. Để Product Owner đánh giá, nhận xét kết quả Sprint 
+b. Để đánh giá hiệu suất làm việc của nhóm Scrum 
+c. Để nghiệm thu kết quả Sprint, cập nhật thay đổi từ khách hàng đ ể điều chỉnh Product 
+Backlog 
+d. Để Scrum Master đánh giá, nhận xét kết quả Sprint 
+ 
+21. Developers tự tổ chức các công vi ệc trong Sprint. Hai lựa chọn nào sau đây th ể hiện 
+tính tự tổ chức của Developers? 
+a. Tự phân công công việc 
+b. Quản lý Product Backlog 
+c. Ước tính khối lượng công việc các hạng mục trong Product Backlog 
+d. Báo cáo tiến độ cho Scrum Master  
+ 
+
+
+=== PAGE 34 ===
+33 
+ 
+22. Việc áp dụng Scrum mang lại lợi ích chính nào sau đây? 
+a. Giảm tải áp lực công việc vì làm việc ít hơn 
+b. Giảm chi phí vì không còn vai trò Project Manager 
+c. Chuyển giao giá trị sớm cho khách hàng, đáp ứng tốt hơn với các thay đổi 
+d. Làm việc thoải mái hơn vì không ai quản lý 
+ 
+23. Thời gian của một Sprint được quy định thế nào? 
+a. Dài không quá 2 tháng 
+b. Dài không quá 1 tháng 
+c. Kéo dài 1-2 tuần 
+d. Không cố định, có thể thay đổi tùy theo dự án 
+ 
+24. Bảng tác vụ trong Agile là gì? 
+a. Là bảng điều kiển thể hiện tiến độ của dự án. 
+b. Là bảng thể hiện hướng phát phát triển của dự án. 
+c. Là bảng thể hiện thời gian thực hiện dự án. 
+d. Là bảng điều khiển, phân công công việc cho từng thành viên trong dự án. 
+ 
+25. Ai chịu trách nhiệm cuối trong việc sắp xếp mức độ ưu tiên và cập nhật Backlog 
+Items ? 
+a. Scrum Master. 
+b. Developers. 
+c. Product Owner. 
+d. Scrum team. 
+ 
+
+
+=== PAGE 35 ===
+34 
+ 
+26. Sprint có thể bị kết thúc trước khi timeboxed kết thúc không? 
+a. Không. 
+b. Có. 
+ 
+27. Ai có quyền kết thúc sớm một Sprint? 
+a. Scrum Master. 
+b. Product Owner. 
+c. Developers. 
+d. Bất kì thành viên nào chịu trách nhiệm thực hiện Sprint đó. 
+ 
+Ba trụ cột của Scrum là gì? 
+ C . Minh bạch, Thanh tra, Linh hoạt 
+ B . Minh bạch, Chuyên nghiệp, Trình độ cao 
+ A . Minh bạch, Thanh tra, Thích nghi 
+ D . Minh bạch, Vui vẻ, Tôn trọng 
+ 
+Các sự kiện quy định trong Scrum có được đóng khung thời gian không? 
+a. Tùy theo quy định của người quản lí 
+b. Không 
+c. Tùy theo quy định của nhóm 
+d. Có 
+ 
+Kết thúc mỗi Sprint, Nhóm Phát triển cần chuyển giao gì? 
+a. Một thiết kế hoàn chỉnh của sản phẩm 
+b. Một bản mẫu hoàn chỉnh của sản phẩm 
+c. Một phần tăng trưởng chuyển giao được của sản phẩm 
+
+
+=== PAGE 36 ===
+35 
+ 
+d. Tùy theo khả năng của nhóm 
+ 
+Tìm từ còn thiếu trong câu sau của Tuyên ngôn Agile: “Phản hồi với …… hơn là bám sát 
+kế hoạch” 
+a . người dùng 
+b . thay đổi 
+c . môi trường 
+d . khách hàng 
+ 
+Tìm các từ còn thiếu trong câu sau của Tuyên ngôn Agile: Cá nhân và …… hơn là quy 
+trình và …… 
+Chọn một trong các đáp án 
+a. tương tác, công cụ 
+b. chuyên gia, dự án 
+c. nhóm, công cụ 
+d. tương tác, hợp đồng 
+ 
+Đặc điểm của các phương pháp Agile là dựa trên một bảng kế hoạch đầy đủ, chi tiết từ 
+đầu. 
+ B. Sai 
+ A. Đúng 
+Hint: Các phương pháp Agile khuy ến khích lập kế hoạch thích ứng, phát triển tăng dần. 
+Đặc điểm của các phương pháp này là cơ chế lặp theo những chu kỳ ngắn (Iterative) và 
+tăng trưởng (Incremental) nhằm nhanh chóng chuy ển giao từng sản phẩm đến tay người 
+dùng cuối. 
+ 
+
+
+=== PAGE 37 ===
+36 
+ 
+Phát biểu nào sau đây về Agile và Scrum là đúng? 
+ A . Agile là một phương pháp Scrum 
+ B . Scrum là một phương pháp Agile 
+ D . Agile và Scrum là một 
+ C . Agile là một bộ phận của Scrum 
+ 
+ĐỀ ÔN TẬP  
+Chọn phát biểu đúng với Development Team 
+a. Nhóm chuyên rà soát những hạn chế hoặc điểm cần khắc phục 
+b. Là nhóm tự tổ chức 
+c. Thành viên trong nhóm có thể cùng làm việc cho nhiều dự án khác nhau trong cùng 
+một thời điểm 
+d. Tất cả đáp án đều sai 
+ 
+Kỹ thuật EVM (Earned Value Management) được dùng để 
+a. Ước lượng tiến triển trong tương lai về thời gian hoàn thành dự án và ngân sách sử 
+dụng khi kết thúc dự án 
+b. Tất cả đáp án đều đúng 
+c. Báo cáo tiến độ dự án và hiện trạng ngân sách đã sử dụng 
+d. Đo lường sự thực hiện dự án so với kế hoạch đã đề ra 
+ 
+Một hoạt động có ước lượng thời gian hoàn thành trung bình là 5 ngày, ước lượng lạc 
+quan là 4 ngày, ước lượng bi quan là 12 ngày. Sử dụng phương pháp PERT để ước lượng 
+thời gian hoàn thành cho hoạt động này 
+a. 5 ngày 
+b. 8 ngày 
+c. 7 ngày 
+d. 6 ngày 
+
+
+=== PAGE 38 ===
+37 
+ 
+ 
+Kỹ thuật nào sau đây dùng để phân tích rủi ro định lượng? 
+a. Biểu đồ Pareto 
+b. Kỹ thuật Delphi 
+c. Ma trận xác suất/ ảnh hưởng 
+d. Mô phỏng Monte Carlo 
+ 
+Chọn phát biểu SAI về Cấu trúc phân rã công việc (WBS) 
+a. WBS cung cấp cơ sở để lập kế hoạch và quản lý các lịch biểu, chi phí và những biến 
+đổi dự án 
+b. WBS là cây phân cấp các nhóm công việc cần thực hiện trong dự án, nó xác định phạm 
+vi tổng thể của dự án 
+c. WBS là cần thiết khi quản lý dự án IT 
+d. WBS là không cần thiết khi quản lý dự án IT 
+ 
+Phát biểu nào sau đây không là tuyên ngôn của Agile? 
+a. Phản hồi với thay đổi hơn là bám sát kế hoạch. 
+b. Quy trình và công cụ hơn là cá nhân và tương tác. 
+c. Cộng tác với khách hàng hơn là đàm phán hợp đồng. 
+d. Phần mềm chạy tốt hơn là tài liệu đầy đủ. 
+ 
+Bạn muốn thay thế các thiết bị phần cứng trong dự án của mình. Sử dụng phương pháp 
+phân tích giá trị tiền tệ mong đợi (Expected Monetary Value), bạn nên chọn nhà cung cấp 
+nào? 
+a. Nhà cung cấp 3: 85% khả năng thành công và lợi nhuận $20000. 
+b. Nhà cung cấp 1: 70% khả năng thành công và lợi nhuận $25000. 
+c. Nhà cung cấp 4: 90% khả năng thành công và lợi nhuận $18000. 
+d. Nhà cung cấp 2: 80% khả năng thành công và lợi nhuận $22000. 
+
+
+=== PAGE 39 ===
+38 
+ 
+ 
+Chọn phát biểu sai 
+a. CMMI là bộ tiêu chuẩn để đánh giá chất lượng phần mềm. 
+b. Six Sigma là một hệ phương pháp cải tiến quy trình dựa trên thống kê nhằm giảm thiểu 
+tỷ lệ sai sót hay khuyết tật trong sản xuất 
+c. ISO 9001 là bộ tiêu chuẩn chất lượng quốc tế. 
+d. Tất cả các đáp án khác đều sai. 
+ 
+Chọn phát biểu đúng về Scrum Master. 
+a. Scrum Master thực chất là Project Manager 
+b. Tất cả đáp án đều sai. 
+c. Scrum Master thực chất là Team Leader. 
+d. Scrum Master hỗ trợ Development Team để nâng cao hiệu quả công việc. 
+ 
+Một công ty quyết định không cạnh tranh trong một gói thầu vì cơ hội hoàn thành dự án 
+trong thời gian dự định là rất mong manh. Đây là chiến lược đối phó rủi ro nào? 
+a. Chấp nhận     
+b. Tránh rủi ro  
+c. Chuyển giao 
+d. Làm giảm tác hại 
+ 
+Chọn phát biểu đúng về biểu đồ nguyên nhân kết quả (fishbone): 
+a. Mọi đáp án khác đều sai 
+b. Là công cụ để quản lý chi phí 
+c. Là công cụ để quản lý thời gian          
+d. Là công cụ để quản lý chất lượng.    
+ 
+
+
+=== PAGE 40 ===
+39 
+ 
+Chọn phát biểu đúng đối với Product Owner. 
+a. Product Owner chỉ được tham gia vào các cuộc họp của Development Team khi 
+Developmet Team yêu cầu.    
+b. Product Owner quyết định chấp nhận hoặc không chấp nhận sản phẩm. 
+c. Product Owner không phải là người truyền đạt yêu cầu của khách hàng. 
+d. Product Owner không được phép thay đổi Product Backlog. 
+ 
+Một nhóm phát triển gồm 7 thành viên (bao gồm cả Project Manager). Nếu có 2 thành 
+viên mới sẽ tham gia vào nhóm trong thì số kênh truyền thông của dự án thay đổi như thế 
+nào? 
+a. Tăng 2 kênh 
+b. Tăng 19 kênh 
+c. Tăng 15 kênh 
+d. Tăng 4 kênh     
+ 
+Tài liệu nào sau đây mô tả tình trạng của dự án tại một thời điểm cụ thể? 
+a. Báo cáo trạng thái dự án (Status report) 
+b. Báo cáo ngân sách 
+c. Báo cáo hiệu suất  
+d. Báo cáo tiến độ dự án (Progress report)        
+ 
+Chọn phát biểu đúng về kế hoạch quản lý truyền thông? 
+a. Mô tả các qui tắc trong truyền thông của nhóm đa văn hóa. 
+b. Tập trung vào việc sử dụng các công nghệ truyền thông của nhóm dự án. 
+c. Mô tả hệ thống các báo cáo tiến độ, cuộc họp truyền thông trong dự án. 
+d. Xác định nhu cầu thông tin của các bên liên quan, bao gồm định dạng và mức độ chi 
+tiết của thông tin. 
+ 
+
+
+=== PAGE 41 ===
+40 
+ 
+Phát biểu nào sau đây SAI về mục đích của quản lý dự án? 
+a. Giảm chi phí phát triển dự án 
+b. Khách hàng hài lòng  
+c. Hoàn thành dự án trong thời gian qui định 
+d. Đáp ứng đầy đủ mục tiêu đề ra 
+ 
+Trong Scrum, Sprint bao gồm các meeting sau: 
+a. Planning Meeting, Daily Meeting, Retrospective Meeting. 
+b. Planning Meeting, Daily Meeting, Review Meeting, Retrospective Meeting  
+c. Daily Meeting, Review Meeting, Retrospective Meeting 
+d. Planning Meeting, Daily Meeting, Review Meeting 
+ 
+Nhu cầu nào sau đây KHÔNG được đề cập đến trong lý thuyết nhu cầu của A. Maslow? 
+a. An toàn 
+b. Tự thể hiện 
+c. Tôn trọng 
+d. Quyền lực 
+ 
+ 
+
+
+=== PAGE 42 ===
+41 
+ 
+ 
+Đáp án: Có th ể có h oặc kh ông phụ thuộc v ào y êu c ầu c ông vi ệc c ó b ắt bu ộc li ên t ục 
+không 
+ 
+
+
+=== PAGE 43 ===
+42 
+ 
+Đáp án: 250 
+ 
+Đáp án: 24 
+ 
+
+
+=== PAGE 44 ===
+43 
+ 
+ 
+Đáp án: 88 
+ 
+Đáp án: 570 
+
+
+=== PAGE 45 ===
+44 
+ 
+ 
+ 

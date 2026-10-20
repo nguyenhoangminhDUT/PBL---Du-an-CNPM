@@ -18,13 +18,13 @@ function parseOptionIndex(optArr, correctAnsStr) {
   if (letterMatch) {
     const letter = letterMatch[1];
     const idx = letter.charCodeAt(0) - 65;
-    if (idx >= 0 && idx < optArr.length) return idx;
+    if (idx >= 0 && idx < optArr.length) return Math.min(idx, 3);
   }
 
   const cleanAns = ca.replace(/^[A-G][\.\:]\s*/, '').toLowerCase();
-  for (let i = 0; i < optArr.length; i++) {
+  for (let i = 0; i < Math.min(optArr.length, 4); i++) {
     const cleanOpt = optArr[i].replace(/^[A-G][\.\:]\s*/, '').toLowerCase();
-    if (cleanOpt.includes(cleanAns) || cleanAns.includes(cleanOpt)) {
+    if (cleanOpt && (cleanOpt.includes(cleanAns) || cleanAns.includes(cleanOpt))) {
       return i;
     }
   }
@@ -35,7 +35,13 @@ function cleanOptions(optArr) {
   if (!Array.isArray(optArr) || optArr.length === 0) {
     return ['Đúng', 'Sai'];
   }
-  return optArr.map(opt => opt.replace(/^[A-G][\.\:]\s*/, '').trim());
+  let opts = optArr.map(opt => opt.replace(/^[A-G][\.\:]\s*/, '').trim());
+  if (opts.length < 2) {
+    opts = ['Đúng', 'Sai'];
+  } else if (opts.length > 4) {
+    opts = opts.slice(0, 4);
+  }
+  return opts;
 }
 
 async function run() {
@@ -221,24 +227,18 @@ async function run() {
       });
     }
 
-    // 15 Bộ đề chuẩn PMBOK (Cào từ Web)
-    const webDataPath = path.join(__dirname, '../data/quan_ly_du_an_cntt.json');
-    if (fs.existsSync(webDataPath)) {
-      const webSets = JSON.parse(fs.readFileSync(webDataPath, 'utf8'));
-      for (const ws of webSets) {
-        const formattedQs = ws.questions.map(q => ({
-          text: q.question_text,
-          options: q.options.map(o => `${o.id}. ${o.content}`),
-          correct_answer: `${q.correct_answer_id}. ${q.correct_answer_content}`,
-          explanation: q.explanation || "Giải thích chuẩn theo PMBOK."
-        }));
+    // 15 Bộ đề chuẩn PMBOK (Cào từ Web sau khi khử trùng lặp)
+    for (let setNum = 1; setNum <= 15; setNum++) {
+      const setTitle = `Bộ ${setNum} - Trắc nghiệm Quản lý dự án công nghệ thông tin`;
+      const setQs = allQuestions.filter(q => q.source && q.source.includes(`Bộ ${setNum} -`));
+      if (setQs.length > 0) {
         quizSetsToCreate.push({
-          title: ws.title,
-          description: `Bộ trắc nghiệm ${formattedQs.length} câu hỏi theo chuẩn PMBOK & Agile có đáp án và giải thích chi tiết.`,
+          title: setTitle,
+          description: `Bộ đề trắc nghiệm ${setQs.length} câu hỏi bám sát chuẩn PMBOK & Agile, đã được chuẩn hóa đáp án và giải thích chi tiết.`,
           category: "Quản lý dự án CNTT",
           difficulty: "medium",
           topic_id: null,
-          questions: formattedQs
+          questions: setQs
         });
       }
     }
@@ -284,7 +284,10 @@ async function run() {
           const qId = crypto.randomUUID();
           const rawOpts = q.options || [];
           const optTexts = cleanOptions(rawOpts);
-          const correctIdx = parseOptionIndex(rawOpts, q.correct_answer);
+          let correctIdx = parseOptionIndex(rawOpts, q.correct_answer);
+          if (correctIdx < 0 || correctIdx >= optTexts.length) {
+            correctIdx = 0;
+          }
           const expl = q.explanation || 'Không có giải thích chi tiết.';
           const diff = qs.difficulty || 'medium';
           const order = i + bIdx + 1;

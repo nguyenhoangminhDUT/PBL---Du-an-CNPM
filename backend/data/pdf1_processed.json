@@ -1,0 +1,5327 @@
+[
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "1",
+    "question_text": "Trong mô hình lựa chọn dự án, yếu tố nào là quan trọng nhất trong các yếu tố sau?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sự cần thiết của công việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kể ta của các rà buộc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Lịch thực hiện",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "2",
+    "question_text": "Trong những vấn đề sau, vấn đề nào không thuộc phạm vi quản trị dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kiểm tra phạm vi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Sự bảo đảm chất lượng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sự khởi đầu dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phương án ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "3",
+    "question_text": "Định nghĩa về Dự án bao gồm 4 yếu tố sau đây.",
+    "options": [
+      {
+        "id": "A",
+        "content": "1, Nhóm II tưởi thực hiện, 2. Được phê duyệt về thời gian1, 3, Dược phê duyệt về kinh phí cho phép, 4. Kết quả đạt yêu cầu của khách hàng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "1. Tập thể thực hiện, Khoảng thời gian dự kiến, 3. Kinh phí dự kiến ,4. Kết quả dự kiến",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "1, Kế thừa các dự án tương tự, 2, Thử nghiệm các ý tưởng về cô ng nghệ, 3. Thời gian không hạn chế, 4. Kinh phí do ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Không có phương án nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "4",
+    "question_text": "Nhóm các thành phần nào sau đây tham gia vào việc lập bảng công việc WBS",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tổ dự án, Người tài trợ dự án, người quản lý dự án, người sử dụng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ban lãnh đạo, nó m hỗ trợ, người tài trợ, người quản lý dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nhóm các chuyên môn, tổ dự án, khách hàng, Ban lãnh đạo",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Người quản lý dự án, Khách hàng, thành viên tố dự án, người tài trợ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có các nhóm thành phần nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "5",
+    "question_text": "Nguồn thông tin để xây dựng WBS",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chỉ các tài liệu liên quan đến dự án: Phác thảo, báo cáo nghiên cứu tiền khả thi, khả thi B. Tài liệu không liên quan tới dự án: Cho các thông tin phụ trợ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Những người có mối quan hệ trực tiếp với dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Những người có mối quan hệ gián tiếp với dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Gồm A và C",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Tất cả A, B, C, D",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Không có các nhóm thành phần nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "6",
+    "question_text": "Những nhóm nào sau đây có trách nhiệm về chất lượng của dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Người bảo trợ dự án (Champion)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đội dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Những người liên quan đến dự án (Cổ đông, người dùng)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Khách hàng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p2",
+    "num": "7",
+    "question_text": "Dự án kết thúc khi (chọn một số )",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thiếu kinh phí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Hết kinh phí trước thời hạn (Kết thúc thất bại)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Không khả thi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quá hạn dự kiến (có làm tiếp cũng không có ý nghĩa gì)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Hoàn thành mục tiêu đề ra, nghiệm thu (kết thúc tốt đẹp) trước thời hạn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Người quản lý kém",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 2
+  },
+  {
+    "source": "PDF1_123DOC_p3",
+    "num": "8",
+    "question_text": "Trong danh mục sau, vấn đề nào không phải là ví dụ về truyền thông chính thức?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trình bày theo nhóm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Những cuộc nói chuyện đặc biệt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Những thỏa thuận bằng hợp đồng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Những sự trình bày với người quản trị",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 3
+  },
+  {
+    "source": "PDF1_123DOC_p3",
+    "num": "9",
+    "question_text": "Những vấn đề nào sau đây không phải là đầu vào của việc lập kế hoạch rủi ro?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bản tuyên bố dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sự nhận dạng rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xác định vai trò và trách nhiệm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "WBS - Cấu trúc phân chia công việc",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 3
+  },
+  {
+    "source": "PDF1_123DOC_p3",
+    "num": "9",
+    "question_text": "Những vấn đề chính nào sau đây có thể sử dụng làm ước lượng cho dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đề nghị của nhà cung cấp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các hợp đồng mua sắm/thuê khoán",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Bản công bố giá cả thị trưởng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các yêu cầu của dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Bảng công việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Không có vấn đề nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 3
+  },
+  {
+    "source": "PDF1_123DOC_p3",
+    "num": "10",
+    "question_text": "Ước lượng cuối cùng của PERT được tính theo công thức sau",
+    "options": [
+      {
+        "id": "A",
+        "content": "(MO+ ML+MP)/3",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "(MO+ 4*ML+MPV6",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "(MO+ 4*ML+MP3",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "(ML+ 4*MO+MP 16",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "(MP+ 2*ML+3*MO)/6",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Không là cách tỉnh nào ở trên Với ML: Vớc lượng khả dĩ nhất, MO: Nước lượng lạc quan nhất, MP: Vớc lượng bi quan nhất",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 3
+  },
+  {
+    "source": "PDF1_123DOC_p3",
+    "num": "11",
+    "question_text": "Rủi ro của dự án có thể?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phát hiện và ngăn chặn kịp thời",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phát hiện và giảm thiểu tổn thất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Rủi ro được loại trừ triệt để",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Rủi ro không quản lý được",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Tất cả đều đúng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 3
+  },
+  {
+    "source": "PDF1_123DOC_p3",
+    "num": "12",
+    "question_text": "Giả sử rằng mọi thứ đều hoản hảo 100 % với thời gian lý tưởng là T. Các khiếm khuyết ảnh hưởng đến tiến độ là 45 %. Trong mô hình tính thời gian ước lượng X (do ảnh hưởng bởi khiếm khuyết) được tính lả là lựa chọn dự án, yếu tố nào là quan trọng nhất trong các yếu tố sau? A X=1/0.45",
+    "options": [
+      {
+        "id": "B",
+        "content": "X= 145 % T",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "X=1/0.45",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "X=T+T*0.45",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "X=T* 0.45",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "X=1/0.55",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Không có cách tính nào ở trên là đúng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 3
+  },
+  {
+    "source": "PDF1_123DOC_p4",
+    "num": "13",
+    "question_text": "Lý do nào lớn nhất khiến cho dự án thất bại",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không lường trước phạm vi rộng lớn và tính phức tạp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thiếu thông tin",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Không rõ mục tiêu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý yếu kém",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Các lý do khác",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 4
+  },
+  {
+    "source": "PDF1_123DOC_p4",
+    "num": "14",
+    "question_text": "Chi phí nào trong các chi phí dưới đây tính trước khi dự án bắt đầu",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí ước tính (EC)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chi phí ngân sách (BC)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí thực tế (AC)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chi phí ước lượng khi hoàn tất (EAC)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phương án nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 4
+  },
+  {
+    "source": "PDF1_123DOC_p4",
+    "num": "15",
+    "question_text": "Chi phí nào trong các chi phí dưới đây phát sinh trong thực tế thực hiện dự án",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí ước tính",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chi phí ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí thực tế",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chi phí ước lượng khi hoàn tất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phương án nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 4
+  },
+  {
+    "source": "PDF1_123DOC_p4",
+    "num": "16",
+    "question_text": "Chi phí nào trong các chi phí dưới đây được phân bổ vào các hạng mục",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí ước tính",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chi phí ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí thực tế",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chi phí ước lượng khi hoàn tất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phương án nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 4
+  },
+  {
+    "source": "PDF1_123DOC_p4",
+    "num": "17",
+    "question_text": "Chi phí nào trong các chi phí dưới đây tính toán tiền đã tiêu và tiền còn phải tiếp tục tiêu",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí ước tính",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chi phí ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí thực tế",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chi phí ước lượng khi hoàn tất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phương án nào ở trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 4
+  },
+  {
+    "source": "PDF1_123DOC_p5",
+    "num": "18",
+    "question_text": "Lạm chi / Chi còn dư là",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thực chi - Ước tính (AC-EC)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thực chi – Ngân sách được duyệt (AC-BC)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thực chi- Được phép chí (AC- BC* % hoàn thành )",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "EC-BC",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có cách tỉnh nào ở trên đúng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 5
+  },
+  {
+    "source": "PDF1_123DOC_p5",
+    "num": "19",
+    "question_text": "Phương pháp nào trong các phương pháp xây dựng WBS phù hợp với mô hình phát triển hệ thống tuyên tỉnh qua các giai đoạn",
+    "options": [
+      {
+        "id": "A",
+        "content": "WBS theo sản phẩm và công việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "WBS theo pha",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "WBS theo trách nhiệm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cả ba cái trên đều đúng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có cái nào đúng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 5
+  },
+  {
+    "source": "PDF1_123DOC_p5",
+    "num": "20",
+    "question_text": "Thu thập và đánh giá hiện trạng là làm rõ sự khác biệt giữa dự kiến và thực tế. Khác biệt nhiều chứng tỏ dự án thực hiện",
+    "options": [
+      {
+        "id": "A",
+        "content": "Rất tốt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Rất xấu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Có thể xấu hoặc tốt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cũng không xấu và cũng không tốt",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 5
+  },
+  {
+    "source": "PDF1_123DOC_p5",
+    "num": "21",
+    "question_text": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập dự toán về kinh phí",
+    "options": [
+      {
+        "id": "A",
+        "content": "MS ACCESS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "MS PROJECT",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "MS WORD",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "MS EXCEL",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phần mềm nào cả",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 5
+  },
+  {
+    "source": "PDF1_123DOC_p5",
+    "num": "22",
+    "question_text": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập lịch biểu",
+    "options": [
+      {
+        "id": "A",
+        "content": "MS ACCESS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "MS PROJECT",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "MS WORD",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "MS EXCEL",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phần mềm nào cả",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 5
+  },
+  {
+    "source": "PDF1_123DOC_p5",
+    "num": "23",
+    "question_text": "Trong các công cụ sau đây công cụ phần mềm nào là hỗ trợ mạnh nhất cho việc lập báo cáo",
+    "options": [
+      {
+        "id": "A",
+        "content": "MS ACCESS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "MS PROJEC",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "MS WORD",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "MS EXCEL",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Không có phần mềm nào cả",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 5
+  },
+  {
+    "source": "PDF1_123DOC_p6",
+    "num": "24",
+    "question_text": "Nhận định nào là đúng nhất",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sự thay đổi và rủi ro là như nhau",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Có sự khác nhau giữa rủi ro và thay đổi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thay đổi có thể kiểm soát được, rủi ro không kiểm soát được",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sự thay đổi dẫn đến rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Sự rủi ro dân đến thay đổi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Rủi ro và thay đổi phải lập kế hoạch lại",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Rủi ro và thay đổi phải có kế hoach phòng ngừa H. Không có cái nào đúng cả",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 6
+  },
+  {
+    "source": "PDF1_123DOC_p6",
+    "num": "25",
+    "question_text": "Hãy chọn câu trả lời đúng nhất: Người quản lý dự án CNTT cần có kiến thức và kỹ năng giỏi về",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chuyên môn Công nghệ thông tin",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lập kế hoach - Điều khiển (Nghệ thuật quản lý)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lập trình và sử dụng thành thạo công cụ MS Project Management",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phân tích thiết kế hệ thống thông tin",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Tuyển dụng người",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Cơ sở dữ liệu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Có nhiều năm kinh nghiệm làm việc",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 6
+  },
+  {
+    "source": "PDF1_123DOC_p6",
+    "num": "26",
+    "question_text": "Dự án công nghệ thông tin có đặc trưng nảo cơ bản nhất :",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí lớn và kéo dài",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Người quản lý chỉ cần chuyên môn giỏi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phức tạp và sản phẩm ít hữu hình",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các thành viên cùng ý tưởng để hợp tác",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Ít rủi ro và dễ phòng tránh",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Người quản lý không cần chuyên môn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Rất khó tiêu tiền nên thường không giải ngân được H. Dễ thất thoát kinh phí và lãng phí công sức",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 6
+  },
+  {
+    "source": "PDF1_123DOC_p6",
+    "num": "27",
+    "question_text": "Tài liệu của Dự án công nghệ thông tin sau khi kết thúc sẽ",
+    "options": [
+      {
+        "id": "A",
+        "content": "Huỷ bỏ vì không cần nữa",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giao hết cho khách hàng để họ lưu trữ và sử dụng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lưu trong thư viện dự án bao gồm cả bản mềm (Soft copy) và bản cứng (Hard copy) trên giấy theo cách phân loại để dể tra cứu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giao từng phần cho các thành phần tham gia dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 6
+  },
+  {
+    "source": "PDF1_123DOC_p6",
+    "num": "28",
+    "question_text": "Hãy chọn các câu trả lời đúng: Đề án 112 CP là dự án",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đào tạo cán bộ sử dụng tin học trong chuyên môn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chính phủ điện tử",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đào tạo kiến thức và kỹ năng tin học cho cán bộ cơ quan nhảnh chính sự nghiệp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xây dựng Cơ sở dữ liệu quốc gia",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Quản lý các doanh nghiệp nhà nước",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Hiện đại hoá đất nước",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Xuất khẩu các sản phẩm IT H. Không có cái nào I. Kinh phí 2000 tỷ VNĐ J. Phục vụ đào tạo 2 triệu thanh niên có kiến thức tin học K. Phát triển tin học cho vùng sâu vùng xa L. Dự kiến thời gian đến 2010 sẽ hoành thành",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 6
+  },
+  {
+    "source": "PDF1_123DOC_p7",
+    "num": "29",
+    "question_text": "Hãy chọn 3 yếu tố làm cho khoa học Quản trị Dự án công nghệ thông tin đạt kết quả tốt do:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tài liệu tốt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quản lý lớp học tốt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Điều kiện học tập tốt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giảng viên có chuyên môn và sư phạm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Môn học đơn giản dễ hiểu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Học viện ham mê, thấy phù hợp và thiết yếu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "G",
+        "content": "Thời tiết và môi trường tốt",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 7
+  },
+  {
+    "source": "PDF1_123DOC_p7",
+    "num": "30",
+    "question_text": "Yếu tố quyết định cho 1 dự án thành công là A Nguồn nhân lực",
+    "options": [
+      {
+        "id": "B",
+        "content": "Kinh phí nhiều",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Quản lý tốt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thời gian không hạn chế",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Thiết bị hiện đại tự động hoá cao",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Có dự án tương tự CÂU HỎI TRẮC NGHIỆM QUẢN LÝ DỰ ÁN CÔNG NGHỆ THÔNG TIN",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 7
+  },
+  {
+    "source": "PDF1_123DOC_p7",
+    "num": "1",
+    "question_text": "Ai có trách nhiệm chuẩn bị báo cáo đánh giá sau triển khai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Người sử dụng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giám đốc dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nhà tài trợ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kỹ sư cao cấp.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 7
+  },
+  {
+    "source": "PDF1_123DOC_p7",
+    "num": "2",
+    "question_text": "Ba thành phần nào là bộ phận của kế hoạch dự án? (Chọn 3)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch kiểm tra.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kế hoạch đào tạo.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nguồn lực dự định.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các chi tiết kỹ thuật thiết kế.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 7
+  },
+  {
+    "source": "PDF1_123DOC_p8",
+    "num": "3",
+    "question_text": "Bạn đang quản lý đội kỹ thuật là những người lao động bán thời gian. Phần lớn những người lao động này là sinh viên và có những cam kết khác trong suốt năm học. Năm ngoái bạn đã chậm trễ trong một vài dự án bởi vì bạn đã sắp xếp các dự án được hoàn tất trong suốt kỳ thi tốt nghiệp của sinh viên. Hiện nay bạn đang bắt đầu thực hiện một kế hoạch cho các dự án sắp tới và có thời hạn cuối cùng khác trong suốt giaiđoạn thi tốt nghiệp. Bạn nên làm gì để ngăn chặn xung đột này?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sử dụng các nguồn lực khác trong suốt giai đoạn thi tốt nghiệp.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sử dụng nhiều nguồn lực hơn và rút ngắn lịch trình dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thuê thêm sinh viên để trợ giúp trong suốt giai đoạn thi tốt nghiệp.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sắp xếp dự án được hoàn tất sau giai đoạn thi tốt nghiệp.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 8
+  },
+  {
+    "source": "PDF1_123DOC_p8",
+    "num": "4",
+    "question_text": "Bạn đang xây dựng phạm vi công việc cho một dự án sẽ sử dụng các nguồn lực kỹ thuậtgiới hạn. Thay đổi đã được một trong số các nguồn lực kỹ thuật yêu cầu để điều chỉnhmàn ảnh đầu vào của người dùng. Cá nhân nào phải phê chuẩn yêu cầu này?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhà tài trợ dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giám đốc dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lãnh đạo đội xây dựng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đại diện của những người dùng cuối.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 8
+  },
+  {
+    "source": "PDF1_123DOC_p8",
+    "num": "5",
+    "question_text": "Bạn được bổ nhiệm là giám đốc dự án của một dự án hiện tại. Bạn đã từng ở công ty một vài năm nhưng không nằm trong phạm vi dự án này đang diễn ra. Kế hoạch quản lýdự án được đặt đúng chỗ. Dự án không vượt quá một vài ngưỡng cửa thay đổi nàođó. Khách hàng không vui với trạng thái dự án. Trong các hành động sau đây thì hànhđộng ban đầu tốt nhất là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác nhận hệ thống quản lý thay đổi đang vận hành thích hợp.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tiến hành xây dựng đội ngũ với tất cả các đối tượng liên quan dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xác nhận các nhu cầu và kỳ vọng của khách hàng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chuẩn bị kế hoạch hành động hiệu chỉnh.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 8
+  },
+  {
+    "source": "PDF1_123DOC_p8",
+    "num": "6",
+    "question_text": "Bạn là giám đốc dự án cho một dự án lớn đã tiến hành một vài lần. Bạn vừa hoàn tất giaiđoạn thiết kế giao diện người dùng của dự án và đang tiến hành công việc trong giaiđoạn triển khai. Tại thời điểm này, ba thay đổi nào có thể xẩy ra mà không có rủi ro tiếnhành lại công việc toàn bộ dự án? (Chọn 3)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phạm vi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Nguồn tài chính",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thiết kế dữ liệu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ngày chuyển giao",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 8
+  },
+  {
+    "source": "PDF1_123DOC_p9",
+    "num": "7",
+    "question_text": "Bạn là giám đốc một dự án đang trong giai đoạn lập kế hoạch. Bạn nhận được một báo cáoviết không rõ ràng về mục đích và các mục tiêu của dự án. Hai kỹ thuật nào bạn có thểsử dụng để hiểu được mục đích và các mục tiêu của dự án? (Chọn 2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xây dựng một hoành đồ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng một biểu đồ Pareto.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tiến hành một buổi phỏng vấn trực tiếp một đối một.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tiến hành một buổi tiếp xúc với các khách hàng được tạo điều kiện thuận lợi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Tìm kiếm sự ủng hộ dự án chính thức từ các khách hàng dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 9
+  },
+  {
+    "source": "PDF1_123DOC_p9",
+    "num": "8",
+    "question_text": "Bạn là giám đốc một dự án đã bắt đầu cách đây 4 tháng. Dự án đã được bảo vệ khoảngmột năm bởi phó chủ tịch bộ phận nhưng việc quản lý tài chính và trách nhiệm củanhà tài trợ đã được giao phó cho một trong những trưởng bộ phận. Một vài giám đốckhác cũng nằm trong danh sách phê chuẩn các tài liệu dự án chính. Tài liệu dự án banđầu đã được hoàn tất và phê duyệt và dự án nằm trong lịch trình. Các yêu cầu đãđược xác định, lập tài liệu và đệ trình để được sự chấp thuận trách nhiệm của nhà tài trợ. Những phê duyệt theo yêu cầu đã nhận được vào cuối ngày được phân bổ theovòng phê duyệt. Tuy nhiên phê duyệt của một giám đốc phụ thuộc vào việc thêm bayêu cầu quan trọng. Các yêu cầu này không lường trước được trong phạm vi dự ánban đầu cũng không phải chúng được khám phá trong suốt giai đoạn phân tích yêucầu. Rủi ro nào bạn chắc chắn cần phải chú trọng nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thay đổi phạm vi dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Mất sự hỗ trợ của nhà tài trợ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thay đổi ngân quỹ dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thay đổi lịch trình dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 9
+  },
+  {
+    "source": "PDF1_123DOC_p10",
+    "num": "9",
+    "question_text": "Bạn nhận được hoá đơn từ nhà thầu của mình trong hợp đồng giá cố định với lịch trình phải trả gắn liền với việc hoàn tất các mốc quan trọng. Điều gì là quan trọng nhất đểduyệt.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các hoạt động đang tiếp diễn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Số giờ đã dùng hết.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Công việc đã được hoàn tất.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Theo đúng lịch trình.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 10
+  },
+  {
+    "source": "PDF1_123DOC_p10",
+    "num": "10",
+    "question_text": "Bạn sẽ tìm các thủ tục và chính sách xác định truyền thông thực tiễn nhất có thể chấp nhậnđược đối với một dự án tích cực ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sách dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Bảng kê công việc (SOW)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tài liệu vai trò và trách nhiệm.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sách chỉ dẫn các thủ tục và chính sách của công ty.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 10
+  },
+  {
+    "source": "PDF1_123DOC_p10",
+    "num": "11",
+    "question_text": "Bạn tiếp quản một dự án đang được tiến hành khoảng ba tháng. Giám đốc dự án trước yêucầu đội dự án cung cấp các ước tính hàng tuần trong tiến trình thực hiện. Kế hoạch dựán chỉ ra 5 giai đoạn và 1.000 nhiệm vụ. Giai đoạn đầu tiên đã kết thúc và có 800nhiệm vụ chưa hoàn thành. Trong số 800 nhiệm vụ chưa hoàn thành thì có 200 nhiệmvụ đã hoàn thành 50%. Phát biểu nào về trạng thái dự án là đúng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Dự án hoàn tất khoảng 20%.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Dự án hoàn tất khoảng 30%.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Dự án hoàn tất khoảng 25%.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các ước tính nỗ lực còn lại và dữ liệu hoàn tất dự định cần được tập hợp để có ước tính chính xác về trạng thái dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 10
+  },
+  {
+    "source": "PDF1_123DOC_p10",
+    "num": "12",
+    "question_text": "Báo cáo về phương pháp ước lượng nào là đúng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ước lượng kỹ thuật cần thiết khi dữ liệu không đầy đủ, các mối quan hệ không được biết hoặc thiếu định nghĩa về sản phẩm.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ước lượng theo tham số tương đối đơn giản và ít tốn kém để xây dựng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ước lượng tương tự hệ thống phụ vốn đã chính xác hơn các phương pháp khác.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ước lượng ý kiến chuyên gia bị hạn chế đối với kỹ thuật ổn định.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 10
+  },
+  {
+    "source": "PDF1_123DOC_p11",
+    "num": "13",
+    "question_text": "Biểu đồ lịch, lịch trình mốc quan trọng và biểu đồ Gantt là toàn bộ ví dụ minh hoạ cho:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quản lý rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xác định giá trị dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Vai trò của các đối tượng liên quan dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Lập lịch trình theo ước tính và trình tự chuỗi công việc.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 11
+  },
+  {
+    "source": "PDF1_123DOC_p11",
+    "num": "14",
+    "question_text": "Bốn đối tượng liên quan chính trong mỗi dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giám đốc dự án, đội dự án, các giám đốc cao cấp và khách hàng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giám đốc cao cấp, giám đốc chức năng, khách hàng và nhà tài trợ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giám đốc dự án, khách hàng, tổ chức thực hiện và các nhà tài trợ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giám đốc dự án, giám đốc chức năng, khách hàng và giám đốc cao cấp.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 11
+  },
+  {
+    "source": "PDF1_123DOC_p11",
+    "num": "15",
+    "question_text": "Bước đầu tiên trong giai đoạn hoàn thiện dự án là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Hoàn thiện hợp đồng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chấp thuận người sử dụng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tài liệu cuối cùng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Những bài học thu được.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 11
+  },
+  {
+    "source": "PDF1_123DOC_p11",
+    "num": "16",
+    "question_text": "Các đánh giá sau hợp đồng quan trọng bởi vì:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chúng được yêu cầu về mặt pháp lý trong nhiều quyền hạn xét xử.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thù lao gắn liền với hiệu quả của nhà thầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chúng xác lập cơ sở lịch sử cho sự lựa chọn của nhà thầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Hầu hết các hợp đồng đều yêu cầu chúng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 11
+  },
+  {
+    "source": "PDF1_123DOC_p11",
+    "num": "17",
+    "question_text": "Các gói công việc được mô tả trong:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cấu trúc chi tiết công việc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quy định công việc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Bảng kê công việc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kế hoạch dự án công việc.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 11
+  },
+  {
+    "source": "PDF1_123DOC_p12",
+    "num": "18",
+    "question_text": "Các kế hoạch bảo đảm chất lượng phải bao gồm:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân tích về kiến trúc hệ thống, thiết kế và đường triển khai cho từng yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quản lý về thay đổi trong các yêu cầu, kiến trúc, thiết kế và mã nguồn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các hoạt động theo dõi lỗi, kiểm tra đơn vị, đánh giá kỹ thuật, kiểm tra tích hợp và kiểm tra hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quyết định mở rộng và nới lỏng các phần của hệ thống có thể được sử dụng cho các hệ thống khác.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 12
+  },
+  {
+    "source": "PDF1_123DOC_p12",
+    "num": "19",
+    "question_text": "Các kỹ thuật giải quyết xung đột có thể được dùng trong dự án bao gồm:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Rút lui, thoả hiệp, kiểm soát và ép buộc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kiểm soát, ép buộc, dàn xếp, rút lui.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đối đầu, thoả hiệp, dàn xếp, quản lý.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Dàn xếp, đối đầu, ép buộc và rút lui.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 12
+  },
+  {
+    "source": "PDF1_123DOC_p12",
+    "num": "20",
+    "question_text": "Các nhà tài trợ dự án có ảnh hưởng lớn nhất đến phạm vi, chất lượng, thời đoạn và chi phícủa dự án trong suốt giai đoạn nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giai đoạn lập kế hoạch",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giai đoạn thực thi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giai đoạn hoàn thiện",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giai đoạn xây dựng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 12
+  },
+  {
+    "source": "PDF1_123DOC_p12",
+    "num": "21",
+    "question_text": "Các nhóm nào sau đây xác định rõ nhất ai là các đối tượng liên quan trong dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đội ngũ thành viên dự án, nhân viên điều hành công ty bạn, nhân viên điều hành của khách hàng và các trưởng bộ phận chức năng của công ty bạn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đội ngũ thành viên dự án, các nhà tài trợ, nhân viên điều hành của công ty bạn và nhân viên điều hành của khách hàng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đội ngũ thành viên dự án, các nhà cung cấp, đại diện từ công ty của khách hàng là người sẽ sử dụng phần có thể chuyển giao",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đội ngũ thành viên dự án, nhà tài trợ, nhà cung cấp, đại diện từ công ty của khách hàng là người sẽ sử dụng phần có thể chuyển giao và các trưởng bộ phận chức năng của công ty bạn.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 12
+  },
+  {
+    "source": "PDF1_123DOC_p12",
+    "num": "22",
+    "question_text": "Cách thức thích hợp nhất để xác định thời đoạn dự án trước khi thực thi là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giám đốc dự án thực hiện tất cả các ước tính.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kết hợp ước tính của từng cá nhân.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giành được các ước tính chuyên môn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Không có cách nào xác định thời đoạn.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 12
+  },
+  {
+    "source": "PDF1_123DOC_p13",
+    "num": "23",
+    "question_text": "Cách thức thích hợp nhất để xác định thời đoạn dự án trước khi thực thi là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giám đốc dự án thực hiện tất cả các ước tính.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kết hợp ước tính của từng cá nhân.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giành được các ước tính chuyên môn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Không có cách nào xác định thời đoạn.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 13
+  },
+  {
+    "source": "PDF1_123DOC_p13",
+    "num": "24",
+    "question_text": "Cái nào được chi tiết hoá trong tài liệu lập kế hoạch dự án đối với giám đốc sự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Hiệu suất sẽ được đánh giá như thế nào",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các chứng nhận kỹ thuật được tổ chức",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lịch trình nghỉ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tên của đội ngũ thành viên dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 13
+  },
+  {
+    "source": "PDF1_123DOC_p13",
+    "num": "25",
+    "question_text": "Cái nào sau đây là sản phẩm của quy trình khởi tạo dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch dự án với các nguồn lực đã được phân bổ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quy định dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "WBS (Cấu trúc chi tiết công việc).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Liệt kê nhiệm vụ.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Quy định dự án.",
+    "page": 13
+  },
+  {
+    "source": "PDF1_123DOC_p13",
+    "num": "26",
+    "question_text": "Căn cứ vào báo cáo phạm vi và các giả định dự án được chỉ ra trong triển lãm thì điều gì phải được hoàn tất đầu tiên?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đổi dữ liệu về số tiền phải trả cho nhân viên vào tháng 12.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Để số tiền phải trả cho nhân viên sau ngày 31 tháng 11.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "So sánh với số tiền phải trả cho nhân viên trong ba tháng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Để số tiền phải trả cho nhân viên với độ chính xác 100% trong tháng 1.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 13
+  },
+  {
+    "source": "PDF1_123DOC_p13",
+    "num": "27",
+    "question_text": "\"Chi phí chất lượng\" là một khái niệm quản lý dự án bao gồm chi phí:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Vượt quá yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thay đổi đối với yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đảm bảo tính phù hợp cho các yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các yêu cầu quản lý chất lượng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 13
+  },
+  {
+    "source": "PDF1_123DOC_p14",
+    "num": "28",
+    "question_text": "Chi phí thuê phòng sẽ được dùng cho cuộc họp dự án là ví dụ minh hoạ cho loại chi phí nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí tất yếu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chi phí cố định",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí biến động",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chi phí không được dự kiến",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 14
+  },
+  {
+    "source": "PDF1_123DOC_p14",
+    "num": "29",
+    "question_text": "Chiến lược phản ứng rủi ro nhằm làm giảm khả năng hay ảnh hưởng của những sự kiện rủi ro bất lợi tới ngưỡng cửa chấp thuận được gọi là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tránh rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chuyển giao rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giảm thiểu rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chấp thuận rủi ro.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 14
+  },
+  {
+    "source": "PDF1_123DOC_p14",
+    "num": "30",
+    "question_text": "Chức năng chính của ban quản lý thay đổi là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Duyệt ảnh hưởng của các yêu cầu thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đưa ra yêu cầu thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Trình bày những lợi ích quản lý cao nhất.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định những phạm vi mới của công việc dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 14
+  },
+  {
+    "source": "PDF1_123DOC_p14",
+    "num": "31",
+    "question_text": "Chức năng nòng cốt của giám đốc dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tích hợp dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giao diện khách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thiết kế hệ thống",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đảm bảo chất lượng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 14
+  },
+  {
+    "source": "PDF1_123DOC_p14",
+    "num": "32",
+    "question_text": "Có nhiều phương pháp dùng để giám sát hiệu quả của dự án. Hai phương pháp nào có thể được dùng để giám sát các thay đổi phạm vi?(Chọn 2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân tích lịch sử biến động chi phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Theo dõi số lượng thay đổi phạm vi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phân tích lịch sử biến động lịch trình.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Theo dõi giá trị đồng đôla của công việc thêm vào được thực hiện.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 14
+  },
+  {
+    "source": "PDF1_123DOC_p14",
+    "num": "33",
+    "question_text": "Dự án chậm hơn lịch trình do xung đột giữa các thành viên. Sau khi giải quyết xung đột, để đáp ứng được ngày tháng chuyển giao thì giám đốc dự án nên xem xét:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân chia lại nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Khiển trách về việc chuyển giao muộn trong đội ngũ thành viên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Điều chỉnh nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tối ưu hoá lịch trình.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 14
+  },
+  {
+    "source": "PDF1_123DOC_p15",
+    "num": "34",
+    "question_text": "Dự án được thực hiện tốt theo kinh phí; tuy nhiên để đáp ứng các phần chuyển giao của khách hàng thì ngày tháng chuyển giao tới khách hàng sẽ bị muộn hơn 2 tuần. Không có nguồn lực phụ phân công cho dự án. Giám đốc dự án nên làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thay đổi phạm vi các đặc tính của khách hàng để chuyển giao sản phẩm vào ngày tháng chuyển giao đã hứa.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thông báo cho khách hàng về việc trễ hạn và tìm kiếm sự ủng hộ thích hợp bằng tài liệu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tuân theo quy trình thay đổi được phác thảo trong quy định dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Khi dự án nằm trong giới hạn kinh phí thì bạn chẳng phải làm gì cả.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 15
+  },
+  {
+    "source": "PDF1_123DOC_p15",
+    "num": "35",
+    "question_text": "Đánh giá điểm kiểm soát trong kế hoạch dự án chỉ ra:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Báo cáo trạng thái đến kỳ hạn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các quyết định đi hay không đi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Cuộc họp kiểm soát thay đổi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ngày tháng cho người sử dụng ký kết hoàn tất theo kế hoạch",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 15
+  },
+  {
+    "source": "PDF1_123DOC_p15",
+    "num": "36",
+    "question_text": "Để rút ngắn thời đoạn dự án, các nguồn lực phải được thêm vào các nhiệm vụ trong đường tới hạn. Khi đó kế hoạch nên được nhận cho:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thời gian trễ trong các đường khác.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sự xuất hiện đường tời hạn mới.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các nguồn lực được chỉ định cho các nhiệm vụ khác trên đường tới hạn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Nhiệm vụ dài nhất còn lại trong kế hoạch.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 15
+  },
+  {
+    "source": "PDF1_123DOC_p15",
+    "num": "37",
+    "question_text": "Điều chỉnh các nhiệm vụ được phân bổ khác nhau trong dự án để duy trì khối lượng nguồn lực phù hợp được gọi là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tối ưu hoá nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phân chia nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Cơ cấu lại nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Điều chỉnh nguồn lực.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 15
+  },
+  {
+    "source": "PDF1_123DOC_p16",
+    "num": "38",
+    "question_text": "Điều chỉnh lịch trình nhiệm vụ để triển khai nguồn nhân lực hiệu quả hơn được gọi là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tăng tốc nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tải nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tối ưu hoá nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Điều chỉnh nguồn lực.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 16
+  },
+  {
+    "source": "PDF1_123DOC_p16",
+    "num": "39",
+    "question_text": "Điều gì sau đây cần để xây dựng một ước tính chi phí dự án chi tiết?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch quản lý",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các yêu cầu nguồn lực",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Quy định dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kế hoạch chi phí",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Các yêu cầu nguồn lực",
+    "page": 16
+  },
+  {
+    "source": "PDF1_123DOC_p16",
+    "num": "40",
+    "question_text": "Điều gì sau đây được tính vào mục tiêu của giai đoạn hoàn thiện?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sự ủng hộ của đối tượng liên quan dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kiểm thử sản phẩm.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đào tạo người sử dụng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chấp thuận người sử dụng.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Chấp thuận người sử dụng.",
+    "page": 16
+  },
+  {
+    "source": "PDF1_123DOC_p16",
+    "num": "41",
+    "question_text": "Điều gì sau đây nên được tính đến trong định nghĩa phạm vi và quy định dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phương pháp luận mã chuẩn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "WBS (Cấu trúc chi tiết công việc).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "CPM (Phương pháp đường tới hạn).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tiêu chí hoàn tất.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Tiêu chí hoàn tất.",
+    "page": 16
+  },
+  {
+    "source": "PDF1_123DOC_p16",
+    "num": "42",
+    "question_text": "Điều kiện hợp lý để bắt đầu yêu cầu thay đổi phạm vi dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Vấn đề chuyển giao nhà cung cấp.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Không giữ đúng thời hạn lịch trình dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Vấn đề dự án chưa được giải quyết.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Yêu cầu mới do các đối tượng liên quan dự án đưa ra.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Yêu cầu mới do các đối tượng liên quan dự án đưa ra.",
+    "page": 16
+  },
+  {
+    "source": "PDF1_123DOC_p16",
+    "num": "43",
+    "question_text": "Điều nào sau đây là kết quả có hiệu lực của quy trình quản lý thay đổi?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giảm tới mức tối thiểu sự mất mát năng suất trong suốt dự án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Cấm hoàn toàn bất cứ sự thay đổi phạm vi nào trong suốt toàn bộ dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Khuyến khích thay đổi thường xuyên trong suốt vòng đời dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cân bằng giữa rủi ro và chi phí dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Giảm tới mức tối thiểu sự mất mát năng suất trong suốt dự án",
+    "page": 16
+  },
+  {
+    "source": "PDF1_123DOC_p17",
+    "num": "44",
+    "question_text": "Điều quan trọng để giám đốc dự án truyền đạt các thay đổi chính trong dự án cho các nhà tài trợ dự án duyệt và phê chuẩn bởi vì truyền thông này..............",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tạo điều kiện thuận lợi cho quy trình lập kế hoạch nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Cung cấp thông tin biến động cho nhà tài trợ dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Tạo điều kiện thuận lợi tăng cường phối hợp giữa các đội ngũ thành viên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đưa ra cơ chế nhằm quản lý các mức độ kỳ vọng của nhà tài trợ dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Cung cấp thông tin biến động cho nhà tài trợ dự án.",
+    "page": 17
+  },
+  {
+    "source": "PDF1_123DOC_p17",
+    "num": "45",
+    "question_text": "Đối phó các mối đe doạ rủi ro thông thường rơi vào ba loại nào? (Chọn 3)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phủ nhận",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giảm thiểu",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Tránh khỏi",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Chấp thuận",
+        "is_marked_correct": true
+      },
+      {
+        "id": "E",
+        "content": "Cơ hội",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Giảm thiểu",
+    "page": 17
+  },
+  {
+    "source": "PDF1_123DOC_p17",
+    "num": "46",
+    "question_text": "Đội dự án đang tiến hành hoàn tất định nghĩa phạm vi và đang trình bày báo cáo phạm vi về những yêu cầu thay đổi của khách hàng và nhà tài trợ. Với vai trò là giám đốc dự án thì phương pháp tiếp cận tốt nhất là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lắng nghe yêu cầu và chỉ ra các nguồn lực thêm vào sẽ được yêu cầu để hoàn tất dự án vào cùng thời hạn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chấp nhận thay đổi và rời khỏi đó để qua trở lại với báo cáo phạm vi đã thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chỉ ra rằng thời gian chuyển giao cho dự án sẽ được kéo dài.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phác thảo những ảnh hưởng của thay đổi trong việc đáp ứng các mục tiêu của dự án sử dụng các ví dụ minh hoạ thay đổi phạm vi, thời gian và chi phí.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Phác thảo những ảnh hưởng của thay đổi trong việc đáp ứng các mục tiêu của dự án sử dụng các ví dụ minh hoạ thay đổi phạm vi, thời gian và chi phí.",
+    "page": 17
+  },
+  {
+    "source": "PDF1_123DOC_p17",
+    "num": "47",
+    "question_text": "Đội dự án gần đi tới phần cuối cùng của việc xây dựng và sẵn sàng kiểm thử toàn bộ ứng dụng. Họ sẽ thực hiện loại hình kiểm thử nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "UAT (Kiểm thử chấp thuận người sử dụng).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Mođun.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đơn vị.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Hệ thống.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Hệ thống.",
+    "page": 17
+  },
+  {
+    "source": "PDF1_123DOC_p17",
+    "num": "48",
+    "question_text": "Giai đoạn quan trọng cuối cùng của dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quay vòng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Hoàn thiện.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Chấp thuận.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Duyệt.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Hoàn thiện.",
+    "page": 17
+  },
+  {
+    "source": "PDF1_123DOC_p18",
+    "num": "49",
+    "question_text": "Giám đốc công nghệ thông tin gửi cho kỹ sư mạng trong đội dự án ma trận của anh ta một bức thư điện tử yêu cầu anh ta chuẩn bị báo cáo kỹ thuật chi tiết cho theo một số chỉ dẫn được đưa ra trong thư điện tử. Một tuần sau, giám đốc bộ phận của kỹ sư mạng đến chỗ giám đốc dự án để phàn nàn rằng kỹ sư phải mất 45 giờ để chuẩn bị một bản báo cáo dài 80 trang. Giám đốc dự án trình bày sơ qua là anh ta nghĩ bản báo cáo sẽ chỉ dài 4 trang. Vấn đề chính có thể gây ra xung đột này là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thiếu chuyên môn với tư cách là kỹ sư mạng trong việc chuẩn bị tài liệu kỹ thuật.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thiếu những chỉ dẫn được xác định trong thư điện tử tạo ra công việc ngoài phạm vi.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Theo sự phân bổ nguồn lực đối với kỹ sư mạng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Lãnh đạo bộ phận của kỹ sư mạng phân bổ theo thời gian kỹ sư mạng cần để hoàn tất nhiệm vụ đã định.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Thiếu những chỉ dẫn được xác định trong thư điện tử tạo ra công việc ngoài phạm vi.",
+    "page": 18
+  },
+  {
+    "source": "PDF1_123DOC_p18",
+    "num": "50",
+    "question_text": "Giám đốc dự án công nghệ thông tin được chuyển giao quy định dự án và tài liệu phạm vi phác hoạ mọi khía cạnh của dự án mới đã được công ty phê chuẩn. Giám đốc dự án công nghệ thông tin mang tài liệu này tới cuộc họp bắt đầu dự án. Trong những lựa chọn dưới đây, hãy chọn ra lựa chọn tốt nhất xem ai nên nhận tài liệu này.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đội dự án và các nhà tài trợ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Văn phòng dự án và đội dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đội dự án và khách hàng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các đối tượng liên quan dự án và đội dự án.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Các đối tượng liên quan dự án và đội dự án.",
+    "page": 18
+  },
+  {
+    "source": "PDF1_123DOC_p18",
+    "num": "51",
+    "question_text": "Giám đốc dự án công nghệ thông tin thông báo biến động lịch trình vào một trong số các kết quả chuyển giao của dự án. BCWP (Chi phí dự toán của việc đã thực hiện) là 7.000$, ACWP (Chi phí thực của việc đã thực hiện) là 9.000$ và BCWS (Chi phí dự toán của việc đã xếp lịch) là 11.000$ cho một tuần. Dựa vào toàn bộ số lượng này thì dự án:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trước lịch trình khoảng 4.000$ cho một tuần.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Trước lịch trình khoảng 2.000$ cho một tuần.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Sau lịch trình khoảng 4.000$ cho một tuần.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Sau lịch trình khoảng 2.000$ cho một tuần.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Sau lịch trình khoảng 4.000$ cho một tuần.",
+    "page": 18
+  },
+  {
+    "source": "PDF1_123DOC_p19",
+    "num": "52",
+    "question_text": "Giám đốc dự án đang trải qua bất đồng giữa nhà cung cấp và đội dự án. Bằng việc điều tra tình hình, giám đốc dự án đã thấy rằng nhà tài trợ đã tăng giá cả ban đầu đã được nhất trí trong hợp đồng do nhu cầu thị trường. Phương hướng hành động nào là tốt nhất để giải quyết xung đột này?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giải thích sự thoả thuận về giá cả trong hợp đồng và ảnh hưởng sẽ gây ra trong dự án, đồng thời thông báo cho các đối tượng liên quan dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giải thích với nhà cung cấp rằng họ đang vi phạm hợp đồng và bạn lập kế hoạch tìm kiếm những hành động pháp lý.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thảo luận với nhà cung cấp quy trình thực hiện trật tự thay đổi để tăng giá cả.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thảo luận với nhà cung cấp về sự thoả thuận giá cả và ảnh hưởng đối với dự án, yêu cầu trình tự thay đổi đồng thời thông báo cho các đối tượng liên quan dự án.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Thảo luận với nhà cung cấp về sự thoả thuận giá cả và ảnh hưởng đối với dự án, yêu cầu trình tự thay đổi đồng thời thông báo cho các đối tượng liên quan dự án.",
+    "page": 19
+  },
+  {
+    "source": "PDF1_123DOC_p19",
+    "num": "53",
+    "question_text": "Giám đốc dự án đang xây dựng kế hoạch cho dự án. Giám đốc dự án đã xác định các nhiệm vụ và chỉ định nguồn lực thích hợp. Công cụ được sử dụng thông báo rằng một vài nguồn lực được phân bổ xong. Bước tiếp theo của giám đốc dự án sẽ là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Di chuyển các nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Yêu cầu thêm nguồn lực.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Điều chỉnh nguồn lực.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Dự thảo ngân sách ngoài giờ.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Điều chỉnh nguồn lực.",
+    "page": 19
+  },
+  {
+    "source": "PDF1_123DOC_p19",
+    "num": "54",
+    "question_text": "Giám đốc dự án đã khám phá vấn đề với môđun thống kê của dự án. Các số đo đã được ghi rõ cho các đơn vị của của Mỹ nhưng các nhà lập trình nước ngoài sử dụng các đơn vị quốc tế. Vấn đề này có thể tránh được ở chỗ nào trong dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Kiểm thử dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kiểm soát dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quay vòng dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Lập kế hoạch dự án.",
+    "page": 19
+  },
+  {
+    "source": "PDF1_123DOC_p19",
+    "num": "55",
+    "question_text": "Giám đốc dự án được chỉ định cho một dự án lớn đã và đang được thực hiện một số lần. Đội dự án vừa hoàn tất giai đoạn thiết kế của dự án và đang tiến hành trong giai đoạn triển khai. Tại điểm này, thay đổi nào có thể xẩy ra mà không phải gánh chịu rủi ro của việc tiến hành lại toàn bộ giai đoạn thiết kế?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phạm vi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Nhiệm vụ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thiết kế chi tiết",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ngày tháng chuyển giao",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Ngày tháng chuyển giao",
+    "page": 19
+  },
+  {
+    "source": "PDF1_123DOC_p20",
+    "num": "56",
+    "question_text": "Giám đốc dự án được khách hàng đề nghị thực hiện những thay đổi quan trọng cho dự án. Những thay đổi này không được chú tâm trong Tài liệu thiết kế hay Phạm vi dự án. Cách tốt nhất để giám đốc dự án đáp lại yêu cầu là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thông báo với khách hàng rằng thay đổi phạm vi là không được phép.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Trình yêu cầu thay đổi lên Ban quản lý thay đổi.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Triển khai các thay đổi theo yêu cầu ngay lập tức.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thiết kế lại toàn bộ dự án từ vạch xuất phát.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Trình yêu cầu thay đổi lên Ban quản lý thay đổi.",
+    "page": 20
+  },
+  {
+    "source": "PDF1_123DOC_p20",
+    "num": "57",
+    "question_text": "Giám đốc dự án phần mềm kế toán mới đã được thông báo trong suốt giai đoạn triển khai rằng phần mềm có xu hướng hỏng hóc. Đây là dấu hiệu của chất lượng xấu trong:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thiết kế.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quản lý.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Khái niệm.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm thử.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Kiểm thử.",
+    "page": 20
+  },
+  {
+    "source": "PDF1_123DOC_p20",
+    "num": "58",
+    "question_text": "Giám đốc dự án ưu tiên rủi ro như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bằng ảnh hưởng về tài chính.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Bằng ảnh hưởng đường thời gian.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Bằng toàn bộ ảnh hưởng lên dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Bằng các ưu tiên về thực thi.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Bằng toàn bộ ảnh hưởng lên dự án.",
+    "page": 20
+  },
+  {
+    "source": "PDF1_123DOC_p20",
+    "num": "59",
+    "question_text": "Hai giai đoạn nào của dự án là có khả năng nhất nhằm đòi hỏi hoàn tất tính lặp đi lặp lại của các nhiệm vụ? (Chọn 2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kiểm thử đơn vị.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thiết kế hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Khởi tạo dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Phân tích hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Tích hợp hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Kiểm thử chấp thuận người dùng.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Khởi tạo dự án.",
+    "page": 20
+  },
+  {
+    "source": "PDF1_123DOC_p21",
+    "num": "60",
+    "question_text": "Hai kết quả có thể xẩy ra đối với kế hoạch dự án khi kinh phí bắt buộc được xác lập thấp là gì? (Chọn hai đáp án)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Dự án bị huỷ bỏ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lịch trình dự án tăng lên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lịch trình dự án giảm xuống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tính năng dự án giảm xuống.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "E",
+        "content": "Chất lượng dự án giảm xuống.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Tính năng dự án giảm xuống.",
+    "page": 21
+  },
+  {
+    "source": "PDF1_123DOC_p21",
+    "num": "61",
+    "question_text": "Hai phát biểu nào hình thành cơ sở thực tế để xác lập và tính toán các mục tiêu của dự án? (Chọn2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các mốc quan trọng được xác lập trong kế hoạch và không nên thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Mốc quan trọng có thể đo được dựa vào việc hoàn tất phần có thể chuyển giao.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Các dự án nên được lập kế hoạch tính đến các điểm quyết định tiến hành không tiến hành dựa vào và bắt đầu bằng việc hoàn tất các phần có thể chuyển giao chính.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Việc hoàn tất giai đoạn phân tích hệ thống nhận ra nhiều yêu cầu hơn so với dự định ban đầu không nên gây ra bất kỳ thay đổi nào tới kinh phí dự án.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Mốc quan trọng có thể đo được dựa vào việc hoàn tất phần có thể chuyển giao.",
+    "page": 21
+  },
+  {
+    "source": "PDF1_123DOC_p21",
+    "num": "62",
+    "question_text": "Hai thành phần nào nên viết sự phê chuẩn từ nhà tài trợ dự án? (Chọn 2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kinh phí dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Các phần có thể chuyển giao của dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Công cụ sắp xếp lịch trình dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Dạng đề xuất dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Dạng báo cáo trạng thái dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Kinh phí dự án.",
+    "page": 21
+  },
+  {
+    "source": "PDF1_123DOC_p21",
+    "num": "63",
+    "question_text": "Khi nào kết quả của kế hoạch truyền thông nên được duyệt?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trong suốt quá trình xây dựng kế hoạch dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Khi kết thúc dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Trong suốt dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Khi phê duyệt kế hoạch truyền thông.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Trong suốt dự án.",
+    "page": 21
+  },
+  {
+    "source": "PDF1_123DOC_p21",
+    "num": "64",
+    "question_text": "Khi nào thì các quyết định thiếu sót xẩy ra trong vòng đời dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sau khi kiểm thử chấp thuận sản phẩm diễn ra.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ngay khi thiếu sót được phát hiện ra.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Bất cứ thời điểm nào trong suốt vòng đời dự án trước khi chuyển giao như đã được xác định trong kế hoạch dự án.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Bất cứ thời điểm nào trong suốt vòng đời dự án trước khi chuyển giao như đã được xác định trong kế hoạch dự án.",
+    "page": 21
+  },
+  {
+    "source": "PDF1_123DOC_p22",
+    "num": "65",
+    "question_text": "Khi nào thì đánh giá chất lượng của phần có thể chuyển giao dự án được xác định?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trong quá trình kiểm thử phần có thể chuyển gia.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Khi phần có thể chuyển giao đang được xây dựng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Sau khi phần có thể chuyển giao được xây dựng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ngay lập tức trước khi kiểm thử phần có thể chuyển giao.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Ngay lập tức trước khi xây dựng phần có thể chuyển giao.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Trong khi xác định yêu cầu của phần có thể chuyển giao.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "F",
+    "correct_answer_content": "Trong khi xác định yêu cầu của phần có thể chuyển giao.",
+    "page": 22
+  },
+  {
+    "source": "PDF1_123DOC_p22",
+    "num": "66",
+    "question_text": "Khi thẩm quyền phê chuẩn sửa đổi phạm vi được đặt ra, giám đốc dự án nên:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Hỏi ý kiến nhà tài trợ dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Duyệt quy định dự án gốc.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Tham khảo kế hoạch dự án thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ra quyết định dựa trên sơ đồ tổ chức của công ty.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Duyệt quy định dự án gốc.",
+    "page": 22
+  },
+  {
+    "source": "PDF1_123DOC_p22",
+    "num": "67",
+    "question_text": "Kiểm soát chất lượng là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giám sát các kết quả của dự án cụ thể để xác định xem liệu chúng có tuân theo các chuẩn chất lượng liên quan hay không.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Đánh giá toàn bộ kết quả dự án trên cơ sở đều đặn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Hoạt động để tăng tính hiệu lực và hiệu suất của dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định các chuẩn chất lượng nào liên quan tới dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Giám sát các kết quả của dự án cụ thể để xác định xem liệu chúng có tuân theo các chuẩn chất lượng liên quan hay không.",
+    "page": 22
+  },
+  {
+    "source": "PDF1_123DOC_p22",
+    "num": "68",
+    "question_text": "Kỹ thuật nào sau đây được dùng để theo dõi rủi ro dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ma trận xác suất và ảnh hưởng.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Biểu đồ Pareto.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Biểu đồ R.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phân tích PERT (Kỹ thuật duyệt và đánh giá dự án).",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Ma trận xác suất và ảnh hưởng.",
+    "page": 22
+  },
+  {
+    "source": "PDF1_123DOC_p22",
+    "num": "69",
+    "question_text": "Kỹ thuật truyền đạt nào sau đây sẽ cải thiện tốt nhất cách hiểu của các đối tượng liên quan về dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thư điện tử về việc thực thi cho tất cả nhân viên về những mục tiêu dự án và các kết quả mong muốn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các cuộc họp điều hành với các đối tượng liên quan để giải thích những mục tiêu dự án và các kết quả mong muốn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các cuộc họp toà thị chính với đội dự án cung cấp thông tin và các đối tượng liên quan có khả năng đề nghị các câu hỏi.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Những phản kháng của đối tượng liên quan trong đội quản lý dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Các cuộc họp toà thị chính với đội dự án cung cấp thông tin và các đối tượng liên quan có khả năng đề nghị các câu hỏi.",
+    "page": 22
+  },
+  {
+    "source": "PDF1_123DOC_p23",
+    "num": "70",
+    "question_text": "p kế hoạch truyền thông dự án thường liên quan chặt chẽ với:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch tổ chức.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng kinh phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xác định đối tượng liên quan dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Lập kế hoạch nguồn lực.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Lập kế hoạch tổ chức.",
+    "page": 23
+  },
+  {
+    "source": "PDF1_123DOC_p23",
+    "num": "71",
+    "question_text": "đội ngũ thành viên, các nhiệm vụ theo lịch trình và kế hoạch đào tạo là bộ phận của.............",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Quy định dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kế hoạch truyền thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cấu trúc chi tiết công việc (WBS)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Kế hoạch dự án.",
+    "page": 23
+  },
+  {
+    "source": "PDF1_123DOC_p23",
+    "num": "72",
+    "question_text": "chọn đội ngũ không chỉ là chức năng tìm kiếm những người là chuyên gia kỹ thuật hay hành chính. Nhà tài trợ dự án chỉ đạo một dự án có tính minh bạch cao sẽ mong đợi gì ở một giám đốc dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phát triển nhân sự chủ chốt.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lãnh đạo các chuyên gia về kỹ thuật.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giao thiệp với khách hàng/ nhà tài trợ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Phân tích các kỹ năng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Giao thiệp với khách hàng/ nhà tài trợ.",
+    "page": 23
+  },
+  {
+    "source": "PDF1_123DOC_p23",
+    "num": "73",
+    "question_text": "Lựa chọn đội ngũ thành viên đúng (hay sai) có thể ảnh hưởng đến tinh thần, thời gian cũng như chất lượng. Dựa vào những trích dẫn bên dưới, ai sẽ là người ít khả năng nhất mà giám đốc dự án thêm vào đội dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "\"Hãy bỏ phiếu về việc này\".",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "\"Ý tưởng này không hoạt động đối với đối thủ cạnh tranh, vậy tại sao chúng ta nghĩ là nó sẽ hoạt động ở đây?\"",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "\"Các nghiên cứu điểm chuẩn cho thấy điều gì?\"",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "\"Ý tưởng có thể thực hiện được nhưng chúng ta có thể phải thực hiện một vài thay đổi nhỏ\".",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "\"Ý tưởng này không hoạt động đối với đối thủ cạnh tranh, vậy tại sao chúng ta nghĩ là nó sẽ hoạt động ở đây?\"",
+    "page": 23
+  },
+  {
+    "source": "PDF1_123DOC_p24",
+    "num": "74",
+    "question_text": "Ma trận gán trách nhiệm là công cụ quản lý dự án dùng để:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bảo đảm đội ngũ thành viên hiểu được vai trò cụ thể của họ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng cấu trúc chi tiết công việc dựa vào nguồn lực sẵn có.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xác lập tính giá trị của các thành viên dự án để thực hiện công việc trong dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Mô tả cấu trúc tổ chức của dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Bảo đảm đội ngũ thành viên hiểu được vai trò cụ thể của họ.",
+    "page": 24
+  },
+  {
+    "source": "PDF1_123DOC_p24",
+    "num": "75",
+    "question_text": "Mặc dù có nhiều tác dụng phụ nhưng mục tiêu chính của các điều khoản khuyến khích trong giao tiếp là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sắp xếp mục tiêu của nhà thầu và mục tiêu của người mua cho phù hợp.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Giảm rủi ro cho nhà thầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kiểm soát các chi phí của nhà thầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giảm chi phí cho người mua.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Sắp xếp mục tiêu của nhà thầu và mục tiêu của người mua cho phù hợp.",
+    "page": 24
+  },
+  {
+    "source": "PDF1_123DOC_p24",
+    "num": "76",
+    "question_text": "Mặc dù những thay đổi nhỏ có thể được hút vào trong dự án mà không cần điều chỉnh phạm vi nhưng tổ chức nào sau đây nên chú trọng tới những thay đổi quan trọng đối với phạm vi?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhà quản lý hợp đồng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ban quản lý thay đổi.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Giám đốc chất lượng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giám đốc chức năng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ban quản lý thay đổi.",
+    "page": 24
+  },
+  {
+    "source": "PDF1_123DOC_p24",
+    "num": "77",
+    "question_text": "Một công ty quyết định không cạnh tranh trong một gói thầu. Lý do được giám đốc đưa ra là cơ hội hoàn tất dự án trong khung thời gian dự định là rất mong manh. Đây là chiến lược giải quyết rủi ro nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chấp thuận rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tránh rủi ro.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Chuyển giao rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Giảm thiểu rủi ro.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tránh rủi ro.",
+    "page": 24
+  },
+  {
+    "source": "PDF1_123DOC_p24",
+    "num": "78",
+    "question_text": "Một giám đốc dự án công nghệ thông tin được lựa chọn cho dự án gói phần mềm với một thời hạn cuối cùng và các yêu cầu chất lượng cụ thể. Khách hàng nhấn mạnh một vài lần xem chất lượng phần mềm quan trọng như thế nào và họ đã giới hạn nhân viên hỗ trợ kỹ thuật. Giám đốc dự án công nghệ thông tin nhận thấy rằng chất lượng là vô cùng quan trọng. Hoạt động cơ bản nào của cơ cấu có thể được triển khai để đảm bảo rằng chất lượng chắc chắn đạt được nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch thành dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng cơ cấu cẩn thận để kiểm tra chất lượng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Cố gắng để thực hiện công việc tốt nhất có thể.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tiến hành các hoạt động xoay quanh chất lượng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Lập kế hoạch thành dự án.",
+    "page": 24
+  },
+  {
+    "source": "PDF1_123DOC_p25",
+    "num": "79",
+    "question_text": "Một giám đốc dự án thành công vừa là một giám đốc vừa là một:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chuyên gia về kỹ thuật.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đối tượng liên quan dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nhà lãnh đạo.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Nhà tài trợ.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Nhà lãnh đạo.",
+    "page": 25
+  },
+  {
+    "source": "PDF1_123DOC_p25",
+    "num": "80",
+    "question_text": "Một nhiệm vụ của ban quản lý dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cung cấp hỗ trợ quản lý dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Cung cấp sự trợ giúp với việc hoàn tất các nhiệm vụ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Cung cấp sự giám sát và chỉ đạo O D. Đưa ra phân tích lợi nhuận chi phí cho giám đốc dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 25
+  },
+  {
+    "source": "PDF1_123DOC_p25",
+    "num": "81",
+    "question_text": "Một trong các quy trình nào sau đây là quan trọng nhất để đáp ứng các mục tiêu quản lý chất lượng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xem xét kỹ lưỡng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phân tích xu hướng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kiểm định chất lượng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Lập kế hoạch.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Lập kế hoạch.",
+    "page": 25
+  },
+  {
+    "source": "PDF1_123DOC_p25",
+    "num": "82",
+    "question_text": "Một trong những người phát triển trong dự án của bạn bất đồng với các chuẩn phát triển hợp nhất hiện tại và tin tưởng rằng phương pháp tiếp cận nhiệm vụ khác tốt hơn. Bạn không có chuyên môn kỹ thuật để đưa ra ý kiến có giá trị về việc liệu người phát triển có phương pháp tiếp cận tốt hơn hay không. Bạn nên làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cho phép người phát triển triển khai gợi ý về phương pháp tiếp cận mới được đề xuất.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Nói với người phát triển rằng tham gia các chuẩn là điều bắt buộc và do đó các chuẩn hợp nhất phải được tuân theo.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tổ chức cuộc họp của người phát triển đội dự án để cho phép đội xác định liệu cách tiếp cận mới được giới thiệu có nên được chấp nhận đối với dự án hay không.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Gặp mặt với người chịu trách nhiệm về các chuẩn phát triển hợp nhất và với các chuyên gia về nội dung chuyên ngành để đạt được quyết định thay đổi chuẩn hoặc đạt được sự miễn chuẩn cho dự án.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Gặp mặt với người chịu trách nhiệm về các chuẩn phát triển hợp nhất và với các chuyên gia về nội dung chuyên ngành để đạt được quyết định thay đổi chuẩn hoặc đạt được sự miễn chuẩn cho dự án.",
+    "page": 25
+  },
+  {
+    "source": "PDF1_123DOC_p26",
+    "num": "83",
+    "question_text": "Một trong số nhà cung cấp trong dự án của bạn cố gắng tham gia cuộc kiểm tra chấp thuận của bạn. Giám đốc kiểm tra chấp thuận từ chối thực hiện mã cho biết là không thực hiện chức năng đầy đủ để kiểm tra. Điều gì có thể góp phần vào khó khăn này? (Chọn 3)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Hợp đồng không rõ ràng về tiêu chí hoàn tất.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Kế hoạch của nhà cung cấp không được duyệt đầy đủ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Tiến trình của nhà cung cấp không được giám sát đầy đủ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Nhà cung cấp tuân theo một quy trình xây dựng khác.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Hợp đồng không rõ ràng về tiêu chí hoàn tất.",
+    "page": 26
+  },
+  {
+    "source": "PDF1_123DOC_p26",
+    "num": "84",
+    "question_text": "Mục nào thể hiện mốc quan trọng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhà tài trợ điều hành ký kết hoàn tất các yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tập hợp đội ngũ thành viên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Mua trang thiết bị cơ sở hạ tầng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phần mềm đã hoàn tất việc kiểm thử chấp thuận người dùng.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Phần mềm đã hoàn tất việc kiểm thử chấp thuận người dùng.",
+    "page": 26
+  },
+  {
+    "source": "PDF1_123DOC_p26",
+    "num": "85",
+    "question_text": "Năm danh sách được yêu cầu để tạo ra lịch trình dự án là gì? (Chọn 5)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các phần có thể chuyển giao.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Các nhiệm vụ dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Các kỹ năng sẵn có.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Các rủi ro dự án chính.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "E",
+        "content": "Yêu cầu dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "F",
+        "content": "Thời gian và nguồn lực trên mỗi công việc.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Các phần có thể chuyển giao.",
+    "page": 26
+  },
+  {
+    "source": "PDF1_123DOC_p26",
+    "num": "86",
+    "question_text": "Năm ràng buộc nào nên được tính đến trong định nghĩa phạm vi dự án? (Chọn 5)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phương pháp luận mã hoá chuẩn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ngày kết thúc dự án được xác định rõ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Chủ dự án được xác định rõ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Các tiêu chí hoàn tất được xác định rõ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "E",
+        "content": "Thủ tục quản lý thay đổi nghiêm ngặt.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "F",
+        "content": "Vòng đời \"các hoạt động tốt nhất\" cho loại hình dự án này.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ngày kết thúc dự án được xác định rõ.",
+    "page": 26
+  },
+  {
+    "source": "PDF1_123DOC_p27",
+    "num": "87",
+    "question_text": "Nếu dự án của bạn có 5 đội ngũ thành viên thì bạn có bao nhiêu kênh truyền thông?",
+    "options": [
+      {
+        "id": "A",
+        "content": "5",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "6",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "10",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "25",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "10",
+    "page": 27
+  },
+  {
+    "source": "PDF1_123DOC_p27",
+    "num": "88",
+    "question_text": "Người điều hành cao cấp của công ty bạn muốn cập nhật lịch trình dự án hàng tháng. Bạn sẽ gửi cái nào sau đây cho người điều hành?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Biểu đồ mốc quan trọng.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Lược đồ mạng theo tỉ lệ thời gian.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lược đồ hoạt động mũi tên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Biểu đồ PERT (Kỹ thuật duyệt và đánh giá chương trình).",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Biểu đồ mốc quan trọng.",
+    "page": 27
+  },
+  {
+    "source": "PDF1_123DOC_p27",
+    "num": "89",
+    "question_text": "Người lãnh đạo của đội được thăng chức trở thành quyền giám đốc dự án trong khi giám đốc đang nghỉ việc riêng. Một vài đội ngũ thành viên khác không được nói về thay đổi tổ chức này và không muốn tham gia vào đội nữa. Giám đốc dự án đã nói với các đội ngũ thành viên này một vài lần và không giải quyết được vấn đề. Quyền giám đốc dự án nên làm gì tiếp theo?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thúc đẩy vấn đề trong tổ chức.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng đội mới hoàn toàn để hoàn thành dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thêm những người mới vào đội để cân bằng khối lượng công việc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Làm việc với đội ngũ thành viên còn lại để đáp ứng các mục tiêu.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Thúc đẩy vấn đề trong tổ chức.",
+    "page": 27
+  },
+  {
+    "source": "PDF1_123DOC_p27",
+    "num": "90",
+    "question_text": "Nhà tài trợ dự án chịu trách nhiệm về: O A. Cả nguồn tài chính và kết quả dự án.",
+    "options": [
+      {
+        "id": "B",
+        "content": "Không phải nguồn tài chính cũng không phải kết quả dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nguồn tài chính chứ không phải kết quả.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kết quả dự án chứ không phải nguồn tài chính.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 27
+  },
+  {
+    "source": "PDF1_123DOC_p27",
+    "num": "91",
+    "question_text": "Nhà tài trợ dự án đề nghị bạn chuẩn bị một ước tính chi phí cho dự án viễn thông. Có một N lượng thông tin phạm vi chi tiết bị hạn chế. Tuy nhiên dự án tương tự như dự án đã được công ty bạn hoàn tất cách đây hai năm. Bạn nên sử dụng kỹ thuật ước lượng nào trong tình huống này?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập mô hình theo tham số.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ước lượng tương tự.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Ước lượng ngẫu nhiên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ước lượng dưới lên.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ước lượng tương tự.",
+    "page": 27
+  },
+  {
+    "source": "PDF1_123DOC_p28",
+    "num": "92",
+    "question_text": "Nhà tài trợ dự án muốn bạn xây dựng và triển khai các kỹ thuật quản lý chất lượng để đảm bảo chuyển tiếp dự án suôn sẻ sang giai đoạn triển khai. Hai kỹ thuật quản lý chất lượng mà bạn có thể triển khai là gì? (Chọn 2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quyền sở hữu phần có thể chuyển giao rõ ràng.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Duyệt các kết quả chuyển giao dự án như nhau.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các tiêu chí vào và ra linh hoạt để giảm tới mức tối thiểu sự chậm trễ về lịch trình.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Nhiều đội làm việc với ít thành viên để tăng tới mức tối đa số lượng các kết quả có thể chuyển giao.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Quyền sở hữu phần có thể chuyển giao rõ ràng.",
+    "page": 28
+  },
+  {
+    "source": "PDF1_123DOC_p28",
+    "num": "93",
+    "question_text": "Nhân tố nào có ảnh hưởng lớn nhất tới chi phí lao động theo ước tính trên đơn vị cho dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thông tin lịch sử",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sử dụng các nhà cung cấp bên ngoài.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các quy trình kiểm soát thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các yêu cầu mức độ kỹ năng nguồn nhân lực.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Các yêu cầu mức độ kỹ năng nguồn nhân lực.",
+    "page": 28
+  },
+  {
+    "source": "PDF1_123DOC_p28",
+    "num": "94",
+    "question_text": "Nhân tố nào ảnh hưởng lớn nhất tới thời đoạn thực tế của các nhiệm vụ dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chi phí nhiệm vụ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Khả năng về nguồn lực.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thông tin lịch sử.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Những người đi trước và người thành công.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Khả năng về nguồn lực.",
+    "page": 28
+  },
+  {
+    "source": "PDF1_123DOC_p28",
+    "num": "95",
+    "question_text": "Nhiệm vụ cần thiết trong việc chuẩn bị ở giai đoạn hoàn thiện là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Duyệt dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Đánh giá rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kiểm soát thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý cấu hình.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Duyệt dự án.",
+    "page": 28
+  },
+  {
+    "source": "PDF1_123DOC_p28",
+    "num": "97",
+    "question_text": "Như một bộ phận của định nghĩa phạm vi tổng thể và lập kế hoạch dự án trong giai đoạn khởi tạo của dự án, quy định dự án và bảng kê công việc yêu cầu giám đốc dự án phải:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nghiên cứu các quy định cụ thể của ngành về ảnh hưởng trong dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Đạt được sự nhất trí của đội ngũ thành viên về nhiệm vụ và thời đoạn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xây dựng cấu trúc chi tiết công việc một cách chi tiết.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tính đến các dự phòng cho những điều chưa biết.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Nghiên cứu các quy định cụ thể của ngành về ảnh hưởng trong dự án.",
+    "page": 28
+  },
+  {
+    "source": "PDF1_123DOC_p29",
+    "num": "98",
+    "question_text": "Những vấn đề còn tồn tại lâu dài đã bắt đầu dính líu và ảnh hưởng tới nhiều người, do đó tạo ra nhiều sự phụ thuộc. Giám đốc dự án tốt nhất nên xử lý tình huống này như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đưa nó cho quản lý cấp cao hơn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tách vấn đề thành những vấn đề nhỏ theo lôgíc.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Đặt cơ sở lịch trình dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thực hiện quản lý rủi ro.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tách vấn đề thành những vấn đề nhỏ theo lôgíc.",
+    "page": 29
+  },
+  {
+    "source": "PDF1_123DOC_p29",
+    "num": "99",
+    "question_text": "Phạm vi của dự án vượt quá kinh phí bởi vì các mục được mua đắt hơn so với dự liệu ban đầu. Lượng dư thừa này sẽ vượt quá tổng kinh phí cho dự án. Giám đốc dự án nên làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không thay đổi kinh phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tiếp cận các đối tượng liên quan dự án để tăng kinh phí.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Giảm các chi phí phạm vi để không vượt quá kinh phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Điều chỉnh các mục kinh phí để thu hút các chi phí vượt quá.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tiếp cận các đối tượng liên quan dự án để tăng kinh phí.",
+    "page": 29
+  },
+  {
+    "source": "PDF1_123DOC_p29",
+    "num": "100",
+    "question_text": "Phạm vi dự án do khách hàng yêu cầu sau khi chấp thuận thiết kế có khả năng ảnh hưởng tới một số thành phần của dự án. Điều gì sau đây là câu trả lời tốt nhất của giám đốc dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thuyết phục khách hàng hoãn thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ước tính ảnh hưởng tới chi phí và lịch trình và phê duyệt trước khi tiến hành.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Đưa ra những thay đổi then chốt bất chấp chi phí và ảnh hưởng của nó, đồng thời thông báo cho ban quản lý thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thực hiện phân tích ảnh hưởng chi tiết tới chi phí và lịch trình, đồng thời triệu tập một cuộc họp đội dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ước tính ảnh hưởng tới chi phí và lịch trình và phê duyệt trước khi tiến hành.",
+    "page": 29
+  },
+  {
+    "source": "PDF1_123DOC_p29",
+    "num": "101",
+    "question_text": "Phản ứng với sự kiện rủi ro không được xác định trước về việc xẩy ra của nó được gọi là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phản ứng giảm thiểu rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phản ứng nhanh.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Phản ứng hoạt động hiệu chỉnh.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phản ứng dự phòng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Phản ứng nhanh.",
+    "page": 29
+  },
+  {
+    "source": "PDF1_123DOC_p30",
+    "num": "102",
+    "question_text": "Phần nào của tài liệu lập kế hoạch dự án được dùng để kiểm soát bùng phát phạm vi?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chất lượng của các phần có thể chuyển giao.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Số lượng đội ngũ thành viên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Những hạn chế về kinh phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quy trình quản lý chưa được giải quyết.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Chất lượng của các phần có thể chuyển giao.",
+    "page": 30
+  },
+  {
+    "source": "PDF1_123DOC_p30",
+    "num": "103",
+    "question_text": "Phát biểu nào về kiểm thử chấp thuận người dùng là đúng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kiểm thử người dùng tạo cơ hội cho người dùng cải thiện nhu cầu của họ.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kiểm thử người dùng nên chứng tỏ rằng hệ thống vận hành các yêu cầu đã được xác định.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Kiểm thử người dùng nên được thực hiện như một phần của giai đoạn đào tạo triển khai hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm thử người dùng tạo cơ hội tốt để nhận biết các sai sót trong mã đã được xây dựng.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Kiểm thử người dùng nên chứng tỏ rằng hệ thống vận hành các yêu cầu đã được xác định.",
+    "page": 30
+  },
+  {
+    "source": "PDF1_123DOC_p30",
+    "num": "104",
+    "question_text": "Phát biểu nào mô tả cơ sở thực tế để xác lập và dự liệu mục tiêu dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các mốc quan trọng được xác lập trong kế hoạch và không nên xê dịch.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Mốc quan trọng là mục tiêu được xác lập lại bất cứ khi nào đường tới hạn dự án thay đổi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Dự án nên được lập kế hoạch tính đến các điểm quyết định làm hay không làm dựa vào và bắt đầu bằng việc hoàn tất các kết quả chuyển giao chính.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Hoàn tất giai đoạn phân tích hệ thống xác định nhiều yêu cầu hơn so với mong đợi ban đầu, không nên gây ra một số thay đổi tới kinh phí dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Dự án nên được lập kế hoạch tính đến các điểm quyết định làm hay không làm dựa vào và bắt đầu bằng việc hoàn tất các kết quả chuyển giao chính.",
+    "page": 30
+  },
+  {
+    "source": "PDF1_123DOC_p30",
+    "num": "105",
+    "question_text": "Phát biểu nào sau đây mô tả tốt nhất ước lượng dưới lên?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đó là phương pháp đơn giản nhất để ước tính chi phí trong một dự án với nhiều điểm tương đồng với các dự án thành công khác.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Nó đòi hỏi người lập kế hoạch phải sử dụng càng nhiều chi tiết càng tốt nhằm phân chia dự án thành các gói công việc đủ nhỏ để cho phép ước tính chi phí chính xác.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Nó có thể được mô tả bề ngoài trong Kỹ thuật duyệt và đánh giá chương trình hoặc sơ đồ Gantt.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Nó đòi hỏi một hoạt động hay sự kiện riêng lẻ có sự phụ thuộc lẫn nhau đối với người tiền nhiệm, người thành công cũng như các hoạt động hay sự kiện song song.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Nó đòi hỏi người lập kế hoạch phải sử dụng càng nhiều chi tiết càng tốt nhằm phân chia dự án thành các gói công việc đủ nhỏ để cho phép ước tính chi phí chính xác.",
+    "page": 30
+  },
+  {
+    "source": "PDF1_123DOC_p31",
+    "num": "106",
+    "question_text": "Phương pháp hiệu quả nhất trong việc xây dựng đội dự án trong tổ chức ma trận là tuân theo:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch truyền thông.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kế hoạch quản lý thay đổi phạm vi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kế hoạch quản lý đội ngũ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Kế hoạch phát triển đào tạo.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Kế hoạch quản lý đội ngũ.",
+    "page": 31
+  },
+  {
+    "source": "PDF1_123DOC_p31",
+    "num": "107",
+    "question_text": "Phương pháp nào giải quyết xung đột hiệu quả?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giải quyết vấn đề.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Ép buộc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thoả hiệp.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Rút lui.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Giải quyết vấn đề.",
+    "page": 31
+  },
+  {
+    "source": "PDF1_123DOC_p31",
+    "num": "108",
+    "question_text": "Phương pháp nào là cách tiếp cận hiệu quả để xây dựng ước tính thời đoạn nhiệm vụ dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ý kiến chuyên gia.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Kỹ thuật giá trị.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ước lượng ngẫu nhiên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ước lượng trên xuống.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Ý kiến chuyên gia.",
+    "page": 31
+  },
+  {
+    "source": "PDF1_123DOC_p31",
+    "num": "109",
+    "question_text": "Phương pháp thích hợp nhất để quyết định liệu rủi ro xác định có được cụ thể hoá hay không là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xây dựng kế hoạch quản lý rủi ro.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Dùng phân tích độ nhạy cảm.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xác định xem liệu dấu hiệu rủi ro có đạt được hay không.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Duyệt sổ ghi vấn đề.PQST",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Xác định xem liệu dấu hiệu rủi ro có đạt được hay không.",
+    "page": 31
+  },
+  {
+    "source": "PDF1_123DOC_p31",
+    "num": "110",
+    "question_text": "Phương pháp tiếp cận để cải thiện chất lượng nào sau đây có khả năng tạo ra các kết quả tích cực ít nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cải thiện liên tục.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tăng cường kiểm tra xem xét.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Quản lý chất lượng thống kê.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quy trình cấp chứng chỉ ISO 9000.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tăng cường kiểm tra xem xét.",
+    "page": 31
+  },
+  {
+    "source": "PDF1_123DOC_p32",
+    "num": "111",
+    "question_text": "Quản lý dự án là phương pháp tiếp cận quản lý được ưa ưu tiên hơn ngoại trừ đối với.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Môi trường sản xuất sản phẩm.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Các nhiệm vụ đa chức năng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các hoạt động duy nhất.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Các phần có thể chuyển giao bị ràng buộc thời gian",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Môi trường sản xuất sản phẩm.",
+    "page": 32
+  },
+  {
+    "source": "PDF1_123DOC_p32",
+    "num": "112",
+    "question_text": "Quy định dự án là tài liệu mức độ cao ban đầu xây dựng trong giai đoạn lập kế hoạch. Hai thành phần chính của quy định dự án là gì? (Chọn 2).",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các đối tượng liên quan dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Phạm vi dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kế hoạch kiểm thử hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kế hoạch triển khai hệ thống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Kế hoạch kiến trúc nghiệp vụ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "F",
+        "content": "Các yêu cầu phần cứng và phần mềm.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Các đối tượng liên quan dự án.",
+    "page": 32
+  },
+  {
+    "source": "PDF1_123DOC_p32",
+    "num": "113",
+    "question_text": "Quy trình để thay đổi điều khoản hợp đồng .............hệ thống quản lý thay đổi dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không liên quan tới",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Là đầu vào",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tương tự như",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tích hợp với",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Tích hợp với",
+    "page": 32
+  },
+  {
+    "source": "PDF1_123DOC_p32",
+    "num": "114",
+    "question_text": "Sự tương ứng, những thay đổi hợp đồng và các yêu cầu phải trả là ......của quản lý hợp đồng.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sản phẩm",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Công cụ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chức năng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đầu vào",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Sản phẩm",
+    "page": 32
+  },
+  {
+    "source": "PDF1_123DOC_p32",
+    "num": "115",
+    "question_text": "Tại sao giám đốc dự án cần có một nhà tài trợ điều hành?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để giữ đội dự án tập trung vào công việc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Để cung cấp sự giúp đỡ bí mật với cam kết và hỗ trợ về tổ chức.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Để ký kết hoàn tất trong các yêu cầu người dùng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Để đàm phán hợp đồng với các nhà cung cấp bên ngoài.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Để cung cấp sự giúp đỡ bí mật với cam kết và hỗ trợ về tổ chức.",
+    "page": 32
+  },
+  {
+    "source": "PDF1_123DOC_p33",
+    "num": "116",
+    "question_text": "Tại sao giám đốc dự án muốn tăng tốc dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Rút ngắn thời đoạn dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Giảm bớt rủi ro dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giảm các chi phí dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tăng hiệu suất của đội.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Rút ngắn thời đoạn dự án.",
+    "page": 33
+  },
+  {
+    "source": "PDF1_123DOC_p33",
+    "num": "117",
+    "question_text": "Tại sao ký kết hoàn tất người sử dụng là một phần của kế hoạch quản lý chất lượng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để đảm bảo rằng dự án tuân theo mong muốn về ràng buộc kinh phí của người sử dụng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Để đảm bảo rằng dự án tuân theo mong muốn của người sử dụng bởi vì nó liên quan tới chất lượng sản phẩm.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Ký kết hoàn tất người sử dụng không phải là một phần của kế hoạch quản lý chất lượng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Để đảm bảo rằng người sử dụng không đệ trình yêu cầu thay đổi muộn trong dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Để đảm bảo rằng dự án tuân theo mong muốn của người sử dụng bởi vì nó liên quan tới chất lượng sản phẩm.",
+    "page": 33
+  },
+  {
+    "source": "PDF1_123DOC_p33",
+    "num": "118",
+    "question_text": "Tại sao việc điều hoà chi phí cho các nhiệm vụ dự án theo ước tính so với chi phí thực lại đóng vai trò quan trọng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đó là một công cụ quản lý chất lượng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đó là phần phân tích biến động chi phí chủ yếu.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Nó cung cấp nguồn vào chủ yếu cho quy trình lập kế hoạch thu mua.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Nó tạo điều kiện thuận lợi cho việc lưu trữ thông tin lịch sử cho sơ đồ kế toán.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Đó là phần phân tích biến động chi phí chủ yếu.",
+    "page": 33
+  },
+  {
+    "source": "PDF1_123DOC_p33",
+    "num": "119",
+    "question_text": "Thành phần nào là bộ phận của kế hoạch truyền thông hiệu quả?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Biểu đồ luồng dữ liệu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tần số.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "PERT (Kỹ thuật duyệt và đánh giá dự án).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thủ tục ký kết hoàn tất.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tần số.",
+    "page": 33
+  },
+  {
+    "source": "PDF1_123DOC_p33",
+    "num": "120",
+    "question_text": "Thông thường tài liệu được sửa đổi nhiều nhất trong các dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sổ ghi vấn đề.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Tài liệu chấp thuận cuối cùng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sổ ghi yêu cầu thay đổi.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Sổ ghi vấn đề.",
+    "page": 33
+  },
+  {
+    "source": "PDF1_123DOC_p34",
+    "num": "121",
+    "question_text": "Tỉ lệ chi phí dự toán của việc đã thực hiện với chi phí dự toán của việc đã xếp lịch (BCWP/BCWS) được gọi là:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tỉ lệ đường tới hạn (CR).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Biến động chi phí (CV)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Hiệu suất chi phí (CPI).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Hiệu suất lịch trình (SPI).",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Hiệu suất lịch trình (SPI).",
+    "page": 34
+  },
+  {
+    "source": "PDF1_123DOC_p34",
+    "num": "123",
+    "question_text": "Tiêu chí nào là quan trọng để nhắc đến trong tài liệu phạm vi?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kinh phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Hoàn tất.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Chất lượng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Lịch trình.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Hoàn tất.",
+    "page": 34
+  },
+  {
+    "source": "PDF1_123DOC_p34",
+    "num": "124",
+    "question_text": "Trong các dự án công nghệ thông tin, truyền thông giữa giám đốc dự án và đội ngũ thành viên dự án là hình thức.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bằng truyền thông miệng và viết.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Qua báo cáo trạng thái hàng tuần.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thông qua chuỗi yêu cầu chính thức.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Theo các hình thức mẫu được phê chuẩn.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Bằng truyền thông miệng và viết.",
+    "page": 34
+  },
+  {
+    "source": "PDF1_123DOC_p34",
+    "num": "125",
+    "question_text": "Trong các giai đoạn lập kế hoạch, tiền cần phải được dự thảo ngân sách cho một trong những điều nào sau đây sau các nhiệm vụ hoàn thiện?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch lại.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Duy trì.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Kiểm soát thay đổi phạm vi dự án mới.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý cấu hình.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Duy trì.",
+    "page": 34
+  },
+  {
+    "source": "PDF1_123DOC_p34",
+    "num": "126",
+    "question_text": "Trong các ước lượng dưới đây, ước lượng nào phản ánh chính xác nhất chi phí thực của dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trên xuống.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Dưới lên.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Kinh phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phân bổ ngân sách.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Dưới lên.",
+    "page": 34
+  },
+  {
+    "source": "PDF1_123DOC_p34",
+    "num": "127",
+    "question_text": "Trong cấu trúc tổ chức nào sau đây, giám đốc dự án có quyền lực ít nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tổ chức dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tổ chức ma trận mạng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tổ chức ma trận yếu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tổ chức theo chức năng.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Tổ chức theo chức năng.",
+    "page": 34
+  },
+  {
+    "source": "PDF1_123DOC_p35",
+    "num": "128",
+    "question_text": "Trong khi tiến hành duyệt dự án hàng tuần, bạn nhận thấy rằng dự án đã chi tiêu quá khả năng. Bạn nên làm gì để xác định phạm vi đng chi tiêu nhiều hơn so với kinh phí dự toán?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tính toán tổng chi phí dự án (TCP).",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tính toán biến động chi phí (CV) cho từng phạm vi.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Tính toán biến động lịch trình (SV) cho từng phạm vi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm tra biểu đồ Gantt và so sánh tiến trình của từng nhiệm vụ.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tính toán biến động chi phí (CV) cho từng phạm vi.",
+    "page": 35
+  },
+  {
+    "source": "PDF1_123DOC_p35",
+    "num": "129",
+    "question_text": "Trong một dự án thì thông thường chất lượng nên là của:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ưu tiên lịch trình bằng nhau nhưng ưu tiên cao hơn chi phí.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ưu tiên cao hơn chi phí và lịch trình.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ưu tiên chi phí bằng nhau nhưng ưu tiên cao hơn lịch trình.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ưu tiên chi phí và lịch trình bằng nhau.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Ưu tiên chi phí và lịch trình bằng nhau.",
+    "page": 35
+  },
+  {
+    "source": "PDF1_123DOC_p35",
+    "num": "130",
+    "question_text": "Trong quá trình triển khai nghiệp vụ điện tử, giám đốc dự án thông báo rằng các đội ngũ thành viên khác nhau không làm việc cùng nhau tốt. Vì thế nên dự án phải chịu sự trì hoãn rất lâu. Giám đốc dự án nên làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác định lại vai trò và trách nhiệm của đội ngũ thành viên.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ngồi với các đội ngũ thành viên liên quan để thảo luận sự ảnh hưởng lẫn nhau giữa họ.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thúc đẩy các đội ngũ thành viên hợp tác.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thưởng cho các đội ngũ thành viên làm việc cùng nhau tốt.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ngồi với các đội ngũ thành viên liên quan để thảo luận sự ảnh hưởng lẫn nhau giữa họ.",
+    "page": 35
+  },
+  {
+    "source": "PDF1_123DOC_p35",
+    "num": "131",
+    "question_text": "Trong số tất cả các xung đột có thể xẩy ra trong dự án thì xung đột nào là bất lợi nhất đối với kết quả và hiệu suất của đội?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các xung đột trong hội đồng.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Những mâu thuẫn cá nhân.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các thoả hiệp về kỹ thuật.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xung đột lịch trình.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Các xung đột trong hội đồng.",
+    "page": 35
+  },
+  {
+    "source": "PDF1_123DOC_p35",
+    "num": "132",
+    "question_text": "Trong suốt cuộc họp của đội dự án hàng tuần theo lịch trình, vấn đề nổi lên không thể giải quyết được trong khung thời gian của cuộc họp theo lịch trình. Nếu vấn đề này không được giải quyết thì nó có thể làm cho dự án bị tạm ngừng. Hoạt động nào tốt nhất mà giám đốc dự án nên tuân theo để giải quyết vấn đề này?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tiếp tục cuộc họp muộn hơn thời gian theo lịch trình cho tới khi vấn đề được giải quyết.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tiếp tục cuộc họp theo chính sách giải quyết xung đột của công ty.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kết thúc cuộc họp đúng giờ, điều tra vấn đề một cách kỹ lưỡng và chú trọng vào vấn đề trong cuộc họp dự án hàng tuần tiếp theo.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kết thúc cuộc họp đúng giờ và sắp xếp cuộc họp khác để giải quyết vấn đề.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Kết thúc cuộc họp đúng giờ và sắp xếp cuộc họp khác để giải quyết vấn đề.",
+    "page": 35
+  },
+  {
+    "source": "PDF1_123DOC_p36",
+    "num": "133",
+    "question_text": "Trong suốt giai đoạn xây dựng dự án, đội dự án đã xác định số lượng rủi ro có thể ảnh hưởng tới chất lượng của kết quả. Trước khi xây dựng kế hoạch phản ứng rủi ro, đội dự án nên:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không để ý đến các rủi ro bất kỳ không nằm trên đường tới hạn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Liệt kê tất cả các ràng buộc của dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phân tích khả năng mỗi rủi ro có thể xẩy ra và ảnh hưởng tiềm ẩn của từng rủi ro.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Sử dụng phương pháp luận kỹ thuật duyệt và đánh giá chương trình để ưu tiên rủi ro.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Phân tích khả năng mỗi rủi ro có thể xẩy ra và ảnh hưởng tiềm ẩn của từng rủi ro.",
+    "page": 36
+  },
+  {
+    "source": "PDF1_123DOC_p36",
+    "num": "134",
+    "question_text": "Trong suốt quá trình xây dựng dự án đã được phê duyệt, giám đốc dự án nhận thấy rằng phạm vi dự án không được xác định hợp lý, làm tăng lượng kinh phí đáng kể và trễ hạn các phần có thể chuyển giao. Giám đốc dự án yêu cầu một cuộc họp với các đối tượng liên quan dự án để thông báo cho họ về sự chênh lệch phạm vi theo yêu cầu. Giám đốc dự án nên tiếp cận tốt nhất biến động phạm vi cho dự án này như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chuẩn bị cấu trúc chi tiết công việc mới chỉ ra thời gian yêu cầu cho việc hoàn tất dự án và kinh phí theo yêu cầu mới.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thông báo cho các đối tượng liên quan dự án về sự thay đổi kinh phí và lịch trình theo yêu cầu, giảm bớt các chi phí phụ với một kế hoạch dự phòng đúng chỗ và nhận được sự phê duyệt bằng văn bản cho những thay đổi yêu cầu.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thông báo cho các đối tượng liên quan dự án về thời gian và kinh phí theo yêu cầu cần để hoàn tất dự án cùng với các minh chứng về mặt tài chính như Phân tích giá trị thu được, ROI (Hoàn trả đầu tư) và biến động lịch trình.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định biến động chi phí và lịch trình và đề nghị phê chuẩn những thay đổi theo yêu cầu.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Thông báo cho các đối tượng liên quan dự án về sự thay đổi kinh phí và lịch trình theo yêu cầu, giảm bớt các chi phí phụ với một kế hoạch dự phòng đúng chỗ và nhận được sự phê duyệt bằng văn bản cho những thay đổi yêu cầu.",
+    "page": 36
+  },
+  {
+    "source": "PDF1_123DOC_p36",
+    "num": "135",
+    "question_text": "Trong tình huống nào giám đốc dự án được yêu cầu phải gửi một yêu cầu thay đổi tới nhà tài trợ và các đối tượng liên quan dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thời điểm nào đó yêu cầu thay đổi được xét duyệt.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Khi chi phí vượt quá độ biến động cho phép theo kinh phí.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Khi không có sự lựa chọn khả thi.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Khi khách hàng đồng ý thay đổi.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Khi chi phí vượt quá độ biến động cho phép theo kinh phí.",
+    "page": 36
+  },
+  {
+    "source": "PDF1_123DOC_p37",
+    "num": "136",
+    "question_text": "Trước khi bạn nhận được phê duyệt từ các đối tượng liên quan về thay đổi dự án điều chỉnh phạm vi dự án. Bạn nên thực hiện ba hoạt động nào? (Chọn 3)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân tích vấn đề kinh phí và ảnh hưởng của chúng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tính toán phạm vi vấn đề biến động lịch trình",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Phân tích vấn đề kế hoạch dự án và ảnh hưởng của chúng.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Áp dụng thay đổi phạm vi cuối cùng vào kế hoạch dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Nghiên cứu các khả năng khác đối với thay đổi phạm vi được đưa ra.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tính toán phạm vi vấn đề biến động lịch trình",
+    "page": 37
+  },
+  {
+    "source": "PDF1_123DOC_p37",
+    "num": "137",
+    "question_text": "Vai trò của giám đốc dự án trong dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cung cấp nguồn lực cho dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quản lý mối quan hệ giữa các thành viên trong đội.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Hoàn tất nhiệm vụ được giao.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định toàn bộ ưu tiên của dự án trong tổ chức.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Quản lý mối quan hệ giữa các thành viên trong đội.",
+    "page": 37
+  },
+  {
+    "source": "PDF1_123DOC_p37",
+    "num": "138",
+    "question_text": "Vai trò của giám đốc đường lối trong kế hoạch dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cung cấp nguồn lực cho dự án.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Đề nghị những thay đổi yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giải quyết các xung đột trong đội.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm soát kinh phí dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Cung cấp nguồn lực cho dự án.",
+    "page": 37
+  },
+  {
+    "source": "PDF1_123DOC_p37",
+    "num": "139",
+    "question_text": "Việc giải quyết khuyết điểm diễn ra khi nào trong vòng đời dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Trước mỗi mốc quan trọng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sau cuộc kiểm thử chấp thuận sản phẩm diễn ra.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ngay khi khuyết điểm được tìm ra.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Bất kỳ thời điểm nào trong suốt vòng đời dự án trước khi chuyển giao như đã được xác định trong kế hoạch dự án.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Bất kỳ thời điểm nào trong suốt vòng đời dự án trước khi chuyển giao như đã được xác định trong kế hoạch dự án.",
+    "page": 37
+  },
+  {
+    "source": "PDF1_123DOC_p37",
+    "num": "140",
+    "question_text": "Xác định và quản lý đường tới hạn là yếu tố sống còn đối với sự thành công của dự án bởi vì:",
+    "options": [
+      {
+        "id": "A",
+        "content": "Bố trí nhân viên lãnh đạo và giá trị sẽ ảnh hưởng tới chất lượng của dự án công việc.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tối ưu hoá chi phí hay đẩy nhanh chi phí trong đường tới hạn cao hơn so với chi phí cho bất kỳ hoạt động dự án khác nào.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Các hoạt động trên đường tới hạn không có bất kỳ thời gian khoảng trễ nào.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ngày tháng bắt đầu phải được tính toán bằng cách thực hiện công việc ngược từ kết thúc rồi tới bắt đầu.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "page": 37
+  }
+]

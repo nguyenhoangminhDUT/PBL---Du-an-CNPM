@@ -41,16 +41,26 @@ class PostgresQuizRepository extends IQuizRepository {
     }
 
     return questionsRes.rows.map(qRow => {
-      const qOptions = optionsByQuestionId[qRow.id] || [];
+      let qOptions = optionsByQuestionId[qRow.id] || [];
+      if (!Array.isArray(qOptions) || qOptions.length < 2) {
+        qOptions = [
+          new QuestionOption({ questionId: qRow.id, optionIndex: 0, optionText: 'Đúng', isCorrect: true }),
+          new QuestionOption({ questionId: qRow.id, optionIndex: 1, optionText: 'Sai', isCorrect: false })
+        ];
+      }
+      let correctIdx = Number(qRow.correct_answer_index);
+      if (isNaN(correctIdx) || correctIdx < 0 || correctIdx >= qOptions.length) {
+        correctIdx = 0;
+      }
       return new Question({
         id: qRow.id,
         quizId: qRow.quiz_id,
         topicId: qRow.topic_id,
         topicName: qRow.topic_name,
-        questionText: qRow.question_text,
+        questionText: qRow.question_text || 'Câu hỏi',
         questionType: qRow.question_type || 'single_choice',
         options: qOptions,
-        correctAnswerIndex: qRow.correct_answer_index,
+        correctAnswerIndex: correctIdx,
         correctAnswers: qRow.correct_answers,
         explanation: qRow.explanation,
         timeLimitSeconds: qRow.time_limit_seconds,

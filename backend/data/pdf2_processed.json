@@ -1,0 +1,4639 @@
+[
+  {
+    "source": "PDF2_Review_p2",
+    "chapter": "CHƯƠNG 1: TỔNG QUAN VỀ QUẢN LÝ DỰ ÁN",
+    "num": "2",
+    "question_text": "Điều nào sau đây không phải là ưu điểm của việc sử dụng quản lý dự án tốt?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Rút ngắn thời gian phát triền",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tinh thần làm việc tốt hơn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí vốn thấp hơn",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Lợi nhuận cao hơn",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Chi phí vốn thấp hơn",
+    "fill_answer": null,
+    "page": 2
+  },
+  {
+    "source": "PDF2_Review_p2",
+    "chapter": "CHƯƠNG 1: TỔNG QUAN VỀ QUẢN LÝ DỰ ÁN",
+    "num": "3",
+    "question_text": "________ là một nỗ lực tạm thời được tiến hành để tạo ra một sản phẩm hoặc dịch vụ duy nhất.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quản lý dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quá trình",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Dự án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Danh mục đầu tư",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Dự án",
+    "fill_answer": null,
+    "page": 2
+  },
+  {
+    "source": "PDF2_Review_p2",
+    "chapter": "CHƯƠNG 1: TỔNG QUAN VỀ QUẢN LÝ DỰ ÁN",
+    "num": "4",
+    "question_text": "Thuộc tính nào sau đây không phải là thuộc tính của dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Có mục đích rõ ràng, duy nhất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Cần nhiều tài nguyên của nhiều lĩnh vực khác nhau",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nhiều người và tổ chức khác nhau cùng tham gia: có khách hàng và/hoặc người tổ chức",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Có ràng buộc về phạm vi, chi phí, thời gian.",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Có ràng buộc về phạm vi, chi phí, thời gian.",
+    "fill_answer": null,
+    "page": 2
+  },
+  {
+    "source": "PDF2_Review_p2",
+    "chapter": "CHƯƠNG 1: TỔNG QUAN VỀ QUẢN LÝ DỰ ÁN",
+    "num": "6",
+    "question_text": "______ là việc áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật vào các hoạt động của dự án để đáp ứng các yêu cầu của dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quản lý dự án 2",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Quản lý danh mục dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý yêu cầu",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Quản lý dự án 2",
+    "fill_answer": null,
+    "page": 2
+  },
+  {
+    "source": "PDF2_Review_p3",
+    "chapter": "b. Quản lý chương trình",
+    "num": "11",
+    "question_text": "QLDA là việc áp dụng ________________________ vào hoạt động của một dự án nhằm đáp ứng các yêu cầu của dự án",
+    "options": [],
+    "correct_answer_id": null,
+    "correct_answer_content": "kiến thức (knowledge), kỹ năng (skills), công cụ (tools) và kỹ thuật (techniques)",
+    "fill_answer": "kiến thức (knowledge), kỹ năng (skills), công cụ (tools) và kỹ thuật (techniques)",
+    "page": 3
+  },
+  {
+    "source": "PDF2_Review_p3",
+    "chapter": "b. Quản lý chương trình",
+    "num": "12",
+    "question_text": "Tài liệu nào KHÔNG phải là kết quả của giai đoạn xác định yêu cầu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đề cương dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kế hoạch quản lý dự án ban đầu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Danh sách rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kế hoạch triển khai",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Kế hoạch triển khai",
+    "fill_answer": null,
+    "page": 3
+  },
+  {
+    "source": "PDF2_Review_p3",
+    "chapter": "b. Quản lý chương trình",
+    "num": "13",
+    "question_text": "Hoạt động nào KHÔNG thuộc giai đoạn kiểm thử chấp nhận?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tích hợp và kiểm thử toàn bộ hệ thống",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Demo cho khách hàng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Viết báo cáo kết quả kiểm thử",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Hiệu chỉnh theo yêu cầu",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Tích hợp và kiểm thử toàn bộ hệ thống",
+    "fill_answer": null,
+    "page": 3
+  },
+  {
+    "source": "PDF2_Review_p3",
+    "chapter": "b. Quản lý chương trình",
+    "num": "14",
+    "question_text": "Dự án là ____________ tạm thời được tiến hành để tạo ra một sản phẩm hoặc dịch vụ duy nhất.",
+    "options": [
+      {
+        "id": "A",
+        "content": "hoạt động",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "nỗ lực",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "công việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "qui trình 3",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "nỗ lực",
+    "fill_answer": null,
+    "page": 3
+  },
+  {
+    "source": "PDF2_Review_p4",
+    "chapter": "b. Quản lý chương trình",
+    "num": "15",
+    "question_text": "Tài liệu đặc tả chức năng được viết trong giai đoạn nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác định yêu cầu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phân tích",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thiết kế",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Thực hiện",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Phân tích",
+    "fill_answer": null,
+    "page": 4
+  },
+  {
+    "source": "PDF2_Review_p4",
+    "chapter": "b. Quản lý chương trình",
+    "num": "16",
+    "question_text": "Câu nào sau đây SAI khi nói về mục đích của quản lý dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Khách hàng hài lòng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Hoàn thành dự án trong thời gian quy định",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Giảm chi phí phát triển dự án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Đáp ứng đầy đủ mục tiêu đề ra",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Giảm chi phí phát triển dự án",
+    "fill_answer": null,
+    "page": 4
+  },
+  {
+    "source": "PDF2_Review_p4",
+    "chapter": "b. Quản lý chương trình",
+    "num": "17",
+    "question_text": "Mục tiêu của giai đoạn phân tích là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác định đầy đủ yêu cầu chức năng của hệ thống",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Xác định các bộ phận, chức năng, và mối liên hệ giữa chúng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xác định cách thức hoạt động của hệ thống",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ước lượng giá thành",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Xác định đầy đủ yêu cầu chức năng của hệ thống",
+    "fill_answer": null,
+    "page": 4
+  },
+  {
+    "source": "PDF2_Review_p4",
+    "chapter": "b. Quản lý chương trình",
+    "num": "18",
+    "question_text": "Hoạt động biên soạn tài liệu hướng dẫn được bắt đầu thực hiện trong giai đoạn nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thiết kế",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thực hiện",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Kiểm thử hệ thống",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm thử chấp nhận",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Thực hiện",
+    "fill_answer": null,
+    "page": 4
+  },
+  {
+    "source": "PDF2_Review_p4",
+    "chapter": "b. Quản lý chương trình",
+    "num": "19",
+    "question_text": "Chọn phát biểu đúng về stakeholder",
+    "options": [
+      {
+        "id": "A",
+        "content": "Stakeholder là chủ đầu tư của dự án. 4",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Stakeholder bao gồm chủ dự án, người quản lý dự án, khách hàng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Stakeholder bao gồm tất cả những người liên quan có tác động đến dự án hoặc bị dự án tác động đến.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Stakeholder là những bên liên quan trực tiếp đến dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Stakeholder bao gồm tất cả những người liên quan có tác động đến dự án hoặc bị dự án tác động đến.",
+    "fill_answer": null,
+    "page": 4
+  },
+  {
+    "source": "PDF2_Review_p5",
+    "chapter": "b. Quản lý chương trình",
+    "num": "20",
+    "question_text": "Phát biểu nào sau đây SAI?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Dự án có tính duy nhất.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Dự án có một khách hàng và chủ đầu tư chính.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Dự án liên quan tới sự không chắc chắn.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Dự án bị ràng buộc bởi thời gian, chi phí, nhân sự.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Dự án có một khách hàng và chủ đầu tư chính.",
+    "fill_answer": null,
+    "page": 5
+  },
+  {
+    "source": "PDF2_Review_p5",
+    "chapter": "CHƯƠNG 2: CÁC LĨNH VỰC KIẾN THỨC",
+    "num": "5",
+    "question_text": "Điều nào sau đây không phải là một phần của trong ba ràng buộc của quản lý dự án? (c1)",
+    "options": [
+      {
+        "id": "A",
+        "content": "đáp ứng các mục tiêu phạm vi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "đáp ứng các mục tiêu thời gian",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "đáp ứng các mục tiêu truyền thông",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "đáp ứng các mục tiêu chi phí Các lĩnh vực kiến thức cơ bản trong quản lý dự án là",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "nguồn nhân lực, truyền thông, rủi ro, mua sắm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "phạm vi, thời gian, chi phí, chất lượng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "chi phí, thời gian, chất lượng, tích hợp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "tích hợp, nguồn nhân lực, truyền thông, rủi ro 5",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "đáp ứng các mục tiêu truyền thông",
+    "fill_answer": null,
+    "page": 5
+  },
+  {
+    "source": "PDF2_Review_p6",
+    "chapter": "CHƯƠNG 2: CÁC LĨNH VỰC KIẾN THỨC",
+    "num": "16",
+    "question_text": "Điều nào sau đây thuộc lĩnh vực kiến thức quản lý thời gian?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác định sản phẩm giao nộp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Triển khai lịch trình thực hiện theo tiến độ",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Xây dựng kế hoạch huy động tài nguyên thực hiện dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định cách tổ chức thực hiện một giai đoạn nào đó của dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Triển khai lịch trình thực hiện theo tiến độ",
+    "fill_answer": null,
+    "page": 6
+  },
+  {
+    "source": "PDF2_Review_p6",
+    "chapter": "CHƯƠNG 2: CÁC LĨNH VỰC KIẾN THỨC",
+    "num": "17",
+    "question_text": "Điều nào sau đây không thuộc lĩnh vực kiến thức quản lý chất lượng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác định các chuẩn mực về chất lượng của mỗi sản phẩm giao nộp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Bảo đảm chất lượng của mỗi sản phẩm giao nộp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Quản lý về sự thay đổi chất lượng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định cách tổ chức thực hiện một giai đoạn nào đó của dự án",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Xác định cách tổ chức thực hiện một giai đoạn nào đó của dự án",
+    "fill_answer": null,
+    "page": 6
+  },
+  {
+    "source": "PDF2_Review_p6",
+    "chapter": "CHƯƠNG 2: CÁC LĨNH VỰC KIẾN THỨC",
+    "num": "18",
+    "question_text": "Điều nào sau đây không phải là một phần của quản lý tích hợp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đảm bảo các thành phần khác nhau trong dự án được phối hợp hài hòa, nhất quán.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng và hoàn thiện kế hoạch dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Triển khai kế hoạch dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phát triển nghiệp vụ dự án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "E",
+        "content": "Kiểm soát các thay đổi tổng thể trong quá trình thực hiện dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Phát triển nghiệp vụ dự án",
+    "fill_answer": null,
+    "page": 6
+  },
+  {
+    "source": "PDF2_Review_p6",
+    "chapter": "CHƯƠNG 3: QUY TRÌNH QUẢN LÝ DỤ ÁN",
+    "num": "6",
+    "question_text": "Giai đoạn nào sau đây không phải là một trong các giai đoạn của dự án CNTT? (c2)",
+    "options": [
+      {
+        "id": "A",
+        "content": "phân tích",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "xác định",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "phát triển",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "thực hiện 6",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "phát triển",
+    "fill_answer": null,
+    "page": 6
+  },
+  {
+    "source": "PDF2_Review_p7",
+    "chapter": "CHƯƠNG 3: QUY TRÌNH QUẢN LÝ DỤ ÁN",
+    "num": "2",
+    "question_text": "Quy trình ______ thường chiếm nhiều thời gian và tài nguyên nhất để thực thi dự án vì sản phẩm của dự án được tạo ra trong giai đoạn này.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Khởi động dự án (Initiating)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lập kế hoạch dự án (Planning)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thực thi dự án (Executing)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Kiểm soát và điều khiển (Monitoring and controlling)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Kết thúc dự án (Closing)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Thực thi dự án (Executing)",
+    "fill_answer": null,
+    "page": 7
+  },
+  {
+    "source": "PDF2_Review_p7",
+    "chapter": "CHƯƠNG 3: QUY TRÌNH QUẢN LÝ DỤ ÁN",
+    "num": "5",
+    "question_text": "Kết quả nào sau đây thường được hoàn thành trong quy trình khởi động dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Đăng ký các bên liên quan",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Hoàn tất các nghiệp vụ",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Điều lệ dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cuộc họp khởi động",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Hoàn tất các nghiệp vụ",
+    "fill_answer": null,
+    "page": 7
+  },
+  {
+    "source": "PDF2_Review_p7",
+    "chapter": "CHƯƠNG 3: QUY TRÌNH QUẢN LÝ DỤ ÁN",
+    "num": "6",
+    "question_text": "Biểu đồ phân rã công việc (WBS), phát biểu về phạm vi dự án và danh sách các rủi ro là kết quả đầu ra của quy trình ______.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Khởi động dự án (Initiating)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lập kế hoạch dự án (Planning)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thực thi dự án (Executing)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm soát và điều khiển (Monitoring and controlling)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "E",
+        "content": "Kết thúc dự án (Closing)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Lập kế hoạch dự án (Planning)",
+    "fill_answer": null,
+    "page": 7
+  },
+  {
+    "source": "PDF2_Review_p7",
+    "chapter": "CHƯƠNG 3: QUY TRÌNH QUẢN LÝ DỤ ÁN",
+    "num": "8",
+    "question_text": "______ bao gồm việc đo tiến độ đạt được các mục tiêu của dự án, theo dõi độ lệch so với kế hoạch và thực hiện các hoạt động chỉnh sửa cho phù hợp.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Khởi động dự án (Initiating)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lập kế hoạch dự án (Planning)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thực thi dự án (Executing) 7",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm soát và điều khiển (Monitoring and controlling)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "E",
+        "content": "Kết thúc dự án (Closing) Chọn mệnh đề sai",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Qui trình kiểm soát và điều khiển xảy ra trong tất cả các giai đoạn của chu trình số dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Qui trình thực thi tác động đến tất cả các nhóm quy trình khác",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Một trong các kết quả của quá trình khởi động là hoàn tất các nghiệp vụ (business case)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quy trình lập kế hoạch không bao gồm việc hoàn tất tuyên bố dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Kiểm soát và điều khiển (Monitoring and controlling)",
+    "fill_answer": null,
+    "page": 7
+  },
+  {
+    "source": "PDF2_Review_p8",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "6",
+    "question_text": "____________ là tài liệu chính thức xác nhận sự tồn tại của dự án và đưa ra định hượng để thực hiện về các mục tiêu của dự án và quản lý dự án. (c4)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tuyên bố dự án (Project charter)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Hợp đồng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nghiệp vụ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kế hoạch quản lý dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Tuyên bố dự án (Project charter)",
+    "fill_answer": null,
+    "page": 8
+  },
+  {
+    "source": "PDF2_Review_p8",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "7",
+    "question_text": "Nội dung nào sau đây thường không có trong tuyên bố dự án? (c4)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tên của người quản lý dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thông tin ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chữ ký của các bên liên quan",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Biểu đồ Gantt",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Biểu đồ Gantt",
+    "fill_answer": null,
+    "page": 8
+  },
+  {
+    "source": "PDF2_Review_p8",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "26",
+    "question_text": "Tài liệu nền tảng trong quản lý dự án là gì? WBS 8",
+    "options": [],
+    "correct_answer_id": null,
+    "correct_answer_content": "(c5)",
+    "fill_answer": "(c5)",
+    "page": 8
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "1",
+    "question_text": "_________ là những sản phẩm được tạo ra như là một phần của dự án, như phần cứng, phần mềm, tài liệu đào tạo, chuyển giao, bảo hành,…",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các sản phẩm trung gian (deliverables)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các mốc quan trọng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phạm vi (scope)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Phát triển sản phẩm",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Phạm vi (scope)",
+    "fill_answer": null,
+    "page": 9
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "3",
+    "question_text": "___________ là cây phân cấp các nhóm công việc cần thực hiện trong dự án, nó xác định phạm vi tổng thể của dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tuyên bố phạm vi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Cấu trúc phân rã công việc (WBS)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Từ điển WBS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Gói công việc",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Cấu trúc phân rã công việc (WBS)",
+    "fill_answer": null,
+    "page": 9
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "4",
+    "question_text": "Cách tiếp cận nào để phát triển một WBS liên quan đến việc viết ra hoặc vẽ ra các ý tưởng ở định dạng phi tuyến tính?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Từ trên xuống (top-down)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Từ dưới lên (bottom-up)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tiếp cận tương tự (analogy)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Mind – Mapping",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Mind – Mapping",
+    "fill_answer": null,
+    "page": 9
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "5",
+    "question_text": "Giả sử bạn có một dự án với các hạng mục chính được gọi là lập kế hoạch, phân tích, thiết kế và thử nghiệm. Các mục này sẽ nằm ở cấp độ nào của WBS?",
+    "options": [
+      {
+        "id": "A",
+        "content": "0",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "1",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "2",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "3 9",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "2",
+    "fill_answer": null,
+    "page": 9
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "31",
+    "question_text": "Kế hoạch quản lý phạm vi được bao gồm trong tài liệu nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Cơ cấu phân chia công việc (WBS)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phát biểu phạm vi (Scope Statement)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Tuyên bố dự án (Project Charter) Điều sau đây không đúng về tuyên bố phạm vi dự án (Scope Statement)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Nó là một đầu ra của xác định phạm vi.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Nó mô tả chi tiết các sản phẩm của dự án và công việc cần thiết để tạo ra các sản phẩm đó.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nó cung cấp sự hiểu biết chung về phạm vi dự án giữa tất cả các bên liên quan.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Nó mô tả các mục tiêu chính của dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Phát biểu phạm vi (Scope Statement)",
+    "fill_answer": null,
+    "page": 10
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "chapter": "CHƯƠNG 4: QUẢN LÝ PHẠM VI",
+    "num": "32",
+    "question_text": "Phát biểu nào sau đây là đúng về WBS?",
+    "options": [
+      {
+        "id": "A",
+        "content": "WBS là cơ sở để ước lượng chi phí",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "WBS là một danh sách các hoạt động không có cấu trúc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "WBS cũng giống như cấu trúc phân tích tổ chức",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "WBS đề cập đến hóa đơn nguyên vật liệu (c6)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "WBS là cơ sở để ước lượng chi phí",
+    "fill_answer": null,
+    "page": 10
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "1",
+    "question_text": "Quy trình đầu tiên trong việc quản lý thời gian dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "xác định các mốc quan trọng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "xác định các hoạt động",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "ước lượng thời gian cho mỗi hoạt động",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "sắp xếp thứ tự các hoạt động 10",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "xác định các hoạt động",
+    "fill_answer": null,
+    "page": 10
+  },
+  {
+    "source": "PDF2_Review_p11",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "3",
+    "question_text": "Là người quản lý dự án của một dự án phát triển phần mềm, bạn đang giúp phát triển lịch trình của dự án. Bạn quyết định rằng việc viết mã cho hệ thống không nên bắt đầu cho đến khi người dùng đăng nhập vào công việc phân tích. Loại phụ thuộc này là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "kỹ thuật",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "bắt buộc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "tùy chọn",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "bên ngoài",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "tùy chọn",
+    "fill_answer": null,
+    "page": 11
+  },
+  {
+    "source": "PDF2_Review_p11",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "4",
+    "question_text": "Bạn không thể bắt đầu chỉnh sửa báo cáo kỹ thuật cho đến khi người khác hoàn thành bản thảo đầu tiên. Điều này đại diện cho loại phụ thuộc tác vụ nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "finish-to-start",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "start-to-start",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "finish-to-finish",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "start-to-finish",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "finish-to-start",
+    "fill_answer": null,
+    "page": 11
+  },
+  {
+    "source": "PDF2_Review_p11",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "5",
+    "question_text": "Mệnh đề nào sau đây là sai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Cấu trúc phân tích tài nguyên là cấu trúc phân cấp xác định các tài nguyên của dự án theo danh mục và loại.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thời gian tiêu tốn (duration) và nỗ lực (effort) là những thuật ngữ đồng nghĩa.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Ước tính ba trường hợp (kỹ thuật PERT) là ước lượng bao gồm ước lượng lạc quan nhất, ước lượng trung bình và ước lượng bi quan nhất.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sơ đồ Gantt là một công cụ phổ biến để hiển thị thông tin về lịch biểu của dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Thời gian tiêu tốn (duration) và nỗ lực (effort) là những thuật ngữ đồng nghĩa.",
+    "fill_answer": null,
+    "page": 11
+  },
+  {
+    "source": "PDF2_Review_p11",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "6",
+    "question_text": "Biểu tượng nào trên biểu đồ Gantt đại diện cho một cột mốc bị trượt?",
+    "options": [
+      {
+        "id": "A",
+        "content": "một mũi tên đen",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "một mũi tên trắng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "một viên kim cương đen",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "một viên kim cương trắng 11",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "một viên kim cương trắng 11",
+    "fill_answer": null,
+    "page": 11
+  },
+  {
+    "source": "PDF2_Review_p12",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "7",
+    "question_text": "Loại biểu đồ nào thể hiện thông tin về lịch trình dự án đã lên kế hoạch và thực tế?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Network diagram",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Gantt chart",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tracking Gantt chart",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Milestone chart",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Tracking Gantt chart",
+    "fill_answer": null,
+    "page": 12
+  },
+  {
+    "source": "PDF2_Review_p12",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "8",
+    "question_text": "___________ là một kỹ thuật phân tích dùng để ước lượng thời gian tổng thể lượng của dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "PERT",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Biểu đồ Gantt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phương pháp đường găng (Critical path method)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Va chạm (Crashing) Phương pháp sơ đồ ưu tiên (PDM) cung cấp cho các nhà quản lý dự án kiến thức về",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Tất cả các cấp độ của cấu trúc phân chia công việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Các hoạt động có thể liên quan đến chức năng tích hợp và phân bổ nguồn lực của dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Mối quan hệ giữa các công việc",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Ngày hoàn thành dự án Các quy trình quản lý thời gian dự án bao gồm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Xác định hoạt động → Kiểm soát lịch biểu → Sắp xếp thứ tự hoạt động → Phát triển lịch biểu → Ước tính thời gian hoạt động.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xác định hoạt động → Sắp xếp thứ tự hoạt động → Phát triển lịch biểu → Ước tính thời gian hoạt động → Kiểm soát lịch biểu.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Xác định hoạt động → Sắp xếp thứ tự hoạt động → Ước tính thời gian hoạt động → Phát triển lịch biểu → Kiểm soát lịch biểu. 12",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định hoạt động → Sắp xếp thứ tự hoạt động → Phát triển lịch biểu → Kiểm soát lịch biểu → Ước tính thời gian hoạt động. Một phụ thuộc yêu cầu thiết kế phải được hoàn thành trước khi có thể bắt đầu sản xuất là một ví dụ về",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Phụ thuộc tùy chọn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phụ thuộc bên ngoài",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phụ thuộc bắt buộc",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Phụ thuộc bên trong",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Phương pháp đường găng (Critical path method)",
+    "fill_answer": null,
+    "page": 12
+  },
+  {
+    "source": "PDF2_Review_p13",
+    "chapter": "CHƯƠNG 5: QUẢN LÝ THỜI GIAN",
+    "num": "40",
+    "question_text": "Điều nào sau đây được minh họa tốt hơn bằng biểu đồ Gantt so với biểu đồ Mạng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mối quan hệ logic giữa các công việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đường găng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Trình tự các hoạt động",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tiến độ hoặc trạng thái công việc",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Tiến độ hoặc trạng thái công việc",
+    "fill_answer": null,
+    "page": 13
+  },
+  {
+    "source": "PDF2_Review_p13",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "1",
+    "question_text": "___________ là tài nguyên được hy sinh hay được tính trước để đạt được một mục tiêu rõ ràng hay để trao đổi cái gì đó.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tiền bạc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Trách nhiệm pháp lý",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Buôn bán",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chi phí",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Chi phí",
+    "fill_answer": null,
+    "page": 13
+  },
+  {
+    "source": "PDF2_Review_p13",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "2",
+    "question_text": "Mục tiêu chính của quản lý chi phí dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "đảm bảo cho dự án hoàn tất với chi phí ít nhất có thể",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "đảm bảo cho dự án hoàn tất trong ngân sách cho phép 13",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "cung cấp thông tin chi phí trung thực và chính xác về các dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "để đảm bảo rằng tiền của một tổ chức được sử dụng một cách khôn ngoan",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "đảm bảo cho dự án hoàn tất trong ngân sách cho phép 13",
+    "fill_answer": null,
+    "page": 13
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "6",
+    "question_text": "Bạn đang chuẩn bị ước tính chi phí cho một tòa nhà dựa trên vị trí, mục đích, số bộ vuông và các đặc điểm khác của nó. Bạn đang sử dụng kỹ thuật ước tính chi phí nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mô hình tham số",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Ước lượng tương tự (Ước lượng từ trên xuống)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ước lượng từ dưới lên",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ước lượng ba trường hợp",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Mô hình tham số",
+    "fill_answer": null,
+    "page": 14
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "7",
+    "question_text": "_________________ là phân bổ chi phí ước tính vào từng hạng mục công việc để thiết lập một baseline cho việc kiểm soát",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ước lượng chi phí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Lập kế hoạch quản lý chi phí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Dự toán chi phí",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Kiểm soát - điều chỉnh ngân sách",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Dự toán chi phí",
+    "fill_answer": null,
+    "page": 14
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "8",
+    "question_text": "__________________ là một kỹ thuật đo lường sự thực hiện dự án thông qua việc tích hợp dữ liệu phạm vi, thời gian và chi phí dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kiểm soát - điều chỉnh ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ước lượng chi phí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lập ngân sách chi phí dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý chi phí thu được (EVM)",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Quản lý chi phí thu được (EVM)",
+    "fill_answer": null,
+    "page": 14
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "9",
+    "question_text": "Nếu chi phí thực tế (AC) cho một mặt hàng WBS là $1500 và giá trị kiếm được của nó (EV) là $2000, thì CV là bao nhiêu và nó thấp hơn hay vượt quá ngân sách?",
+    "options": [
+      {
+        "id": "A",
+        "content": "CV = $500, vượt quá ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "CV = $500, dưới ngân sách 14",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "CV = - $500, vượt quá ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "CV = - $500, dưới ngân sách",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "CV = $500, dưới ngân sách 14",
+    "fill_answer": null,
+    "page": 14
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "10",
+    "question_text": "Nếu một dự án hoàn thành một nửa và chỉ số hiệu suất theo lịch trình (SPI) là 110% và chỉ số hiệu suất chi phí (CPI) là 95%, thì nó tiến triển như thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "vượt trước kế hoạch và dưới ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "vượt trước kế hoạch và vượt quá ngân sách",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "chậm tiến độ và dưới ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "chậm tiến độ và vượt quá ngân sách Sự khác biệt giữa chi phí kế hoạch và thực tế của các công việc đã hoàn thành (Cost",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "vượt trước kế hoạch và vượt quá ngân sách",
+    "fill_answer": null,
+    "page": 15
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "48",
+    "question_text": "variance) được tính bằng biểu thức nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "CV = BCWP – BCWS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "CV = BCWP – ACWP",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "CV = SV / BCWS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "A và C",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "CV = BCWP – ACWP",
+    "fill_answer": null,
+    "page": 15
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "49",
+    "question_text": "Lập kế hoạch quản lý chi phí có thể được mô tả tốt nhất bằng điều nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quá trình ước lượng gần đúng cho những tài nguyên cần thiết để hoàn thành dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quá trình tập hợp và dự đoán chi phí của một dự án trong vòng đời của nó",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Quá trình quyết định chính sách, quy trình, tài liệu được sử dụng cho việc thực thi và điều khiển chi phí",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Quá trình phân bổ chi phí ước tính vào từng hạng mục công việc để thiết lập một baseline cho việc kiểm soát",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Quá trình quyết định chính sách, quy trình, tài liệu được sử dụng cho việc thực thi và điều khiển chi phí",
+    "fill_answer": null,
+    "page": 15
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "50",
+    "question_text": "Chi phí nào sau đây là chi phí dự án trực tiếp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chiếu sáng và sưởi ấm cho văn phòng công ty",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Bảo hiểm bồi thường cho người lao động 15",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Đặt đường ống cho một dự án thủy lợi",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "A và B",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Đặt đường ống cho một dự án thủy lợi",
+    "fill_answer": null,
+    "page": 15
+  },
+  {
+    "source": "PDF2_Review_p16",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "51",
+    "question_text": "Công cụ nào sau đây là công công cụ để xác định thời gian dài nhất mà dự án sẽ mất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "WBS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sơ đồ mạng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Biểu đồ Gantt",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tuyên bố dự án Điều nào sau đây là đúng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Đường găng có thể thay đổi trong quá trình thực hiện dự án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Chỉ có thể có một đường găng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Sơ đồ mạng sẽ thay đổi mỗi khi ngày kết thúc thay đổi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Một dự án không thể có số dư âm Nếu ước tính lạc quan cho một nhiệm vụ là 12 ngày, bi quan là 18 ngày, thì ước tính có",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Sơ đồ mạng",
+    "fill_answer": null,
+    "page": 16
+  },
+  {
+    "source": "PDF2_Review_p16",
+    "chapter": "CHƯƠNG 6: QUẢN LÝ CHI PHÍ",
+    "num": "52",
+    "question_text": "khả năng xảy ra nhất là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "15 ngày",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "13 ngày",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "16 ngày",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Không xác định được",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "15 ngày",
+    "fill_answer": null,
+    "page": 16
+  },
+  {
+    "source": "PDF2_Review_p16",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "1",
+    "question_text": "___________ là một sự tổng hợp tất cả các đặc tính của một sản phẩm mà có khả năng thỏa mãn mọi yêu cầu về sản phẩm đó.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chất lượng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Sự phù hợp với yêu cầu 16",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chi phí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Độ tin cậy",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Chất lượng",
+    "fill_answer": null,
+    "page": 16
+  },
+  {
+    "source": "PDF2_Review_p17",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "2",
+    "question_text": "Mục đích của quản lý chất lượng dự án là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "để sản xuất các sản phẩm và dịch vụ chất lượng cao nhất có thể",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "để đảm bảo rằng các tiêu chuẩn chất lượng thích hợp được đáp ứng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "để đảm bảo rằng dự án thỏa mãn mọi yêu cầu đề ra",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Tất cả những đáp án trên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "để đảm bảo rằng dự án thỏa mãn mọi yêu cầu đề ra",
+    "fill_answer": null,
+    "page": 17
+  },
+  {
+    "source": "PDF2_Review_p17",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "4",
+    "question_text": "Bạn có thể sử dụng công cụ nào để xem liệu có mối quan hệ giữa hai biến không?",
+    "options": [
+      {
+        "id": "A",
+        "content": "một sơ đồ nguyên nhân và kết quả (xương cá)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "một biểu đồ kiểm soát (Control Diagram)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "một biểu đồ Pareto",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "một biểu đồ phân tán (Scatter diagram)",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "một biểu đồ phân tán (Scatter diagram)",
+    "fill_answer": null,
+    "page": 17
+  },
+  {
+    "source": "PDF2_Review_p17",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "5",
+    "question_text": "Bạn có thể sử dụng công cụ nào để xác định một quy trình nằm trong tầm kiểm soát hay ngoài tầm kiểm soát?",
+    "options": [
+      {
+        "id": "A",
+        "content": "một sơ đồ nguyên nhân và kết quả (xương cá)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "một biểu đồ kiểm soát (Control Diagram)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "một biểu đồ Pareto",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "một biểu đồ phân tán (Scatter diagram)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "một biểu đồ kiểm soát (Control Diagram)",
+    "fill_answer": null,
+    "page": 17
+  },
+  {
+    "source": "PDF2_Review_p17",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "8",
+    "question_text": "Thứ tự ưu tiên để thực hiện kiểm thử các dự án công nghệ thông tin là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "thử nghiệm đơn vị, thử nghiệm tích hợp, thử nghiệm hệ thống, thử nghiệm chấp nhận người dùng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "thử nghiệm đơn vị, thử nghiệm hệ thống, thử nghiệm tích hợp, thử nghiệm chấp nhận người dùng 17",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "kiểm thử đơn vị, kiểm thử hệ thống, kiểm thử chấp nhận người dùng, kiểm thử tích hợp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "thử nghiệm đơn vị, thử nghiệm tích hợp, thử nghiệm chấp nhận người dùng, thử nghiệm hệ thống",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "thử nghiệm đơn vị, thử nghiệm tích hợp, thử nghiệm hệ thống, thử nghiệm chấp nhận người dùng",
+    "fill_answer": null,
+    "page": 17
+  },
+  {
+    "source": "PDF2_Review_p18",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "9",
+    "question_text": "Ai là người được biết đến với công việc của mình về quản lý chất lượng ở Nhật Bản và phát triển 14 nguyên tắc quản lý chất lượng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Juran",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Deming",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Crosby",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Ishikawa Điều này sau đây đúng?",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Six Sigma là một tiêu chuẩn về quản lý chất lượng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Six Sigma là một mô hình về quản lý chất lượng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "ISO 9001 là một bộ tiêu chuẩn về quản lý chất lượng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "ISO 9001 là một mô hình về quản lý chất lượng (Six Sigma: hệ phương pháp, ISO 9001: bộ tiêu chuẩn, CMMI: mô hình)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Deming",
+    "fill_answer": null,
+    "page": 18
+  },
+  {
+    "source": "PDF2_Review_p18",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "59",
+    "question_text": "Biểu đồ nào dùng dể xác định, khoanh vùng nguyên nhân chính gây ra lỗi hệ thống?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Biểu đồ nguyên nhân kết quả",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Biểu đồ tiến trình",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Biểu đồ Pareto",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Biểu đồ tần suất",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Biểu đồ Pareto",
+    "fill_answer": null,
+    "page": 18
+  },
+  {
+    "source": "PDF2_Review_p18",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "60",
+    "question_text": "Biểu đồ tiến trình (Flowcharts) dùng để làm gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tìm ra tất cả nguyên nhân của một vấn đề nào đó trong hệ thống",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xác định mối quan hệ tương quan giữa hai đại lượng trong hệ thống 18",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Theo dõi và kiểm soát một tham số mang tính chất quyết định của hệ thống",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Minh họa các bước thực hiện theo đúng chuẩn Quyết định chấp nhận (Acceptance decisions), làm lại (rework), sửa đổi quy trình",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Minh họa các bước thực hiện theo đúng chuẩn Quyết định chấp nhận (Acceptance decisions), làm lại (rework), sửa đổi quy trình",
+    "fill_answer": null,
+    "page": 18
+  },
+  {
+    "source": "PDF2_Review_p19",
+    "chapter": "CHƯƠNG 8: QUẢN LÝ CHẤT LƯỢNG (10)",
+    "num": "61",
+    "question_text": "(process adjustments) là kết quả của quy trình nào trong quản lý chất lượng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thực hiện đảm bảo chất lượng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Điều chỉnh chất lượng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kiểm soát chất lượng Điều nào sau đây đúng?",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "Chất lượng được xem ngang hàng với phạm vi dự án, thời gian và chi phí",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Quản lý chất lượng gồm 4 quy trình",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lợi ích của quy trình kiểm soát chất lượng là cung cấp hưỡng dẫn và định hướng cho việc chất lượng sẽ được quản lý và công nhận như thế nào",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý chất lượng thuộc lĩnh vực kiến thức hỗ trợ",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Kiểm soát chất lượng Điều nào sau đây đúng?",
+    "fill_answer": null,
+    "page": 19
+  },
+  {
+    "source": "PDF2_Review_p19",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "1",
+    "question_text": "_____________ là các sự kiện xảy ra có tính ngẫu nhiên tác động bất lợi cho dự án và sản phẩm.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân tích rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Chấp nhận rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Quản lý rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Rủi ro",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Rủi ro",
+    "fill_answer": null,
+    "page": 19
+  },
+  {
+    "source": "PDF2_Review_p19",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "3",
+    "question_text": "Quy trình quản lý rủi ro nào liên quan đến việc ưu tiên các rủi ro dựa trên xác suất và tác động xuất hiện của chúng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch quản lý rủi ro 19",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xác định rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thực hiện phân tích rủi ro định tính",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Thực hiện phân tích rủi ro định lượng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Thực hiện phân tích rủi ro định tính",
+    "fill_answer": null,
+    "page": 19
+  },
+  {
+    "source": "PDF2_Review_p20",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "5",
+    "question_text": "Công cụ xác định rủi ro nào liên quan đến việc đạt được sự đồng thuận giữa một nhóm chuyên gia bằng cách sử dụng lặp lại nhiều lời bảng câu hỏi?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân tích nguyên nhân hậu quả",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Động não tập thể (Brainstorming)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phỏng vấn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Kỹ thuật Delphi",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Kỹ thuật Delphi",
+    "fill_answer": null,
+    "page": 20
+  },
+  {
+    "source": "PDF2_Review_p20",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "6",
+    "question_text": "______ là một tài liệu chứa các kết quả của các quá trình quản lý rủi ro khác nhau, thường được hiển thị dưới dạng bảng hoặc bảng tính.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kế hoạch quản lý",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Bảng đăng kí rủi ro",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "WBS",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Bảng ma trận xác suất / tác động",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Bảng đăng kí rủi ro",
+    "fill_answer": null,
+    "page": 20
+  },
+  {
+    "source": "PDF2_Review_p20",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "8",
+    "question_text": "Giả sử có 30% khả năng bạn sẽ mất $10000 và 70% khả năng bạn sẽ kiếm được $100000 cho một dự án cụ thể. Giá trị tiền tệ ước tính của dự án là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "- $30000",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "$70000",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "$67000",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "- $67000 20",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "$67000",
+    "fill_answer": null,
+    "page": 20
+  },
+  {
+    "source": "PDF2_Review_p21",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "9",
+    "question_text": "_____________ là một công cụ phân tích rủi ro định lượng sử dụng mô hình của hệ thống để phân tích hành vi hoặc hiệu suất dự kiến của hệ thống.",
+    "options": [
+      {
+        "id": "A",
+        "content": "Kỹ thuật Mô phỏng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Phân tích độ nhạy",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phân tích Monte Carlo",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "EMV",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Kỹ thuật Mô phỏng",
+    "fill_answer": null,
+    "page": 21
+  },
+  {
+    "source": "PDF2_Review_p21",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "10",
+    "question_text": "Nhóm dự án của bạn đã quyết định không sử dụng bản phát hành sắp tới của phần mềm vì nó có thể khiến lịch trình của bạn bị trễ. Bạn đang sử dụng chiến lược phản ứng rủi ro tiêu cực nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tránh rủi ro",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Chấp thuận rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chuyển rủi ro đi nơi khác",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Làm giảm nhẹ rủi ro Cây quyết định được sử dụng tốt nhất cho việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Xác định sự tương tác của số tiền đang bị đe dọa và giá trị tiền tệ mong đợi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Xem mét mối liên hệ giữa các xác suất với các sự kiện rủi ro",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Lựa chọn hành động tốt nhất trong các trường hợp cho kết quả không chắc chắn trong tương lai",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Xác định độ lệch chuẩn của sự kiện rủi ro",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Tránh rủi ro",
+    "fill_answer": null,
+    "page": 21
+  },
+  {
+    "source": "PDF2_Review_p21",
+    "chapter": "CHƯƠNG 7: QUẢN LÝ RỦI RO (11)",
+    "num": "69",
+    "question_text": "Điều nào sau đây là đặc điểm chính của Kỹ thuật Delphi",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ngoại suy từ các ghi chép lịch sử",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ý kiến chuyên gia",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Hệ thống phân tích",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cách tiếp cận từ dưới lên 21",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ý kiến chuyên gia",
+    "fill_answer": null,
+    "page": 21
+  },
+  {
+    "source": "PDF2_Review_p22",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "7",
+    "question_text": "Bạn có thể sử dụng công cụ nào để giúp quản lý các bên liên quan theo phạm vi xếp hạng, thời gian và mục tiêu chi phí theo thứ tự tầm quan trọng và cung cấp hướng dẫn về việc cân bằng các ràng buộc này?",
+    "options": [
+      {
+        "id": "A",
+        "content": "ma trận ràng buộc ba",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "ma trận kỳ vọng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "nhật ký phát hành",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "nhật ký ưu tiên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "ma trận kỳ vọng",
+    "fill_answer": null,
+    "page": 22
+  },
+  {
+    "source": "PDF2_Review_p22",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "8",
+    "question_text": "Bạn có hai bên liên quan đến dự án không hề hòa hợp với nhau. Bạn biết cả hai đều thích đi du lịch, vì vậy bạn thảo luận về các điểm đến du lịch tuyệt vời khi cả hai ở trong phòng cùng nhau để đánh lạc hướng họ khỏi tranh cãi với nhau. Chế độ xử lý xung đột là gì bạn đang sử dụng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "đối đầu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "thỏa hiệp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "làm mịn",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "rút tiền",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "làm mịn",
+    "fill_answer": null,
+    "page": 22
+  },
+  {
+    "source": "PDF2_Review_p22",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "1",
+    "question_text": "Nội dung nào sau đây không thuộc quản lý nguồn nhân lực của dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Ước tính nguồn lực",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Thu nhận nhân viên",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Phát triển nhóm dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý nhóm dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Ước tính nguồn lực",
+    "fill_answer": null,
+    "page": 22
+  },
+  {
+    "source": "PDF2_Review_p22",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "3",
+    "question_text": "Ở dưới cùng của kim tự tháp hoặc hệ thống phân cấp nhu cầu của Maslow là nhu cầu ___________.",
+    "options": [
+      {
+        "id": "A",
+        "content": "thể hiện mình",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "kính trọng 22",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "an toàn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "sinh lý",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "sinh lý",
+    "fill_answer": null,
+    "page": 22
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "4",
+    "question_text": "Theo lý thuyết nhu cầu có được của McClelland, những người mong muốn quan hệ hài hòa với những người khác và cần cảm thấy được chấp nhận có nhu cầu __________ cao.",
+    "options": [
+      {
+        "id": "A",
+        "content": "xã hội",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "thành tựu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "sự liên kết",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "bên ngoài",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "sự liên kết",
+    "fill_answer": null,
+    "page": 23
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "6",
+    "question_text": "Một ___________ ánh xạ công việc của một dự án như được mô tả trong WBS cho những người chịu trách nhiệm thực hiện công việc.",
+    "options": [
+      {
+        "id": "A",
+        "content": "sơ đồ tổ chức dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "xác định công việc và quy trình phân công",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "biểu đồ tài nguyên",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "ma trận phân công trách nhiệm",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "ma trận phân công trách nhiệm",
+    "fill_answer": null,
+    "page": 23
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "7",
+    "question_text": "Kế hoạch quản lý nhân sự thường bao gồm ___________, là biểu đồ cột thể hiện số lượng tài nguyên được giao cho dự án theo thời gian.",
+    "options": [
+      {
+        "id": "A",
+        "content": "đồ thị tài nguyên",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "đồ thị tài nguyên quá tải",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "biểu đồ tài nguyên",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "mốc thời gian",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "biểu đồ tài nguyên",
+    "fill_answer": null,
+    "page": 23
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "8",
+    "question_text": "Bạn có thể sử dụng kỹ thuật nào để giải quyết xung đột về tài nguyên bằng cách trì hoãn công việc?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tải tài nguyên (resource loading)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Cân đối tài nguyên (resource leveling) 23",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Phân tích đường găng (CPA)",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quá tải (Overallocation)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Cân đối tài nguyên (resource leveling) 23",
+    "fill_answer": null,
+    "page": 23
+  },
+  {
+    "source": "PDF2_Review_p24",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "9",
+    "question_text": "Năm giai đoạn trong mô hình phát triển nhóm của Tuckman, theo trình tự thời gian là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "hình thành, xung đột, ổn định, hoạt động và tan rã",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "xung đột, hình thành, ổn định, hoạt động và tan rã",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "ổn định, hình thành, xung đột, hoạt động và tan rã",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "hình thành, xung đột, hoạt động, ổn định và tan rã",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "hình thành, xung đột, ổn định, hoạt động và tan rã",
+    "fill_answer": null,
+    "page": 24
+  },
+  {
+    "source": "PDF2_Review_p24",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "10",
+    "question_text": "Công cụ nào sau đây không phải là công cụ hoặc kỹ thuật để quản lý nhóm dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Quan sát và trò chuyện",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đánh giá hiệu suất dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Quản lý xung đột",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phong cách xã hội Để thúc đẩy thành công một nhóm trong môi trường công nghệ cao - nhu cầu cao ngày",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Phong cách xã hội Để thúc đẩy thành công một nhóm trong môi trường công nghệ cao - nhu cầu cao ngày",
+    "fill_answer": null,
+    "page": 24
+  },
+  {
+    "source": "PDF2_Review_p24",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "80",
+    "question_text": "nay, PM nên sử dụng lý thuyết động lực nào để duy trì một nhóm vui vẻ, hiệu quả?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Thuyết động cơ và Thuyết X",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Thuyết Y và lý thuyết Thứ bậc nhu cầu của A.Maslow",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Thuyết Y, học thuyết động cơ – duy trì của F.Herzberg",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Học thuyết động cơ – duy trì của F.Herzberg",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Thuyết Y, học thuyết động cơ – duy trì của F.Herzberg",
+    "fill_answer": null,
+    "page": 24
+  },
+  {
+    "source": "PDF2_Review_p24",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "81",
+    "question_text": "Kỹ thuật nào được sử dụng để giải quyết các xung đột về tài nguyên?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Resource loading",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Overallocation",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Resource leveling 24",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Resource histogram",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Resource leveling 24",
+    "fill_answer": null,
+    "page": 24
+  },
+  {
+    "source": "PDF2_Review_p25",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "82",
+    "question_text": "Theo lý thuyết duy trì – thúc đẩy của F.Herzberg, yếu tố nào sau đây là yếu tổ thúc đẩy?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Môi trường làm việc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quan hệ đồng nghiệp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tiền lương",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Sự công nhận thành tích",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Sự công nhận thành tích",
+    "fill_answer": null,
+    "page": 25
+  },
+  {
+    "source": "PDF2_Review_p25",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "83",
+    "question_text": "Kỹ thuật giải quyết xung đột nào cung cấp cho người quản lý dự án lựa chọn tốt nhất?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Làm mịn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Đối đầu",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ép buộc",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cộng tác",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Cộng tác",
+    "fill_answer": null,
+    "page": 25
+  },
+  {
+    "source": "PDF2_Review_p25",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "84",
+    "question_text": "Quy trình nào không thuộc quản lý nhân lực?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phát triển nhóm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Ước lượng nguồn lực",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thu nhận nhân viên",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý nhóm dự án Điều gì khiến con người làm việc với sự thích thú",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Động lực xã hội",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Động lực bên ngoài",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Động lực bên trong",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Tự thể hiện 25",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Ước lượng nguồn lực",
+    "fill_answer": null,
+    "page": 25
+  },
+  {
+    "source": "PDF2_Review_p26",
+    "chapter": "CHƯƠNG 9: QUẢN LÝ NHÂN LỰC",
+    "num": "85",
+    "question_text": "Điều gì đúng về học thuyết Y?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Con người được thúc đẩy bởi tiền, quyền lực",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Con người sẽ thực hiện tốt nhất công việc khi được tạo động lực và kỳ vọng thích hợp",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Đạt được năng lực cao hơn là động lực cho con người",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Con người chỉ làm tốt khi bị kiểm soát",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Con người sẽ thực hiện tốt nhất công việc khi được tạo động lực và kỳ vọng thích hợp",
+    "fill_answer": null,
+    "page": 26
+  },
+  {
+    "source": "PDF2_Review_p26",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "1",
+    "question_text": "Nhiều chuyên gia cho rằng điều gì là mối đe dọa lớn nhất đối với sự thành công của bất kỳ dự án nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "thiếu kinh phí hợp lý",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "thất bại về truyền thông",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "kỹ năng nghe kém",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "nhân sự không đủ",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "thất bại về truyền thông",
+    "fill_answer": null,
+    "page": 26
+  },
+  {
+    "source": "PDF2_Review_p26",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "2",
+    "question_text": "Kỹ năng giao tiếp nào là quan trọng nhất đối với các chuyên gia công nghệ thông tin để thăng tiến trong nghề nghiệp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "viết",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "nghe",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "nói",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "sử dụng công nghệ truyền thông",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "nói",
+    "fill_answer": null,
+    "page": 26
+  },
+  {
+    "source": "PDF2_Review_p26",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "3",
+    "question_text": "Điều nào sau đây không phải là một quy trình trong quản lý truyền thông dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Lập kế hoạch quản lý truyền thông",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quản lý truyền thông",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Kiểm soát truyền thông",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý các bên liên quan 26",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Quản lý các bên liên quan 26",
+    "fill_answer": null,
+    "page": 26
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "5",
+    "question_text": "Nếu bạn thêm ba người nữa vào một nhóm dự án gồm năm người, bạn sẽ thêm bao nhiêu kênh liên lạc nữa?",
+    "options": [
+      {
+        "id": "A",
+        "content": "2",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "12",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "15",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "18",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "18",
+    "fill_answer": null,
+    "page": 27
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "6",
+    "question_text": "Báo cáo ________________ mô tả tình trạng của dự án tại một thời điểm cụ thể về phạm vi, thời gian, chi phí.",
+    "options": [
+      {
+        "id": "A",
+        "content": "trạng thái",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "hiệu suất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "dự báo",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "giá trị thu được",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "trạng thái",
+    "fill_answer": null,
+    "page": 27
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "9",
+    "question_text": "Điều nào sau đây không phải là phương châm giúp cải thiện thời gian họp?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Xác định xem có thể tránh được một cuộc họp hay không.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Mời thêm những người hỗ trợ dự án của bạn để dự án hoạt động trơn tru hơn.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Xác định mục đích và kết quả dự kiến của cuộc họp.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xây dựng các mối quan hệ.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Mời thêm những người hỗ trợ dự án của bạn để dự án hoạt động trơn tru hơn.",
+    "fill_answer": null,
+    "page": 27
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "chapter": "CHƯƠNG 10: QUẢN LÝ TRUYỀN THÔNG",
+    "num": "10",
+    "question_text": "Báo cáo ________________ là một tuyên bố phản ánh ghi lại những điều quan trọng mà mọi người đã học được từ quá trình làm việc trong dự án.",
+    "options": [
+      {
+        "id": "A",
+        "content": "dự án cuối cùng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "bài học kinh nghiệm",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "kho lưu trữ dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "tiến triển 27 Các phương thức quản lý truyền thông bao gồm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Clone, Push, Pull",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Clone, Interactive , Push",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Interactive, Clone, Pull",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Interactive, Push, Pull",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "bài học kinh nghiệm",
+    "fill_answer": null,
+    "page": 27
+  },
+  {
+    "source": "PDF2_Review_p28",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "1",
+    "question_text": "Quy trình nào sau đây không phải là một phần của quản lý tích hợp dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phát triển quy trình nghiệp vụ",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Phát triển project charter",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Xây dựng kế hoạch quản lý dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đóng dự án hoặc giai đoạn NỘI DUNG SCRUM",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Phát triển quy trình nghiệp vụ",
+    "fill_answer": null,
+    "page": 28
+  },
+  {
+    "source": "PDF2_Review_p28",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "1",
+    "question_text": "Ai chịu trách nhiệm chính trên thành công của sản phẩm, dự án trong Scrum?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Product Owner",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Product Owner and Scrum Master",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Scrum Master",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Product Owner and Scrum Master",
+    "fill_answer": null,
+    "page": 28
+  },
+  {
+    "source": "PDF2_Review_p28",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "2",
+    "question_text": "Scrum được áp dụng ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tất cả các dự án ở các lĩnh vực khác nhau",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Chỉ áp dụng bên lĩnh vực phần mềm",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Tất cả các dự án ở các lĩnh vực khác nhau",
+    "fill_answer": null,
+    "page": 28
+  },
+  {
+    "source": "PDF2_Review_p28",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "3",
+    "question_text": "Mục đích cuộc họp cuộc họp Sprint Retrospective là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để Product Owner khen tặng, phê bình thành viên trong nhóm 28",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Để Scrum Master khen tặng, phê bình thành viên trong nhóm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Để các thành viên nhóm Scrum tự đánh giá bản thân và rút kinh nghiệm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Để nhóm Scrum tìm kiếm cải tiến cho Sprint kế tiếp",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Để nhóm Scrum tìm kiếm cải tiến cho Sprint kế tiếp",
+    "fill_answer": null,
+    "page": 28
+  },
+  {
+    "source": "PDF2_Review_p29",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "4",
+    "question_text": "Thứ tự đúng của các sự kiện Scrum diễn ra trong một Sprint",
+    "options": [
+      {
+        "id": "A",
+        "content": "Sprint Planning → Daily Scrum → Sprint Review → Sprint Retrospective",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "Daily Scrum → Sprint Planning → Sprint Review → Sprint Retrospective",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Sprint Planning → Sprint Review → Daily Scrum → Sprint Retrospective",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Sprint Planning → Sprint Retrospective → Sprint Review → Daily Scrum",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Sprint Planning → Daily Scrum → Sprint Review → Sprint Retrospective",
+    "fill_answer": null,
+    "page": 29
+  },
+  {
+    "source": "PDF2_Review_p29",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "5",
+    "question_text": "Scrum giúp chuyển giao giá trị sớm cho khách hàng. Hai lựa chọn nào sau đây giúp Scrum đạt được điều này? (Chọn 2 đáp án)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Làm việc theo các Sprint tối đa không quá 1 tháng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Xây dựng các nhóm liên chức năng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Loại bỏ bước kiểm thử",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Có chuyên gia ở mỗi nhóm Scrum",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Làm việc theo các Sprint tối đa không quá 1 tháng",
+    "fill_answer": null,
+    "page": 29
+  },
+  {
+    "source": "PDF2_Review_p29",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "6",
+    "question_text": "Các hạng mục ở phía trên của Product Backlog thì thường nhỏ hơn các hạng mục bên dưới",
+    "options": [
+      {
+        "id": "A",
+        "content": "FALSE",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "TRUE",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "TRUE",
+    "fill_answer": null,
+    "page": 29
+  },
+  {
+    "source": "PDF2_Review_p29",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "7",
+    "question_text": "Hai điều nào dưới đây có thể được xem là kết quả sau mỗi Sprint?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Các tính năng mới sẵn sàng cho kiểm thử tích hợp",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Bản kế hoạch cho các Sprint sắp tới",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Vài tính năng hoàn thiện đã được tích hợp vào phần sản phẩm có sẵn",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Phần sản phẩm tăng trưởng thêm có thể phát hành đến khách hàng 29",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Vài tính năng hoàn thiện đã được tích hợp vào phần sản phẩm có sẵn",
+    "fill_answer": null,
+    "page": 29
+  },
+  {
+    "source": "PDF2_Review_p30",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "8",
+    "question_text": "Ai tham gia cuộc họp Sprint Planning?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Scrum Team",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Product Owner và Scrum Master",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Product Owner và Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Chỉ có Developers",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Scrum Team",
+    "fill_answer": null,
+    "page": 30
+  },
+  {
+    "source": "PDF2_Review_p30",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "9",
+    "question_text": "Câu chuyện người dùng (User Story) là gì? (Chọn 2 lựa chọn đúng)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhóm Scrum phải sử dụng User story để làm hài lòng khách hàng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Là một công cụ để mô tả tính năng sản phẩm mà khách hàng cần",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Là bản mô tả ngắn gọn, đơn giản về một tính năng được kể từ quan điểm của người mong muốn tính năng mới.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Là bản mô tả đầy đủ về hành vi và thói quen sử dụng sản phẩm, dịch vụ của khách hàng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Là một công cụ để mô tả tính năng sản phẩm mà khách hàng cần",
+    "fill_answer": null,
+    "page": 30
+  },
+  {
+    "source": "PDF2_Review_p30",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "10",
+    "question_text": "Mục đích cuộc họp Daily Scrum là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để Developers tự chia sẻ với nhau tiến độ công việc và khó khăn nếu có",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Để Scrum Master giao việc cho các Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Để Developers báo cáo công việc cho Scrum Master",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Để Developers báo cáo công việc cho Product Owner",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Để Developers tự chia sẻ với nhau tiến độ công việc và khó khăn nếu có",
+    "fill_answer": null,
+    "page": 30
+  },
+  {
+    "source": "PDF2_Review_p30",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "11",
+    "question_text": "Nhóm Scrum có các vai trò nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Product Owner, Tester, Business Analyst",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Developers, Product Owner, Project Manager",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Scrum Master, Product Owner, Tester",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Scrum Master, Developers, Product Owner 30",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Scrum Master, Developers, Product Owner 30",
+    "fill_answer": null,
+    "page": 30
+  },
+  {
+    "source": "PDF2_Review_p31",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "12",
+    "question_text": "Sự kiện lập kế hoạch cho 1 sprint (Sprint Planning) trong Scrum nhằm mục đích gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để Product Owner đưa ra thời hạn hoàn thành sản phẩm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Để cả nhóm xác định các hạng mục, công việc cần thực hiện cho Sprint",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Để Product Owner giao việc cho Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Để Scrum Master giao việc cho Developers",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Để cả nhóm xác định các hạng mục, công việc cần thực hiện cho Sprint",
+    "fill_answer": null,
+    "page": 31
+  },
+  {
+    "source": "PDF2_Review_p31",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "13",
+    "question_text": "Ai chịu trách nhiệm quản lý Sprint Backlog?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Scrum Master",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Product Owner",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Scrum Team",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Developers",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Developers",
+    "fill_answer": null,
+    "page": 31
+  },
+  {
+    "source": "PDF2_Review_p31",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "14",
+    "question_text": "Product Owner có các trách nhiệm nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phân công công việc cho Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Theo dõi công việc của Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Hỗ trợ kỹ thuật cho Developers",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quản lý Product Backlog",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Quản lý Product Backlog",
+    "fill_answer": null,
+    "page": 31
+  },
+  {
+    "source": "PDF2_Review_p31",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "15",
+    "question_text": "Các hoạt động phát triển phần mềm theo Scrum diễn ra trong một chu trình ngắn và lặp lại, gọi là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Increment",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Iteration",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Sprint",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Cycle 31",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Sprint",
+    "fill_answer": null,
+    "page": 31
+  },
+  {
+    "source": "PDF2_Review_p32",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "16",
+    "question_text": "Sprint Backlog có đặc điểm nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Được quản lý bởi Scrum Master",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Toàn bộ Developers cùng chịu trách nhiệm trên Sprint Backlog",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Không được thay đổi trong suốt Sprint",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Cuối Sprint, các công việc trong Sprint Backlog phải được hoàn tất",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Toàn bộ Developers cùng chịu trách nhiệm trên Sprint Backlog",
+    "fill_answer": null,
+    "page": 32
+  },
+  {
+    "source": "PDF2_Review_p32",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "17",
+    "question_text": "Ý nghĩa nhóm liên chức năng theo định nghĩa Scrum là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mỗi thành viên trong nhóm có đủ các kỹ năng như code, test, design",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Nhóm phát triển sản phẩm theo tính năng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nhóm làm nhiều tính năng khác nhau tại một thời điểm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Nhóm gồm các thành viên với các kỹ năng bổ sung để hoàn thành mọi công việc trong nhóm",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Nhóm gồm các thành viên với các kỹ năng bổ sung để hoàn thành mọi công việc trong nhóm",
+    "fill_answer": null,
+    "page": 32
+  },
+  {
+    "source": "PDF2_Review_p32",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "18",
+    "question_text": "Product Backlog trong Scrum có đặc điểm nào sau đây? (Chọn 2 lựa chọn)",
+    "options": [
+      {
+        "id": "A",
+        "content": "Được thiết lập lúc bắt đầu dự án và hạn chế thay đổi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Được cập nhật thường xuyên",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Được quản lý bởi Product Owner",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Chỉ chứa các yêu cầu từ khách hàng",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Được cập nhật thường xuyên",
+    "fill_answer": null,
+    "page": 32
+  },
+  {
+    "source": "PDF2_Review_p32",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "19",
+    "question_text": "Các công việc của Scrum Developers trong một Sprint được quản lý ở đâu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Product Backlog",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Mỗi developer có một bảng công việc riêng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Sprint Backlog",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Trong thư mục quản lý công việc của Scrum Master 32",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Sprint Backlog",
+    "fill_answer": null,
+    "page": 32
+  },
+  {
+    "source": "PDF2_Review_p33",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "20",
+    "question_text": "Vai trò nào của Scrum Master sau đây là sai?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giúp nhóm tự tổ chức các công việc trong Sprint",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Phân công công việc cho Developers",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Hỗ trợ tháo gỡ khó khăn, trở ngại cho nhóm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Bảo vệ nhóm, giúp nhóm tập trung làm việc đạt hiệu suất cao",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Phân công công việc cho Developers",
+    "fill_answer": null,
+    "page": 33
+  },
+  {
+    "source": "PDF2_Review_p33",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "21",
+    "question_text": "Time-box cho cuộc họp Daily Scrum là bao nhiêu?",
+    "options": [
+      {
+        "id": "A",
+        "content": "15 phút",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "30 phút",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Không quy định, tùy từng nhóm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "15 phút và có thể lâu hơn nếu nhóm đông thành viên",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "15 phút",
+    "fill_answer": null,
+    "page": 33
+  },
+  {
+    "source": "PDF2_Review_p33",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "22",
+    "question_text": "Mục đích cuộc họp Sprint Review là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Để Product Owner đánh giá, nhận xét kết quả Sprint",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Để đánh giá hiệu suất làm việc của nhóm Scrum",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Để nghiệm thu kết quả Sprint, cập nhật thay đổi từ khách hàng để điều chỉnh Product Backlog",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Để Scrum Master đánh giá, nhận xét kết quả Sprint",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Để nghiệm thu kết quả Sprint, cập nhật thay đổi từ khách hàng để điều chỉnh Product Backlog",
+    "fill_answer": null,
+    "page": 33
+  },
+  {
+    "source": "PDF2_Review_p33",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "21",
+    "question_text": "Developers tự tổ chức các công việc trong Sprint. Hai lựa chọn nào sau đây thể hiện tính tự tổ chức của Developers?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tự phân công công việc",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Quản lý Product Backlog",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ước tính khối lượng công việc các hạng mục trong Product Backlog",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Báo cáo tiến độ cho Scrum Master 33",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Tự phân công công việc",
+    "fill_answer": null,
+    "page": 33
+  },
+  {
+    "source": "PDF2_Review_p34",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "22",
+    "question_text": "Việc áp dụng Scrum mang lại lợi ích chính nào sau đây?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giảm tải áp lực công việc vì làm việc ít hơn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Giảm chi phí vì không còn vai trò Project Manager",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Chuyển giao giá trị sớm cho khách hàng, đáp ứng tốt hơn với các thay đổi",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Làm việc thoải mái hơn vì không ai quản lý",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Chuyển giao giá trị sớm cho khách hàng, đáp ứng tốt hơn với các thay đổi",
+    "fill_answer": null,
+    "page": 34
+  },
+  {
+    "source": "PDF2_Review_p34",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "23",
+    "question_text": "Thời gian của một Sprint được quy định thế nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Dài không quá 2 tháng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Dài không quá 1 tháng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Kéo dài 1-2 tuần",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Không cố định, có thể thay đổi tùy theo dự án",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Dài không quá 1 tháng",
+    "fill_answer": null,
+    "page": 34
+  },
+  {
+    "source": "PDF2_Review_p34",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "24",
+    "question_text": "Bảng tác vụ trong Agile là gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Là bảng điều kiển thể hiện tiến độ của dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Là bảng thể hiện hướng phát phát triển của dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Là bảng thể hiện thời gian thực hiện dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Là bảng điều khiển, phân công công việc cho từng thành viên trong dự án.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "fill_answer": null,
+    "page": 34
+  },
+  {
+    "source": "PDF2_Review_p34",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "25",
+    "question_text": "Ai chịu trách nhiệm cuối trong việc sắp xếp mức độ ưu tiên và cập nhật Backlog Items ?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Scrum Master.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Developers.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Product Owner.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Scrum team. 34",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "fill_answer": null,
+    "page": 34
+  },
+  {
+    "source": "PDF2_Review_p35",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "26",
+    "question_text": "Sprint có thể bị kết thúc trước khi timeboxed kết thúc không?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Không.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Có.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "fill_answer": null,
+    "page": 35
+  },
+  {
+    "source": "PDF2_Review_p35",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "27",
+    "question_text": "Ai có quyền kết thúc sớm một Sprint?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Scrum Master.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Product Owner.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Developers.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Bất kì thành viên nào chịu trách nhiệm thực hiện Sprint đó.",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": null,
+    "correct_answer_content": null,
+    "fill_answer": null,
+    "page": 35
+  },
+  {
+    "source": "PDF2_Review_p35",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "123",
+    "question_text": "Ba trụ cột của Scrum là gì? C . Minh bạch, Thanh tra, Linh hoạt B . Minh bạch, Chuyên nghiệp, Trình độ cao D . Minh bạch, Vui vẻ, Tôn trọng Các sự kiện quy định trong Scrum có được đóng khung thời gian không?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Tùy theo quy định của người quản lí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Không",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tùy theo quy định của nhóm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Có",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Có",
+    "fill_answer": "A . Minh bạch, Thanh tra, Thích nghi",
+    "page": 35
+  },
+  {
+    "source": "PDF2_Review_p35",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "124",
+    "question_text": "Kết thúc mỗi Sprint, Nhóm Phát triển cần chuyển giao gì?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Một thiết kế hoàn chỉnh của sản phẩm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Một bản mẫu hoàn chỉnh của sản phẩm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Một phần tăng trưởng chuyển giao được của sản phẩm 35",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Tùy theo khả năng của nhóm Tìm từ còn thiếu trong câu sau của Tuyên ngôn Agile: “Phản hồi với …… hơn là bám sát kế hoạch” a . người dùng b . thay đổi c . môi trường d . khách hàng Tìm các từ còn thiếu trong câu sau của Tuyên ngôn Agile: Cá nhân và …… hơn là quy trình và …… Chọn một trong các đáp án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "tương tác, công cụ",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "chuyên gia, dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "nhóm, công cụ",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "tương tác, hợp đồng Đặc điểm của các phương pháp Agile là dựa trên một bảng kế hoạch đầy đủ, chi tiết từ đầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Sai",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "Đúng Hint: Các phương pháp Agile khuyến khích lập kế hoạch thích ứng, phát triển tăng dần. Đặc điểm của các phương pháp này là cơ chế lặp theo những chu kỳ ngắn (Iterative) và tăng trưởng (Incremental) nhằm nhanh chóng chuyển giao từng sản phẩm đến tay người dùng cuối. 36",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "C",
+    "correct_answer_content": "Một phần tăng trưởng chuyển giao được của sản phẩm 35",
+    "fill_answer": null,
+    "page": 35
+  },
+  {
+    "source": "PDF2_Review_p37",
+    "chapter": "CHƯƠNG 11: QUẢN LÝ TÍCH HỢP",
+    "num": "125",
+    "question_text": "Phát biểu nào sau đây về Agile và Scrum là đúng? A . Agile là một phương pháp Scrum D . Agile và Scrum là một C . Agile là một bộ phận của Scrum Chọn phát biểu đúng với Development Team",
+    "options": [
+      {
+        "id": "A",
+        "content": "Nhóm chuyên rà soát những hạn chế hoặc điểm cần khắc phục",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Là nhóm tự tổ chức",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Thành viên trong nhóm có thể cùng làm việc cho nhiều dự án khác nhau trong cùng một thời điểm",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tất cả đáp án đều sai Kỹ thuật EVM (Earned Value Management) được dùng để",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Ước lượng tiến triển trong tương lai về thời gian hoàn thành dự án và ngân sách sử dụng khi kết thúc dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tất cả đáp án đều đúng",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Báo cáo tiến độ dự án và hiện trạng ngân sách đã sử dụng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đo lường sự thực hiện dự án so với kế hoạch đã đề ra Một hoạt động có ước lượng thời gian hoàn thành trung bình là 5 ngày, ước lượng lạc quan là 4 ngày, ước lượng bi quan là 12 ngày. Sử dụng phương pháp PERT để ước lượng thời gian hoàn thành cho hoạt động này",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "5 ngày",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "8 ngày",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "7 ngày",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "6 ngày 37",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Là nhóm tự tổ chức",
+    "fill_answer": "B . Scrum là một phương pháp Agile",
+    "page": 37
+  },
+  {
+    "source": "PDF2_Review_p38",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "126",
+    "question_text": "Kỹ thuật nào sau đây dùng để phân tích rủi ro định lượng?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Biểu đồ Pareto",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Kỹ thuật Delphi",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Ma trận xác suất/ ảnh hưởng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Mô phỏng Monte Carlo Chọn phát biểu SAI về Cấu trúc phân rã công việc (WBS)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "WBS cung cấp cơ sở để lập kế hoạch và quản lý các lịch biểu, chi phí và những biến đổi dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "WBS là cây phân cấp các nhóm công việc cần thực hiện trong dự án, nó xác định phạm vi tổng thể của dự án",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "WBS là cần thiết khi quản lý dự án IT",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "WBS là không cần thiết khi quản lý dự án IT",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Mô phỏng Monte Carlo Chọn phát biểu SAI về Cấu trúc phân rã công việc (WBS)",
+    "fill_answer": null,
+    "page": 38
+  },
+  {
+    "source": "PDF2_Review_p38",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "127",
+    "question_text": "Phát biểu nào sau đây không là tuyên ngôn của Agile?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Phản hồi với thay đổi hơn là bám sát kế hoạch.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Quy trình và công cụ hơn là cá nhân và tương tác.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Cộng tác với khách hàng hơn là đàm phán hợp đồng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Phần mềm chạy tốt hơn là tài liệu đầy đủ. Bạn muốn thay thế các thiết bị phần cứng trong dự án của mình. Sử dụng phương pháp phân tích giá trị tiền tệ mong đợi (Expected Monetary Value), bạn nên chọn nhà cung cấp nào?",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Nhà cung cấp 3: 85% khả năng thành công và lợi nhuận $20000.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Nhà cung cấp 1: 70% khả năng thành công và lợi nhuận $25000.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Nhà cung cấp 4: 90% khả năng thành công và lợi nhuận $18000.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Nhà cung cấp 2: 80% khả năng thành công và lợi nhuận $22000. 38 Chọn phát biểu sai",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "CMMI là bộ tiêu chuẩn để đánh giá chất lượng phần mềm.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Six Sigma là một hệ phương pháp cải tiến quy trình dựa trên thống kê nhằm giảm thiểu tỷ lệ sai sót hay khuyết tật trong sản xuất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "ISO 9001 là bộ tiêu chuẩn chất lượng quốc tế.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Tất cả các đáp án khác đều sai. Chọn phát biểu đúng về Scrum Master.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Scrum Master thực chất là Project Manager",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tất cả đáp án đều sai.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Scrum Master thực chất là Team Leader.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Scrum Master hỗ trợ Development Team để nâng cao hiệu quả công việc. Một công ty quyết định không cạnh tranh trong một gói thầu vì cơ hội hoàn thành dự án",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Quy trình và công cụ hơn là cá nhân và tương tác.",
+    "fill_answer": null,
+    "page": 38
+  },
+  {
+    "source": "PDF2_Review_p39",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "128",
+    "question_text": "trong thời gian dự định là rất mong manh. Đây là chiến lược đối phó rủi ro nào?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Chấp nhận",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tránh rủi ro",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Chuyển giao",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Làm giảm tác hại Chọn phát biểu đúng về biểu đồ nguyên nhân kết quả (fishbone):",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Mọi đáp án khác đều sai",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Là công cụ để quản lý chi phí",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Là công cụ để quản lý thời gian",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Là công cụ để quản lý chất lượng. 39 Chọn phát biểu đúng đối với Product Owner.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "A",
+        "content": "Product Owner chỉ được tham gia vào các cuộc họp của Development Team khi Developmet Team yêu cầu.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Product Owner quyết định chấp nhận hoặc không chấp nhận sản phẩm.",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Product Owner không phải là người truyền đạt yêu cầu của khách hàng.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Product Owner không được phép thay đổi Product Backlog. Một nhóm phát triển gồm 7 thành viên (bao gồm cả Project Manager). Nếu có 2 thành viên mới sẽ tham gia vào nhóm trong thì số kênh truyền thông của dự án thay đổi như thế nào?",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Tăng 2 kênh",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tăng 19 kênh",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tăng 15 kênh",
+        "is_marked_correct": true
+      },
+      {
+        "id": "D",
+        "content": "Tăng 4 kênh",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "B",
+    "correct_answer_content": "Tránh rủi ro",
+    "fill_answer": null,
+    "page": 39
+  },
+  {
+    "source": "PDF2_Review_p40",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "129",
+    "question_text": "Tài liệu nào sau đây mô tả tình trạng của dự án tại một thời điểm cụ thể?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Báo cáo trạng thái dự án (Status report)",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Báo cáo ngân sách",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Báo cáo hiệu suất",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Báo cáo tiến độ dự án (Progress report)",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Báo cáo trạng thái dự án (Status report)",
+    "fill_answer": null,
+    "page": 40
+  },
+  {
+    "source": "PDF2_Review_p40",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "130",
+    "question_text": "Chọn phát biểu đúng về kế hoạch quản lý truyền thông?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Mô tả các qui tắc trong truyền thông của nhóm đa văn hóa.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tập trung vào việc sử dụng các công nghệ truyền thông của nhóm dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Mô tả hệ thống các báo cáo tiến độ, cuộc họp truyền thông trong dự án.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Xác định nhu cầu thông tin của các bên liên quan, bao gồm định dạng và mức độ chi tiết của thông tin. 40",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Xác định nhu cầu thông tin của các bên liên quan, bao gồm định dạng và mức độ chi tiết của thông tin. 40",
+    "fill_answer": null,
+    "page": 40
+  },
+  {
+    "source": "PDF2_Review_p41",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "131",
+    "question_text": "Phát biểu nào sau đây SAI về mục đích của quản lý dự án?",
+    "options": [
+      {
+        "id": "A",
+        "content": "Giảm chi phí phát triển dự án",
+        "is_marked_correct": true
+      },
+      {
+        "id": "B",
+        "content": "Khách hàng hài lòng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Hoàn thành dự án trong thời gian qui định",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Đáp ứng đầy đủ mục tiêu đề ra Trong Scrum, Sprint bao gồm các meeting sau:",
+        "is_marked_correct": false
+      },
+      {
+        "id": "A",
+        "content": "Planning Meeting, Daily Meeting, Retrospective Meeting.",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Planning Meeting, Daily Meeting, Review Meeting, Retrospective Meeting",
+        "is_marked_correct": true
+      },
+      {
+        "id": "C",
+        "content": "Daily Meeting, Review Meeting, Retrospective Meeting",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Planning Meeting, Daily Meeting, Review Meeting",
+        "is_marked_correct": false
+      }
+    ],
+    "correct_answer_id": "A",
+    "correct_answer_content": "Giảm chi phí phát triển dự án",
+    "fill_answer": null,
+    "page": 41
+  },
+  {
+    "source": "PDF2_Review_p41",
+    "chapter": "ĐỀ ÔN TẬP",
+    "num": "132",
+    "question_text": "Nhu cầu nào sau đây KHÔNG được đề cập đến trong lý thuyết nhu cầu của A. Maslow?",
+    "options": [
+      {
+        "id": "A",
+        "content": "An toàn",
+        "is_marked_correct": false
+      },
+      {
+        "id": "B",
+        "content": "Tự thể hiện",
+        "is_marked_correct": false
+      },
+      {
+        "id": "C",
+        "content": "Tôn trọng",
+        "is_marked_correct": false
+      },
+      {
+        "id": "D",
+        "content": "Quyền lực 41 không 42 43 44",
+        "is_marked_correct": true
+      }
+    ],
+    "correct_answer_id": "D",
+    "correct_answer_content": "Quyền lực 41 không 42 43 44",
+    "fill_answer": "570",
+    "page": 41
+  }
+]
