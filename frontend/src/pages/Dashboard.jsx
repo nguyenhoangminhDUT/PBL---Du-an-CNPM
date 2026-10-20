@@ -152,6 +152,8 @@ export default function Dashboard() {
   const [selectedCategory, setSelectedCategory] = useState('')
   const searchInputRef = useRef(null)
   const [isCnpmExpanded, setIsCnpmExpanded] = useState(false)
+  const [isQldaExpanded, setIsQldaExpanded] = useState(false)
+  const [bannerSubjectTab, setBannerSubjectTab] = useState('qlda') // 'qlda' | 'cnpm'
 
   // Filters & Search for Submissions Gradebook
   const [submissionSearch, setSubmissionSearch] = useState('')
@@ -382,6 +384,37 @@ export default function Dashboard() {
     return Array.from(cats)
   }, [displayedList])
 
+  // Phân loại và gộp các đề thi thuộc Môn Học: Quản Lý Dự Án CNTT
+  const isQldaQuiz = (quiz) => {
+    const title = (quiz?.title || '').toLowerCase()
+    const cat = (quiz?.category || '').toLowerCase()
+    const sub = (quiz?.subject?.name || quiz?.subjectName || '').toLowerCase()
+    return (
+      cat.includes('quản lý dự án') ||
+      cat.includes('qldacntt') ||
+      title.includes('quản lý dự án') ||
+      title.includes('qldacntt') ||
+      title.includes('pmbok') ||
+      title.includes('123doc') ||
+      title.includes('is208') ||
+      sub.includes('quản lý dự án')
+    )
+  }
+
+  const getQldaOrder = (title) => {
+    const t = (title || '').toLowerCase()
+    if (t.includes('toàn diện ôn thi giữa kỳ') || (t.includes('toàn diện') && t.includes('giữa kỳ'))) return 1
+    if (t.includes('giữa kỳ trọng tâm') && t.includes('đề 1')) return 2
+    if (t.includes('giữa kỳ trọng tâm') && t.includes('đề 2')) return 3
+    if (t.includes('giữa kỳ trọng tâm') && t.includes('đề 3')) return 4
+    if (t.includes('chuyên đề 1')) return 5
+    if (t.includes('chuyên đề 2')) return 6
+    if (t.includes('chuyên đề 3')) return 7
+    if (t.includes('123doc')) return 8
+    if (t.includes('is208')) return 9
+    return 10
+  }
+
   // Phân loại và gộp các đề thi thuộc Môn Học: Công Nghệ Phần Mềm
   const isCnpmQuiz = (quiz) => {
     const title = (quiz?.title || '').toLowerCase()
@@ -412,17 +445,29 @@ export default function Dashboard() {
     return 10
   }
 
-  const { cnpmQuizzes, otherQuizzes, finalExamQuiz, midtermQuiz } = useMemo(() => {
+  const {
+    cnpmQuizzes,
+    qldaQuizzes,
+    otherQuizzes,
+    finalExamQuiz,
+    midtermQuiz,
+    qldaMidtermMaster,
+    qldaMidtermTest
+  } = useMemo(() => {
     const cnpm = []
+    const qlda = []
     const others = []
     filteredQuizzes.forEach(q => {
-      if (isCnpmQuiz(q)) {
+      if (isQldaQuiz(q)) {
+        qlda.push(q)
+      } else if (isCnpmQuiz(q)) {
         cnpm.push(q)
       } else {
         others.push(q)
       }
     })
     cnpm.sort((a, b) => getCnpmOrder(a.title) - getCnpmOrder(b.title))
+    qlda.sort((a, b) => getQldaOrder(a.title) - getQldaOrder(b.title))
 
     const finalExam = cnpm.find(q => 
       (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) && !q.title.includes('Chuyên Đề')
@@ -433,7 +478,18 @@ export default function Dashboard() {
       (q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề') && !q.title.includes('Cuối Kỳ'))
     )
 
-    return { cnpmQuizzes: cnpm, otherQuizzes: others, finalExamQuiz: finalExam, midtermQuiz: midterm }
+    const qldaMidMaster = qlda.find(q => q.title.includes('Tổng Hợp Toàn Diện Ôn Thi Giữa Kỳ')) || qlda[0]
+    const qldaMidTest = qlda.find(q => q.title.includes('Đề Ôn Thi Giữa Kỳ Trọng Tâm') && q.title.includes('Đề 1')) || qlda[1] || qlda[0]
+
+    return {
+      cnpmQuizzes: cnpm,
+      qldaQuizzes: qlda,
+      otherQuizzes: others,
+      finalExamQuiz: finalExam,
+      midtermQuiz: midterm,
+      qldaMidtermMaster: qldaMidMaster,
+      qldaMidtermTest: qldaMidTest
+    }
   }, [filteredQuizzes])
 
   // Personal Recommendations & Social Proof
@@ -1245,123 +1301,212 @@ export default function Dashboard() {
             </div>
           )}
 
-          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI CUỐI KỲ CÔNG NGHỆ PHẦN MỀM (SE1 -> SE5) */}
-          <div className="mb-6 p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-emerald-600/15 via-teal-600/10 to-brand-600/15 border border-emerald-500/30 backdrop-blur-md shadow-lg shadow-emerald-500/5 relative overflow-hidden">
-            <div className="absolute -right-8 -top-8 w-40 h-40 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-              {(() => {
-                const finalExamQuiz = quizzes.find(q => 
-                  (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) && !q.title.includes('Chuyên Đề')
-                ) || quizzes.find(q => q.title.includes('Công Nghệ Phần Mềm'))
-                
-                const midtermQuiz = quizzes.find(q => 
-                  q.title.includes('Trọng Tâm SE1, SE2, SE3') || 
-                  (q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề') && !q.title.includes('Cuối Kỳ'))
-                ) || quizzes.find(q => q.title.includes('Giữa Kỳ') && !q.title.includes('Toàn Diện') && !q.title.includes('Chuyên Đề'))
+          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI TRỌNG TÂM CÁC MÔN HỌC (QUẢN LÝ DỰ ÁN CNTT & CÔNG NGHỆ PHẦN MỀM) */}
+          <div className="mb-6 rounded-3xl bg-gradient-to-r from-sky-600/15 via-indigo-600/10 to-emerald-600/15 border border-sky-500/30 backdrop-blur-md shadow-lg shadow-sky-500/5 relative overflow-hidden">
+            <div className="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-sky-500/10 blur-2xl pointer-events-none" />
+            <div className="absolute -left-8 -bottom-8 w-44 h-44 rounded-full bg-indigo-500/10 blur-2xl pointer-events-none" />
 
-                const se1Quiz = quizzes.find(q => q.title.includes('SE1'))
-                const se2Quiz = quizzes.find(q => q.title.includes('SE2'))
-                const se3Quiz = quizzes.find(q => q.title.includes('SE3'))
-                const se4Quiz = quizzes.find(q => q.title.includes('SE4'))
-                const se5Quiz = quizzes.find(q => q.title.includes('SE5'))
+            {/* Subject Switcher Tabs */}
+            <div className="px-5 sm:px-6 pt-4 pb-2 border-b border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 relative z-10">
+              <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/70 dark:bg-black/30 border border-slate-200/80 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setBannerSubjectTab('qlda')}
+                  className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
+                    bannerSubjectTab === 'qlda'
+                      ? 'bg-gradient-to-r from-sky-600 to-indigo-600 text-white shadow-md shadow-sky-600/25'
+                      : 'text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Sparkles size={13} />
+                  <span>🎓 Quản Lý Dự Án CNTT (Ôn Giữa Kỳ)</span>
+                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">446 câu</span>
+                </button>
 
-                const allCount = finalExamQuiz?.questions?.length || 133
-                const midtermCount = midtermQuiz?.questions?.length || 99
-                const se1Count = se1Quiz?.questions?.length || 21
-                const se2Count = se2Quiz?.questions?.length || 13
-                const se3Count = se3Quiz?.questions?.length || 65
-                const se4Count = se4Quiz?.questions?.length || 6
-                const se5Count = se5Quiz?.questions?.length || 28
+                <button
+                  type="button"
+                  onClick={() => setBannerSubjectTab('cnpm')}
+                  className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
+                    bannerSubjectTab === 'cnpm'
+                      ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-md shadow-emerald-600/25'
+                      : 'text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <GraduationCap size={13} />
+                  <span>📘 Công Nghệ Phần Mềm (Ôn Cuối Kỳ)</span>
+                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">133 câu</span>
+                </button>
+              </div>
 
-                const getTopicOrder = (title) => {
-                  if (title.includes('Toàn Diện') || title.includes('Toàn diện') || title.includes('Cuối Kỳ')) return 1
-                  if (title.includes('Giữa Kỳ')) return 2
-                  if (title.includes('SE1')) return 3
-                  if (title.includes('SE2')) return 4
-                  if (title.includes('SE3')) return 5
-                  if (title.includes('SE4')) return 6
-                  if (title.includes('SE5')) return 7
-                  return 99
-                }
-
-                const topicQuizzes = quizzes
-                  .filter(q => q.title.includes('Giữa Kỳ') || q.title.includes('SE1') || q.title.includes('SE2') || q.title.includes('SE3') || q.title.includes('SE4') || q.title.includes('SE5') || q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ'))
-                  .sort((a, b) => getTopicOrder(a.title) - getTopicOrder(b.title))
-
-                return (
-                  <>
-                    <div className="max-w-2xl">
-                      <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                          <GraduationCap size={13} /> Ôn Thi Cuối Kỳ Bách Khoa
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
-                          Trọn bộ 133 câu hỏi chuẩn hóa SE1–SE5
-                        </span>
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
-                          💡 Hiện Đúng/Sai & Giải thích tức thì
-                        </span>
-                      </div>
-                      <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
-                        Ngân Hàng Ôn Thi Cuối Kỳ: Công Nghệ Phần Mềm
-                      </h2>
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
-                        <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Cuối kỳ Toàn diện ({allCount} câu):</span> 
-                        <span> Bao gồm 5 chuyên đề: SE1 (Tổng quan & Khủng hoảng - {se1Count} câu) • SE2 (Mô hình phát triển & QLDA - {se2Count} câu) • SE3 (Phân tích & Đặc tả SRS - {se3Count} câu) • SE4 (Thiết kế & Kiến trúc - {se4Count} câu) • SE5 (Kiểm thử phần mềm - {se5Count} câu).</span>
-                        <br />
-                        <span className="text-slate-500 dark:text-white/50">Kèm đề thi trọng tâm Giữa kỳ ({midtermCount} câu) và 2 bộ luyện đề phân hóa Dễ/Khó.</span>
-                      </p>
-
-                      {/* Chuyên đề tags */}
-                      <div className="flex flex-wrap gap-2 mt-3 text-xs">
-                        {topicQuizzes.map(q => {
-                          const count = q.questions?.length || 0
-                          let label = q.title
-                          if (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) {
-                            label = `🌟 Đề Cuối Kỳ (${count} câu)`
-                          } else if (q.title.includes('Trọng Tâm SE1, SE2, SE3') || (q.title.includes('Giữa Kỳ') && !q.title.includes('Chuyên Đề'))) {
-                            label = `📘 Đề Giữa Kỳ (${count} câu)`
-                          } else {
-                            label = q.title.replace('Chuyên Đề ', '').replace(' (Ôn Giữa Kỳ)', ` (${count} câu)`).replace(' (Ôn Cuối Kỳ)', ` (${count} câu)`)
-                          }
-                          return (
-                            <Link
-                              key={q._id || q.id}
-                              to={`/quiz/play/${q._id || q.id}?mode=practice`}
-                              className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
-                            >
-                              <span>🎯 {label}</span>
-                            </Link>
-                          )
-                        })}
-                      </div>
-                    </div>
-
-                    {/* Main CTA */}
-                    <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
-                      {finalExamQuiz && (
-                        <Link
-                          to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
-                          className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25"
-                        >
-                          <Lightbulb size={16} />
-                          <span>Vào Ôn Thi Cuối Kỳ ({allCount} Câu)</span>
-                        </Link>
-                      )}
-                      {midtermQuiz && (
-                        <Link
-                          to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
-                          className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
-                        >
-                          <BookOpen size={13} />
-                          <span>Ôn Trọng Tâm Giữa Kỳ ({midtermCount} Câu)</span>
-                        </Link>
-                      )}
-                    </div>
-                  </>
-                )
-              })()}
+              <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-slate-500 dark:text-white/50">
+                <span>💡 Có đầy đủ đáp án & giải thích chi tiết tức thì cho từng câu</span>
+              </div>
             </div>
+
+            {/* Tab 1: QUẢN LÝ DỰ ÁN CNTT (ÔN THI GIỮA KỲ) */}
+            {bannerSubjectTab === 'qlda' && (
+              <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10 animate-fade-in">
+                <div className="max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-800 dark:text-sky-300 border border-sky-500/30 flex items-center gap-1">
+                      <GraduationCap size={13} /> Ôn Thi Giữa Kỳ Bách Khoa
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
+                      Bám sát 3 Slide: 1.TongQuanQLDA • 2.ProjectDefinition • 3.Project planning
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                      🎯 446 Câu Giữa Kỳ • 27 Bộ Đề
+                    </span>
+                  </div>
+                  <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                    Ngân Hàng Ôn Thi Giữa Kỳ: Quản Lý Dự Án CNTT
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
+                    <span className="font-bold text-sky-600 dark:text-sky-400">⭐ Trọng tâm Giữa kỳ Toàn diện (446 câu):</span>
+                    <span> Bao quát toàn bộ kiến thức: Tam giác sắt • WBS 100% • Sơ đồ mạng AON & CPM Đường găng (Float=0) • PERT 3 điểm • Cân bằng tải & Định luật Brooks • EVM (PV, EV, AC, CV, SV, CPI, SPI) • Ma trận rủi ro P-I & Risk Register • Quản lý chất lượng (QA/QC, Ishikawa, Pareto 80/20) • 3 loại hợp đồng (FP, CR, T&M).</span>
+                  </p>
+
+                  {/* Chuyên đề tags QLDA */}
+                  <div className="flex flex-wrap gap-2 mt-3.5 text-xs">
+                    {qldaMidtermMaster && (
+                      <Link
+                        to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
+                        className="px-3 py-1.5 rounded-xl bg-white/95 dark:bg-white/10 hover:bg-sky-50 dark:hover:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-sky-700 dark:text-sky-300 font-bold transition-all flex items-center gap-1.5 shadow-sm"
+                      >
+                        <span>🌟 Toàn Diện Giữa Kỳ ({qldaMidtermMaster.questions?.length || 446} câu)</span>
+                      </Link>
+                    )}
+                    {qldaQuizzes.filter(q => q.title.includes('Trọng Tâm') || q.title.includes('Chuyên Đề')).slice(0, 5).map(q => (
+                      <Link
+                        key={q._id || q.id}
+                        to={`/quiz/play/${q._id || q.id}?mode=practice`}
+                        className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-all flex items-center gap-1.5 shadow-sm"
+                      >
+                        <span>📘 {q.title.replace('Đề Ôn Thi Giữa Kỳ Trọng Tâm - Quản Lý Dự Án CNTT ', '').replace('Chuyên Đề ', '')}</span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Main CTA QLDA */}
+                <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                  {qldaMidtermMaster && (
+                    <Link
+                      to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
+                      className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-sky-600/25"
+                    >
+                      <Lightbulb size={16} />
+                      <span>Vào Ôn Thi Giữa Kỳ (446 Câu)</span>
+                    </Link>
+                  )}
+                  {qldaMidtermTest && (
+                    <Link
+                      to={`/quiz/play/${qldaMidtermTest._id || qldaMidtermTest.id}`}
+                      className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
+                    >
+                      <Play size={12} fill="currentColor" />
+                      <span>Thi Thử Giữa Kỳ (40 Câu • 45p)</span>
+                    </Link>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* Tab 2: CÔNG NGHỆ PHẦN MỀM (ÔN THI CUỐI KỲ) */}
+            {bannerSubjectTab === 'cnpm' && (
+              <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10 animate-fade-in">
+                {(() => {
+                  const allCount = finalExamQuiz?.questions?.length || 133
+                  const midtermCount = midtermQuiz?.questions?.length || 99
+                  const se1Quiz = quizzes.find(q => q.title.includes('SE1'))
+                  const se2Quiz = quizzes.find(q => q.title.includes('SE2'))
+                  const se3Quiz = quizzes.find(q => q.title.includes('SE3'))
+                  const se4Quiz = quizzes.find(q => q.title.includes('SE4'))
+                  const se5Quiz = quizzes.find(q => q.title.includes('SE5'))
+
+                  const se1Count = se1Quiz?.questions?.length || 21
+                  const se2Count = se2Quiz?.questions?.length || 13
+                  const se3Count = se3Quiz?.questions?.length || 65
+                  const se4Count = se4Quiz?.questions?.length || 6
+                  const se5Count = se5Quiz?.questions?.length || 28
+
+                  const topicQuizzes = cnpmQuizzes.slice(0, 7)
+
+                  return (
+                    <>
+                      <div className="max-w-2xl">
+                        <div className="flex flex-wrap items-center gap-2 mb-2">
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                            <GraduationCap size={13} /> Ôn Thi Cuối Kỳ Bách Khoa
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
+                            Trọn bộ 133 câu hỏi chuẩn hóa SE1–SE5
+                          </span>
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                            💡 Hiện Đúng/Sai & Giải thích tức thì
+                          </span>
+                        </div>
+                        <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                          Ngân Hàng Ôn Thi Cuối Kỳ: Công Nghệ Phần Mềm
+                        </h2>
+                        <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400">⭐ Trọng tâm Cuối kỳ Toàn diện ({allCount} câu):</span> 
+                          <span> Bao gồm 5 chuyên đề: SE1 (Tổng quan & Khủng hoảng - {se1Count} câu) • SE2 (Mô hình phát triển & QLDA - {se2Count} câu) • SE3 (Phân tích & Đặc tả SRS - {se3Count} câu) • SE4 (Thiết kế & Kiến trúc - {se4Count} câu) • SE5 (Kiểm thử phần mềm - {se5Count} câu).</span>
+                          <br />
+                          <span className="text-slate-500 dark:text-white/50">Kèm đề thi trọng tâm Giữa kỳ ({midtermCount} câu) và 2 bộ luyện đề phân hóa Dễ/Khó.</span>
+                        </p>
+
+                        {/* Chuyên đề tags */}
+                        <div className="flex flex-wrap gap-2 mt-3.5 text-xs">
+                          {topicQuizzes.map(q => {
+                            const count = q.questions?.length || 0
+                            let label = q.title
+                            if (q.title.includes('Toàn Diện') || q.title.includes('Toàn diện') || q.title.includes('Cuối Kỳ')) {
+                              label = `🌟 Đề Cuối Kỳ (${count} câu)`
+                            } else if (q.title.includes('Trọng Tâm SE1, SE2, SE3') || (q.title.includes('Giữa Kỳ') && !q.title.includes('Chuyên Đề'))) {
+                              label = `📘 Đề Giữa Kỳ (${count} câu)`
+                            } else {
+                              label = q.title.replace('Chuyên Đề ', '').replace(' (Ôn Giữa Kỳ)', ` (${count} câu)`).replace(' (Ôn Cuối Kỳ)', ` (${count} câu)`)
+                            }
+                            return (
+                              <Link
+                                key={q._id || q.id}
+                                to={`/quiz/play/${q._id || q.id}?mode=practice`}
+                                className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
+                              >
+                                <span>🎯 {label}</span>
+                              </Link>
+                            )
+                          })}
+                        </div>
+                      </div>
+
+                      {/* Main CTA */}
+                      <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                        {finalExamQuiz && (
+                          <Link
+                            to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
+                            className="btn-primary py-3 px-5 text-sm bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25"
+                          >
+                            <Lightbulb size={16} />
+                            <span>Vào Ôn Thi Cuối Kỳ ({allCount} Câu)</span>
+                          </Link>
+                        )}
+                        {midtermQuiz && (
+                          <Link
+                            to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
+                            className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
+                          >
+                            <BookOpen size={13} />
+                            <span>Ôn Trọng Tâm Giữa Kỳ ({midtermCount} Câu)</span>
+                          </Link>
+                        )}
+                      </div>
+                    </>
+                  )
+                })()}
+              </div>
+            )}
           </div>
 
           {/* TITLED SECTION: MICROBREAKS - GÓC ÔN TẬP NHANH (Tâm lý MICROBREAKS) */}
@@ -1627,6 +1772,181 @@ export default function Dashboard() {
                 {/* VIEW MODE 1: CARD GRID VIEW */}
                 {viewMode === 'grid' && (
                   <div>
+                    {/* MASTER SUBJECT HUB: QUẢN LÝ DỰ ÁN CNTT (GỘP TOÀN BỘ 27 ĐỀ THI & CHUYÊN ĐỀ VÀO 1 MỤC DUY NHẤT) */}
+                    {qldaQuizzes.length > 0 && (
+                      <div className="mb-6 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white via-sky-500/[0.03] to-indigo-500/[0.06] dark:from-slate-900 dark:via-sky-950/[0.12] dark:to-indigo-950/[0.15] border-2 border-sky-500/30 dark:border-sky-500/25 shadow-lg shadow-sky-500/5 hover:border-sky-500/50 transition-all overflow-hidden">
+                        {/* Subject Header */}
+                        <div className="p-5 sm:p-6">
+                          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                            <div className="flex items-start gap-4">
+                              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-sky-500/20">
+                                <BookOpen size={28} />
+                              </div>
+                              <div>
+                                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/30 flex items-center gap-1">
+                                    <Sparkles size={11} /> Môn Học Trọng Tâm
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
+                                    🎓 Ôn Thi Giữa Kỳ
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                                    676 Câu Độc Bản • 446 Câu Giữa Kỳ • 27 Bộ Đề
+                                  </span>
+                                </div>
+                                <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-lg sm:text-xl leading-tight">
+                                  Môn Học: Quản Lý Dự Án CNTT
+                                </h3>
+                                <p className="text-slate-600 dark:text-white/70 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
+                                  Tổng hợp ngân hàng trắc nghiệm ôn thi giữa kỳ chuẩn hóa từ 3 tài liệu chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning) và đề thi đại học thực tế (301 câu độc bản từ 123DOC & IS208 Review). Đầy đủ lời giải thích chi tiết tức thì từng câu.
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Quick Actions */}
+                            <div className="flex flex-wrap items-center gap-2 sm:self-start lg:self-center shrink-0">
+                              {qldaMidtermMaster && (
+                                <Link
+                                  to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
+                                  className="btn-primary py-2.5 px-4 text-xs sm:text-sm bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold flex items-center gap-1.5 shadow-md shadow-sky-600/25"
+                                  title="Vào luyện đề thi giữa kỳ toàn diện 446 câu ở chế độ ôn tập"
+                                >
+                                  <Lightbulb size={15} />
+                                  <span>Vào Ôn Giữa Kỳ (446 Câu)</span>
+                                </Link>
+                              )}
+                              {qldaMidtermTest && (
+                                <Link
+                                  to={`/quiz/play/${qldaMidtermTest._id || qldaMidtermTest.id}`}
+                                  className="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-white/10 dark:hover:bg-white/15 text-white font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                                  title="Vào thi thử tính giờ 45 phút"
+                                >
+                                  <Play size={12} fill="currentColor" />
+                                  <span>Thi Thử (40 Câu)</span>
+                                </Link>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => setIsQldaExpanded(!isQldaExpanded)}
+                                className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-white/80 font-medium text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                              >
+                                <FolderOpen size={13} className="text-sky-500" />
+                                <span>{isQldaExpanded ? `Thu gọn ${qldaQuizzes.length} đề thi` : `Xem ${qldaQuizzes.length} đề thi & chuyên đề`}</span>
+                                {isQldaExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Topics Summary Chips */}
+                          <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-white/60">
+                              <span className="font-semibold text-slate-800 dark:text-white/80 mr-1">Bao gồm 27 bộ đề:</span>
+                              <span className="px-2 py-0.5 rounded-md bg-sky-500/10 text-sky-700 dark:text-sky-300 font-semibold">Giữa Kỳ Toàn Diện (446 câu)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-semibold">3 Đề Thi Thử (120 câu)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">Slide 1: Tổng quan (15)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">Slide 2: Xác lập & Rủi ro (73)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-white/5 font-mono">Slide 3: Kế hoạch WBS/CPM/EVM (128)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/30 text-purple-700 dark:text-purple-300 font-mono">Đề ĐH 123DOC (169)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950/30 text-teal-700 dark:text-teal-300 font-mono">IS208 Review (132)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 font-mono">15 Bộ PMBOK (375)</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setIsQldaExpanded(!isQldaExpanded)}
+                              className="text-xs text-sky-600 dark:text-sky-400 hover:underline font-semibold flex items-center gap-1"
+                            >
+                              <span>{isQldaExpanded ? 'Thu gọn danh sách đề' : `Mở rộng ${qldaQuizzes.length} đề con để chọn`}</span>
+                              {isQldaExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Sub-Quizzes Nested List (when expanded or when searching) */}
+                        {(isQldaExpanded || searchTerm.trim().length > 0) && (
+                          <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-black/25 border-t border-slate-200/80 dark:border-white/10 animate-fade-in">
+                            <div className="flex items-center justify-between mb-3.5">
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/60 flex items-center gap-1.5">
+                                <Layers size={14} className="text-sky-500" /> Các bộ đề & chuyên đề môn Quản Lý Dự Án CNTT ({qldaQuizzes.length})
+                              </h4>
+                              <span className="text-[11px] text-slate-500 dark:text-white/40">Chọn đề để ôn tập tức thì hoặc thi thử</span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                              {qldaQuizzes.map(quiz => {
+                                const qId = quiz._id || quiz.id
+                                const isMaster = quiz.title.includes('Toàn Diện') || quiz.title.includes('Giữa Kỳ')
+
+                                return (
+                                  <div
+                                    key={qId}
+                                    tabIndex={0}
+                                    role="button"
+                                    aria-label={`Xem chi tiết đề thi ${quiz.title}`}
+                                    onClick={() => setInspectQuiz(quiz)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault()
+                                        setInspectQuiz(quiz)
+                                      }
+                                    }}
+                                    className={`card p-3.5 flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 cursor-pointer transition-all ${
+                                      inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
+                                        ? 'ring-2 ring-sky-500/80 bg-sky-50/40 dark:bg-sky-500/[0.08] shadow-md shadow-sky-500/10'
+                                        : isMaster
+                                        ? 'border-sky-500/40 bg-white/95 dark:bg-white/[0.04] shadow-sm hover:shadow-md hover:border-sky-500/60'
+                                        : 'hover:border-slate-300 dark:hover:border-white/20 bg-white/80 dark:bg-white/[0.02]'
+                                    }`}
+                                  >
+                                    <div>
+                                      <div className="flex items-start justify-between gap-2 mb-1.5">
+                                        <h4 className="font-display font-bold text-slate-900 dark:text-white text-xs sm:text-sm leading-snug line-clamp-1 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+                                          {quiz.title}
+                                        </h4>
+                                        <DifficultyBadge level={quiz.difficulty} />
+                                      </div>
+                                      <p className="text-slate-600 dark:text-white/60 text-xs line-clamp-2 mb-3 leading-relaxed">
+                                        {quiz.description || 'Đề thi trắc nghiệm Quản lý dự án CNTT.'}
+                                      </p>
+                                    </div>
+
+                                    <div className="pt-2.5 border-t border-slate-100 dark:border-white/5 flex items-center justify-between gap-2">
+                                      <div className="flex items-center gap-2 text-[11px] text-slate-500 dark:text-white/50 font-mono">
+                                        <span className="font-bold text-slate-700 dark:text-white/80">
+                                          {quiz.questions?.length || quiz.totalQuestions || 0} câu
+                                        </span>
+                                        <span>•</span>
+                                        <span>{quiz.timeLimitMinutes || quiz.durationMinutes || 45}p</span>
+                                      </div>
+                                      <div className="flex items-center gap-1.5">
+                                        <Link
+                                          to={`/quiz/play/${qId}?mode=practice`}
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="p-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-semibold flex items-center gap-1 transition-colors"
+                                          title="Ôn tập"
+                                        >
+                                          <Lightbulb size={12} />
+                                          <span className="hidden sm:inline">Ôn</span>
+                                        </Link>
+                                        <Link
+                                          to={`/quiz/play/${qId}`}
+                                          onClick={(e) => e.stopPropagation()}
+                                          className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-white/10 dark:hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition-colors"
+                                          title="Thi thử"
+                                        >
+                                          <Play size={11} fill="currentColor" />
+                                          <span className="hidden sm:inline">Thi</span>
+                                        </Link>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* MASTER SUBJECT HUB: CÔNG NGHỆ PHẦN MỀM (GỘP TOÀN BỘ 9 ĐỀ THI & CHUYÊN ĐỀ VÀO 1 MỤC DUY NHẤT) */}
                     {cnpmQuizzes.length > 0 && (
                       <div className="mb-6 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-white via-emerald-500/[0.03] to-teal-500/[0.06] dark:from-slate-900 dark:via-emerald-950/[0.12] dark:to-teal-950/[0.15] border-2 border-emerald-500/30 dark:border-emerald-500/25 shadow-lg shadow-emerald-500/5 hover:border-emerald-500/50 transition-all overflow-hidden">
@@ -1979,6 +2299,124 @@ export default function Dashboard() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-white/5">
+                          {/* Master Subject Row for QLDA CNTT */}
+                          {qldaQuizzes.length > 0 && (
+                            <tr className="bg-sky-500/[0.08] dark:bg-sky-500/[0.06] border-y-2 border-sky-500/25">
+                              <td className="py-3.5 px-4" colSpan={2}>
+                                <div className="flex items-center gap-2.5">
+                                  <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                    <BookOpen size={16} />
+                                  </div>
+                                  <div>
+                                    <div className="flex items-center gap-2">
+                                      <p className="font-bold text-slate-900 dark:text-white text-xs">
+                                        Môn Học: Quản Lý Dự Án CNTT (Trọn Bộ 27 Đề Ôn Thi Giữa Kỳ)
+                                      </p>
+                                      <span className="badge bg-sky-500/15 text-sky-700 dark:text-sky-300 border border-sky-500/20 text-[10px] font-bold">
+                                        446 câu GK • 27 đề
+                                      </span>
+                                    </div>
+                                    <p className="text-slate-500 dark:text-white/50 text-[11px]">
+                                      3 Slide chính khóa • 3 Đề Trọng Tâm • Đề ĐH 123DOC • IS208 Review • 15 Bộ PMBOK
+                                    </p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-3.5 px-4 font-mono font-bold text-sky-600 dark:text-sky-400">
+                                446 câu
+                              </td>
+                              <td className="py-3.5 px-4 font-mono">
+                                {qldaQuizzes.reduce((acc, q) => acc + (q.totalAttempts || 0), 0)}
+                              </td>
+                              <td className="py-3.5 px-4 text-slate-500 font-medium">
+                                {qldaQuizzes.length} bộ đề
+                              </td>
+                              <td className="py-3.5 px-4 text-right">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  {qldaMidtermMaster && (
+                                    <Link
+                                      to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
+                                      className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs"
+                                    >
+                                      🎯 Ôn Giữa Kỳ
+                                    </Link>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setIsQldaExpanded(!isQldaExpanded)}
+                                    className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-white/10 text-slate-700 dark:text-white/80 font-semibold text-xs flex items-center gap-1 transition-colors"
+                                  >
+                                    <span>{isQldaExpanded ? 'Thu gọn' : `Xem ${qldaQuizzes.length} đề`}</span>
+                                    {isQldaExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+
+                          {/* Sub-rows for QLDA when expanded */}
+                          {(isQldaExpanded || searchTerm.trim().length > 0) && qldaQuizzes.map(quiz => {
+                            const qId = quiz._id || quiz.id
+                            const isMaster = quiz.title.includes('Toàn Diện') || quiz.title.includes('Giữa Kỳ')
+
+                            return (
+                              <tr
+                                key={qId}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Xem chi tiết đề thi: ${quiz.title}`}
+                                onClick={() => setInspectQuiz(quiz)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault()
+                                    setInspectQuiz(quiz)
+                                  }
+                                }}
+                                className={`cursor-pointer transition-colors focus:outline-none ${
+                                  isMaster ? 'bg-sky-50/20 dark:bg-sky-950/10' : 'hover:bg-slate-50/80 dark:hover:bg-white/[0.04]'
+                                }`}
+                              >
+                                <td className="py-3 px-4 pl-8">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-sky-500 font-bold">↳</span>
+                                    <div>
+                                      <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
+                                      <p className="text-slate-500 dark:text-white/40 text-[10px] truncate max-w-xs">{quiz.description}</p>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4">
+                                  <DifficultyBadge level={quiz.difficulty} />
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.questions?.length || quiz.questionCount || 0}
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.totalAttempts || 0}
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/60 font-medium">
+                                  {quiz.category || 'Quản lý dự án CNTT'}
+                                </td>
+                                <td className="py-3 px-4 text-right">
+                                  <div className="flex items-center justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
+                                    <Link
+                                      to={`/quiz/play/${qId}?mode=practice`}
+                                      className="px-2 py-1 rounded bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-semibold text-xs"
+                                    >
+                                      Ôn tập
+                                    </Link>
+                                    <Link
+                                      to={`/quiz/play/${qId}`}
+                                      className="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
+                                    >
+                                      Thi
+                                    </Link>
+                                  </div>
+                                </td>
+                              </tr>
+                            )
+                          })}
+
                           {/* Master Subject Row for CNPM */}
                           {cnpmQuizzes.length > 0 && (
                             <tr className="bg-emerald-500/[0.08] dark:bg-emerald-500/[0.06] border-y-2 border-emerald-500/25">
