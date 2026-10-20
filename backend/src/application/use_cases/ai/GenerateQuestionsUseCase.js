@@ -54,9 +54,9 @@ class GenerateQuestionsUseCase {
     };
   }
 
-  async executeFromDocument({ documentText, topic = '', count = 5, difficulty = 'medium', apiKey = null }) {
-    if (!documentText || typeof documentText !== 'string' || !documentText.trim()) {
-      throw new ValidationError('Nội dung tài liệu học tập không được để trống');
+  async executeFromDocument({ documentText, imagePart = null, topic = '', count = 5, difficulty = 'medium', apiKey = null }) {
+    if (!imagePart && (!documentText || typeof documentText !== 'string' || !documentText.trim())) {
+      throw new ValidationError('Nội dung tài liệu hoặc hình ảnh không được để trống');
     }
 
     const questionCount = Math.min(Math.max(parseInt(count, 10) || 5, 1), 20);
@@ -64,11 +64,12 @@ class GenerateQuestionsUseCase {
     const chosenDifficulty = validDifficulties.includes(difficulty?.toLowerCase()) ? difficulty.toLowerCase() : 'medium';
 
     const docPayload = {
-      documentText: documentText.trim(),
+      documentText: documentText ? documentText.trim() : '',
       topic: topic ? topic.trim() : '',
       count: questionCount,
       difficulty: chosenDifficulty
     };
+    if (imagePart) docPayload.imagePart = imagePart;
     if (apiKey) docPayload.apiKey = apiKey;
     const rawQuestions = await this.aiService.generateQuestionsFromDocument(docPayload);
 

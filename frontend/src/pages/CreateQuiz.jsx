@@ -1695,11 +1695,11 @@ export default function CreateQuiz() {
                 </div>
 
                 <div>
-                  <label className="label text-xs">Tệp bài giảng PDF hoặc Slide *</label>
+                  <label className="label text-xs">Tài liệu bài giảng PDF hoặc Ảnh chụp đề thi (.JPG, .PNG) *</label>
                   <div className="relative border-2 border-dashed border-slate-300 dark:border-white/15 rounded-2xl p-4 text-center hover:border-brand-500 transition-colors bg-slate-50 dark:bg-white/[0.02]">
                     <input
                       type="file"
-                      accept=".pdf"
+                      accept=".pdf,image/*,.png,.jpg,.jpeg,.webp"
                       onChange={e => {
                         const file = e.target.files?.[0]
                         if (file) setDocFile(file)
@@ -1729,8 +1729,8 @@ export default function CreateQuiz() {
                     ) : (
                       <div className="flex flex-col items-center gap-1.5 py-2">
                         <Upload size={22} className="text-slate-400 dark:text-white/40" />
-                        <span className="text-xs font-semibold text-slate-700 dark:text-white/70">Kéo thả hoặc nhấp để chọn file PDF bài giảng</span>
-                        <span className="text-[10px] text-slate-400 dark:text-white/40">Hỗ trợ định dạng .PDF tối đa 10MB</span>
+                        <span className="text-xs font-semibold text-slate-700 dark:text-white/70">Kéo thả hoặc nhấp để chọn Ảnh chụp đề thi hoặc File PDF bài giảng</span>
+                        <span className="text-[10px] text-slate-400 dark:text-white/40">Hỗ trợ ảnh chụp đề thi (.JPG, .PNG, .WEBP) & tệp PDF tối đa 15MB</span>
                       </div>
                     )}
                   </div>

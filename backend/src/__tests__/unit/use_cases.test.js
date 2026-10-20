@@ -689,9 +689,27 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
       });
     });
 
-    it('should throw ValidationError if documentText is empty in executeFromDocument', async () => {
+    it('should throw ValidationError if documentText and imagePart are both empty in executeFromDocument', async () => {
       const useCase = new GenerateQuestionsUseCase({ aiService: mockAIService });
       await expect(useCase.executeFromDocument({ documentText: '   ' })).rejects.toThrow(ValidationError);
+    });
+
+    it('should support generating questions directly from imagePart without documentText', async () => {
+      const useCase = new GenerateQuestionsUseCase({ aiService: mockAIService });
+      const mockImage = { buffer: Buffer.from('fake-image-data'), mimeType: 'image/png' };
+      const result = await useCase.executeFromDocument({
+        imagePart: mockImage,
+        count: 3
+      });
+
+      expect(result.questions.length).toBe(1);
+      expect(mockAIService.generateQuestionsFromDocument).toHaveBeenCalledWith({
+        documentText: '',
+        imagePart: mockImage,
+        topic: '',
+        count: 3,
+        difficulty: 'medium'
+      });
     });
   });
 });

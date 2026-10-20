@@ -29,7 +29,7 @@ class GeminiAIService extends IAIService {
    * Gọi Google Generative AI với danh sách model ưu tiên (tự động chuyển sang model hoạt động nếu model trước quá tải/404)
    */
   async _callGeminiWithModelFallback(client, prompt) {
-    const candidateModels = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-flash-latest'];
+    const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-pro'];
     let lastError = null;
 
     for (const modelName of candidateModels) {
@@ -116,8 +116,55 @@ Rules:
     }
   }
 
-  async generateQuestionsFromDocument({ documentText, count = 5, difficulty = 'medium', topic = '', apiKey = null }) {
+  async generateQuestionsFromDocument({ documentText, imagePart = null, count = 5, difficulty = 'medium', topic = '', apiKey = null }) {
     const activeKey = this._sanitizeApiKey(apiKey) || this.apiKey;
+
+    // 0. Xử lý trích xuất câu hỏi trực tiếp từ ẢNH CHỤP ĐỀ THI (Gemini Vision Multimodal)
+    if (imagePart && imagePart.buffer) {
+      if (!activeKey) {
+        throw new Error('Tính năng trích xuất câu hỏi từ ảnh chụp yêu cầu kết nối mô hình thị giác Google Gemini Vision. Vui lòng thêm GEMINI_API_KEY trong file backend/.env hoặc nhập khóa API trên giao diện để sử dụng.');
+      }
+      try {
+        const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
+        const prompt = `Bạn là chuyên gia thị giác máy tính và khảo thí giáo dục. Trong ảnh đính kèm là ảnh chụp đề thi trắc nghiệm, bài tập hoặc slide bài giảng.
+Hãy đọc toàn bộ nội dung trong ảnh và trích xuất hoặc biên soạn ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
+${topic ? `Chủ đề ưu tiên: "${topic}".` : ''}
+
+Yêu cầu định dạng:
+Chỉ trả về DUY NHẤT một mảng JSON hợp lệ (không kèm markdown \`\`\`json, không có bất kỳ văn bản nào ngoài JSON) theo cấu trúc:
+[
+  {
+    "question": "Nội dung câu hỏi đọc từ ảnh?",
+    "options": ["Lựa chọn A", "Lựa chọn B", "Lựa chọn C", "Lựa chọn D"],
+    "correctAnswer": 0,
+    "explanation": "Trích dẫn giải thích vì sao đáp án này đúng"
+  }
+]
+
+Quy tắc:
+- correctAnswer là số nguyên từ 0 đến 3 (chỉ mục trong mảng options).
+- 4 lựa chọn A, B, C, D rõ ràng, bám sát ảnh chụp.
+- Ngôn ngữ: Tiếng Việt.`;
+
+        const contents = [
+          prompt,
+          {
+            inlineData: {
+              data: imagePart.buffer.toString('base64'),
+              mimeType: imagePart.mimeType || 'image/jpeg'
+            }
+          }
+        ];
+
+        const text = await this._callGeminiWithModelFallback(client, contents);
+        const parsed = this._extractJsonArray(text);
+        parsed.source = 'gemini_vision';
+        return parsed;
+      } catch (error) {
+        console.warn('⚠️ Gemini Vision Image Extraction Error:', error.message);
+        throw new Error(`Lỗi trích xuất ảnh bằng Gemini Vision: ${error.message}`);
+      }
+    }
 
     // 1. Nếu có API Key hợp lệ: Thử gọi Google Gemini với Semantic RAG Retrieval
     if (activeKey) {

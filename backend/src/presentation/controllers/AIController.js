@@ -37,12 +37,19 @@ class AIController {
   async generateFromDocument(req, res, next) {
     try {
       let extractedText = req.body.documentText || '';
+      let imagePart = null;
 
       if (req.file) {
-        const mime = req.file.mimetype;
-        const originalName = req.file.originalname.toLowerCase();
+        const mime = req.file.mimetype || '';
+        const originalName = (req.file.originalname || '').toLowerCase();
 
-        if (mime === 'application/pdf' || originalName.endsWith('.pdf')) {
+        if (mime.startsWith('image/') || ['.jpg', '.jpeg', '.png', '.webp', '.bmp'].some(ext => originalName.endsWith(ext))) {
+          imagePart = {
+            buffer: req.file.buffer,
+            mimeType: mime || 'image/jpeg',
+            originalName
+          };
+        } else if (mime === 'application/pdf' || originalName.endsWith('.pdf')) {
           const parser = new PDFParse({ data: req.file.buffer });
           try {
             const parsed = await parser.getText();
@@ -56,10 +63,10 @@ class AIController {
         }
       }
 
-      if (!extractedText.trim()) {
+      if (!extractedText.trim() && !imagePart) {
         return res.status(400).json({
           success: false,
-          message: 'Không thể trích xuất văn bản từ tài liệu tải lên hoặc tài liệu rỗng. Vui lòng chọn file PDF hoặc Slide có nội dung văn bản.'
+          message: 'Không thể trích xuất nội dung từ tệp tải lên hoặc tệp rỗng. Vui lòng chọn ảnh chụp đề thi (.JPG, .PNG) hoặc tài liệu PDF bài giảng.'
         });
       }
 
@@ -67,6 +74,7 @@ class AIController {
       const apiKey = geminiApiKey || req.headers['x-gemini-api-key'] || null;
       const result = await this.generateQuestionsUseCase.executeFromDocument({
         documentText: extractedText,
+        imagePart,
         topic,
         count,
         difficulty,
