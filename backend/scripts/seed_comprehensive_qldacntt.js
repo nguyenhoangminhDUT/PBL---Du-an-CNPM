@@ -155,6 +155,15 @@ async function run() {
       questions: midtermQuestions.slice(80, 120)
     });
 
+    quizSetsToCreate.push({
+      title: "Đề Ôn Thi Giữa Kỳ Trọng Tâm - Quản Lý Dự Án CNTT (Đề 4)",
+      description: "Đề thi thử giữa kỳ số 4 gồm 40 câu hỏi trắc nghiệm chọn lọc về Agile/Scrum, Ước lượng Three-point PERT, Kênh giao tiếp và Quản trị mua sắm.",
+      category: "Quản lý dự án CNTT",
+      difficulty: "medium",
+      topic_id: topicMap['QLDA3'],
+      questions: midtermQuestions.slice(120, 160)
+    });
+
     // 3 Chuyên đề bám sát Slide
     const s1Qs = allQuestions.filter(q => {
       const t = q.text.toLowerCase();
