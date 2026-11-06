@@ -611,14 +611,36 @@ export default function Results() {
         </div>
       )}
 
-      {/* Bottom Navigation */}
-      <div className="flex justify-center mt-10">
+      {/* Bottom Navigation: BUTTON GROUPS & PROMINENT DONE ACTION */}
+      <div className="flex flex-wrap items-center justify-center gap-3 mt-10 pt-6 border-t border-slate-200 dark:border-white/10">
         <button
+          type="button"
+          onClick={() => navigate(`/quiz/play/${result?.quizId || result?.quiz?._id || result?.quiz?.id || ''}?mode=practice`)}
+          className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4"
+          title="Làm lại đề thi này ở chế độ Ôn tập có giải thích tức thì"
+        >
+          <RotateCcw size={15} />
+          <span>Làm Lại Đề Này</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => navigate('/dashboard')}
-          className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6"
+          className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6 bg-brand-600 hover:bg-brand-500 shadow-md shadow-brand-500/20"
+          title="Hoàn tất xem kết quả và quay về trang chủ"
         >
           <LayoutDashboard size={15} />
           <span>Quay Về Bảng Điều Khiển</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigate('/my-results')}
+          className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4"
+          title="Xem bảng lịch sử điểm số và tiến bộ cá nhân"
+        >
+          <Trophy size={15} />
+          <span>Lịch Sử Bài Thi</span>
         </button>
       </div>
     </div>

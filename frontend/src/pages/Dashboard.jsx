@@ -2105,32 +2105,37 @@ export default function Dashboard() {
 
                                       <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                                         {canEdit && (
-                                          <Link
-                                            to={`/quiz/edit/${qId}`}
-                                            className="p-1 rounded text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
-                                            title="Chỉnh sửa"
-                                          >
-                                            <Edit2 size={12} />
-                                          </Link>
-                                        )}
-                                        {canEdit && (
-                                          <button
-                                            onClick={() => setSubmissionsQuiz(quiz)}
-                                            className="p-1 rounded text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
-                                            title="Bảng điểm"
-                                          >
-                                            <Award size={12} />
-                                          </button>
-                                        )}
-                                        {canEdit && (
-                                          <button
-                                            onClick={() => deleteQuiz(qId, quiz.title)}
-                                            disabled={deletingId === qId}
-                                            className="p-1 rounded text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10"
-                                            title="Xóa"
-                                          >
-                                            {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
-                                          </button>
+                                          <div className="flex items-center gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 bg-slate-100/90 dark:bg-white/10 px-1 py-0.5 rounded-lg mr-1 border border-slate-200 dark:border-white/10">
+                                            <Link
+                                              to={`/quiz/edit/${qId}`}
+                                              className="p-1 rounded text-slate-500 hover:text-brand-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool] Chỉnh sửa đề thi"
+                                            >
+                                              <Edit2 size={12} />
+                                            </Link>
+                                            <button
+                                              onClick={() => handleDuplicateQuiz(quiz)}
+                                              className="p-1 rounded text-slate-500 hover:text-brand-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool / Macro] Nhân bản đề thi 1-Click"
+                                            >
+                                              <Copy size={12} />
+                                            </button>
+                                            <button
+                                              onClick={() => setSubmissionsQuiz(quiz)}
+                                              className="p-1 rounded text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool] Xem bảng điểm & vi phạm"
+                                            >
+                                              <Award size={12} />
+                                            </button>
+                                            <button
+                                              onClick={() => deleteQuiz(qId, quiz.title)}
+                                              disabled={deletingId === qId}
+                                              className="p-1 rounded text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool] Xóa đề thi"
+                                            >
+                                              {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                                            </button>
+                                          </div>
                                         )}
                                         <Link
                                           to={`/quiz/play/${qId}?mode=practice`}
@@ -2232,32 +2237,37 @@ export default function Dashboard() {
 
                                   <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
                                     {canEdit && (
-                                      <Link
-                                        to={`/quiz/edit/${qId}`}
-                                        className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                                        title="Chỉnh sửa đề thi"
-                                      >
-                                        <Edit2 size={13} />
-                                      </Link>
-                                    )}
-                                    {canEdit && (
-                                      <button
-                                        onClick={() => setSubmissionsQuiz(quiz)}
-                                        className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-colors"
-                                        title="Xem bảng điểm & kết quả làm bài"
-                                      >
-                                        <Award size={13} />
-                                      </button>
-                                    )}
-                                    {canEdit && (
-                                      <button
-                                        onClick={() => deleteQuiz(qId, quiz.title)}
-                                        disabled={deletingId === qId}
-                                        className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
-                                        title="Xóa đề thi"
-                                      >
-                                        {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
-                                      </button>
+                                      <div className="flex items-center gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 bg-slate-100/90 dark:bg-white/10 px-1 py-0.5 rounded-lg mr-1 border border-slate-200 dark:border-white/10">
+                                        <Link
+                                          to={`/quiz/edit/${qId}`}
+                                          className="p-1 rounded text-slate-500 hover:text-brand-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                          title="[Hover Tool] Chỉnh sửa đề thi"
+                                        >
+                                          <Edit2 size={12} />
+                                        </Link>
+                                        <button
+                                          onClick={() => handleDuplicateQuiz(quiz)}
+                                          className="p-1 rounded text-slate-500 hover:text-brand-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                          title="[Hover Tool / Macro] Nhân bản đề thi 1-Click"
+                                        >
+                                          <Copy size={12} />
+                                        </button>
+                                        <button
+                                          onClick={() => setSubmissionsQuiz(quiz)}
+                                          className="p-1 rounded text-slate-500 hover:text-emerald-600 dark:hover:text-emerald-400 hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                          title="[Hover Tool] Xem bảng điểm & vi phạm"
+                                        >
+                                          <Award size={12} />
+                                        </button>
+                                        <button
+                                          onClick={() => deleteQuiz(qId, quiz.title)}
+                                          disabled={deletingId === qId}
+                                          className="p-1 rounded text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                          title="[Hover Tool] Xóa đề thi"
+                                        >
+                                          {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                                        </button>
+                                      </div>
                                     )}
                                     <Link
                                       to={`/quiz/play/${qId}?mode=practice`}

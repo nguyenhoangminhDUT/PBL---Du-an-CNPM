@@ -1055,7 +1055,7 @@ export default function CreateQuiz() {
                     <div
                       key={q._id}
                       onClick={() => setActiveQIndex(idx)}
-                      className={`p-3 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5 ${
+                      className={`p-3 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5 group ${
                         isActive
                           ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/15 shadow-sm'
                           : 'border-slate-200 dark:border-white/5 bg-slate-50 dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/15'
@@ -1080,13 +1080,13 @@ export default function CreateQuiz() {
                         </p>
                       </div>
 
-                      {/* Streamlined Repetition Actions: Duplicate & Remove */}
-                      <div className="flex items-center gap-1" onClick={e => e.stopPropagation()}>
+                      {/* HOVER TOOLS: Duplicate & Remove actions on question item */}
+                      <div className="flex items-center gap-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
                         <button
                           type="button"
                           onClick={() => duplicateQuestion(idx)}
                           className="p-1 rounded text-slate-400 dark:text-white/30 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
-                          title="Nhân bản câu hỏi này"
+                          title="[Hover Tool] Nhân bản câu hỏi này"
                         >
                           <Copy size={12} />
                         </button>
@@ -1095,7 +1095,7 @@ export default function CreateQuiz() {
                             type="button"
                             onClick={() => removeQuestion(idx)}
                             className="p-1 rounded text-slate-400 dark:text-white/30 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors"
-                            title="Xóa câu hỏi này"
+                            title="[Hover Tool] Xóa câu hỏi này"
                           >
                             <Trash2 size={12} />
                           </button>

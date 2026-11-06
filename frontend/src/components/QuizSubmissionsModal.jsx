@@ -265,7 +265,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                       const violations = Number(r.tabSwitchCount) || 0
 
                       return (
-                        <tr key={resId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
+                        <tr key={resId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors group">
                           <td className="py-3 px-4 text-slate-400 dark:text-white/40 font-mono font-medium">
                             {idx + 1}
                           </td>
@@ -313,8 +313,8 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                               to={`/quiz/results/${resId}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-brand-600 dark:text-brand-400 hover:underline font-semibold"
-                              title="Mở xem lại chi tiết bài làm trong tab mới"
+                              className="inline-flex items-center gap-1 text-brand-600 dark:text-brand-400 font-semibold text-xs sm:opacity-0 sm:group-hover:opacity-100 transition-opacity bg-brand-50 dark:bg-brand-500/10 px-2.5 py-1 rounded-lg border border-brand-500/20 hover:bg-brand-100 dark:hover:bg-brand-500/20"
+                              title="[Hover Tool] Mở xem lại chi tiết bài làm trong tab mới"
                             >
                               <span>Xem bài</span>
                               <ExternalLink size={12} />
