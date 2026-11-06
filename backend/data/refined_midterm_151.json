@@ -1,0 +1,1965 @@
+[
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý dự án CNTT, khái niệm 'Tam giác sắt' (Triple Constraint) truyền thống bao gồm những yếu tố nào sau đây?",
+    "options": [
+      "A. Chất lượng, Rủi ro, Nguồn lực",
+      "B. Phạm vi, Thời gian, Chi phí",
+      "C. Phạm vi, Chất lượng, Nhân sự",
+      "D. Thời gian, Ngân sách, Công nghệ"
+    ],
+    "correct_answer": "B. Phạm vi, Thời gian, Chi phí",
+    "explanation": "Căn cứ Slide 1 (Trang 5-7): Mô hình 'Tam giác sắt' (Triple Constraint) kinh điển khẳng định một dự án luôn bị chi phối bởi 3 ràng buộc phụ thuộc lẫn nhau: Phạm vi (Scope - công việc cần làm), Thời gian (Time - lịch trình bàn giao) và Chi phí (Cost - ngân sách/tài nguyên). Khi thay đổi một cạnh thì ít nhất một trong hai cạnh còn lại và chất lượng ở trung tâm sẽ phải điều chỉnh theo.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Cấu trúc phân chia công việc (WBS - Work Breakdown Structure) được hiểu tốt nhất là gì?",
+    "options": [
+      "A. Danh sách tất cả các nhân viên tham gia dự án",
+      "B. Biểu đồ thể hiện tiến độ thời gian của dự án",
+      "C. Sự phân chia phân cấp các công việc cần thực hiện để đạt được mục tiêu dự án",
+      "D. Một danh mục các rủi ro có thể xảy ra"
+    ],
+    "correct_answer": "C. Sự phân chia phân cấp các công việc cần thực hiện để đạt được mục tiêu dự án",
+    "explanation": "Căn cứ Slide 3 (Trang 6-7): Cấu trúc phân rã công việc (WBS) là kỹ thuật chia nhỏ dự án theo thứ bậc thành các gói công việc nhỏ hơn, có thể gán người chịu trách nhiệm và đo lường được nhằm đảm bảo đạt được mục tiêu dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong phương pháp Đường găng (Critical Path Method), đặc điểm của một hoạt động nằm trên đường găng là gì?",
+    "options": [
+      "A. Có thời gian dự phòng (Float/Slack) bằng",
+      "B. Là hoạt động ngắn nhất trong dự án",
+      "C. Luôn là hoạt động tốn kém chi phí nhất",
+      "D. Không thể bị trì hoãn bởi bất kỳ lý do gì"
+    ],
+    "correct_answer": "A. Có thời gian dự phòng (Float/Slack) bằng",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Đường găng là chuỗi các công việc không có thời gian dự phòng. Do đó, tất cả các hoạt động nằm trên đường găng đều có độ trễ an toàn Total Float = 0 (hoặc âm nếu tiến độ đã bị trễ so với kế hoạch ban đầu). Bất kỳ sự chậm trễ nào trên đường găng sẽ trực tiếp kéo lùi ngày hoàn thành toàn dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Chiến lược ứng phó rủi ro nào đang được áp dụng khi một công ty mua bảo hiểm cho hệ thống máy chủ của dự án?",
+    "options": [
+      "A. Chấp nhận rủi ro (Acceptance)",
+      "B. Giảm thiểu rủi ro (Mitigation)",
+      "C. Né tránh rủi ro (Avoidance)",
+      "D. Chuyển giao rủi ro (Transfer)"
+    ],
+    "correct_answer": "D. Chuyển giao rủi ro (Transfer)",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Chuyển giao rủi ro (Risk Transference) là việc dịch chuyển hậu quả và trách nhiệm tài chính của rủi ro sang một bên thứ ba (chẳng hạn như mua bảo hiểm tài sản, hoặc ký hợp đồng thuê ngoài với nhà thầu chuyên nghiệp) để giảm thiểu thiệt hại trực tiếp cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Chỉ số biến động chi phí (CV - Cost Variance) được tính theo công thức nào trong quản lý giá trị thu được (EVM)?",
+    "options": [
+      "A. CV = EV / AC",
+      "B. CV = EV - PV",
+      "C. CV = EV - AC",
+      "D. CV = BAC - EAC"
+    ],
+    "correct_answer": "C. CV = EV - AC",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Công thức chuẩn trong Quản lý giá trị thu được (EVM) xác định Sai lệch chi phí CV = EV - AC. Trong đó: EV (Earned Value) là giá trị công việc đã hoàn thành, AC (Actual Cost) là chi phí thực tế đã bỏ ra. Nếu CV > 0 tức dự án đang tiết kiệm chi phí, CV < 0 tức dự án đang bị vượt ngân sách.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Sự khác biệt chính giữa 'San bằng nguồn lực' (Resource Leveling) và 'Làm mịn nguồn lực' (Resource Smoothing) là gì?",
+    "options": [
+      "A. San bằng nguồn lực có thể làm thay đổi đường găng và ngày kết thúc dự án",
+      "B. Làm mịn nguồn lực luôn ưu tiên cắt giảm nhân sự",
+      "C. Cả hai phương pháp đều không ảnh hưởng đến tiến độ",
+      "D. San bằng nguồn lực chỉ áp dụng cho dự án CNTT"
+    ],
+    "correct_answer": "A. San bằng nguồn lực có thể làm thay đổi đường găng và ngày kết thúc dự án",
+    "explanation": "Căn cứ Slide 3 (Trang 15-16): Kỹ thuật San bằng nguồn lực (Resource Leveling) điều chỉnh việc phân bổ tài nguyên để tránh tình trạng nhân sự bị quá tải tại một thời điểm nhất định. Do ưu tiên hạn chế số lượng nhân lực, kỹ thuật này thường đẩy lùi các công việc sang các khoảng thời gian trống và dẫn đến hệ quả làm kéo dài thời gian kết thúc dự án cũng như có thể làm thay đổi đường găng.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Theo mô hình Tuckman về phát triển nhóm, giai đoạn nào thường xảy ra xung đột khi các thành viên bắt đầu bộc lộ quan điểm cá nhân?",
+    "options": [
+      "A. Giai đoạn Sóng gió (Storming).",
+      "B. Giai đoạn Hình thành (Forming).",
+      "C. Giai đoạn Ổn định (Norming).",
+      "D. Giai đoạn Hoạt động hiệu quả (Performing)."
+    ],
+    "correct_answer": "A. Giai đoạn Sóng gió (Storming).",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Giai đoạn Sóng gió (Storming) trong mô hình Tuckman là thời điểm các thành viên trong nhóm bắt đầu bộc lộ cá tính, tranh luận về phương pháp tiếp cận công việc và phân chia vai trò, dẫn đến các xung đột nội bộ cần có sự định hướng xử lý của Project Manager.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kiểm soát chất lượng (Quality Control) khác với Đảm bảo chất lượng (Quality Assurance) ở điểm nào?",
+    "options": [
+      "A. QC tập trung vào quy trình, QA tập trung vào sản phẩm",
+      "B. QC thực hiện sau khi dự án kết thúc, QA thực hiện trong khi lập kế hoạch",
+      "C. QC tập trung vào kiểm tra kết quả đầu ra, QA tập trung vào cải tiến quy trình thực hiện",
+      "D. Không có sự khác biệt giữa hai khái niệm này"
+    ],
+    "correct_answer": "A. QC tập trung vào quy trình, QA tập trung vào sản phẩm",
+    "explanation": "Căn cứ Slide 3 (Trang 29-32): Quản trị chất lượng dự án CNTT bao gồm việc lập kế hoạch chất lượng, thực hiện đảm bảo chất lượng và kiểm soát chất lượng nhằm ngăn ngừa khuyết tật.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Công thức tính thời gian mong đợi (Expected Duration) trong kỹ thuật PERT (Beta distribution) là gì?",
+    "options": [
+      "A. (Lạc quan + 4 x Khả quan nhất + Bi quan) /",
+      "B. (Lạc quan + Khả quan nhất + Bi quan) /",
+      "C. (Lạc quan + Bi quan) /",
+      "D. (4 x Lạc quan + Bi quan) /"
+    ],
+    "correct_answer": "A. (Lạc quan + 4 x Khả quan nhất + Bi quan) /",
+    "explanation": "Căn cứ Slide 3 (Trang 11): Kỹ thuật PERT sử dụng công thức trung bình có trọng số Beta với 3 mốc ước lượng: Thời gian mong đợi Te = (O + 4M + P) / 6 (trong đó O: Lạc quan - Optimistic, M: Khả thi nhất - Most Likely, P: Bi quan - Pessimistic). Mốc khả thi nhất được nhân trọng số 4.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khi lựa chọn dự án CNTT, chỉ số giá trị hiện tại thuần (NPV - Net Present Value) dương (> 0) có ý nghĩa gì?",
+    "options": [
+      "A. Dự án chắc chắn sẽ thất bại về mặt kỹ thuật",
+      "B. Khoản đầu tư dự kiến sẽ mang lại lợi nhuận cao hơn chi phí vốn",
+      "C. Thời gian hoàn vốn của dự án là vô hạn",
+      "D. Dự án chỉ mang lại giá trị phi tài chính"
+    ],
+    "correct_answer": "B. Khoản đầu tư dự kiến sẽ mang lại lợi nhuận cao hơn chi phí vốn",
+    "explanation": "Căn cứ Slide 2 (Trang 12-15): Chỉ số Giá trị hiện tại thuần NPV > 0 (dương) có nghĩa là tổng giá trị hiện tại của các dòng tiền thu về trong tương lai sau khi chiết khấu lớn hơn chi phí đầu tư ban đầu, chứng minh dự án có khả năng sinh lời và khả thi về mặt kinh tế.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Vai trò chính của Hội đồng kiểm soát thay đổi (CCB - Change Control Board) là gì?",
+    "options": [
+      "A. Tự mình thực hiện các thay đổi mã nguồn",
+      "B. Phê duyệt hoặc bác bỏ các yêu cầu thay đổi đối với các đường cơ sở của dự án",
+      "C. Viết báo cáo hàng ngày cho khách hàng",
+      "D. Tuyển dụng nhân sự mới cho nhóm dự án"
+    ],
+    "correct_answer": "A. Tự mình thực hiện các thay đổi mã nguồn",
+    "explanation": "Căn cứ Slide 1 (Trang 15): Hội đồng kiểm soát thay đổi (CCB - Change Control Board) là nhóm các bên liên quan được chỉ định chính thức, chịu trách nhiệm xem xét, đánh giá tác động, phê duyệt hoặc bác bỏ các yêu cầu thay đổi đối với các đường cơ sở của dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật giải quyết xung đột 'Né tránh/Rút lui' (Withdrawal/Avoidance) phù hợp nhất trong trường hợp nào?",
+    "options": [
+      "A. Khi vấn đề rất quan trọng và cần giải quyết ngay lập tức",
+      "B. Khi bạn muốn tạo mối quan hệ lâu dài với đối phương",
+      "C. Khi vấn đề không quan trọng hoặc bạn cần thêm thời gian để chuẩn bị",
+      "D. Khi bạn chắc chắn mình đúng 100%"
+    ],
+    "correct_answer": "C. Khi vấn đề không quan trọng hoặc bạn cần thêm thời gian để chuẩn bị",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Chế độ Né tránh/Rút lui (Withdrawal/Avoidance) phù hợp khi vấn đề phát sinh chưa cấp bách, không quá quan trọng hoặc người quản lý dự án chưa nắm đủ dữ liệu và cần thêm thời gian để chuẩn bị trước khi đối thoại chính thức.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Định luật Brooks trong quản lý dự án phần mềm phát biểu điều gì?",
+    "options": [
+      "A. Thêm người vào một dự án phần mềm đang trễ sẽ làm nó trễ thêm",
+      "B. Năng suất lập trình tăng gấp đôi sau mỗi hai năm",
+      "C. Càng nhiều người làm thì dự án càng nhanh hoàn thành",
+      "D. Chi phí phần mềm luôn thấp hơn chi phí phần cứng"
+    ],
+    "correct_answer": "A. Thêm người vào một dự án phần mềm đang trễ sẽ làm nó trễ thêm",
+    "explanation": "Căn cứ Slide 3 (Trang 17): 'Định luật Brooks' (The Mythical Man-Month của Fred Brooks) phát biểu: 'Thêm nhân lực vào một dự án phần mềm đang chậm tiến độ sẽ chỉ làm nó càng chậm hơn'. Nguyên nhân là vì chi phí đào tạo người mới và chi phí kênh giao tiếp phối hợp gia tăng đột biến, tiêu hao năng suất của các lập trình viên kỳ cựu.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong phân tích Pareto áp dụng cho quản lý lỗi phần mềm, quy tắc 80/20 có nghĩa là gì?",
+    "options": [
+      "A. 80% thời gian dự án nên dành cho lập trình và 20% cho kiểm thử.",
+      "B. Khoảng 80% các vấn đề/lỗi thường xuất phát từ 20% các nguyên nhân cốt lõi hoặc module.",
+      "C. 80% lập trình viên chỉ tạo ra được 20% giá trị cho sản phẩm.",
+      "D. Chỉ nên sửa 20% số lỗi nghiêm trọng nhất để tiết kiệm 80% chi phí."
+    ],
+    "correct_answer": "A. 80% thời gian dự án nên dành cho lập trình và 20% cho kiểm thử.",
+    "explanation": "Căn cứ Slide 3 (Trang 32): Nguyên lý Pareto (Quy tắc 80/20) trong quản lý chất lượng chỉ ra rằng 80% các sai sót hoặc sự cố phần mềm thường xuất phát từ 20% các nguyên nhân gốc rễ then chốt. Biểu đồ Pareto kết hợp biểu đồ cột và đường tích lũy giúp người quản lý tập trung giải quyết 20% nguyên nhân trọng yếu này.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 1 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Loại hợp đồng nào mang lại rủi ro thấp nhất cho bên mua trong một dự án thuê ngoài CNTT có phạm vi công việc rõ ràng?",
+    "options": [
+      "A. Hợp đồng theo thời gian và vật liệu (T&M)",
+      "B. Hợp đồng chi phí cộng phí cố định (CPFF)",
+      "C. Hợp đồng giá cố định hoàn toàn (FFP)",
+      "D. Hợp đồng không ràng buộc"
+    ],
+    "correct_answer": "A. Hợp đồng theo thời gian và vật liệu (T&M)",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Chuyển giao rủi ro (Risk Transference) là việc dịch chuyển hậu quả và trách nhiệm tài chính của rủi ro sang một bên thứ ba (chẳng hạn như mua bảo hiểm tài sản, hoặc ký hợp đồng thuê ngoài với nhà thầu chuyên nghiệp) để giảm thiểu thiệt hại trực tiếp cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý chất lượng phần mềm, sự khác biệt giữa 'Verification' (Kiểm chứng) và 'Validation' (Xác nhận) là gì?",
+    "options": [
+      "A. Verification kiểm tra xem sản phẩm có đáp ứng yêu cầu người dùng không, còn Validation kiểm tra quy trình.",
+      "B. Verification tập trung vào việc xây dựng sản phẩm đúng cách, còn Validation tập trung vào việc xây dựng đúng sản phẩm.",
+      "C. Cả hai thuật ngữ đều có ý nghĩa hoàn toàn giống nhau và có thể thay thế cho nhau.",
+      "D. Verification chỉ thực hiện sau khi code xong, còn Validation thực hiện trong khi code."
+    ],
+    "correct_answer": "B. Verification tập trung vào việc xây dựng sản phẩm đúng cách, còn Validation tập trung vào việc xây dựng đúng sản phẩm.",
+    "explanation": "Căn cứ Slide 3 (Trang 31): Verification (Kiểm chứng) trả lời câu hỏi: 'Chúng ta có xây dựng sản phẩm đúng cách hay không?' (đáp ứng đúng thông số thiết kế). Còn Validation (Xác thực) trả lời câu hỏi: 'Chúng ta có xây dựng đúng sản phẩm hay không?' (đáp ứng đúng nhu cầu thực tế của người dùng).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý rủi ro, chiến lược 'Enhance' (Tăng cường) thường được áp dụng cho loại rủi ro nào?",
+    "options": [
+      "A. Các rủi ro tiêu cực có tác động lớn đến ngân sách.",
+      "B. Các rủi ro tích cực (cơ hội) nhằm tăng khả năng hoặc tác động của chúng.",
+      "C. Các rủi ro không thể xác định được nguyên nhân gốc rễ.",
+      "D. Các rủi ro đã xảy ra trong quá khứ và có khả năng lặp lại."
+    ],
+    "correct_answer": "A. Các rủi ro tiêu cực có tác động lớn đến ngân sách.",
+    "explanation": "Căn cứ Slide 2 (Trang 20-23) và Slide 3 (Trang 24-28): Quản trị rủi ro dự án là quá trình chủ động nhận diện, phân tích định tính/định lượng, lập kế hoạch ứng phó và giám sát các sự kiện không chắc chắn để tối đa hóa cơ hội và giảm thiểu tổn thất cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Phương pháp ước tính chi phí 'Bottom-up' (Dưới lên) có ưu điểm lớn nhất là gì?",
+    "options": [
+      "A. Thực hiện cực kỳ nhanh chóng và tốn ít công sức nhất.",
+      "B. Cung cấp độ chính xác cao nhất do dựa trên chi tiết của từng gói công việc.",
+      "C. Không cần sự tham gia của các thành viên kỹ thuật trong nhóm.",
+      "D. Phù hợp nhất khi thông tin về dự án còn rất mơ hồ ở giai đoạn đầu."
+    ],
+    "correct_answer": "B. Cung cấp độ chính xác cao nhất do dựa trên chi tiết của từng gói công việc.",
+    "explanation": "Căn cứ Slide 3 (Trang 19): Phương pháp ước tính từ dưới lên (Bottom-up Estimating) tiến hành ước tính chi phí chi tiết cho từng gói công việc/hoạt động ở cấp thấp nhất của WBS, sau đó cộng dồn (roll-up) lên các cấp trên. Đây là phương pháp có độ chính xác cao nhất nhưng tốn nhiều thời gian và công sức nhất.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Tài liệu nào chính thức cho phép dự án bắt đầu và cung cấp cho giám đốc dự án quyền hạn sử dụng nguồn lực tổ chức?",
+    "options": [
+      "A. Kế hoạch quản lý dự án (Project Management Plan).",
+      "B. Điều lệ dự án (Project Charter).",
+      "C. Báo cáo khả thi (Feasibility Study).",
+      "D. Hợp đồng dịch vụ phần mềm (Service Contract)."
+    ],
+    "correct_answer": "B. Điều lệ dự án (Project Charter).",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong Quản lý giá trị thu được (EVM), nếu chỉ số hiệu quả tiến độ (SPI) bằng 0.8, điều đó có nghĩa là gì?",
+    "options": [
+      "A. Dự án đang vượt tiến độ so với kế hoạch.",
+      "B. Dự án đang chậm tiến độ so với kế hoạch.",
+      "C. Dự án đang tiết kiệm được 20% chi phí ngân sách.",
+      "D. Dự án đã hoàn thành được đúng 80% tổng khối lượng công việc."
+    ],
+    "correct_answer": "B. Dự án đang chậm tiến độ so với kế hoạch.",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Chỉ số hiệu suất tiến độ SPI = EV / PV. Khi SPI < 1 (ví dụ SPI = 0.8 hay 0.9), tỷ lệ công việc hoàn thành thực tế thấp hơn so với kế hoạch đã lập (EV < PV), đồng nghĩa với việc dự án đang bị chậm tiến độ so với lịch trình (Behind schedule).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật 'Resource Leveling' (San bằng nguồn lực) thường dẫn đến hệ quả gì đối với tiến độ dự án?",
+    "options": [
+      "A. Làm rút ngắn thời gian hoàn thành dự án một cách đáng kể.",
+      "B. Thường làm kéo dài thời gian kết thúc dự án do hạn chế về nguồn lực tại một thời điểm.",
+      "C. Giảm bớt khối lượng công việc tổng thể của dự án.",
+      "D. Không làm thay đổi ngày kết thúc dự án trong mọi trường hợp."
+    ],
+    "correct_answer": "B. Thường làm kéo dài thời gian kết thúc dự án do hạn chế về nguồn lực tại một thời điểm.",
+    "explanation": "Căn cứ Slide 3 (Trang 15-16): Kỹ thuật San bằng nguồn lực (Resource Leveling) điều chỉnh việc phân bổ tài nguyên để tránh tình trạng nhân sự bị quá tải tại một thời điểm nhất định. Do ưu tiên hạn chế số lượng nhân lực, kỹ thuật này thường đẩy lùi các công việc sang các khoảng thời gian trống và dẫn đến hệ quả làm kéo dài thời gian kết thúc dự án cũng như có thể làm thay đổi đường găng.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 2 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Nếu một dự án CNTT tăng số lượng thành viên từ 5 người lên 10 người, số lượng kênh liên lạc (communication channels) sẽ thay đổi như thế nào?",
+    "options": [
+      "A. Tăng từ 10 kênh lên 45 kênh.",
+      "B. Tăng từ 20 kênh lên 100 kênh.",
+      "C. Tăng từ 5 kênh lên 10 kênh.",
+      "D. Tăng từ 15 kênh lên 90 kênh."
+    ],
+    "correct_answer": "A. Tăng từ 10 kênh lên 45 kênh.",
+    "explanation": "Căn cứ Slide 3 (Trang 33-34): Quản lý truyền thông đảm bảo việc thu thập, lưu trữ, phân phối và kiểm soát thông tin dự án được thông suốt, kịp thời và chính xác giữa các bên liên quan.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật nào được sử dụng để xác định chuỗi các hoạt động dài nhất trong dự án và xác định thời gian hoàn thành ngắn nhất có thể?",
+    "options": [
+      "A. Biểu đồ Burn-down",
+      "B. Phương pháp Đường găng (Critical Path Method)",
+      "C. Kỹ thuật Delphi",
+      "D. Phân tích SWOT"
+    ],
+    "correct_answer": "B. Phương pháp Đường găng (Critical Path Method)",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong phân tích Earned Value Management (EVM), nếu chỉ số SPI (Schedule Performance Index) nhỏ hơn 1, điều đó có nghĩa là gì?",
+    "options": [
+      "A. Dự án đang chậm tiến độ so với kế hoạch",
+      "B. Dự án đang vượt tiến độ so với kế hoạch",
+      "C. Dự án đang tiết kiệm được chi phí",
+      "D. Dự án đang vượt quá ngân sách"
+    ],
+    "correct_answer": "A. Dự án đang chậm tiến độ so với kế hoạch",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Phương pháp Quản lý giá trị thu được (EVM) tích hợp phạm vi, thời gian và chi phí để theo dõi sức khỏe tổng thể của dự án thông qua các chỉ số PV, EV, AC, CPI, SPI.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Sự khác biệt chính giữa Đảm bảo chất lượng (Quality Assurance - QA) và Kiểm soát chất lượng (Quality Control - QC) là gì?",
+    "options": [
+      "A. QA tập trung vào sản phẩm cuối cùng, QC tập trung vào quy trình",
+      "B. QA tập trung vào quy trình để ngăn ngừa lỗi, QC tập trung vào việc phát hiện lỗi trong sản phẩm",
+      "C. QA do khách hàng thực hiện, QC do nhóm dự án thực hiện",
+      "D. QA chỉ thực hiện ở cuối dự án, QC thực hiện suốt dự án"
+    ],
+    "correct_answer": "A. QA tập trung vào sản phẩm cuối cùng, QC tập trung vào quy trình",
+    "explanation": "Căn cứ Slide 3 (Trang 31): Đảm bảo chất lượng (Quality Assurance - QA) là hoạt động định hướng quy trình (Process-oriented) nhằm chủ động phòng ngừa lỗi phát sinh. Ngược lại, Kiểm soát chất lượng (Quality Control - QC) là hoạt động định hướng sản phẩm (Product-oriented) nhằm kiểm tra, phát hiện và sửa chữa các lỗi có trong sản phẩm đầu ra.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Tại sao việc 'Ước lượng tham số' (Parametric Estimating) thường chính xác hơn 'Ước lượng tương tự' (Analogous Estimating)?",
+    "options": [
+      "A. Vì nó dựa trên ý kiến của các chuyên gia giàu kinh nghiệm nhất",
+      "B. Vì nó sử dụng các mối quan hệ thống kê giữa dữ liệu lịch sử và các biến số dự án",
+      "C. Vì nó luôn cộng thêm 50% thời gian dự phòng",
+      "D. Vì nó chỉ áp dụng cho các dự án có quy mô cực nhỏ"
+    ],
+    "correct_answer": "A. Vì nó dựa trên ý kiến của các chuyên gia giàu kinh nghiệm nhất",
+    "explanation": "Căn cứ Slide 3 (Trang 14): Ma trận phân công trách nhiệm (RAM - Responsibility Assignment Matrix, điển hình là biểu đồ RACI) là công cụ ánh xạ các gói công việc trong WBS với các thành viên cụ thể trong nhóm dự án để xác định rõ ai làm, ai chịu trách nhiệm, ai được tham vấn và ai cần nhận thông tin.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Hoạt động nào sau đây thuộc giai đoạn 'Kết thúc dự án' (Project Closing)?",
+    "options": [
+      "A. Xác định các bên liên quan chính",
+      "B. Lập kế hoạch quản lý rủi ro",
+      "C. Tổng kết bài học kinh nghiệm (Lessons Learned)",
+      "D. Phân bổ nguồn lực cho các gói công việc"
+    ],
+    "correct_answer": "C. Tổng kết bài học kinh nghiệm (Lessons Learned)",
+    "explanation": "Căn cứ Slide 1 (Trang 16): Trong giai đoạn Kết thúc dự án (Project Closing), một trong những hoạt động quản trị quan trọng nhất là tổng kết Bài học kinh nghiệm (Lessons Learned) để lưu trữ vào cơ sở tri thức của tổ chức (OPA), giúp các dự án tương lai kế thừa và tránh lặp lại sai sót.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khi xảy ra xung đột giữa các thành viên trong nhóm về giải pháp kỹ thuật, phương pháp 'Collaborating/Problem Solving' hướng tới kết quả nào?",
+    "options": [
+      "A. Bên thắng - Bên thua",
+      "B. Cả hai bên cùng thua",
+      "C. Win - Win (Cả hai bên cùng hài lòng với giải pháp tối ưu)",
+      "D. Nhượng bộ hoàn toàn từ một phía"
+    ],
+    "correct_answer": "A. Bên thắng - Bên thua",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Các chế độ giải quyết xung đột bao gồm: Đối đầu/Giải quyết vấn đề (hướng đến win-win), Thỏa hiệp, Làm mịn, Ép buộc và Né tránh.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 3 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Phương pháp ước lượng 'Three-point Estimating' (PERT) sử dụng ba giá trị nào để tính toán?",
+    "options": [
+      "A. Giá trị nhỏ nhất, Trung bình, Giá trị lớn nhất",
+      "B. Lạc quan, Bi quan, Có khả năng xảy ra nhất",
+      "C. Chi phí nhân công, Chi phí thiết bị, Chi phí dự phòng",
+      "D. Giờ làm việc, Số dòng code, Số lượng bug"
+    ],
+    "correct_answer": "B. Lạc quan, Bi quan, Có khả năng xảy ra nhất",
+    "explanation": "Căn cứ Slide 3 (Trang 11): Kỹ thuật ước lượng 3 điểm (Three-point Estimating) đòi hỏi đội dự án ước tính 3 mốc thời gian: Lạc quan (Optimistic - kịch bản tốt nhất), Bi quan (Pessimistic - kịch bản xấu nhất), và Khả thi nhất (Most Likely - kịch bản thực tế nhất).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong tiêu chuẩn PMBOK 7, nguyên tắc nào yêu cầu người quản lý dự án phải hành động một cách có trách nhiệm để bảo vệ các nguồn lực và tuân thủ các quy định đạo đức?",
+    "options": [
+      "A. Sự quản lý cẩn trọng (Stewardship)",
+      "B. Sự tập trung vào giá trị (Focus on value)",
+      "C. Tư duy hệ thống (Systems thinking)",
+      "D. Khả năng thích ứng và phục hồi (Resilience)"
+    ],
+    "correct_answer": "A. Sự quản lý cẩn trọng (Stewardship)",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Một dự án CNTT có giá trị thu được (EV) là 45.000 USD và giá trị kế hoạch (PV) là 50.000 USD, chỉ số hiệu suất tiến độ (SPI) và tình trạng dự án là gì?",
+    "options": [
+      "A. SPI = 1,11 và nhanh hơn tiến độ",
+      "B. SPI = 0,9 và chậm tiến độ",
+      "C. SPI = 0,9 và vượt ngân sách",
+      "D. SPI = 1,11 và đúng tiến độ"
+    ],
+    "correct_answer": "A. SPI = 1,11 và nhanh hơn tiến độ",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Phương pháp Quản lý giá trị thu được (EVM) tích hợp phạm vi, thời gian và chi phí để theo dõi sức khỏe tổng thể của dự án thông qua các chỉ số PV, EV, AC, CPI, SPI.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Công cụ quản lý chất lượng nào hoạt động dựa trên nguyên tắc 80 phần trăm vấn đề bắt nguồn từ 20 phần trăm nguyên nhân?",
+    "options": [
+      "A. Biểu đồ kiểm soát (Control Chart)",
+      "B. Biểu đồ Pareto",
+      "C. Biểu đồ phân tán (Scatter Diagram)",
+      "D. Biểu đồ cột (Histogram)"
+    ],
+    "correct_answer": "B. Biểu đồ Pareto",
+    "explanation": "Căn cứ Slide 3 (Trang 32): Nguyên lý Pareto (Quy tắc 80/20) trong quản lý chất lượng chỉ ra rằng 80% các sai sót hoặc sự cố phần mềm thường xuất phát từ 20% các nguyên nhân gốc rễ then chốt. Biểu đồ Pareto kết hợp biểu đồ cột và đường tích lũy giúp người quản lý tập trung giải quyết 20% nguyên nhân trọng yếu này.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Một dự án có EV = 20.000 USD và chi phí thực tế (AC) là 25.000 USD, chỉ số hiệu suất chi phí (CPI) của dự án này phản ánh điều gì?",
+    "options": [
+      "A. CPI = 0,8 và dự án đang chi tiêu vượt ngân sách",
+      "B. CPI = 1,25 và dự án đang tiết kiệm chi phí",
+      "C. CPI = 0,8 và dự án đang dưới ngân sách",
+      "D. CPI = 1,25 và dự án đang vượt ngân sách"
+    ],
+    "correct_answer": "B. CPI = 1,25 và dự án đang tiết kiệm chi phí",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Phương pháp Quản lý giá trị thu được (EVM) tích hợp phạm vi, thời gian và chi phí để theo dõi sức khỏe tổng thể của dự án thông qua các chỉ số PV, EV, AC, CPI, SPI.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Quy tắc 100 phần trăm trong việc xây dựng Cấu trúc phân rã công việc (WBS) có ý nghĩa như thế nào?",
+    "options": [
+      "A. Dự án phải hoàn thành 100 phần trăm các tính năng mà khách hàng mong muốn",
+      "B. Tổng hợp công việc ở các cấp con phải bằng chính xác 100 phần trăm công việc ở cấp cha",
+      "C. Mỗi gói công việc phải được giao cho 100 phần trăm nguồn lực hiện có",
+      "D. Chỉ số hiệu suất dự án phải luôn đạt 100 phần trăm"
+    ],
+    "correct_answer": "A. Dự án phải hoàn thành 100 phần trăm các tính năng mà khách hàng mong muốn",
+    "explanation": "Căn cứ Slide 3 (Trang 7): Quy tắc 100% (The 100% Rule) là nguyên lý bất di bất dịch của WBS, quy định rằng cấu trúc WBS phải bao quát chính xác 100% phạm vi công việc đã xác định của dự án, không được bỏ sót công việc cần thiết và tuyệt đối không chứa công việc thừa ngoài phạm vi (tránh Scope Creep). Tổng công việc ở các cấp con phải bằng 100% công việc ở cấp cha.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Cơ sở tham chiếu phạm vi (Scope Baseline) trong quản lý dự án bao gồm những tài liệu nào sau đây?",
+    "options": [
+      "A. Điều lệ dự án, WBS và Từ điển WBS",
+      "B. Tuyên bố phạm vi dự án, WBS và Từ điển WBS",
+      "C. Kế hoạch quản lý phạm vi, WBS và Danh sách hoạt động",
+      "D. Tuyên bố phạm vi dự án, Lịch trình dự án và Ngân sách"
+    ],
+    "correct_answer": "A. Điều lệ dự án, WBS và Từ điển WBS",
+    "explanation": "Căn cứ Slide 3 (Trang 2 & Trang 6): Đường cơ sở phạm vi (Scope Baseline) được phê duyệt chính thức bao gồm 3 cấu phần không thể tách rời: Bản tuyên bố phạm vi dự án (Project Scope Statement), Cấu trúc phân rã công việc (WBS), và Từ điển WBS (WBS Dictionary).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Hoạt động nào đảm bảo rằng các sản phẩm và tài liệu của dự án được kiểm soát về phiên bản, tính toàn vẹn và có khả năng truy vết lịch sử thay đổi?",
+    "options": [
+      "A. Quản lý chất lượng",
+      "B. Quản lý cấu hình (Configuration Management)",
+      "C. Kiểm soát phạm vi",
+      "D. Báo cáo hiệu suất"
+    ],
+    "correct_answer": "B. Quản lý cấu hình (Configuration Management)",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật giải quyết xung đột nào được coi là tối ưu nhất vì nó hướng tới việc các bên cùng thảo luận để tìm ra giải pháp mang lại lợi ích cho tất cả?",
+    "options": [
+      "A. Cưỡng ép (Forcing)",
+      "B. Né tránh (Avoiding)",
+      "C. Hợp tác/Giải quyết vấn đề (Collaborating/Problem Solving)",
+      "D. Xoa dịu/Thích nghi (Smoothing/Accommodating)"
+    ],
+    "correct_answer": "C. Hợp tác/Giải quyết vấn đề (Collaborating/Problem Solving)",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Kỹ thuật Hợp tác / Giải quyết vấn đề (Collaborating / Problem Solving) là chế độ giải quyết xung đột tốt nhất (Win-Win). Các bên cùng ngồi lại đối thoại cởi mở, phân tích nguyên nhân gốc rễ và đưa ra giải pháp toàn diện thỏa mãn được lợi ích cốt lõi của tất cả các bên.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Đặc điểm chính của mô hình phát triển phần mềm theo kiểu lặp (Iterative Development) là gì?",
+    "options": [
+      "A. Hoàn thành toàn bộ dự án trong một chu kỳ duy nhất",
+      "B. Cải thiện và mở rộng sản phẩm thông qua các chu kỳ lặp lại dựa trên phản hồi",
+      "C. Không cho phép bất kỳ thay đổi nào sau khi giai đoạn thiết kế kết thúc",
+      "D. Yêu cầu tất cả các nguồn lực phải tham gia ngay từ đầu dự án"
+    ],
+    "correct_answer": "B. Cải thiện và mở rộng sản phẩm thông qua các chu kỳ lặp lại dựa trên phản hồi",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong chi phí chất lượng (COQ), chi phí dành cho các hoạt động kiểm thử (Testing) và thanh tra (Inspections) được phân loại vào nhóm nào?",
+    "options": [
+      "A. Chi phí phòng ngừa (Prevention Costs)",
+      "B. Chi phí đánh giá (Appraisal Costs)",
+      "C. Chi phí thất bại nội bộ (Internal Failure Costs)",
+      "D. Chi phí thất bại bên ngoài (External Failure Costs)"
+    ],
+    "correct_answer": "A. Chi phí phòng ngừa (Prevention Costs)",
+    "explanation": "Căn cứ Slide 3 (Trang 32): Trong mô hình Chi phí Chất lượng (Cost of Quality - COQ), chi phí thực hiện kiểm thử phần mềm (Testing), rà soát mã nguồn (Code Review) và nghiệm thu thuộc nhóm 'Chi phí đánh giá' (Appraisal Costs) nhằm xác định mức độ phù hợp với yêu cầu chất lượng.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 4 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Công cụ nào được sử dụng để ưu tiên các rủi ro bằng cách đánh giá xác suất xảy ra và mức độ ảnh hưởng của chúng đối với dự án?",
+    "options": [
+      "A. Cây quyết định (Decision Tree)",
+      "B. Ma trận Xác suất và Tác động (Probability and Impact Matrix)",
+      "C. Biểu đồ Tornado",
+      "D. Mô phỏng Monte Carlo"
+    ],
+    "correct_answer": "B. Ma trận Xác suất và Tác động (Probability and Impact Matrix)",
+    "explanation": "Căn cứ Slide 2 (Trang 21) và Slide 3 (Trang 26): Phân tích rủi ro định tính (Qualitative Risk Analysis) sử dụng Ma trận Xác suất - Tác động (P-I Matrix) để nhân hệ số xác suất với mức độ thiệt hại, từ đó xếp hạng độ ưu tiên cho các rủi ro (Cao, Trung bình, Thấp) để phân bổ nguồn lực ứng phó.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý tiến độ dự án theo phương pháp CPM (Critical Path Method), một công việc có 'Total Float' (Dự phòng tổng cộng) bằng 0 có nghĩa là gì?",
+    "options": [
+      "A. Công việc đó nằm trên đường găng (Critical Path)",
+      "B. Công việc đó có thể bắt đầu muộn hơn d��� kiến mà không ảnh hưởng tiến độ",
+      "C. Dự án đang bị chậm tiến độ nghiêm trọng",
+      "D. Công việc đó không có mối liên hệ với các công việc khác"
+    ],
+    "correct_answer": "A. Công việc đó nằm trên đường găng (Critical Path)",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Đường găng là chuỗi các công việc không có thời gian dự phòng. Do đó, tất cả các hoạt động nằm trên đường găng đều có độ trễ an toàn Total Float = 0 (hoặc âm nếu tiến độ đã bị trễ so với kế hoạch ban đầu). Bất kỳ sự chậm trễ nào trên đường găng sẽ trực tiếp kéo lùi ngày hoàn thành toàn dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Cấu trúc phân chia công việc (WBS) có đơn vị nhỏ nhất ở cấp thấp nhất được gọi là gì?",
+    "options": [
+      "A. Dự án con (Sub-project).",
+      "B. Nhiệm vụ (Task).",
+      "C. Gói công việc (Work Package).",
+      "D. Cột mốc (Milestone)."
+    ],
+    "correct_answer": "C. Gói công việc (Work Package).",
+    "explanation": "Căn cứ Slide 3 (Trang 6): Trong phân rã WBS, đơn vị nhỏ nhất ở tầng phân rã cuối cùng được gọi là Gói công việc (Work Package). Đây là cấp độ đủ chi tiết để người quản lý dự án có thể ước tính thời gian, gán nguồn lực chịu trách nhiệm và dự toán ngân sách một cách chính xác.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Phương pháp ước tính nào dựa trên các dữ liệu lịch sử và các tham số thống kê (như dòng mã hoặc số lượng điểm chức năng) để tính toán chi phí/thời gian?",
+    "options": [
+      "A. Ước tính tương tự (Analogous Estimating)",
+      "B. Ước tính từ dưới lên (Bottom-up Estimating)",
+      "C. Ước tính tham số (Parametric Estimating)",
+      "D. Ước tính ba điểm (Three-point Estimating)"
+    ],
+    "correct_answer": "C. Ước tính tham số (Parametric Estimating)",
+    "explanation": "Căn cứ Slide 3 (Trang 19): Mô hình ước tính tham số (Parametric Estimating) sử dụng các mối quan hệ thống kê toán học giữa dữ liệu lịch sử và các tham số đo lường (như đơn giá trên một mét vuông diện tích, hoặc chi phí cho một Function Point) để tính toán chi phí dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Loại hợp đồng nào phù hợp nhất khi bên thuê muốn thuê nhân sự CNTT theo giờ để thực hiện các nhiệm vụ chưa xác định rõ phạm vi ngay từ đầu?",
+    "options": [
+      "A. Hợp đồng trọn gói (Fixed Price)",
+      "B. Hợp đồng chi phí hoàn lại (Cost Plus)",
+      "C. Hợp đồng thời gian và vật liệu (Time and Material - T&M)",
+      "D. Hợp đồng giá cố định có điều chỉnh (FP-EPA)"
+    ],
+    "correct_answer": "C. Hợp đồng thời gian và vật liệu (Time and Material - T&M)",
+    "explanation": "Căn cứ Slide 3 (Trang 36-37): Hợp đồng thời gian và vật liệu (Time & Material - T&M) là loại hợp đồng kết hợp (lai ghép), thường áp dụng khi thuê nhân sự chuyên gia CNTT hoặc khi phạm vi công việc chưa thể xác định rõ ràng, thanh toán dựa trên số giờ làm việc thực tế và vật tư tiêu hao.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 5 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Một rủi ro mới xuất hiện trực tiếp do việc triển khai một biện pháp ứng phó rủi ro trước đó được gọi là gì?",
+    "options": [
+      "A. Rủi ro tồn đọng (Residual Risk)",
+      "B. Rủi ro thứ cấp (Secondary Risk)",
+      "C. Rủi ro chính (Primary Risk)",
+      "D. Sự kiện bất ngờ (Unknown Unknown)"
+    ],
+    "correct_answer": "A. Rủi ro tồn đọng (Residual Risk)",
+    "explanation": "Căn cứ Slide 2 (Trang 20-23) và Slide 3 (Trang 24-28): Quản trị rủi ro dự án là quá trình chủ động nhận diện, phân tích định tính/định lượng, lập kế hoạch ứng phó và giám sát các sự kiện không chắc chắn để tối đa hóa cơ hội và giảm thiểu tổn thất cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Giai đoạn 'Kiểm thử chấp nhận người dùng' (UAT) trong dự án phần mềm đóng vai trò gì?",
+    "options": [
+      "A. Để các lập trình viên tự kiểm tra xem mã nguồn có lỗi cú pháp hay không.",
+      "B. Xác nhận rằng hệ thống đáp ứng đúng nhu cầu và quy trình nghiệp vụ của người dùng cuối.",
+      "C. Kiểm tra khả năng chịu tải của hệ thống khi có hàng triệu người truy cập cùng lúc.",
+      "D. Đảm bảo rằng tất cả các máy tính của khách hàng đều đã được cài đặt hệ điều hành mới nhất."
+    ],
+    "correct_answer": "B. Xác nhận rằng hệ thống đáp ứng đúng nhu cầu và quy trình nghiệp vụ của người dùng cuối.",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Thuật ngữ 'Gold Plating' (Mạ vàng) trong quản lý phạm vi dự án CNTT ám chỉ điều gì?",
+    "options": [
+      "A. Tự ý thêm các tính năng không có trong yêu cầu ban đầu của khách hàng.",
+      "B. Sử dụng các linh kiện phần cứng đắt tiền nhất cho hệ thống.",
+      "C. Phạm vi dự án bị mở rộng do yêu cầu liên tục từ phía khách hàng.",
+      "D. Quá trình kiểm thử kỹ lưỡng để đảm bảo phần mềm không có lỗi."
+    ],
+    "correct_answer": "A. Tự ý thêm các tính năng không có trong yêu cầu ban đầu của khách hàng.",
+    "explanation": "Căn cứ Slide 3 (Trang 4): 'Gold Plating' (Mạ vàng) là hành động đội dự án tự ý bổ sung thêm các tính năng, tiện ích nằm ngoài hợp đồng/yêu cầu ban đầu với mong muốn làm khách hàng ngạc nhiên hoặc hài lòng. Hành động này bị chuẩn PMBOK khuyến nghị tránh vì làm tiêu hao chi phí, phát sinh rủi ro lỗi và công sức không cần thiết.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 6 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Phân tích rủi ro định tính (Qualitative Risk Analysis) tập trung vào việc gì?",
+    "options": [
+      "A. Đánh giá xác suất và tác động của rủi ro để xếp hạng ưu tiên.",
+      "B. Tính toán chính xác số tiền thiệt hại bằng đô la cho mỗi rủi ro.",
+      "C. Lập danh sách tất cả các rủi ro có thể xảy ra mà không cần phân loại.",
+      "D. Mua các công cụ phần mềm đắt tiền để mô phỏng rủi ro."
+    ],
+    "correct_answer": "A. Đánh giá xác suất và tác động của rủi ro để xếp hạng ưu tiên.",
+    "explanation": "Căn cứ Slide 2 (Trang 21) và Slide 3 (Trang 26): Phân tích rủi ro định tính (Qualitative Risk Analysis) sử dụng Ma trận Xác suất - Tác động (P-I Matrix) để nhân hệ số xác suất với mức độ thiệt hại, từ đó xếp hạng độ ưu tiên cho các rủi ro (Cao, Trung bình, Thấp) để phân bổ nguồn lực ứng phó.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Sản phẩm tối thiểu khả thi (Minimum Viable Product - MVP) trong phát triển phần mềm có mục đích chính là gì?",
+    "options": [
+      "A. Là bản demo sơ sài chỉ để trình chiếu cho các nhà đầu tư xem.",
+      "B. Là phiên bản sản phẩm có đủ các tính năng cơ bản để thu thập phản hồi từ khách hàng với nỗ lực ít nhất.",
+      "C. Là một sản phẩm đã hoàn thiện 100% nhưng chưa được tối ưu hóa về hiệu năng.",
+      "D. Là một module phần mềm được viết ra để kiểm thử tính khả thi của công nghệ mới."
+    ],
+    "correct_answer": "D. Là một module phần mềm được viết ra để kiểm thử tính khả thi của công nghệ mới.",
+    "explanation": "Căn cứ Slide 2 (Trang 16): Nghiên cứu tính khả thi (Feasibility Study) là bản đánh giá toàn diện trước khi khởi động dự án nhằm xác định xem dự án có khả thi về mặt kỹ thuật (công nghệ đáp ứng được), kinh tế (có hiệu quả tài chính) và tổ chức/vận hành hay không.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Hiện tượng 'Scope Creep' (Phình vi phạm vi) trong dự án phần mềm thường được hiểu là gì?",
+    "options": [
+      "A. Việc mở rộng phạm vi dự án một cách có kiểm soát và đã được phê duyệt ngân sách.",
+      "B. Sự gia tăng không kiểm soát của các yêu cầu dự án mà không có sự điều chỉnh tương ứng về thời gian và nguồn lực.",
+      "C. Quá trình cắt giảm các tính năng không cần thiết để đảm bảo dự án hoàn thành đúng hạn.",
+      "D. Sự thay đổi công nghệ sử dụng trong dự án do yêu cầu từ phía đội ngũ phát triển."
+    ],
+    "correct_answer": "B. Sự gia tăng không kiểm soát của các yêu cầu dự án mà không có sự điều chỉnh tương ứng về thời gian và nguồn lực.",
+    "explanation": "Căn cứ Slide 3 (Trang 3 & Trang 7): Hiện tượng 'Scope Creep' (Phình phạm vi) là sự gia tăng và bổ sung không kiểm soát các tính năng/yêu cầu vào dự án mà không có sự đánh giá, phê duyệt chính thức qua quy trình Change Control hoặc không điều chỉnh tương ứng về ngân sách và thời hạn bàn giao.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong kỹ thuật ước lượng Three-point Estimation (PERT), công thức tính thời gian mong đợi (Te) theo phân phối Beta là gì?",
+    "options": [
+      "A. Te = (O + M + P) /",
+      "B. Te = (O + 4M + P) /",
+      "C. Te = (O + 6M + P) /",
+      "D. Te = (O + 2M + P) /"
+    ],
+    "correct_answer": "B. Te = (O + 4M + P) /",
+    "explanation": "Căn cứ Slide 3 (Trang 11): Kỹ thuật PERT sử dụng công thức trung bình có trọng số Beta với 3 mốc ước lượng: Thời gian mong đợi Te = (O + 4M + P) / 6 (trong đó O: Lạc quan - Optimistic, M: Khả thi nhất - Most Likely, P: Bi quan - Pessimistic). Mốc khả thi nhất được nhân trọng số 4.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Cấu trúc phân chia công việc (WBS) tuân theo quy tắc '100% Rule', quy tắc này có ý nghĩa gì?",
+    "options": [
+      "A. Tất cả thành viên phải dành 100% thời gian cho dự án",
+      "B. WBS phải bao hàm 100% công việc được xác định trong phạm vi dự án và không có công việc thừa",
+      "C. Dự án chỉ kết thúc khi đã hoàn thành 100% các dòng code ban đầu",
+      "D. Ngân sách dự phòng phải luôn bằng 100% chi phí dự kiến"
+    ],
+    "correct_answer": "A. Tất cả thành viên phải dành 100% thời gian cho dự án",
+    "explanation": "Căn cứ Slide 3 (Trang 7): Quy tắc 100% (The 100% Rule) là nguyên lý bất di bất dịch của WBS, quy định rằng cấu trúc WBS phải bao quát chính xác 100% phạm vi công việc đã xác định của dự án, không được bỏ sót công việc cần thiết và tuyệt đối không chứa công việc thừa ngoài phạm vi (tránh Scope Creep). Tổng công việc ở các cấp con phải bằng 100% công việc ở cấp cha.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Tại sao việc thực hiện 'Lessons Learned' (Bài học kinh nghiệm) lại quan trọng nhất ở giai đoạn kết thúc dự án?",
+    "options": [
+      "A. Để tìm ra ai là người mắc lỗi và xử phạt",
+      "B. Để cải thiện hiệu quả quản lý cho các dự án tương lai trong tổ chức",
+      "C. Để có lý do giải ngân nốt phần ngân sách còn lại",
+      "D. Để thuyết phục khách hàng ký thêm hợp đồng mới ngay lập tức"
+    ],
+    "correct_answer": "B. Để cải thiện hiệu quả quản lý cho các dự án tương lai trong tổ chức",
+    "explanation": "Căn cứ Slide 1 (Trang 16): Trong giai đoạn Kết thúc dự án (Project Closing), một trong những hoạt động quản trị quan trọng nhất là tổng kết Bài học kinh nghiệm (Lessons Learned) để lưu trữ vào cơ sở tri thức của tổ chức (OPA), giúp các dự án tương lai kế thừa và tránh lặp lại sai sót.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong phong cách lãnh đạo Servant Leadership (Lãnh đạo ph��c vụ), ưu tiên hàng đầu của người lãnh đạo là gì?",
+    "options": [
+      "A. Ra lệnh và kiểm soát mọi hoạt động của cấp dưới",
+      "B. Phục vụ và hỗ trợ nhóm để họ có thể phát huy tối đa năng lực và loại bỏ các rào cản",
+      "C. Tập trung vào việc báo cáo tiến độ cho ban giám đốc",
+      "D. Tự mình đưa ra mọi quyết định kỹ thuật quan trọng"
+    ],
+    "correct_answer": "B. Phục vụ và hỗ trợ nhóm để họ có thể phát huy tối đa năng lực và loại bỏ các rào cản",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 7 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong mô hình phát triển phần mềm Waterfall (Thác nước), giai đoạn nào thường tốn nhiều chi phí nhất nếu phát hiện ra sai sót từ giai đoạn trước đó?",
+    "options": [
+      "A. Giai đoạn Thu thập yêu cầu",
+      "B. Giai đoạn Thiết kế hệ thống",
+      "C. Giai đoạn Bảo trì và vận hành",
+      "D. Giai đoạn Lập kế hoạch dự án"
+    ],
+    "correct_answer": "A. Giai đoạn Thu thập yêu cầu",
+    "explanation": "Căn cứ Slide 3 (Trang 19-23): Quản lý chi phí dự án bao gồm các quá trình ước tính chi phí, lập ngân sách để thiết lập đường cơ sở chi phí và kiểm soát chi phí bằng kỹ thuật EVM.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Đặc điểm cốt lõi của phương pháp 'Fast Tracking' trong quản lý tiến độ dự án CNTT là gì?",
+    "options": [
+      "A. Bổ sung thêm nguồn lực để đẩy nhanh tốc độ thực hiện các công việc.",
+      "B. Thực hiện song song các hoạt động hoặc các giai đoạn vốn dĩ được lên kế hoạch thực hiện tuần tự.",
+      "C. Cắt bớt các tính năng không quan trọng để tập trung hoàn thành dự án đúng hạn.",
+      "D. Thay đổi phạm vi dự án để giảm bớt các nhiệm vụ nằm trên đường găng."
+    ],
+    "correct_answer": "B. Thực hiện song song các hoạt động hoặc các giai đoạn vốn dĩ được lên kế hoạch thực hiện tuần tự.",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Kỹ thuật Rút ngắn tiến độ bằng Trình tự nhanh (Fast Tracking) thực hiện song song các hoạt động hoặc các giai đoạn vốn dĩ được lên kế hoạch thực hiện tuần tự (ví dụ: vừa thiết kế vừa lập trình). Kỹ thuật này giúp tiết kiệm thời gian nhưng làm gia tăng rủi ro phải làm lại (Rework).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý rủi ro dự án phần mềm, chiến lược 'Né tránh' (Avoidance) được áp dụng khi nào?",
+    "options": [
+      "A. Khi dự án quyết định loại bỏ nguyên nhân gây ra rủi ro hoặc thay đổi kế hoạch để bảo vệ mục tiêu dự án.",
+      "B. Khi dự án mua bảo hiểm hoặc thuê bên thứ ba thực hiện phần việc rủi ro.",
+      "C. Khi dự án chấp nhận hậu quả của rủi ro và lập quỹ dự phòng tài chính.",
+      "D. Khi dự án nỗ lực giảm xác suất xảy ra hoặc giảm tác động của rủi ro."
+    ],
+    "correct_answer": "A. Khi dự án quyết định loại bỏ nguyên nhân gây ra rủi ro hoặc thay đổi kế hoạch để bảo vệ mục tiêu dự án.",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Né tránh rủi ro (Risk Avoidance) là hành động thay đổi kế hoạch, phạm vi hoặc quyết định không thực hiện một hạng mục (như từ chối đấu thầu khi thấy không khả thi, hoặc hủy bỏ dùng thư viện phần mềm nhiều lỗi) nhằm triệt tiêu hoàn toàn mối nguy cơ gây rủi ro.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khái niệm 'Đường găng' (Critical Path) trong sơ đồ mạng dự án được định nghĩa như thế nào?",
+    "options": [
+      "A. Là chuỗi các công việc có tổng thời gian thực hiện ngắn nhất trong dự án.",
+      "B. Là chuỗi các công việc có tổng thời gian thực hiện dài nhất và xác định thời gian hoàn thành dự án.",
+      "C. Là tập hợp các công việc có chi phí thực hiện cao nhất trong dự án.",
+      "D. Là chuỗi các công việc có nhiều rủi ro kỹ thuật nhất cần được giám sát chặt chẽ."
+    ],
+    "correct_answer": "B. Là chuỗi các công việc có tổng thời gian thực hiện dài nhất và xác định thời gian hoàn thành dự án.",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Phương pháp Đường găng (CPM - Critical Path Method) xác định chuỗi các hoạt động phụ thuộc lẫn nhau có tổng thời gian thực hiện dài nhất trong sơ đồ mạng. Độ dài của chuỗi này quyết định thời gian tối thiểu sớm nhất để toàn bộ dự án có thể về đích.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật ước lượng 'Function Point Analysis' (FPA) dựa trên yếu tố nào để xác định quy mô phần mềm?",
+    "options": [
+      "A. Số lượng dòng mã nguồn (Lines of Code) mà lập trình viên viết ra.",
+      "B. Các chức năng mà phần mềm cung cấp cho người dùng cuối dựa trên các đầu vào, đầu ra, truy vấn và tệp dữ liệu.",
+      "C. Tổng số giờ làm việc dự kiến của toàn bộ đội ngũ phát triển.",
+      "D. Mức độ phức tạp của thuật toán và các cấu trúc dữ liệu bên trong hệ thống."
+    ],
+    "correct_answer": "B. Các chức năng mà phần mềm cung cấp cho người dùng cuối dựa trên các đầu vào, đầu ra, truy vấn và tệp dữ liệu.",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật ước lượng PERT (Program Evaluation and Review Technique) sử dụng công thức nào để tính thời gian kỳ vọng (Te)?",
+    "options": [
+      "A. Te = (Lạc quan + Bi quan) / 2.",
+      "B. Te = (Lạc quan + 4 lần Khả năng nhất + Bi quan) / 6.",
+      "C. Te = (Lạc quan + Khả năng nhất + Bi quan) / 3.",
+      "D. Te = Khả năng nhất + (Bi quan - Lạc quan) / 4."
+    ],
+    "correct_answer": "B. Te = (Lạc quan + 4 lần Khả năng nhất + Bi quan) / 6.",
+    "explanation": "Căn cứ Slide 3 (Trang 11): Kỹ thuật PERT sử dụng công thức trung bình có trọng số Beta với 3 mốc ước lượng: Thời gian mong đợi Te = (O + 4M + P) / 6 (trong đó O: Lạc quan - Optimistic, M: Khả thi nhất - Most Likely, P: Bi quan - Pessimistic). Mốc khả thi nhất được nhân trọng số 4.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 8 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khái niệm 'Kế hoạch dự phòng' (Contingency Plan) trong quản lý rủi ro dự án được sử dụng khi nào?",
+    "options": [
+      "A. Được sử dụng ngay từ khi dự án bắt đầu để thay thế kế hoạch chính.",
+      "B. Được kích hoạt khi một rủi ro đã xác định trước đó thực sự xảy ra.",
+      "C. Được sử dụng để quản lý các rủi ro không thể xác định được (Unknown-Unknowns).",
+      "D. Được thực hiện khi dự án đã hoàn thành thành công để lưu trữ."
+    ],
+    "correct_answer": "B. Được kích hoạt khi một rủi ro đã xác định trước đó thực sự xảy ra.",
+    "explanation": "Căn cứ Slide 2 (Trang 22-23) và Slide 3 (Trang 28): Kế hoạch dự phòng (Contingency Plan) bao gồm các quy trình và hành động đã được chuẩn bị sẵn từ trước, nhưng chỉ được chính thức kích hoạt đưa vào vận hành khi một rủi ro đã xác định thực sự xảy ra (vượt ngưỡng cảnh báo).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Hiện tượng các yêu cầu bổ sung liên tục được đưa vào dự án mà không có sự kiểm soát về chi phí, thời gian và nguồn lực được gọi là gì?",
+    "options": [
+      "A. Gold Plating (Mạ vàng)",
+      "B. Scope Creep (Phình đại phạm vi)",
+      "C. Quản lý thay đổi",
+      "D. Phân tích khoảng cách"
+    ],
+    "correct_answer": "A. Gold Plating (Mạ vàng)",
+    "explanation": "Căn cứ Slide 3 (Trang 19-23): Quản lý chi phí dự án bao gồm các quá trình ước tính chi phí, lập ngân sách để thiết lập đường cơ sở chi phí và kiểm soát chi phí bằng kỹ thuật EVM.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Nếu một dự án phần mềm có chỉ số hiệu suất chi phí (CPI) là 0,7 và chỉ số hiệu suất tiến độ (SPI) là 1,2, tình trạng của dự án hiện tại như thế nào?",
+    "options": [
+      "A. Dưới ngân sách và chậm tiến độ",
+      "B. Vượt ngân sách và nhanh hơn tiến độ",
+      "C. Vượt ngân sách và chậm tiến độ",
+      "D. Dưới ngân sách và nhanh hơn tiến độ"
+    ],
+    "correct_answer": "B. Vượt ngân sách và nhanh hơn tiến độ",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Chỉ số hiệu suất chi phí CPI = EV / AC. Khi CPI < 1 (ví dụ CPI = 0.8), có nghĩa là cứ mỗi 1 USD chi ra trong thực tế, dự án chỉ thu lại được 0.8 USD giá trị công việc hoàn thành. Điều này chứng minh dự án đang chi tiêu kém hiệu quả và bị vượt ngân sách (Over budget).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật nào được sử dụng để xác định các nguyên nhân chính gây ra phần lớn các lỗi trong sản phẩm phần mềm dựa trên quy tắc 80/20?",
+    "options": [
+      "A. Biểu đồ kiểm soát",
+      "B. Biểu đồ xương cá (Ishikawa)",
+      "C. Biểu đồ Pareto",
+      "D. Biểu đồ phân tán"
+    ],
+    "correct_answer": "C. Biểu đồ Pareto",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong loại hợp đồng nào bên mua chịu rủi ro cao nhất về mặt chi phí nếu phạm vi công việc không được xác định rõ ràng?",
+    "options": [
+      "A. Hợp đồng giá cố định (Fixed Price)",
+      "B. Hợp đồng chi phí hoàn lại (Cost Reimbursable)",
+      "C. Hợp đồng thời gian và vật liệu (T & M)",
+      "D. Hợp đồng đơn giá"
+    ],
+    "correct_answer": "A. Hợp đồng giá cố định (Fixed Price)",
+    "explanation": "Căn cứ Slide 2 (Trang 20-23) và Slide 3 (Trang 24-28): Quản trị rủi ro dự án là quá trình chủ động nhận diện, phân tích định tính/định lượng, lập kế hoạch ứng phó và giám sát các sự kiện không chắc chắn để tối đa hóa cơ hội và giảm thiểu tổn thất cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Văn phòng quản lý dự án (PMO) đóng vai trò 'Kiểm soát' (Controlling) thực hiện nhiệm vụ nào sau đây?",
+    "options": [
+      "A. Cung cấp các biểu mẫu và hướng dẫn thực hành tốt nhất",
+      "B. Trực tiếp quản lý và chịu trách nhiệm về kết quả dự án",
+      "C. Yêu cầu sự tuân thủ thông qua các khung quản trị và kiểm tra",
+      "D. Chỉ đóng vai trò tư vấn khi người quản lý dự án yêu cầu"
+    ],
+    "correct_answer": "C. Yêu cầu sự tuân thủ thông qua các khung quản trị và kiểm tra",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý chất lượng theo tiêu chuẩn Six Sigma, mức chất lượng 6 Sigma tương ứng với bao nhiêu lỗi trên một triệu cơ hội (DPMO)?",
+    "options": [
+      "A. 3,4",
+      "B. 6,2",
+      "C. 807",
+      "D. 233"
+    ],
+    "correct_answer": "A. 3,4",
+    "explanation": "Căn cứ Slide 3 (Trang 29-32): Quản trị chất lượng dự án CNTT bao gồm việc lập kế hoạch chất lượng, thực hiện đảm bảo chất lượng và kiểm soát chất lượng nhằm ngăn ngừa khuyết tật.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 9 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Phương pháp ước tính chi phí nào dựa trên dữ liệu lịch sử từ các dự án tương tự trong quá khứ và có độ chính xác thấp hơn nhưng thực hiện nhanh hơn?",
+    "options": [
+      "A. Ước tính từ dưới lên (Bottom-up)",
+      "B. Ước tính tham số (Parametric)",
+      "C. Ước tính tương tự (Analogous)",
+      "D. Ước tính ba điểm (Three-point)"
+    ],
+    "correct_answer": "C. Ước tính tương tự (Analogous)",
+    "explanation": "Căn cứ Slide 3 (Trang 19): Ước tính tương tự (Analogous Estimating - Top-down) sử dụng chi phí thực tế của các dự án tương tự đã thực hiện trong quá khứ làm cơ sở ước tính cho dự án hiện tại. Phương pháp này thực hiện nhanh, tốn ít chi phí nhưng độ chính xác không cao.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Chi phí nào đã chi ra trong quá khứ và không thể thu hồi được, do đó không nên được xem xét khi đưa ra quyết định tiếp tục dự án?",
+    "options": [
+      "A. Chi phí cơ hội (Opportunity Cost)",
+      "B. Chi phí chìm (Sunk Cost)",
+      "C. Chi phí biến đổi (Variable Cost)",
+      "D. Chi phí gián tiếp (Indirect Cost)"
+    ],
+    "correct_answer": "A. Chi phí cơ hội (Opportunity Cost)",
+    "explanation": "Căn cứ Slide 3 (Trang 19-23): Quản lý chi phí dự án bao gồm các quá trình ước tính chi phí, lập ngân sách để thiết lập đường cơ sở chi phí và kiểm soát chi phí bằng kỹ thuật EVM.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Biểu đồ nào được sử dụng để xác định nguyên nhân gốc rễ của một vấn đề chất lượng trong phần mềm?",
+    "options": [
+      "A. Biểu đồ Pareto",
+      "B. Biểu đồ kiểm soát (Control Chart)",
+      "C. Biểu đồ xương cá (Ishikawa)",
+      "D. Biểu đồ phân tán (Scatter Diagram)"
+    ],
+    "correct_answer": "C. Biểu đồ xương cá (Ishikawa)",
+    "explanation": "Căn cứ Slide 3 (Trang 32): Biểu đồ xương cá (Fishbone Diagram / Ishikawa Diagram) còn gọi là biểu đồ nhân quả (Cause-and-Effect), là công cụ chất lượng đồ họa dùng để truy tìm và phân tích các nguyên nhân gốc rễ (Root Cause Analysis) dẫn đến một sự cố hoặc khuyết tật cụ thể trong dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật nào giúp tối ưu hóa việc sử dụng nguồn lực bằng cách điều chỉnh ngày bắt đầu/kết thúc hoạt động nhưng thường làm kéo dài thời gian dự án?",
+    "options": [
+      "A. Resource Smoothing",
+      "B. Resource Leveling",
+      "C. Crashing",
+      "D. Fast Tracking"
+    ],
+    "correct_answer": "B. Resource Leveling",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 10 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Thuật ngữ 'Workaround' trong quản lý rủi ro dự án CNTT được hiểu là gì?",
+    "options": [
+      "A. Một kế hoạch dự phòng đã được chuẩn bị sẵn",
+      "B. Một phản ứng không được lập kế hoạch trước đối với một rủi ro tiêu cực đã xảy ra",
+      "C. Một quy trình để tránh làm việc vào ngày nghỉ",
+      "D. Một kỹ thuật để giảm bớt số lượng công việc trong WBS"
+    ],
+    "correct_answer": "B. Một phản ứng không được lập kế hoạch trước đối với một rủi ro tiêu cực đã xảy ra",
+    "explanation": "Căn cứ Slide 2 (Trang 22): Thuật ngữ 'Workaround' chỉ phản ứng ứng phó đột xuất, chưa từng được dự tính hay đưa vào kế hoạch từ trước, được áp dụng ngay tại thời điểm một rủi ro tiêu cực bất ngờ bùng phát trong dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Cuộc họp khởi động dự án (Kick-off meeting) thường được tổ chức vào thời điểm nào là hiệu quả nhất?",
+    "options": [
+      "A. Trước khi Bản hiến chương dự án được các bên liên quan phê duyệt.",
+      "B. Sau khi giai đoạn lập kế hoạch hoàn tất và bắt đầu giai đoạn thực thi dự án.",
+      "C. Sau khi sản phẩm đã được kiểm thử xong và chuẩn bị bàn giao cho khách hàng.",
+      "D. Khi dự án gặp phải vấn đề nghiêm trọng cần giải quyết gấp về nhân sự."
+    ],
+    "correct_answer": "B. Sau khi giai đoạn lập kế hoạch hoàn tất và bắt đầu giai đoạn thực thi dự án.",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Chiến lược giải quyết xung đột nào được coi là tối ưu nhất (Win-Win) trong quản lý đội ngũ dự án?",
+    "options": [
+      "A. Thỏa hiệp (Compromising).",
+      "B. Né tránh (Avoiding).",
+      "C. Hợp tác và Giải quyết vấn đề (Collaborating/Problem Solving).",
+      "D. Ép buộc (Forcing)."
+    ],
+    "correct_answer": "C. Hợp tác và Giải quyết vấn đề (Collaborating/Problem Solving).",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Kỹ thuật Hợp tác / Giải quyết vấn đề (Collaborating / Problem Solving) là chế độ giải quyết xung đột tốt nhất (Win-Win). Các bên cùng ngồi lại đối thoại cởi mở, phân tích nguyên nhân gốc rễ và đưa ra giải pháp toàn diện thỏa mãn được lợi ích cốt lõi của tất cả các bên.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Chi phí đào tạo nhân viên sử dụng công cụ lập trình mới được phân loại v��o nhóm chi phí chất lượng nào?",
+    "options": [
+      "A. Chi phí phòng ngừa (Prevention Costs).",
+      "B. Chi phí đánh giá (Appraisal Costs).",
+      "C. Chi phí thất bại nội bộ (Internal Failure Costs).",
+      "D. Chi phí thất bại bên ngoài (External Failure Costs)."
+    ],
+    "correct_answer": "A. Chi phí phòng ngừa (Prevention Costs).",
+    "explanation": "Căn cứ Slide 3 (Trang 32): Trong mô hình Chi phí Chất lượng (Cost of Quality - COQ), chi phí thực hiện kiểm thử phần mềm (Testing), rà soát mã nguồn (Code Review) và nghiệm thu thuộc nhóm 'Chi phí đánh giá' (Appraisal Costs) nhằm xác định mức độ phù hợp với yêu cầu chất lượng.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khi lựa chọn giữa hai dự án CNTT, tiêu chí Giá trị hiện tại thuần (NPV) nên được áp dụng như thế nào?",
+    "options": [
+      "A. Chọn dự án có NPV thấp nhất vì ít rủi ro hơn.",
+      "B. Chọn dự án có NPV dương cao nhất.",
+      "C. Chỉ chọn dự án khi NPV bằng 0.",
+      "D. NPV không có ý nghĩa trong các dự án công nghệ thông tin."
+    ],
+    "correct_answer": "B. Chọn dự án có NPV dương cao nhất.",
+    "explanation": "Căn cứ Slide 2 (Trang 12-15): Khi lựa chọn giữa các phương án dự án loại trừ lẫn nhau dựa trên Giá trị hiện tại thuần (NPV), nguyên tắc tài chính quy định luôn lựa chọn dự án có chỉ số NPV dương cao nhất vì dự án đó mang lại giá trị gia tăng thặng dư lớn nhất cho tổ chức.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Hiệu ứng Hào quang (Halo Effect) trong quản lý nhân sự dự án CNTT ám chỉ sai lầm nào?",
+    "options": [
+      "A. Tin rằng một lập trình viên giỏi chắc chắn sẽ trở thành một nhà quản lý dự án giỏi.",
+      "B. Cho rằng tất cả các thành viên trong nhóm đều có năng lực như nhau.",
+      "C. Khen ngợi nhân viên quá mức trước mặt khách hàng.",
+      "D. Đánh giá hiệu suất dựa trên mối quan hệ cá nhân thay vì kết quả công việc."
+    ],
+    "correct_answer": "A. Tin rằng một lập trình viên giỏi chắc chắn sẽ trở thành một nhà quản lý dự án giỏi.",
+    "explanation": "Căn cứ Slide 3 (Trang 14): Hiệu ứng Hào quang (Halo Effect) trong quản trị nhân sự là nhận định sai lầm khi cho rằng một cá nhân làm rất giỏi một kỹ năng chuyên môn kỹ thuật (ví dụ: lập trình viên xuất sắc) thì mặc nhiên cũng sẽ trở thành một nhà quản lý dự án giỏi.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 11 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Ma trận truy xuất nguồn gốc yêu cầu (Requirement Traceability Matrix - RTM) được sử dụng chủ yếu để làm gì?",
+    "options": [
+      "A. Theo dõi tiến độ lập trình của từng module.",
+      "B. Đảm bảo rằng mọi yêu cầu của khách hàng đều được liên kết với các sản phẩm bàn giao và các ca kiểm thử.",
+      "C. Tính toán chi phí cho mỗi yêu cầu thay đổi.",
+      "D. Phân chia công việc cho các thành viên trong nhóm."
+    ],
+    "correct_answer": "B. Đảm bảo rằng mọi yêu cầu của khách hàng đều được liên kết với các sản phẩm bàn giao và các ca kiểm thử.",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Việc ghi chép 'Lessons Learned' (Bài học kinh nghiệm) nên được thực hiện vào thời điểm nào?",
+    "options": [
+      "A. Chỉ thực hiện sau khi dự án đã kết thúc hoàn toàn.",
+      "B. Chỉ khi dự án gặp thất bại nghiêm trọng.",
+      "C. Thực hiện xuyên suốt trong cả quá trình dự án tại các cột mốc quan trọng.",
+      "D. Do khách hàng yêu cầu thì mới thực hiện."
+    ],
+    "correct_answer": "C. Thực hiện xuyên suốt trong cả quá trình dự án tại các cột mốc quan trọng.",
+    "explanation": "Căn cứ Slide 1 (Trang 16): Trong giai đoạn Kết thúc dự án (Project Closing), một trong những hoạt động quản trị quan trọng nhất là tổng kết Bài học kinh nghiệm (Lessons Learned) để lưu trữ vào cơ sở tri thức của tổ chức (OPA), giúp các dự án tương lai kế thừa và tránh lặp lại sai sót.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý rủi ro, chiến lược 'Giảm thiểu rủi ro' (Risk Mitigation) hướng tới mục tiêu nào?",
+    "options": [
+      "A. Chuyển trách nhiệm xử lý rủi ro sang một bên thứ ba như công ty bảo hiểm.",
+      "B. Loại bỏ hoàn toàn nguyên nhân dẫn đến rủi ro để nó không thể xảy ra.",
+      "C. Giảm xác suất xảy ra hoặc giảm bớt tác động tiêu cực của rủi ro xuống mức có thể chấp nhận.",
+      "D. Chấp nhận rủi ro sẽ xảy ra và lập kế hoạch dự phòng về tài chính."
+    ],
+    "correct_answer": "C. Giảm xác suất xảy ra hoặc giảm bớt tác động tiêu cực của rủi ro xuống mức có thể chấp nhận.",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Giảm thiểu rủi ro (Risk Mitigation) thực hiện các biện pháp chủ động sớm nhằm kéo giảm xác suất xảy ra (Probability) hoặc hạn chế mức độ ảnh hưởng tiêu cực (Impact) của rủi ro xuống dưới ngưỡng chấp nhận được của dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật 'Trình tự nhanh' (Fast Tracking) để rút ngắn tiến độ dự án được thực hiện bằng cách nào?",
+    "options": [
+      "A. Cắt bớt một số tính năng của phần mềm để hoàn thành đúng hạn.",
+      "B. Bổ sung thêm nguồn lực vào các hoạt động nằm trên đường găng.",
+      "C. Thực hiện song song các hoạt động vốn dĩ được lập kế hoạch thực hiện tuần tự.",
+      "D. Yêu cầu đội ngũ phát triển làm thêm giờ liên tục trong nhiều tuần."
+    ],
+    "correct_answer": "C. Thực hiện song song các hoạt động vốn dĩ được lập kế hoạch thực hiện tuần tự.",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Kỹ thuật Rút ngắn tiến độ bằng Trình tự nhanh (Fast Tracking) thực hiện song song các hoạt động hoặc các giai đoạn vốn dĩ được lên kế hoạch thực hiện tuần tự (ví dụ: vừa thiết kế vừa lập trình). Kỹ thuật này giúp tiết kiệm thời gian nhưng làm gia tăng rủi ro phải làm lại (Rework).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 12 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Mục tiêu chính của việc thực hiện 'Nghiên cứu khả thi' (Feasibility Study) trước khi bắt đầu dự án CNTT là gì?",
+    "options": [
+      "A. Xây dựng bản mẫu (prototype) hoàn chỉnh để trình diễn cho người dùng.",
+      "B. Đánh giá xem dự án có khả thi về mặt kỹ thuật, kinh tế và tổ chức hay không.",
+      "C. Tìm kiếm các nhà thầu phụ có giá rẻ nhất trên thị trường.",
+      "D. Hoàn thiện toàn bộ các tài liệu hướng dẫn sử dụng cho hệ thống tương lai."
+    ],
+    "correct_answer": "B. Đánh giá xem dự án có khả thi về mặt kỹ thuật, kinh tế và tổ chức hay không.",
+    "explanation": "Căn cứ Slide 2 (Trang 16): Nghiên cứu tính khả thi (Feasibility Study) là bản đánh giá toàn diện trước khi khởi động dự án nhằm xác định xem dự án có khả thi về mặt kỹ thuật (công nghệ đáp ứng được), kinh tế (có hiệu quả tài chính) và tổ chức/vận hành hay không.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khi một giám đốc dự án chuyển giao rủi ro cho bên thứ ba (ví dụ: mua bảo hiểm hoặc thuê ngoài), đây được gọi là chiến lược ứng phó rủi ro nào?",
+    "options": [
+      "A. Mitigation (Giảm thiểu).",
+      "B. Avoidance (Né tránh).",
+      "C. Transference (Chuyển giao).",
+      "D. Acceptance (Chấp nhận)."
+    ],
+    "correct_answer": "C. Transference (Chuyển giao).",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Chuyển giao rủi ro (Risk Transference) là việc dịch chuyển hậu quả và trách nhiệm tài chính của rủi ro sang một bên thứ ba (chẳng hạn như mua bảo hiểm tài sản, hoặc ký hợp đồng thuê ngoài với nhà thầu chuyên nghiệp) để giảm thiểu thiệt hại trực tiếp cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong quản lý chất lượng dự án IT, khái niệm 'Gold Plating' đề cập đến hành động nào?",
+    "options": [
+      "A. Đảm bảo sản phẩm đạt tiêu chuẩn chất lượng tối thiểu.",
+      "B. Tự ý thêm các tính năng bổ sung không có trong yêu cầu ban đầu để làm hài lòng khách hàng.",
+      "C. Sử dụng các linh kiện phần cứng đắt tiền nhất cho dự án.",
+      "D. Thực hiện kiểm thử tự động 100% mã nguồn."
+    ],
+    "correct_answer": "A. Đảm bảo sản phẩm đạt tiêu chuẩn chất lượng tối thiểu.",
+    "explanation": "Căn cứ Slide 3 (Trang 29-32): Quản trị chất lượng dự án CNTT bao gồm việc lập kế hoạch chất lượng, thực hiện đảm bảo chất lượng và kiểm soát chất lượng nhằm ngăn ngừa khuyết tật.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Sự khác biệt chính giữa 'Contingency Reserve' (Dự phòng rủi ro) và 'Management Reserve' (Dự phòng quản lý) là gì?",
+    "options": [
+      "A. Dự phòng rủi ro dành cho các rủi ro đã xác định (known-unknowns), còn dự phòng quản lý dành cho các rủi ro chưa xác định (unknown-unknowns).",
+      "B. Dự phòng quản lý do Giám đốc dự án kiểm soát, còn dự phòng rủi ro do khách hàng kiểm soát.",
+      "C. Dự phòng rủi ro chỉ dành cho chi phí, còn dự phòng quản lý chỉ dành cho thời gian.",
+      "D. Dự phòng quản lý là một phần của đường cơ sở chi phí (Cost Baseline), còn dự phòng rủi ro thì không."
+    ],
+    "correct_answer": "A. Dự phòng rủi ro dành cho các rủi ro đã xác định (known-unknowns), còn dự phòng quản lý dành cho các rủi ro chưa xác định (unknown-unknowns).",
+    "explanation": "Căn cứ Slide 3 (Trang 21): 'Dự phòng rủi ro' (Contingency Reserve) được phân bổ cho các rủi ro đã nhận diện được ('known-unknowns') và nằm trong Cost Baseline do PM quản lý. Trong khi 'Dự phòng quản lý' (Management Reserve) dành cho các biến cố bất khả kháng chưa thể lường trước ('unknown-unknowns') và phải do cấp quản lý/nhà tài trợ phê duyệt.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 13 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong cấu trúc tổ chức Ma trận mạnh (Strong Matrix), quyền lực của Giám đốc dự án so với Giám đốc chức năng như thế nào?",
+    "options": [
+      "A. Giám đốc dự án có quyền lực thấp hơn Giám đốc chức năng.",
+      "B. Giám đốc dự án có quyền lực tương đương hoặc cao hơn Giám đốc chức năng đối với nguồn lực dự án.",
+      "C. Giám đốc chức năng kiểm soát hoàn toàn ngân sách dự án.",
+      "D. Cả hai đều không có quyền lực, mọi quyết định do CEO đưa ra."
+    ],
+    "correct_answer": "A. Giám đốc dự án có quyền lực thấp hơn Giám đốc chức năng.",
+    "explanation": "Căn cứ Slide 1 (Trang 28-30): Trong cơ cấu tổ chức Ma trận mạnh (Strong Matrix), Giám đốc dự án (PM) nắm giữ phần lớn quyền hạn đối với nguồn lực và ngân sách, cao hơn so với Giám đốc chức năng (Functional Manager), gần tiệm cận với mô hình tổ chức chuyên trách (Projectized).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Cấu trúc phân chia công việc (WBS) đóng vai trò gì quan trọng nhất trong quản lý phạm vi dự án phần mềm?",
+    "options": [
+      "A. Liệt kê danh sách nhân sự thực hiện",
+      "B. Phân chia dự án thành các gói công việc nhỏ có thể quản lý được",
+      "C. Xác định mã nguồn của chương trình",
+      "D. Dự báo rủi ro về bảo mật"
+    ],
+    "correct_answer": "B. Phân chia dự án thành các gói công việc nhỏ có thể quản lý được",
+    "explanation": "Căn cứ Slide 3 (Trang 6-7): Cấu trúc phân rã công việc (WBS) là kỹ thuật chia nhỏ dự án theo thứ bậc thành các gói công việc nhỏ hơn, có thể gán người chịu trách nhiệm và đo lường được nhằm đảm bảo đạt được mục tiêu dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Chiến lược ứng phó rủi ro 'Chuyển giao' (Transference) thường được áp dụng thông qua hình thức nào trong dự án CNTT?",
+    "options": [
+      "A. Mua bảo hiểm hoặc thuê ngoài (outsourcing)",
+      "B. Bỏ qua rủi ro vì nó quá nhỏ",
+      "C. Lập kế hoạch dự phòng chi phí",
+      "D. Thay đổi công nghệ để triệt tiêu rủi ro"
+    ],
+    "correct_answer": "A. Mua bảo hiểm hoặc thuê ngoài (outsourcing)",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Chuyển giao rủi ro (Risk Transference) là việc dịch chuyển hậu quả và trách nhiệm tài chính của rủi ro sang một bên thứ ba (chẳng hạn như mua bảo hiểm tài sản, hoặc ký hợp đồng thuê ngoài với nhà thầu chuyên nghiệp) để giảm thiểu thiệt hại trực tiếp cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 14 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong lập lịch dự án, 'Thời gian dự phòng tự do' (Free Float) được định nghĩa là gì?",
+    "options": [
+      "A. Khoảng thời gian một hoạt động có thể bị trì hoãn mà không ảnh hưởng đến ngày kết thúc dự án",
+      "B. Khoảng thời gian một hoạt động có thể bị trì hoãn mà không ảnh hưởng đến ngày bắt đầu sớm nhất của hoạt động kế tiếp",
+      "C. Thời gian nghỉ ngơi của nhân viên dự án",
+      "D. Thời gian dự phòng cho toàn bộ dự án"
+    ],
+    "correct_answer": "B. Khoảng thời gian một hoạt động có thể bị trì hoãn mà không ảnh hưởng đến ngày bắt đầu sớm nhất của hoạt động kế tiếp",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Free Float (Dự phòng tự do) là khoảng thời gian một hoạt động có thể bị trì hoãn mà không làm ảnh hưởng đến ngày bắt đầu sớm nhất (Early Start) của bất kỳ hoạt động kế tiếp nào ngay sau nó. Trong khi Total Float là thời gian trì hoãn không làm chậm ngày kết thúc của toàn bộ dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Trong ma trận phân quyền trách nhiệm RACI, chữ 'A' (Accountable) đại diện cho điều gì?",
+    "options": [
+      "A. Người thực hiện trực tiếp công việc",
+      "B. Người có quyền phê duyệt cuối cùng và chịu trách nhiệm về kết quả",
+      "C. Người được tham vấn ý kiến trước khi thực hiện",
+      "D. Người cần được thông báo sau khi công việc hoàn thành"
+    ],
+    "correct_answer": "B. Người có quyền phê duyệt cuối cùng và chịu trách nhiệm về kết quả",
+    "explanation": "Căn cứ Slide 3 (Trang 14): Trong ma trận phân quyền RACI (Responsible, Accountable, Consulted, Informed), chữ 'A' (Accountable) là người có thẩm quyền phê duyệt cuối cùng và phải chịu trách nhiệm hoàn toàn về kết quả hoặc sự thành bại của nhiệm vụ đó (mỗi nhiệm vụ chỉ có duy nhất một chữ A).",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Khi một dự án IT đối mặt với rủi ro có khả năng gây thiệt hại lớn nhưng không thể loại bỏ, việc mua bảo hiểm phần mềm hoặc thuê ngoài (Outsourcing) là chiến lược ứng phó rủi ro nào?",
+    "options": [
+      "A. Né tránh (Avoidance)",
+      "B. Giảm thiểu (Mitigation)",
+      "C. Chuyển giao (Transfer)",
+      "D. Chấp nhận (Acceptance)"
+    ],
+    "correct_answer": "C. Chuyển giao (Transfer)",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Chuyển giao rủi ro (Risk Transference) là việc dịch chuyển hậu quả và trách nhiệm tài chính của rủi ro sang một bên thứ ba (chẳng hạn như mua bảo hiểm tài sản, hoặc ký hợp đồng thuê ngoài với nhà thầu chuyên nghiệp) để giảm thiểu thiệt hại trực tiếp cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "Bộ 15 - Trắc nghiệm Quản lý dự án công nghệ thông tin",
+    "text": "Kỹ thuật 'Fast Tracking' để đẩy nhanh tiến độ dự án IT có nhược điểm lớn nhất là gì?",
+    "options": [
+      "A. Làm tăng chi phí nhân sự trực tiếp",
+      "B. Gây ra rủi ro cao về việc phải làm lại công việc (Rework)",
+      "C. Làm giảm chất lượng sản phẩm cuối cùng",
+      "D. Đòi hỏi phải mua thêm các công cụ hỗ trợ đắt tiền"
+    ],
+    "correct_answer": "B. Gây ra rủi ro cao về việc phải làm lại công việc (Rework)",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Kỹ thuật Rút ngắn tiến độ bằng Trình tự nhanh (Fast Tracking) thực hiện song song các hoạt động hoặc các giai đoạn vốn dĩ được lên kế hoạch thực hiện tuần tự (ví dụ: vừa thiết kế vừa lập trình). Kỹ thuật này giúp tiết kiệm thời gian nhưng làm gia tăng rủi ro phải làm lại (Rework).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p2",
+    "text": "________ là một nỗ lực tạm thời được tiến hành để tạo ra một sản phẩm hoặc dịch vụ duy nhất.",
+    "options": [
+      "A. Quản lý dự án",
+      "B. Quá trình",
+      "C. Dự án",
+      "D. Danh mục đầu tư"
+    ],
+    "correct_answer": "A. Quản lý dự án",
+    "explanation": "Căn cứ Slide 1 (Trang 2-4): Dự án (Project) được định nghĩa là một nỗ lực tạm thời (có điểm bắt đầu và kết thúc xác định) được tiến hành để tạo ra một sản phẩm, dịch vụ hoặc kết quả độc nhất/duy nhất. Khác với hoạt động vận hành thường nhật (Operations) có tính lặp đi lặp lại liên tục.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p3",
+    "text": "Hoạt động nào KHÔNG thuộc giai đoạn kiểm thử chấp nhận?",
+    "options": [
+      "A. Tích hợp và kiểm thử toàn bộ hệ thống",
+      "B. Demo cho khách hàng",
+      "C. Viết báo cáo kết quả kiểm thử",
+      "D. Hiệu chỉnh theo yêu cầu"
+    ],
+    "correct_answer": "A. Tích hợp và kiểm thử toàn bộ hệ thống",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p5",
+    "text": "Điều nào sau đây không phải là một phần của trong ba ràng buộc của quản lý dự án (Triple Constraint)?",
+    "options": [
+      "A. Đáp ứng các mục tiêu phạm vi",
+      "B. Đáp ứng các mục tiêu thời gian",
+      "C. Đáp ứng các mục tiêu truyền thông",
+      "D. Đáp ứng các mục tiêu chi phí"
+    ],
+    "correct_answer": "C. Đáp ứng các mục tiêu truyền thông",
+    "explanation": "Căn cứ Slide 1 (Trang 5-7): 'Tam giác sắt' (Triple Constraint) trong quản lý dự án truyền thống bao gồm 3 ràng buộc cốt lõi là Phạm vi (Scope), Thời gian (Time) và Chi phí (Cost), với Chất lượng (Quality) nằm ở trung tâm chịu ảnh hưởng trực tiếp. Mục tiêu truyền thông là một lĩnh vực quản lý hỗ trợ (Communications Management), không thuộc ba cạnh của tam giác sắt.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p6",
+    "text": "Điều nào sau đây thuộc lĩnh vực kiến thức quản lý thời gian?",
+    "options": [
+      "A. Xác định sản phẩm giao nộp",
+      "B. Triển khai lịch trình thực hiện theo tiến độ",
+      "C. Xây dựng kế hoạch huy động tài nguyên thực hiện dự án",
+      "D. Xác định cách tổ chức thực hiện một giai đoạn nào đó của dự án"
+    ],
+    "correct_answer": "A. Xác định sản phẩm giao nộp",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p7",
+    "text": "Quy trình ______ thường chiếm nhiều thời gian và tài nguyên nhất để thực thi dự án vì sản phẩm của dự án được tạo ra trong giai đoạn này.",
+    "options": [
+      "A. Khởi động dự án (Initiating)",
+      "B. Lập kế hoạch dự án (Planning)",
+      "C. Thực thi dự án (Executing)",
+      "D. Kiểm soát và điều khiển (Monitoring and controlling)"
+    ],
+    "correct_answer": "C. Thực thi dự án (Executing)",
+    "explanation": "Căn cứ Slide 1 (Trang 14-16): Trong 5 nhóm quy trình quản trị dự án, nhóm quy trình Thực thi (Executing) luôn tiêu tốn nhiều thời gian, công sức và ngân sách tài nguyên nhất (thường chiếm 70-80% tổng chi phí dự án) vì đây là giai đoạn trực tiếp sản xuất ra các sản phẩm giao nộp (Deliverables).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p7",
+    "text": "Biểu đồ phân rã công việc (WBS), phát biểu về phạm vi dự án và danh sách các rủi ro là kết quả đầu ra của quy trình ______.",
+    "options": [
+      "A. Khởi động dự án (Initiating)",
+      "B. Lập kế hoạch dự án (Planning)",
+      "C. Thực thi dự án (Executing)",
+      "D. Kiểm soát và điều khiển (Monitoring and controlling)"
+    ],
+    "correct_answer": "A. Khởi động dự án (Initiating)",
+    "explanation": "Căn cứ Slide 3 (Trang 6-7): Cấu trúc phân rã công việc (WBS) là kỹ thuật chia nhỏ dự án theo thứ bậc thành các gói công việc nhỏ hơn, có thể gán người chịu trách nhiệm và đo lường được nhằm đảm bảo đạt được mục tiêu dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p8",
+    "text": "Tài liệu kỹ thuật nền tảng, cơ sở cốt lõi để phân chia và quản lý phạm vi toàn bộ dự án là gì?",
+    "options": [
+      "A. Cấu trúc phân rã công việc (Work Breakdown Structure - WBS)",
+      "B. Sơ đồ mạng CPM",
+      "C. Sổ nhật ký rủi ro (Risk Register)",
+      "D. Biểu đồ đường cong chữ S (S-Curve)"
+    ],
+    "correct_answer": "A. Cấu trúc phân rã công việc (Work Breakdown Structure - WBS)",
+    "explanation": "Căn cứ Slide 3 (Trang 3-4): Quản lý phạm vi dự án xác định và kiểm soát tất cả các công việc cần thiết để hoàn thành dự án thành công.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "text": "_________ là những sản phẩm được tạo ra như là một phần của dự án, như phần cứng, phần mềm, tài liệu đào tạo, chuyển giao, bảo hành,…",
+    "options": [
+      "A. Các sản phẩm trung gian (deliverables)",
+      "B. Các mốc quan trọng",
+      "C. Phạm vi (scope)",
+      "D. Phát triển sản phẩm"
+    ],
+    "correct_answer": "A. Các sản phẩm trung gian (deliverables)",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "text": "___________ là cây phân cấp các nhóm công việc cần thực hiện trong dự án, nó xác định phạm vi tổng thể của dự án.",
+    "options": [
+      "A. Tuyên bố phạm vi",
+      "B. Cấu trúc phân rã công việc (WBS)",
+      "C. Từ điển WBS",
+      "D. Gói công việc"
+    ],
+    "correct_answer": "A. Tuyên bố phạm vi",
+    "explanation": "Căn cứ Slide 3 (Trang 3-4): Quản lý phạm vi dự án xác định và kiểm soát tất cả các công việc cần thiết để hoàn thành dự án thành công.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "text": "Cách tiếp cận nào để phát triển một WBS liên quan đến việc viết ra hoặc vẽ ra các ý tưởng ở định dạng phi tuyến tính?",
+    "options": [
+      "A. Từ trên xuống (top-down)",
+      "B. Từ dưới lên (bottom-up)",
+      "C. Tiếp cận tương tự (analogy)",
+      "D. Mind – Mapping"
+    ],
+    "correct_answer": "D. Mind – Mapping",
+    "explanation": "Căn cứ Slide 3 (Trang 6): Kỹ thuật Sơ đồ tư duy (Mind-Mapping) là cách tiếp cận phát triển WBS phi cấu trúc/phi tuyến tính, cho phép nhóm dự án thoải mái động não (brainstorming), ghi lại và kết nối các nhánh ý tưởng công việc tự do trước khi sắp xếp lại thành cây phân cấp thứ bậc hoàn chỉnh.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p9",
+    "text": "Giả sử bạn có một dự án với các hạng mục chính được gọi là lập kế hoạch, phân tích, thiết kế và thử nghiệm. Các mục này sẽ nằm ở cấp độ nào của WBS?",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. 2",
+      "D. 3"
+    ],
+    "correct_answer": "B. 1",
+    "explanation": "Căn cứ Slide 3 (Trang 6): Theo chuẩn cấu trúc phân rã công việc, Cấp 1 đại diện cho toàn bộ dự án, còn Cấp 2 là các giai đoạn vòng đời chính (Lập kế hoạch, Phân tích, Thiết kế, Thử nghiệm) hoặc các sản phẩm bàn giao chính (Deliverables).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "text": "Kế hoạch quản lý phạm vi được bao gồm trong tài liệu nào sau đây?",
+    "options": [
+      "A. Kế hoạch dự án",
+      "B. Cơ cấu phân chia công việc (WBS)",
+      "C. Phát biểu phạm vi (Scope Statement)",
+      "D. Tuyên bố dự án (Project Charter)"
+    ],
+    "correct_answer": "A. Kế hoạch dự án",
+    "explanation": "Căn cứ Slide 1 (Trang 9) và Slide 3 (Trang 2): Kế hoạch quản lý phạm vi (Scope Management Plan) là một kế hoạch thành phần nằm trong Kế hoạch quản lý dự án tổng thể (Project Management Plan), quy định cách thức xác định, thẩm định và kiểm soát phạm vi.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "text": "Điều nào sau đây KHÔNG ĐÚNG về Tuyên bố phạm vi dự án (Scope Statement)?",
+    "options": [
+      "A. Nó là một đầu ra của quy trình xác định phạm vi.",
+      "B. Nó mô tả chi tiết các sản phẩm của dự án và công việc cần thiết để tạo ra các sản phẩm đó.",
+      "C. Nó cung cấp sự hiểu biết chung về phạm vi dự án giữa tất cả các bên liên quan.",
+      "D. Nó là tài liệu cố định tuyệt đối không được phép chỉnh sửa trong suốt dự án"
+    ],
+    "correct_answer": "D. Nó là tài liệu cố định tuyệt đối không được phép chỉnh sửa trong suốt dự án",
+    "explanation": "Căn cứ Slide 2 (Trang 18) và Slide 3 (Trang 4): Tuyên bố phạm vi dự án (Scope Statement) không phải là tài liệu cố định bất biến. Khi có các thay đổi nghiệp vụ hợp lý phát sinh, tài liệu này hoàn toàn có thể được cập nhật sau khi thông qua quy trình kiểm soát thay đổi chính thức (Change Control).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "text": "Phát biểu nào sau đây là đúng về WBS?",
+    "options": [
+      "A. WBS là cơ sở để ước lượng chi phí",
+      "B. WBS là một danh sách các hoạt động không có cấu trúc",
+      "C. WBS cũng giống như cấu trúc phân tích tổ chức",
+      "D. WBS đề cập đến hóa đơn nguyên vật liệu (c6)"
+    ],
+    "correct_answer": "A. WBS là cơ sở để ước lượng chi phí",
+    "explanation": "Căn cứ Slide 3 (Trang 6 & Trang 19): WBS phân tách toàn bộ dự án thành các gói công việc cụ thể, từ đó người quản lý mới có thể ước tính chi phí, nhân lực và thời gian theo phương pháp Bottom-up. Vì vậy WBS là cơ sở cốt lõi để ước lượng chi phí và lập ngân sách.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p10",
+    "text": "Quy trình đầu tiên trong việc quản lý thời gian dự án là gì?",
+    "options": [
+      "A. xác định các mốc quan trọng",
+      "B. xác định các hoạt động",
+      "C. ước lượng thời gian cho mỗi hoạt động",
+      "D. sắp xếp thứ tự các hoạt động"
+    ],
+    "correct_answer": "B. xác định các hoạt động",
+    "explanation": "Căn cứ Slide 3 (Trang 9): Trong quy trình quản lý thời gian dự án, bước đầu tiên là Xác định các hoạt động (Define Activities) từ các gói công việc của WBS, sau đó mới đến bước Sắp xếp trình tự hoạt động (Sequence Activities) và Ước lượng thời gian.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p11",
+    "text": "Biểu tượng nào trên biểu đồ Gantt đại diện cho một cột mốc bị trượt?",
+    "options": [
+      "A. một mũi tên đen",
+      "B. một mũi tên trắng",
+      "C. một viên kim cương đen",
+      "D. một viên kim cương trắng"
+    ],
+    "correct_answer": "B. một mũi tên trắng",
+    "explanation": "Căn cứ Slide 3 (Trang 13): Trên biểu đồ tiến độ Gantt, cột mốc (Milestone) bình thường được biểu diễn bằng hình thoi/kim cương đen đặc. Khi một cột mốc bị trễ hạn (Slipped Milestone), nó được biểu thị bằng hình thoi/kim cương trắng rỗng để cảnh báo trực quan cho người quản lý.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p12",
+    "text": "___________ là một kỹ thuật phân tích dùng để ước lượng thời gian tổng thể của toàn bộ dự án.",
+    "options": [
+      "A. PERT",
+      "B. Biểu đồ Gantt",
+      "C. Phương pháp đường găng (Critical Path Method - CPM)",
+      "D. Rút ngắn tiến độ (Crashing)"
+    ],
+    "correct_answer": "C. Phương pháp đường găng (Critical Path Method - CPM)",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p12",
+    "text": "Phương pháp sơ đồ ưu tiên (Precedence Diagramming Method - PDM / AON) cung cấp cho các nhà quản lý dự án kiến thức trực quan về yếu tố nào?",
+    "options": [
+      "A. Tất cả các cấp độ của cấu trúc phân chia công việc (WBS)",
+      "B. Các hoạt động liên quan đến chức năng tích hợp và phân bổ nguồn lực",
+      "C. Mối quan hệ phụ thuộc trước sau giữa các công việc (FS, SS, FF, SF)",
+      "D. Ngày hoàn thành cụ thể của từng công việc con"
+    ],
+    "correct_answer": "A. Tất cả các cấp độ của cấu trúc phân chia công việc (WBS)",
+    "explanation": "Căn cứ Slide 3 (Trang 14): Ma trận phân công trách nhiệm (RAM - Responsibility Assignment Matrix, điển hình là biểu đồ RACI) là công cụ ánh xạ các gói công việc trong WBS với các thành viên cụ thể trong nhóm dự án để xác định rõ ai làm, ai chịu trách nhiệm, ai được tham vấn và ai cần nhận thông tin.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p13",
+    "text": "Điều nào sau đây được minh họa tốt hơn bằng biểu đồ Gantt so với biểu đồ Mạng?",
+    "options": [
+      "A. Mối quan hệ logic giữa các công việc",
+      "B. Đường găng",
+      "C. Trình tự các hoạt động",
+      "D. Tiến độ hoặc trạng thái công việc"
+    ],
+    "correct_answer": "D. Tiến độ hoặc trạng thái công việc",
+    "explanation": "Căn cứ Slide 3 (Trang 13): Biểu đồ Gantt trực quan hóa các thanh công việc theo trục thời gian lịch thực tế, giúp theo dõi trạng thái tiến độ công việc và các cột mốc dễ dàng hơn so với biểu đồ Mạng.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p17",
+    "text": "Mục đích của quản lý chất lượng dự án là gì?",
+    "options": [
+      "A. để sản xuất các sản phẩm và dịch vụ chất lượng cao nhất có thể",
+      "B. để đảm bảo rằng các tiêu chuẩn chất lượng thích hợp được đáp ứng",
+      "C. để đảm bảo rằng dự án thỏa mãn mọi yêu cầu đề ra",
+      "D. Tất cả những đáp án trên"
+    ],
+    "correct_answer": "B. để đảm bảo rằng các tiêu chuẩn chất lượng thích hợp được đáp ứng",
+    "explanation": "Căn cứ Slide 3 (Trang 29): Mục đích tối thượng của Quản lý chất lượng dự án (theo chuẩn PMBOK) là đảm bảo dự án sẽ thỏa mãn đúng và đầy đủ tất cả các nhu cầu và kỳ vọng mà vì nó dự án được bắt đầu thực hiện (Fitness for purpose & Conformance to requirements).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "text": "Bạn đang chuẩn bị ước tính chi phí cho một tòa nhà dựa trên vị trí, mục đích, số bộ vuông và các đặc điểm khác của nó. Bạn đang sử dụng kỹ thuật ước tính chi phí nào?",
+    "options": [
+      "A. Mô hình tham số",
+      "B. Ước lượng tương tự (Ước lượng từ trên xuống)",
+      "C. Ước lượng từ dưới lên",
+      "D. Ước lượng ba trường hợp"
+    ],
+    "correct_answer": "A. Mô hình tham số",
+    "explanation": "Căn cứ Slide 3 (Trang 19): Mô hình ước tính tham số (Parametric Estimating) sử dụng các mối quan hệ thống kê toán học giữa dữ liệu lịch sử và các tham số đo lường (như đơn giá trên một mét vuông diện tích, hoặc chi phí cho một Function Point) để tính toán chi phí dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "text": "_________________ là phân bổ chi phí ước tính vào từng hạng mục công việc để thiết lập một baseline cho việc kiểm soát",
+    "options": [
+      "A. Ước lượng chi phí",
+      "B. Lập kế hoạch quản lý chi phí",
+      "C. Dự toán chi phí",
+      "D. Kiểm soát - điều chỉnh ngân sách"
+    ],
+    "correct_answer": "C. Dự toán chi phí",
+    "explanation": "Căn cứ Slide 3 (Trang 20-22): Dự toán chi phí / Lập ngân sách (Cost Budgeting) là quá trình tổng hợp và phân bổ các khoản chi phí ước tính vào từng hạng mục công việc theo các mốc thời gian cụ thể nhằm thiết lập Đường cơ sở chi phí (Cost Baseline) được phê duyệt để theo dõi và kiểm soát tiến độ giải ngân.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "text": "__________________ là một kỹ thuật đo lường sự thực hiện dự án thông qua việc tích hợp dữ liệu phạm vi, thời gian và chi phí dự án.",
+    "options": [
+      "A. Kiểm soát - điều chỉnh ngân sách",
+      "B. Ước lượng chi phí",
+      "C. Lập ngân sách chi phí dự án",
+      "D. Quản lý chi phí thu được (EVM)"
+    ],
+    "correct_answer": "A. Kiểm soát - điều chỉnh ngân sách",
+    "explanation": "Căn cứ Slide 3 (Trang 19-23): Quản lý chi phí dự án bao gồm các quá trình ước tính chi phí, lập ngân sách để thiết lập đường cơ sở chi phí và kiểm soát chi phí bằng kỹ thuật EVM.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p14",
+    "text": "Nếu chi phí thực tế (AC) cho một mặt hàng WBS là $1500 và giá trị kiếm được của nó (EV) là $2000, thì CV là bao nhiêu và nó thấp hơn hay vượt quá ngân sách?",
+    "options": [
+      "A. CV = $500, vượt quá ngân sách",
+      "B. CV = $500, dưới ngân sách",
+      "C. CV = - $500, vượt quá ngân sách",
+      "D. CV = - $500, dưới ngân sách"
+    ],
+    "correct_answer": "A. CV = $500, vượt quá ngân sách",
+    "explanation": "Căn cứ Slide 3 (Trang 6-7): Cấu trúc phân rã công việc (WBS) là kỹ thuật chia nhỏ dự án theo thứ bậc thành các gói công việc nhỏ hơn, có thể gán người chịu trách nhiệm và đo lường được nhằm đảm bảo đạt được mục tiêu dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "text": "Nếu một dự án hoàn thành một nửa và chỉ số hiệu suất theo lịch trình (SPI) là 110% và chỉ số hiệu suất chi phí (CPI) là 95%, thì nó tiến triển như thế nào?",
+    "options": [
+      "A. vượt trước kế hoạch và dưới ngân sách",
+      "B. vượt trước kế hoạch và vượt quá ngân sách",
+      "C. chậm tiến độ và dưới ngân sách",
+      "D. chậm tiến độ và vượt quá ngân sách Sự khác biệt giữa chi phí kế hoạch và thực tế của các công việc đã hoàn thành (Cost"
+    ],
+    "correct_answer": "B. vượt trước kế hoạch và vượt quá ngân sách",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Chỉ số hiệu suất chi phí CPI = EV / AC. Khi CPI < 1 (ví dụ CPI = 0.8), có nghĩa là cứ mỗi 1 USD chi ra trong thực tế, dự án chỉ thu lại được 0.8 USD giá trị công việc hoàn thành. Điều này chứng minh dự án đang chi tiêu kém hiệu quả và bị vượt ngân sách (Over budget).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "text": "Lập kế hoạch quản lý chi phí có thể được mô tả tốt nhất bằng điều nào sau đây?",
+    "options": [
+      "A. Quá trình ước lượng gần đúng cho những tài nguyên cần thiết để hoàn thành dự án.",
+      "B. Quá trình tập hợp và dự đoán chi phí của một dự án trong vòng đời của nó",
+      "C. Quá trình quyết định chính sách, quy trình, tài liệu được sử dụng cho việc thực thi và điều khiển chi phí",
+      "D. Quá trình phân bổ chi phí ước tính vào từng hạng mục công việc để thiết lập một baseline cho việc kiểm soát"
+    ],
+    "correct_answer": "C. Quá trình quyết định chính sách, quy trình, tài liệu được sử dụng cho việc thực thi và điều khiển chi phí",
+    "explanation": "Căn cứ Slide 3 (Trang 19): Lập kế hoạch quản lý chi phí là quá trình thiết lập các chính sách, quy trình, tài liệu hướng dẫn và đơn vị đo lường dùng cho việc ước tính, lập ngân sách, quản lý và kiểm soát chi phí xuyên suốt vòng đời dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p15",
+    "text": "Chi phí nào sau đây là chi phí dự án trực tiếp?",
+    "options": [
+      "A. Chiếu sáng và sưởi ấm cho văn phòng công ty",
+      "B. Bảo hiểm bồi thường cho người lao động",
+      "C. Đặt đường ống cho một dự án thủy lợi",
+      "D. A và B"
+    ],
+    "correct_answer": "C. Đặt đường ống cho một dự án thủy lợi",
+    "explanation": "Căn cứ Slide 3 (Trang 20): Chi phí trực tiếp (Direct Cost) là những khoản chi tiêu gắn liền và được phân bổ trực tiếp cho một công việc/hạng mục cụ thể của dự án (ví dụ: vật tư lắp đặt đường ống, lương nhân công làm dự án). Trong khi tiền điện chiếu sáng, sưởi ấm văn phòng công ty là chi phí gián tiếp (Overhead/Indirect Cost).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p16",
+    "text": "Công cụ nào sau đây là công cụ để xác định chuỗi công việc có thời gian dài nhất mà dự án sẽ trải qua?",
+    "options": [
+      "A. Cấu trúc WBS",
+      "B. Sơ đồ mạng đường găng (CPM Network Diagram)",
+      "C. Biểu đồ Gantt",
+      "D. Bản hiến chương dự án"
+    ],
+    "correct_answer": "B. Sơ đồ mạng đường găng (CPM Network Diagram)",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p16",
+    "text": "Điều nào sau đây là ĐÚNG khi nói về Đường găng (Critical Path)?",
+    "options": [
+      "A. Đường găng có thể thay đổi linh hoạt trong quá trình thực hiện dự án",
+      "B. Dự án chỉ có thể có duy nhất một đường găng trong suốt vòng đời",
+      "C. Sơ đồ mạng sẽ thay đổi mỗi khi ngày kết thúc dự án thay đổi",
+      "D. Một dự án không thể có tổng độ trôi (float) âm"
+    ],
+    "correct_answer": "A. Đường găng có thể thay đổi linh hoạt trong quá trình thực hiện dự án",
+    "explanation": "Căn cứ Slide 3 (Trang 12): Đường găng không phải là cố định bất biến. Khi các công việc thực tế bị trễ tiến độ hoặc được đẩy nhanh tiến độ (Crashing/Fast Tracking), tổng thời gian của các chuỗi hoạt động khác có thể vượt qua đường găng cũ, biến một chuỗi công việc khác trở thành đường găng mới của dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p17",
+    "text": "Bạn có thể sử dụng công cụ nào để xác định một quy trình nằm trong tầm kiểm soát hay ngoài tầm kiểm soát?",
+    "options": [
+      "A. một sơ đồ nguyên nhân và kết quả (xương cá)",
+      "B. một biểu đồ kiểm soát (Control Diagram)",
+      "C. một biểu đồ Pareto",
+      "D. một biểu đồ phân tán (Scatter diagram)"
+    ],
+    "correct_answer": "A. một sơ đồ nguyên nhân và kết quả (xương cá)",
+    "explanation": "Căn cứ Slide 1 (Trang 14-16): 5 nhóm quy trình quản lý dự án bao gồm Khởi tạo (Initiating), Lập kế hoạch (Planning), Thực thi (Executing), Giám sát & Kiểm soát (Monitoring & Controlling) và Đóng dự án (Closing).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p18",
+    "text": "Ai là chuyên gia nổi tiếng về quản lý chất lượng ở Nhật Bản và đã phát triển 14 nguyên tắc quản lý chất lượng?",
+    "options": [
+      "A. Joseph Juran",
+      "B. W. Edwards Deming",
+      "C. Philip Crosby",
+      "D. Kaoru Ishikawa"
+    ],
+    "correct_answer": "B. W. Edwards Deming",
+    "explanation": "Căn cứ Slide 3 (Trang 29): W. Edwards Deming là chuyên gia quản trị chất lượng lỗi lạc, người đóng góp to lớn cho sự thần kỳ của nền công nghiệp Nhật Bản thời hậu chiến với 14 nguyên tắc quản lý chất lượng và chu trình cải tiến liên tục PDCA (Plan - Do - Check - Act).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p18",
+    "text": "Phát biểu nào sau đây là ĐÚNG về bản chất của ISO 9001 và Six Sigma?",
+    "options": [
+      "A. Six Sigma là một tiêu chuẩn quốc tế bắt buộc về quản lý chất lượng",
+      "B. Six Sigma là một mô hình phần mềm về quản lý chất lượng",
+      "C. ISO 9001 là một bộ tiêu chuẩn quốc tế về hệ thống quản lý chất lượng",
+      "D. ISO 9001 là một hệ phương pháp thống kê giảm tỷ lệ khuyết tật"
+    ],
+    "correct_answer": "C. ISO 9001 là một bộ tiêu chuẩn quốc tế về hệ thống quản lý chất lượng",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p19",
+    "text": "Điều chỉnh quy trình (Process Adjustments) là kết quả (đầu ra) của quy trình nào trong quản lý chất lượng?",
+    "options": [
+      "A. Lập kế hoạch chất lượng",
+      "B. Thực hiện đảm bảo chất lượng (QA)",
+      "C. Điều chỉnh chất lượng định kỳ",
+      "D. Kiểm soát chất lượng (QC)"
+    ],
+    "correct_answer": "A. Lập kế hoạch chất lượng",
+    "explanation": "Căn cứ Slide 3 (Trang 29-32): Quản trị chất lượng dự án CNTT bao gồm việc lập kế hoạch chất lượng, thực hiện đảm bảo chất lượng và kiểm soát chất lượng nhằm ngăn ngừa khuyết tật.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p19",
+    "text": "Phát biểu nào sau đây là ĐÚNG khi nói về Quản lý chất lượng dự án?",
+    "options": [
+      "A. Chất lượng được xem ngang hàng và chịu ảnh hưởng trực tiếp từ phạm vi, thời gian và chi phí",
+      "B. Quản lý chất lượng chỉ bao gồm 2 quy trình duy nhất",
+      "C. Lợi ích duy nhất của kiểm soát chất lượng là tìm ra người chịu trách nhiệm cho lỗi sai",
+      "D. Quản lý chất lượng thuộc lĩnh vực kiến thức thứ yếu trong PMBOK"
+    ],
+    "correct_answer": "A. Chất lượng được xem ngang hàng và chịu ảnh hưởng trực tiếp từ phạm vi, thời gian và chi phí",
+    "explanation": "Căn cứ Slide 3 (Trang 29-32): Quản trị chất lượng dự án CNTT bao gồm việc lập kế hoạch chất lượng, thực hiện đảm bảo chất lượng và kiểm soát chất lượng nhằm ngăn ngừa khuyết tật.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p19",
+    "text": "Quy trình quản lý rủi ro nào liên quan đến việc ưu tiên các rủi ro dựa trên xác suất và tác động xuất hiện của chúng?",
+    "options": [
+      "A. Lập kế hoạch quản lý rủi ro",
+      "B. Xác định rủi ro",
+      "C. Thực hiện phân tích rủi ro định tính",
+      "D. Thực hiện phân tích rủi ro định lượng"
+    ],
+    "correct_answer": "C. Thực hiện phân tích rủi ro định tính",
+    "explanation": "Căn cứ Slide 2 (Trang 21) và Slide 3 (Trang 26): Phân tích rủi ro định tính (Qualitative Risk Analysis) sử dụng Ma trận Xác suất - Tác động (P-I Matrix) để nhân hệ số xác suất với mức độ thiệt hại, từ đó xếp hạng độ ưu tiên cho các rủi ro (Cao, Trung bình, Thấp) để phân bổ nguồn lực ứng phó.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p20",
+    "text": "Công cụ xác định rủi ro nào liên quan đến việc đạt được sự đồng thuận giữa một nhóm chuyên gia bằng cách sử dụng lặp lại nhiều lời bảng câu hỏi?",
+    "options": [
+      "A. Phân tích nguyên nhân hậu quả",
+      "B. Động não tập thể (Brainstorming)",
+      "C. Phỏng vấn",
+      "D. Kỹ thuật Delphi"
+    ],
+    "correct_answer": "D. Kỹ thuật Delphi",
+    "explanation": "Căn cứ Slide 2 (Trang 20): Kỹ thuật Delphi là phương pháp lấy ý kiến ẩn danh của một nhóm chuyên gia độc lập qua nhiều vòng bảng hỏi lặp lại. Phương pháp này giúp đạt được sự đồng thuận khách quan mà không bị chi phối bởi các hiệu ứng tâm lý nhóm hay cá nhân có quyền lực lớn.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p20",
+    "text": "______ là một tài liệu chứa các kết quả của các quá trình quản lý rủi ro khác nhau, thường được hiển thị dưới dạng bảng hoặc bảng tính.",
+    "options": [
+      "A. Kế hoạch quản lý",
+      "B. Bảng đăng kí rủi ro",
+      "C. WBS",
+      "D. Bảng ma trận xác suất / tác động"
+    ],
+    "correct_answer": "A. Kế hoạch quản lý",
+    "explanation": "Căn cứ Slide 2 (Trang 20-23) và Slide 3 (Trang 24-28): Quản trị rủi ro dự án là quá trình chủ động nhận diện, phân tích định tính/định lượng, lập kế hoạch ứng phó và giám sát các sự kiện không chắc chắn để tối đa hóa cơ hội và giảm thiểu tổn thất cho dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p21",
+    "text": "_____________ là một công cụ phân tích rủi ro định lượng sử dụng mô hình của hệ thống để phân tích hành vi hoặc hiệu suất dự kiến của hệ thống.",
+    "options": [
+      "A. Kỹ thuật Mô phỏng",
+      "B. Phân tích độ nhạy",
+      "C. Phân tích Monte Carlo",
+      "D. EMV"
+    ],
+    "correct_answer": "A. Kỹ thuật Mô phỏng",
+    "explanation": "Căn cứ Slide 3 (Trang 26): Kỹ thuật mô phỏng Monte Carlo là phương pháp phân tích rủi ro định lượng (Quantitative Risk Analysis), thực hiện chạy hàng ngàn kịch bản toán học ngẫu nhiên trên mô hình dự án để tính toán phân phối xác suất về tổng chi phí và ngày kết thúc dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p21",
+    "text": "Nhóm dự án của bạn đã quyết định không sử dụng bản phát hành sắp tới của một phần mềm bên ngoài vì nhận thấy nó có nguy cơ gây lỗi hệ thống. Đây là chiến lược ứng phó rủi ro nào?",
+    "options": [
+      "A. Né tránh rủi ro (Risk Avoidance)",
+      "B. Chấp nhận rủi ro (Risk Acceptance)",
+      "C. Chuyển giao rủi ro (Risk Transference)",
+      "D. Giảm thiểu rủi ro (Risk Mitigation)"
+    ],
+    "correct_answer": "A. Né tránh rủi ro (Risk Avoidance)",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Né tránh rủi ro (Risk Avoidance) là hành động thay đổi kế hoạch, phạm vi hoặc quyết định không thực hiện một hạng mục (như từ chối đấu thầu khi thấy không khả thi, hoặc hủy bỏ dùng thư viện phần mềm nhiều lỗi) nhằm triệt tiêu hoàn toàn mối nguy cơ gây rủi ro.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p22",
+    "text": "Bạn có thể sử dụng công cụ nào để giúp quản lý các bên liên quan theo phạm vi xếp hạng, thời gian và mục tiêu chi phí theo thứ tự tầm quan trọng và cung cấp hướng dẫn về việc cân bằng các ràng buộc này?",
+    "options": [
+      "A. ma trận ràng buộc ba",
+      "B. ma trận kỳ vọng",
+      "C. nhật ký phát hành",
+      "D. nhật ký ưu tiên"
+    ],
+    "correct_answer": "A. ma trận ràng buộc ba",
+    "explanation": "Căn cứ Slide 3 (Trang 19-23): Quản lý chi phí dự án bao gồm các quá trình ước tính chi phí, lập ngân sách để thiết lập đường cơ sở chi phí và kiểm soát chi phí bằng kỹ thuật EVM.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p22",
+    "text": "Bạn có hai bên liên quan đến dự án không hề hòa hợp với nhau. Bạn biết cả hai đều thích đi du lịch, vì vậy bạn thảo luận về các điểm đến du lịch tuyệt vời khi cả hai ở trong phòng cùng nhau để đánh lạc hướng họ khỏi tranh cãi với nhau. Chế độ xử lý xung đột là gì bạn đang sử dụng?",
+    "options": [
+      "A. đối đầu",
+      "B. thỏa hiệp",
+      "C. làm mịn",
+      "D. rút tiền"
+    ],
+    "correct_answer": "C. làm mịn",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Chế độ Làm mịn (Smoothing / Accommodating) nhấn mạnh vào các điểm tương đồng, thỏa hiệp về cảm xúc và giảm bớt sự khác biệt (như chuyển hướng nói về sở thích du lịch chung) để xoa dịu bầu không khí căng thẳng tạm thời giữa các bên.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "text": "Theo lý thuyết nhu cầu có được của McClelland, những người mong muốn quan hệ hài hòa với những người khác và cần cảm thấy được chấp nhận có nhu cầu __________ cao.",
+    "options": [
+      "A. xã hội",
+      "B. thành tựu",
+      "C. sự liên kết",
+      "D. bên ngoài"
+    ],
+    "correct_answer": "A. xã hội",
+    "explanation": "Căn cứ Slide 3 (Trang 14): Lý thuyết Nhu cầu thúc đẩy của David McClelland chỉ ra 3 nhu cầu cơ bản: Nhu cầu Thành tích (Achievement), Nhu cầu Quyền lực (Power) và Nhu cầu Hòa nhập/Thân thuộc (Affiliation). Những người mong muốn các mối quan hệ hòa thuận, hợp tác và cần cảm giác được tập thể chấp nhận là những người có nhu cầu Hòa nhập (Affiliation) cao.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "text": "Một ___________ ánh xạ công việc của một dự án như được mô tả trong WBS cho những người chịu trách nhiệm thực hiện công việc.",
+    "options": [
+      "A. sơ đồ tổ chức dự án",
+      "B. xác định công việc và quy trình phân công",
+      "C. biểu đồ tài nguyên",
+      "D. ma trận phân công trách nhiệm"
+    ],
+    "correct_answer": "A. sơ đồ tổ chức dự án",
+    "explanation": "Căn cứ Slide 3 (Trang 6-7): Cấu trúc phân rã công việc (WBS) là kỹ thuật chia nhỏ dự án theo thứ bậc thành các gói công việc nhỏ hơn, có thể gán người chịu trách nhiệm và đo lường được nhằm đảm bảo đạt được mục tiêu dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "text": "Kế hoạch quản lý nhân sự thường bao gồm ___________, là biểu đồ cột thể hiện số lượng tài nguyên được giao cho dự án theo thời gian.",
+    "options": [
+      "A. đồ thị tài nguyên",
+      "B. đồ thị tài nguyên quá tải",
+      "C. biểu đồ tài nguyên",
+      "D. mốc thời gian"
+    ],
+    "correct_answer": "A. đồ thị tài nguyên",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p23",
+    "text": "Bạn có thể sử dụng kỹ thuật nào để giải quyết xung đột về tài nguyên bằng cách trì hoãn công việc?",
+    "options": [
+      "A. Tải tài nguyên (resource loading)",
+      "B. Cân đối tài nguyên (resource leveling)",
+      "C. Phân tích đường găng (CPA)",
+      "D. Quá tải (Overallocation)"
+    ],
+    "correct_answer": "A. Tải tài nguyên (resource loading)",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Các chế độ giải quyết xung đột bao gồm: Đối đầu/Giải quyết vấn đề (hướng đến win-win), Thỏa hiệp, Làm mịn, Ép buộc và Né tránh.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p24",
+    "text": "Năm giai đoạn trong mô hình phát triển nhóm của Tuckman, theo trình tự thời gian là gì?",
+    "options": [
+      "A. hình thành, xung đột, ổn định, hoạt động và tan rã",
+      "B. xung đột, hình thành, ổn định, hoạt động và tan rã",
+      "C. ổn định, hình thành, xung đột, hoạt động và tan rã",
+      "D. hình thành, xung đột, hoạt động, ổn định và tan rã"
+    ],
+    "correct_answer": "A. hình thành, xung đột, ổn định, hoạt động và tan rã",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Mô hình phát triển nhóm của Bruce Tuckman trải qua 5 giai đoạn nối tiếp theo trình tự thời gian: Hình thành (Forming) → Sóng gió/Xung đột (Storming) → Ổn định/Chuẩn hóa (Norming) → Hoạt động hiệu quả (Performing) → Tan rã/Kết thúc (Adjourning).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p25",
+    "text": "Kỹ thuật giải quyết xung đột nào cung cấp cho người quản lý dự án lựa chọn tốt nhất?",
+    "options": [
+      "A. Làm mịn",
+      "B. Đối đầu",
+      "C. Ép buộc",
+      "D. Cộng tác"
+    ],
+    "correct_answer": "D. Cộng tác",
+    "explanation": "Căn cứ Slide 3 (Trang 18): Kỹ thuật Hợp tác / Giải quyết vấn đề (Collaborating / Problem Solving) là chế độ giải quyết xung đột tốt nhất (Win-Win). Các bên cùng ngồi lại đối thoại cởi mở, phân tích nguyên nhân gốc rễ và đưa ra giải pháp toàn diện thỏa mãn được lợi ích cốt lõi của tất cả các bên.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p26",
+    "text": "Điều nào sau đây không phải là một quy trình trong quản lý truyền thông dự án?",
+    "options": [
+      "A. Lập kế hoạch quản lý truyền thông",
+      "B. Quản lý truyền thông",
+      "C. Kiểm soát truyền thông",
+      "D. Quản lý các bên liên quan"
+    ],
+    "correct_answer": "D. Quản lý các bên liên quan",
+    "explanation": "Căn cứ Slide 1 (Trang 11) và Slide 3 (Trang 33): Quản lý truyền thông dự án theo PMBOK gồm 3 quy trình chính: Lập kế hoạch truyền thông, Quản lý truyền thông và Kiểm soát truyền thông. Còn 'Quản lý các bên liên quan' là một Lĩnh vực kiến thức riêng biệt (Project Stakeholder Management).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "text": "Báo cáo ________________ mô tả tình trạng của dự án tại một thời điểm cụ thể về phạm vi, thời gian, chi phí.",
+    "options": [
+      "A. trạng thái",
+      "B. hiệu suất",
+      "C. dự báo",
+      "D. giá trị thu được"
+    ],
+    "correct_answer": "A. trạng thái",
+    "explanation": "Căn cứ Slide 3 (Trang 19-23): Quản lý chi phí dự án bao gồm các quá trình ước tính chi phí, lập ngân sách để thiết lập đường cơ sở chi phí và kiểm soát chi phí bằng kỹ thuật EVM.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "text": "Điều nào sau đây không phải là phương châm giúp cải thiện thời gian họp?",
+    "options": [
+      "A. Xác định xem có thể tránh được một cuộc họp hay không.",
+      "B. Mời thêm những người hỗ trợ dự án của bạn để dự án hoạt động trơn tru hơn.",
+      "C. Xác định mục đích và kết quả dự kiến của cuộc họp.",
+      "D. Xây dựng các mối quan hệ."
+    ],
+    "correct_answer": "A. Xác định xem có thể tránh được một cuộc họp hay không.",
+    "explanation": "Căn cứ giáo trình PMBOK và 3 Slide bài giảng chính khóa (1.TongQuanQLDA, 2.ProjectDefinition, 3.Project planning): Khái niệm này được quy chuẩn hóa trong các quy trình quản lý dự án nhằm đảm bảo kiểm soát chất lượng, tiến độ và nguồn lực hiệu quả.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p27",
+    "text": "Ba phương thức quản lý truyền thông cơ bản trong dự án bao gồm:",
+    "options": [
+      "A. Clone, Push, Pull",
+      "B. Clone, Interactive, Push",
+      "C. Interactive, Clone, Pull",
+      "D. Interactive (Tương tác trực tiếp), Push (Đẩy đi), Pull (Kéo về)"
+    ],
+    "correct_answer": "A. Clone, Push, Pull",
+    "explanation": "Căn cứ Slide 3 (Trang 33-34): Có 3 phương thức truyền thông cơ bản trong dự án: 1) Interactive (Tương tác hai chiều trực tiếp: họp, gọi điện, video call); 2) Push (Đẩy thông tin một chiều: gửi email, gửi thông báo báo cáo); 3) Pull (Kéo thông tin chủ động: lưu trên portal, website nội bộ để các bên tự truy cập khi cần).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p37",
+    "text": "Kỹ thuật Quản lý giá trị thu được EVM (Earned Value Management) được dùng để làm gì?",
+    "options": [
+      "A. Đo lường sự thực hiện dự án so với đường cơ sở và báo cáo hiện trạng ngân sách",
+      "B. Dự báo tiến triển tương lai về thời gian và chi phí khi kết thúc dự án (EAC, ETC)",
+      "C. Cả A và B đều đúng",
+      "D. Cả A và B đều sai"
+    ],
+    "correct_answer": "C. Cả A và B đều đúng",
+    "explanation": "Căn cứ Slide 3 (Trang 23): Quản lý giá trị thu được (EVM - Earned Value Management) là kỹ thuật định lượng kết hợp cả 3 khía cạnh: Phạm vi (Scope), Tiến độ thời gian (Time) và Chi phí (Cost). Kỹ thuật này vừa đánh giá tình trạng hiện tại so với đường cơ sở, vừa dùng để dự báo chi phí ước tính khi kết thúc dự án (EAC, ETC).",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p37",
+    "text": "Một công việc có ước lượng thời gian khả dĩ M = 5 ngày, lạc quan O = 4 ngày, bi quan P = 12 ngày. Sử dụng phương pháp PERT, thời gian kỳ vọng (Te) hoàn thành công việc là bao nhiêu ngày?",
+    "options": [
+      "A. 5 ngày",
+      "B. 8 ngày",
+      "C. 7 ngày",
+      "D. 6 ngày"
+    ],
+    "correct_answer": "D. 6 ngày",
+    "explanation": "Căn cứ Slide 3 (Trang 11): Áp dụng công thức ước tính thời gian mong đợi theo phân phối Beta trong kỹ thuật PERT: Te = (O + 4M + P) / 6 = (4 + 4*5 + 12) / 6 = (4 + 20 + 12) / 6 = 36 / 6 = 6 ngày.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p38",
+    "text": "Kỹ thuật nào sau đây được sử dụng để Phân tích rủi ro định lượng (Quantitative Risk Analysis)?",
+    "options": [
+      "A. Biểu đồ Pareto",
+      "B. Kỹ thuật Delphi",
+      "C. Ma trận xác suất / ảnh hưởng (P-I Matrix)",
+      "D. Kỹ thuật mô phỏng Monte Carlo"
+    ],
+    "correct_answer": "D. Kỹ thuật mô phỏng Monte Carlo",
+    "explanation": "Căn cứ Slide 3 (Trang 26): Kỹ thuật mô phỏng Monte Carlo là phương pháp phân tích rủi ro định lượng (Quantitative Risk Analysis), thực hiện chạy hàng ngàn kịch bản toán học ngẫu nhiên trên mô hình dự án để tính toán phân phối xác suất về tổng chi phí và ngày kết thúc dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p38",
+    "text": "Chọn phát biểu SAI về Cấu trúc phân rã công việc (WBS) trong quản lý dự án:",
+    "options": [
+      "A. WBS cung cấp cơ sở để lập kế hoạch tiến độ, chi phí và quản lý thay đổi",
+      "B. WBS là cây phân cấp các nhóm công việc xác định 100% phạm vi tổng thể dự án",
+      "C. WBS là công cụ nền tảng thiết yếu khi quản lý dự án CNTT",
+      "D. WBS là công cụ tùy chọn không cần thiết khi quản lý dự án CNTT"
+    ],
+    "correct_answer": "D. WBS là công cụ tùy chọn không cần thiết khi quản lý dự án CNTT",
+    "explanation": "Căn cứ Slide 3 (Trang 6-7): WBS là công cụ nền tảng mang tính bắt buộc trong quản trị dự án, đóng vai trò đường cơ sở phạm vi (Scope Baseline) để từ đó phân bổ nguồn lực, ước lượng chi phí và lập lịch tiến độ. Phát biểu cho rằng WBS là công cụ tùy chọn không cần thiết là hoàn toàn sai.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p38",
+    "text": "Chọn phát biểu SAI khi nói về các tiêu chuẩn và mô hình quản lý chất lượng:",
+    "options": [
+      "A. CMMI là bộ tiêu chuẩn quốc tế bắt buộc về kiểm thử phần mềm",
+      "B. Six Sigma là một hệ phương pháp cải tiến quy trình dựa trên thống kê",
+      "C. ISO 9001 là bộ tiêu chuẩn quốc tế về hệ thống quản lý chất lượng",
+      "D. Các tổ chức có thể kết hợp áp dụng cả CMMI và ISO"
+    ],
+    "correct_answer": "A. CMMI là bộ tiêu chuẩn quốc tế bắt buộc về kiểm thử phần mềm",
+    "explanation": "Căn cứ Slide 3 (Trang 29-32): Quản trị chất lượng dự án CNTT bao gồm việc lập kế hoạch chất lượng, thực hiện đảm bảo chất lượng và kiểm soát chất lượng nhằm ngăn ngừa khuyết tật.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p39",
+    "text": "Một công ty quyết định không tham gia đấu thầu một dự án vì nhận thấy khả năng hoàn thành đúng hạn quá mong manh. Đây là chiến lược quản lý rủi ro nào?",
+    "options": [
+      "A. Chấp nhận rủi ro",
+      "B. Né tránh rủi ro (Risk Avoidance)",
+      "C. Chuyển giao rủi ro",
+      "D. Giảm nhẹ rủi ro"
+    ],
+    "correct_answer": "B. Né tránh rủi ro (Risk Avoidance)",
+    "explanation": "Căn cứ Slide 2 (Trang 22) và Slide 3 (Trang 27): Chiến lược Né tránh rủi ro (Risk Avoidance) là hành động thay đổi kế hoạch, phạm vi hoặc quyết định không thực hiện một hạng mục (như từ chối đấu thầu khi thấy không khả thi, hoặc hủy bỏ dùng thư viện phần mềm nhiều lỗi) nhằm triệt tiêu hoàn toàn mối nguy cơ gây rủi ro.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p39",
+    "text": "Chọn phát biểu ĐÚNG về Biểu đồ nguyên nhân - kết quả (Fishbone / Biểu đồ xương cá Ishikawa):",
+    "options": [
+      "A. Là công cụ để quản lý chi phí dự án",
+      "B. Là công cụ để quản lý tiến độ thời gian",
+      "C. Là công cụ phân tích chất lượng để tìm ra nguyên nhân gốc rễ (Root Cause)",
+      "D. Là công cụ tính toán đường găng dự án"
+    ],
+    "correct_answer": "C. Là công cụ phân tích chất lượng để tìm ra nguyên nhân gốc rễ (Root Cause)",
+    "explanation": "Căn cứ Slide 3 (Trang 32): Biểu đồ xương cá (Fishbone Diagram / Ishikawa Diagram) còn gọi là biểu đồ nhân quả (Cause-and-Effect), là công cụ chất lượng đồ họa dùng để truy tìm và phân tích các nguyên nhân gốc rễ (Root Cause Analysis) dẫn đến một sự cố hoặc khuyết tật cụ thể trong dự án.",
+    "is_midterm": true
+  },
+  {
+    "source": "PDF2_Review_p40",
+    "text": "Chọn phát biểu đúng về kế hoạch quản lý truyền thông?",
+    "options": [
+      "A. Mô tả các qui tắc trong truyền thông của nhóm đa văn hóa.",
+      "B. Tập trung vào việc sử dụng các công nghệ truyền thông của nhóm dự án.",
+      "C. Mô tả hệ thống các báo cáo tiến độ, cuộc họp truyền thông trong dự án.",
+      "D. Xác định nhu cầu thông tin của các bên liên quan, bao gồm định dạng và mức độ chi tiết của thông tin."
+    ],
+    "correct_answer": "D. Xác định nhu cầu thông tin của các bên liên quan, bao gồm định dạng và mức độ chi tiết của thông tin.",
+    "explanation": "Căn cứ Slide 3 (Trang 33): Kế hoạch quản lý truyền thông là tài liệu xác định rõ ràng nhu cầu thông tin của các bên liên quan (ai cần thông tin gì, khi nào cần, gửi qua kênh nào, định dạng và mức độ chi tiết ra sao).",
+    "is_midterm": true
+  }
+]

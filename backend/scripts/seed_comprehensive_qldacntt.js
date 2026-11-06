@@ -13,19 +13,23 @@ const pool = new Pool({
 
 function parseOptionIndex(optArr, correctAnsStr) {
   if (!correctAnsStr) return 0;
-  const ca = correctAnsStr.trim().toUpperCase();
-  const letterMatch = ca.match(/^([A-G])[\.\:]/);
+  const ca = correctAnsStr.trim();
+  const letterMatch = ca.match(/^([A-D])(\b|[\.\:\s])/i);
   if (letterMatch) {
-    const letter = letterMatch[1];
+    const letter = letterMatch[1].toUpperCase();
     const idx = letter.charCodeAt(0) - 65;
-    if (idx >= 0 && idx < optArr.length) return Math.min(idx, 3);
+    if (idx >= 0 && idx < optArr.length) return idx;
   }
 
-  const cleanAns = ca.replace(/^[A-G][\.\:]\s*/, '').toLowerCase();
-  for (let i = 0; i < Math.min(optArr.length, 4); i++) {
-    const cleanOpt = optArr[i].replace(/^[A-G][\.\:]\s*/, '').toLowerCase();
-    if (cleanOpt && (cleanOpt.includes(cleanAns) || cleanAns.includes(cleanOpt))) {
-      return i;
+  const cleanAns = ca.replace(/^[A-D][\.\:\s]*/i, '').trim().toLowerCase();
+  if (cleanAns) {
+    for (let i = 0; i < Math.min(optArr.length, 4); i++) {
+      const cleanOpt = optArr[i].replace(/^[A-D][\.\:\s]*/i, '').trim().toLowerCase();
+      if (cleanOpt === cleanAns) return i;
+    }
+    for (let i = 0; i < Math.min(optArr.length, 4); i++) {
+      const cleanOpt = optArr[i].replace(/^[A-D][\.\:\s]*/i, '').trim().toLowerCase();
+      if (cleanOpt.includes(cleanAns) || cleanAns.includes(cleanOpt)) return i;
     }
   }
   return 0;
@@ -35,7 +39,31 @@ function cleanOptions(optArr) {
   if (!Array.isArray(optArr) || optArr.length === 0) {
     return ['Đúng', 'Sai'];
   }
-  let opts = optArr.map(opt => opt.replace(/^[A-G][\.\:]\s*/, '').trim());
+  let opts = optArr.map(opt => {
+    let o = opt.replace(/^[A-G][\.\:]\s*/, '').trim();
+    if (o.includes("Quyền lực 41 không")) {
+      return "Quyền lực";
+    }
+    // Handle single digit with page number like "3 9" -> "3"
+    o = o.replace(/^(\d+)\s+(\d{1,2})$/, "$1");
+    // If option is just a number/percentage/amount (e.g. "12", "15", "18", "0.9"), keep it
+    if (/^\d+([.,]\d+)?(\s*[%$kM])?$/.test(o)) {
+      return o;
+    }
+    o = o.replace(/(.+?)\s+(\d{1,2})$/, (match, prefix, num) => {
+      const pTrim = prefix.trim();
+      if (pTrim.length <= 2) return match;
+      if (/[\/\+\-\*\=]$/.test(pTrim) || /(cấp|bậc|độ|nhóm|tháng|tuần|ngày|năm|bước|điều|số|bằng|mục|phần|loại)$/i.test(pTrim)) {
+        return match;
+      }
+      const n = parseInt(num, 10);
+      if ((n >= 5 && n <= 45) || n === 9) {
+        return pTrim;
+      }
+      return match;
+    });
+    return o.trim();
+  });
   if (opts.length < 2) {
     opts = ['Đúng', 'Sai'];
   } else if (opts.length > 4) {
@@ -155,14 +183,6 @@ async function run() {
       questions: midtermQuestions.slice(80, 120)
     });
 
-    quizSetsToCreate.push({
-      title: "Đề Ôn Thi Giữa Kỳ Trọng Tâm - Quản Lý Dự Án CNTT (Đề 4)",
-      description: "Đề thi thử giữa kỳ số 4 gồm 40 câu hỏi trắc nghiệm chọn lọc về Agile/Scrum, Ước lượng Three-point PERT, Kênh giao tiếp và Quản trị mua sắm.",
-      category: "Quản lý dự án CNTT",
-      difficulty: "medium",
-      topic_id: topicMap['QLDA3'],
-      questions: midtermQuestions.slice(120, 160)
-    });
 
     // 3 Chuyên đề bám sát Slide
     const s1Qs = allQuestions.filter(q => {

@@ -1,0 +1,396 @@
+{
+  "Slide 1 (TongQuanQLDA)": [
+    {
+      "page": 1,
+      "text": "LOGO CHƯƠNG 1 TỔNG QUAN QUẢN LÝ DỰ ÁN"
+    },
+    {
+      "page": 2,
+      "text": "Dựánlàgì Dựánlàmộtquátrìnhbaogồmnhiềuhoạtđộngkhácnhau,đượcdiễnra trongmộtkhoảngthờigianxácđịnh,vớisựthamgiacủanhiềuđối tượng,mụcđíchlàhoànthànhmụctiêuđãđềrabanđầu. Dựánlàmộtcôngviệchayhoạtđộngđượctiếnhànhnhằmđạtđượcmột kếtquảcụthểtrongmộtkhoảngthờigianxácđịnh. Dựánthườngcómụctiêurõràng,phạmvicôngviệccụthể,nguồnlực vàlộtrìnhthựchiệnđượcxácđịnhsẵn. Cácdựáncóthểcóởnhiềulĩnhvựckhácnhau,từcôngnghệthôngtin, xâydựng,nghiêncứukhoahọc,kinhdoanh,giáodục,... Đểmộtdựánđạtđượcthànhcông,cầnlậprabảnkếhoạchthậtchitiết vàcụthểbaogồmthờigianchotừngcôngđoạntrongdựán,chiphítối thiểu/tốiđacũngnhưnguồnlựccầnthiếtđểdựánvậnhànhtốtnhất.2"
+    },
+    {
+      "page": 3,
+      "text": "Dựánlàgì Dự ánlà một nỗ lực tạm thời được thực hiện để tạo ra một sản phẩm, dịch vụ hoặc kết quả độc đáo. Dự án có các đặc điểm chính sau: 1.Tạm Thời:Dự án có thời gian bắt đầu và kết thúc cụ thể. Một dự án kết thúc khi các mục tiêu đã đạt được hoặc khi dự án không còn cần thiết. 2.Độc Đáo:Mỗi dự án tạo ra một sản phẩm, dịch vụ hoặc kết quả khác biệt. Điều này có thể là một sản phẩm mới, một dịch vụ mới, một cải tiến quy trình, hay một giải pháp để giải quyết vấn đề cụ thể. 3.Mục Tiêu Cụ Thể:Dự án được thực hiện để đạt được một mục tiêu cụ thể. Mục tiêu này thường được định hình rõ ràng trong giai đoạn lập kế hoạch. 4.Tài Nguyên:Dự án sử dụng các tài nguyên như nhân lực, vật liệu, tài chính và công nghệ để đạt được mục tiêu. 5.Rủi Ro và Không Chắc Chắn:Dự án thường gặp phải rủi ro và sự không chắc chắn. Quản lý dự án giúp xác định và quản lý những rủi ro này để đạt được kết quả mong muốn. 3"
+    },
+    {
+      "page": 4,
+      "text": "LOGO •Dự án là một tập hợp các công việc,  được  thực  hiện  bởi  một tập thể, nhằm đạt được một kết quả  dự  kiến,  trong  một  thời gian dự kiến, với một kinh phí dự kiến. •Kết quả dự án là có tính duy nhất. •Bộ 3 ràng buộc của quản lý dự án: phạm vi, thời gian, chi phí → cân đối các mục tiêu này. Dựánlàgì"
+    },
+    {
+      "page": 5,
+      "text": "LOGO •Dự án CNTT: là các dự án có liên quan đến phần cứng, phần mềm & mạng. •Dự án kết thúc khi ? oHoàn thành mục tiêu đề ra và nghiệm thu kết quả (kết thúc tốt đẹp) trước thời hạn; oHết kinh phí trước thời hạn (Kết thúc thất bại); oĐến ngày cuối cùng (nếu tiếp tục nữa cũng không còn ý nghĩa). •Dự án thất bại khi ? oKhông đáp ứng các mục tiêu ban đầu; oKhông đáp ứng được thời hạn; oVượt quá ngân sách cho phép (20-30%). DỰ ÁN CNTT"
+    },
+    {
+      "page": 6,
+      "text": "LOGO •Lý do thất bại: oKhông lường được phạm vi rộng lớn và tính phức tạp của công việc (17%) oThiếu thông tin (21%) oKhông rõ mục tiêu (18%) oQuản lý dự án kém (32%) oCác lý do khác (12%) DỰ ÁN CNTT"
+    },
+    {
+      "page": 7,
+      "text": "LOGO Nhóm các em nhận dự án xây dựng một Website thương mại điện tử trong thời gian 3 tháng với kinh phí 50 triệu VNĐ. Sau tháng đầu tiên, khách hàng gửi yêu cầu: 'Hãy tích hợp thêm tính năng AI Gợi ý sản phẩm và Livestream bán hàng vào hệ thống” DỰ ÁNCNTT"
+    },
+    {
+      "page": 8,
+      "text": "Quản lý dự án là gì? QLDAbaogồm: -xácđịnhvấnđề:xácđịnhmụctiêudựán, -lậpkếhoạchđểgiảiquyếtvấnđề, -thựchiệnkếhoạchđóchođếnkhivấnđềđãđượcgiảiquyết: phâncôngtàinguyên,theodõitiếnđộ,quảnlýrủiro,giámsát chấtlượngvàtươngtácvớicácbênliênquan. Việcquảnlýcầndựavàotínhchấtđặcthùdựán,quymô,độ phứctạp…đểcóthểđưaraquytrìnhvàphươngánphùhợp. 8"
+    },
+    {
+      "page": 9,
+      "text": "TẠI SAO CẦN QUẢN LÝ DỰ ÁN? 9 Mục tiêu không rõ ràng Nguồn lực không đảm bảo Rủi ro cao Chất lượng sản phẩm kém Trì trệ dự án Kỷ luật quản lý dự án và chương trình yếu kém Thiếu sự hỗ trợ từ cấp lãnh đạo Không liên quan đến chiến lược kinh doanh Thành viên nhóm không phù hợp Không có biện pháp nào để đánh giá sự thành công của dự án. Không quản lý rủi ro Không có khả năng quản lý sự thay đổi"
+    },
+    {
+      "page": 10,
+      "text": "TẠI SAO CẦN QUẢN LÝ DỰ ÁN? 10 Tiêu chí thành công của dự án •Đúng giờ •Đúng ngân sách •Đạt được các mục tiêu đã được thống nhất."
+    },
+    {
+      "page": 11,
+      "text": "TẠI SAO CẦN QUẢN LÝ DỰ ÁN? 11 Quản lý dự án sẽ giúp tổ chức: •có một kế hoạch dự án được dự báo và quy trình thực hiện tốt hơn •tuân thủ ngân sách dự án, lịch trình và phạm vi •giải quyết các rào cản của dự án và giải quyết các vấn đề nhanh hơn và dễ dàng hơn •xác định và chấm dứt các dự án không còn giá trị kinh doanh liên quan •trở nên hiệu quả hơn •cải thiện sự hợp tác xuyên suốt giữa các nhóm •xác định và lập kế hoạch cho rủi ro"
+    },
+    {
+      "page": 12,
+      "text": "HOẠT ĐỘNG QUẢN LÝ DỰ ÁN •Ngườiquảnlýdựánchịutráchnhiệmlậpkếhoạch, thựchiện,giámsát,kiểmsoátvàhoànthànhcácdự án. •đó chỉ là phần nổi của tảng băng quản lý dự án. •Một số trách nhiệm của quản lý dự án •Xây dựng kế hoạch. (Build the plan) •Lậpnhóm(Assemble the team) •Phâncôngnhiệmvụ(Assign tasks) •Lãnhđạonhóm(Leading the team) •Quảnlýngânsách(Managing budget) •Quảnlýthờigian(Managing timelines) •Thu hútcácbênliênquan(Engaging stakeholders) •Bàngiaodựán(Handover the project) •Tàilieu hoáqui trình(Document the process) 12"
+    },
+    {
+      "page": 13,
+      "text": "QUY TRÌNH QUẢN LÝ DỰ ÁN 13 1.Khởitạodựán(Initiating):Giaiđoạnnàythựchiệnviệcđịnhnghĩamộtdựán mớihoặcmộtphátsinh(hoặctrộnlẫn)mớicủamộtdựáncósẵnnhư:Xácđịnh yêucầucủadựán,mứcđộưutiêncủadựán,phântíchcácyêucầuđầutư,phân côngtráchnhiệmchocácbộphậntriểnkhai. 2.Lậpkếhoạchdựán(Planning):Giaiđoạnnàyyêucầuthiếtlậpphạmvicông viêccủadựán,điềuchỉnhlạimụctiêuvàxácđịnhlộtrìnhđểđạtđượcmụctiêuđó. 3.Triểnkhai(Executing):Giaiđoạnnàythựchiệnhoànthànhcáccôngviệcđược xácđịnhtrongphầnlậpkếhoạchđểđảmbảocácyêucầucủadựán. 4.Giámsátvàkiểmsoát(Monitoring&Control):Giaiđoạnnàyyêucầuviệc theodõi,ràsoátvàđiềuchỉnhlạitiếnđộvàkhảnăngthựchiệncủadựán.Theodõi cácrủiro,thayđổi,phátsinhtrongquátrìnhthựchiệnvàcónhữngđềxuấtđiều chỉnhkịpthời. 5.Kếtthúc(Closing):Giaiđoạnnàythựchiệnđểkếtthúctấtcảcáchoạtđộngcủa dựánđểchínhthứcđónglạidựán;tổchứcrútkinhnghiệm,vàchuyểngiaodựán chomộtnhómkhácsẽduytrìnó."
+    },
+    {
+      "page": 14,
+      "text": "QUY TRÌNH QUẢN LÝ DỰ ÁN Năm giai đoạn quản lý dự án: 14"
+    },
+    {
+      "page": 15,
+      "text": "LOGO •Quản lý dự án (QLDA) là việc áp dụng các công cụ, kiến  thức  và  kỹ  thuật  nhằm  định  nghĩa,  lập  kế hoạch, tiến hành triển khai, tổ chức, kiểm soát và kết thúc dự án. •Môt dự án được quản lý tốt, tức là khi kết thúc phải thoả mãn được khách hàng về các mặt: thời hạn, chi phí và chất lượng kết quả (bộ 3 ràng buộc). •Lịch sử quản lý dự án: oXây dựng các kim tự tháp, vạn lý trường thành; oSơ đồ Gantt; oSơ đồ PERT; oSự tổ chức, kiểm soát & sử dụng tài nguyên. QUẢN LÝ DỰ ÁN"
+    },
+    {
+      "page": 16,
+      "text": "LOGO •Sơ đồ GANTT oTên các hoạt động; oThời gian mỗi hoạt động bắt đầu và kết thúc; oHoạt động đó sẽ kéo dài trong thời gian bao lâu; oCác trường hợp chồng chéo về thời gian giữa các hoạt động; oCác trường hợp chồng chéo về thời gian giữa các hoạt động; oThời gian bắt đầu và kết thúc của cả dự án. QUẢN LÝ DỰ ÁN"
+    },
+    {
+      "page": 17,
+      "text": "LOGO •Sơ đồ PERT (sơ đồ mạng lưới) oProgram and Evaluation Review Technique; oCông cụ thống kê được sử dụng trong quản lý dự án, được thiết kế để phân tích và ước tính thời lượng thực hiện công tác (công việc) trong các dự án mà công tác (công việc) có thời lượng không xác định trước; oPhương pháp đường găng (CPM). QUẢN LÝ DỰ ÁN"
+    },
+    {
+      "page": 18,
+      "text": "LOGO •Quản lý dự án CNTT là quá trình lập kế hoạch, tổ chức thực hiện, lãnh đạo, kiểm tra các công việc và nguồn lực để hoàn thành dự án CNTT theo đúng yêu cầu chất lượng, chi phí và tiến độ dự kiến. •Tại sao cần quản lý dự án CNTT ? oPhần mềm thay đổi thường xuyên trong quá trình phát triển; oDự án chịu ràng buộc về tài nguyên. •Các hoạt động quản lý dự án: quản lý phạm vi, quản lý thời gian, quản lý chi phí, quản lý chất lượng & quản lý nhân sự, quản lý mua/sắm (thuê), quản lý thông tin & truyền thông, quản lý rủi ro & quản lý cấu hình. QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 19,
+      "text": "LOGO •Các phong cách quản lý: chủ động & thụ động oĐối phó oMất phương hướng oNước đến chân mới nhảy oTích cực •Thuộc tính cơ bản của dự án CNTT oKết quả bàn giao có thể là ít hữu hình; oPhạm vi có thể khó kiểm soát; oKỹ năng, kinh nghiệm, thái độ và kỳ vọng trái ngược nhau; oCó thể bất đồng về mục tiêu kinh doanh; oThay đổi quan trọng về tổ chức; oCác yêu cầu, phạm vi, và lợi nhuận chính xác có thể rất khó xác định; oSự thay đổi nhanh chóng về công nghệ. QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 20,
+      "text": "LOGO •Quản lý dự án thụ động: oQLDA luôn đứng sau các mục tiêu của dự án; oHấp tấp, bị kích động, tương lai ngắn hạn; oKhi làm quyết định, chỉ nghĩ đến các khó khăn trở ngại tạm thời, trước mắt, không nghĩ đến liệu rằng đó có phải là 1 bước đi đúng hay không; oKhông kiểm soát được tình thế. Nhiều khi phải thay đổi kế hoạch và tổ chức. •Hậu quả: oKết quả thu được không ổn định; oTinh thần làm việc không cởi mở, hợp tác; oNăng suất thấp, công việc không chạy; oRối loạn trong điều hành; oKhông sử dụng hiệu quả tài nguyên; oNgười quản lý dự án bị dự án quản lý; oHồ sơ dự án kém chất lượng; oChậm tiến độ, tiêu vượt quá kinh phí; oChất lượng dự án không đảm bảo. QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 21,
+      "text": "LOGO •Các thuộc tính của dự án CNTT oKết quả bàn giao có thể là ít hữu hình; oPhạm vi có thể khó kiểm soát; oKỹ năng, kinh nghiệm, thái độ và kỳ vọng trái ngược nhau; oCó thể bất đồng về mục tiêu kinh doanh; oThay đổi quan trọng về tổ chức; oCác yêu cầu, phạm vi, và lợi nhuận chính xác có thể rất khó xác định; oSự thay đổi nhanh chóng về công nghệ QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 22,
+      "text": "LOGO •Người Kỹ sư mang nhiều đặc tính của công nghệ •Người Quản lý mang nhiều đặc tính của nghệ thuật •Dự án nhỏ thì người kỹ sư kiêm người quản lý dự án. Dự án lớn sẽ cần nhóm quản lý dự án. •Vai trò: oNgười quản lý dự án (Project Manager); oNgười tài trợ dự án (Project Sponsor); oNhóm dự án (Project Team); oKhách hàng (Client); oBan lãnh đạo (Senior Mangement); QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 23,
+      "text": "LOGO QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 24,
+      "text": "LOGO •Trách nhiệm: oBao quát chung; oTrao đổi với các thành viên; oĐộng viên; oĐịnh hướng; oHỗ trợ. •Trở ngại: oĐụng chạm chuyên môn; oCảm giác bị theo dõi; oCảm giác cấm sáng tạo (tuân theo quy trình); oPhiền phức hành chính. QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 25,
+      "text": "LOGO •Lựa chọn nhân sự: oChuyên môn oThái độ oKhối lượng công việc •Sức ép: kinh tế, marketing, tiêu chuẩn, công nghệ, mục tiêu, uy tín danh dự, thủ tục hành chính, nguồn nhân lực, nhân sự, quan hệ với khách hàng, môi trường kinh doanh. QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 26,
+      "text": "NGƯỜI QUẢN LÝ DỰ ÁN Bảy đặc điểm của một người quản lý dự án giỏi •Sự nhiệt tình đối với dự án •Khả năng quản lý sự thay đổi một cách hiệu quả •Thái độ khoan dung đối với sự mơ hồ •Kỹ năng xây dựng nhóm và đàm phán •Định hướng khách hàng là trên hết •Tuân thủ các ưu tiên của doanh nghiệp •Kiến thức về ngành hoặc công nghệ"
+    },
+    {
+      "page": 27,
+      "text": "QUẢN LÝ DỰ ÁN -12 quy tắc vàng Để Dự án thành công: •Đạt được sự đồng thuận về kết quả dự án. •Xây dựng đội ngũ tốt nhất có thể. •Hãy xây dựng một kế hoạch toàn diện, khả thi và cập nhật thường xuyên. •Xác định xem bạn thực sự cần bao nhiêu thứ để hoàn thành công việc. •Có một lịch trình thực tế. •Đừng cố gắng làm nhiều hơn khả năng cho phép."
+    },
+    {
+      "page": 28,
+      "text": "QUẢN LÝ DỰ ÁN -12 quy tắc vàng Để Dự án thành công: •Hãy nhớ rằng con người mới là yếu tố quyết định •Nhận được sự hỗ trợ chính thức và liên tục từ ban quản lý và các bên liên quan. •Phải sẵn sàng thay đổi. •Phải luôn thông báo cho người khác biết bạn đang làm gì. •Phải sẵn sàng thử những điều mới. •Phải trở thành người lãnh đạo"
+    },
+    {
+      "page": 29,
+      "text": "QUẢN LÝ DỰ ÁN •Quản lýdựán •Việcápdụngkiếnthức, kỹnăng, côngcụvàkỹ thuậtvàocáchoạtđộngdựánđểđápứngcác yêucầucủadựán. •9 lĩnhvựckiếnthức"
+    },
+    {
+      "page": 30,
+      "text": "LOGO •Kết luận: oKhông có dự án hoàn hảo. Các vấn đề luôn nảy sinh. Tốt nhất dự kiến các vấn đề; oCách tiếp cận tốt: xác định: Cái gì, Khi nào, ở đâu, Thế nào (Xác định) (Lập kế hoạch); oTiếp đến là phối hợp tài nguyên (Tổ chức); oCần đánh giá (Kiểm soát); oCuối cùng là (Kết thúc); oBao quát tất cả là (Lãnh đạo). QUẢN LÝ DỰ ÁN CNTT"
+    },
+    {
+      "page": 31,
+      "text": "LOGO"
+    }
+  ],
+  "Slide 2 (ProjectDefinition)": [
+    {
+      "page": 1,
+      "text": "LOGO CHƯƠNG 2 ĐỊNH NGHĨA DỰ ÁN"
+    },
+    {
+      "page": 2,
+      "text": "Định nghĩa dự án ■Nhận diện các bên liên quan (Stackholder) ■Business Case ■Quản lýrủiro(Risk) ■Các ràng buộc của dựán (Constraints) 2"
+    },
+    {
+      "page": 3,
+      "text": "Nhận diện các bên liên quan ■Định nghĩa bên liên quan ■Các bên liên quan trọng yếu cần nhận diện –Project sponsor –Customer –Project team –Functional managers ■Giao tiếp với các bên ■Quản lý và giải quyết các mâu thuẫn/xung đột vềmức độ ưu tiên. 3"
+    },
+    {
+      "page": 4,
+      "text": "Khách hàng ■Là người sửdụng sản phẩm hoặc dịch vụ. ■Có thểlà nội bộ(phòng ban khác trong công ty) hoặc bên ngoài (khách hàng mua ngoài thịtrường). ■Cung cấp các yêu cầu (requirements) cho dựán. ■Có thểđược phân thành nhiều nhóm/phân khúc khác nhau. 4"
+    },
+    {
+      "page": 5,
+      "text": "Nhà tài trợ dự án (Project Sponsor) ■Cùngchiasẻtráchnhiệmvềsựthànhcôngcủadựán. ■Cóthẩmquyềnraquyếtđịnhcấpcaovàlàngườicấp vốn/ngânsách. ■Giúpvượtquacáctrởngạivềchínhtrịnộibộvàcơcấu tổchức. 5"
+    },
+    {
+      "page": 6,
+      "text": "Ban chỉ đạo (Steering Committee) Lànhómcácbênliênquancấpcaocóthẩmquyềnphêduyệt vàthốngnhấtvề: ■Phạm vi dựán(Project scope) ■Tiến độ/Lịchtrình(Schedule) ■Ngân sách(Budgets) ■Kếhoạchtổngthể(Plans) ■Các thayđổiquantrọng(Changes) 6"
+    },
+    {
+      "page": 7,
+      "text": "Ban điều hành triển khai (Working Committee) ■Gồm các nhà quản lý trực tiếp (line managers) –những người chịu trách nhiệm mang lại và duy trì kết quả kinh doanh sau khi dự án hoàn thành. ■Dự án tạo ra sản phẩm/hệ thống, nhưng chính các bộ phận vận hành (Ops, Sales, Support...) mới là nơi trực tiếp sử dụng hệ thống đó để tạo ra doanh thu/giá trị cho tổ chức. ■Nhóm này đảm bảo việc bàn giao và chuyển giao công nghệ diễn ra trơn tru. 7"
+    },
+    {
+      "page": 8,
+      "text": "Các nhà quản lý chức năng ■Các nhà quản lý chức năng (Functional Managers) ■Quản lý hoặc cung cấp nhân sựlàm việc trong đội ngũ dựán. ■Cần được giữliên lạc và trao đổi thông tin liên tục. ■Cần có sựcam kết của họđối với dựán. 8"
+    },
+    {
+      "page": 9,
+      "text": "Bài tập ■Đọcnghiêncứutìnhhuống(Case study). ■Nhậndiệncácbênliênquan: ■Nhàtàitrợdựán-Projectsponsor ■Kháchhàng-Customer(s) ■Quản lýchứcnăng-FunctionalManagers ■Ban chỉđạo-Steeringcommittee ■Ban côngtáctriểnkhai ■Identify stakeholders-Workingcommittee 9"
+    },
+    {
+      "page": 10,
+      "text": "Bài tập 10 Dự án Xây dựng Cổng thông tin Quản lý Đào tạo Sau đại học (GradPortal) Bối cảnh:Trường Đại học Công nghệ X nhận thấy quy trình quản lý học viên cao học và nghiên cứu sinh hiện còn xử lý thủ công qua email và văn bản giấy, dẫn đến chậm trễ trong việc xét duyệt đề cương luận văn, theo dõi tiến độ công bố khoa học và chấm phản biện. Ban Giám hiệu quyết định phê duyệt dự án xây dựng hệ thống phần mềm GradPortalvới thời gian triển khai 8 tháng và ngân sách 850 triệu đồng. Các nhân vật và đơn vị liên quan trong kịch bản: •PGS. TS. Trần Anh Tuấn (Hiệu phó phụ trách Đào tạo & Khoa học):Người đề xuất chủ trương lên Hội đồng trường, ký duyệt cấp ngân sách 850 triệu đồng và chịu trách nhiệm cao nhất trước nhà trường về hiệu quả đầu tư của dự án. •Hội đồng Thẩm định & Giám sát Chuyển đổi số:Gồm Hiệu phó Tuấn, Trưởng phòng Kế hoạch -Tài chính, Trưởng phòng Thanh tra -Pháp chế và Giám đốc Trung tâm CNTT. Hội đồng này họp định kỳ hàng tháng để rà soát tiến độ, phê duyệt các đề xuất thay đổi tính năng vượt hạn mức và chuẩn y chi phí giải ngân từng giai đoạn. •Thầy Nguyễn Văn Nam (Trưởng phòng Sau đại học) cùng đội ngũ chuyên viên phòng:Đơn vị trực tiếp tiếp nhận, vận hành hệ thống hàng ngày sau khi nghiệm thu để quản lý hồ sơ, lên lịch bảo vệ và cấp phát bằng tốt nghiệp cho học viên. •Học viên cao học, Nghiên cứu sinh và Giảng viên hướng dẫn:Những người trực tiếp truy cập vào hệ thống để nộp báo cáo tiến độ, đăng tải bài báo khoa học và nhận phản hồi đánh giá. •TS. Lê Hoàng (Project Manager -Giám đốc dự án thuộc Trung tâm Phát triển Phần mềm của trường):Chịu trách nhiệm lập kế hoạch, phân công công việc chi tiết và theo dõi chất lượng bàn giao kỹ thuật của dự án. •ThS. Vũ Minh (Trưởng bộ phận Kỹ thuật Phần mềm) và ThS. Mai Lan (Trưởng bộ phận Kiểm thử -QA): Cung cấp 4 lập trình viên và 2 chuyên viên kiểm thử từ các bộ phận chuyên môn của mình sang đội dự án của TS. Hoàng, đồng thời theo dõi đánh giá năng lực chuyên môn của các nhân sự này. •Nhóm đại diện các Trưởng Khoa chuyên ngành và Bộ phận Giáo vụ:Phối hợp chặt chẽ với đội kỹ thuật trong giai đoạn kiểm thử chấp nhận người dùng (UAT), đồng thời chịu trách nhiệm chuẩn hóa dữ liệu cũ của khoa mình để đảm bảo khi hệ thống vận hành chính thức thì dữ liệu được đồng bộ thông suốt."
+    },
+    {
+      "page": 11,
+      "text": "Luận chứng kinh doanh (Business Case) ■Lý do tại sao dựán được thực hiện. ■Các phương án/giải pháp đã được cân nhắc. ■Các lợi ích kỳ vọng sẽđạt được. ■Rủi ro mức tổng quát (High-level risks). ■Chi phí và tiến độước tính mức tổng quát. ■Phân tích chi phí -lợi ích (Cost/benefit analysis). 11 Business Case trả lời câu hỏi cốt lõi: \"Dự án này có đáng để đầu tư không?\"."
+    },
+    {
+      "page": 12,
+      "text": "Luận chứng kinh doanh (Business Case) Phân tích chi tiết 6 thành phần cốt lõi của một Business Case: Theo chuẩn quản trịdựán chuyên nghiệp, một Business Case hoàn chỉnh bao gồm các phần chính : ■ Bối cảnh & Lý do thực hiện (Business Need / Drivers): ■Nêu rõ \"nỗi đau\" (pain point), cơ hội thị trường hoặc yêu cầu bắt buộc (tuân thủ pháp luật/chính sách) thúc đẩy dự án ra đời. ■ Các phương án được cân nhắc (Options considered): ■ Ban dựán không bao giờchỉđưa ra duy nhất một giải pháp. Luôn phải so sánh ít nhất 3 phương án: ■ Phương án 0: \"Do nothing\" (Không làm gì cả–tiếp tục duy trì hiện trạng và chịu thiệt hại gì?). ■ Phương án 1: \"Buy / Outsource\" (Mua sẵn giải pháp ngoài thịtrường hoặc thuê dịch vụ). ■ Phương án 2: \"Build\" (Tựphát triển nội bộ). ■ Lợi ích kỳ vọng (Expected Benefits): ■ Lợi ích định lượng (Tangible): Tiết kiệm được bao nhiêu tiền, rút ngắn bao nhiêu giờlàm việc, tăng trưởng bao nhiêu % doanh thu. ■ Lợi ích định tính (Intangible): Nâng cao uy tín thương hiệu, tăng độhài lòng của khách hàng/nhân viên, cải thiện tính minh bạch. ■ Phân tích chi phí -lợi ích (Cost-Benefit Analysis -CBA): ■ Đo lường tính hiệu quảkinh tếthông qua các chỉsốtài chính như: ROI (Tỷsuất hoàn vốn), Payback Period (Thời gian thu hồi vốn), hoặc NPV (Giá trịhiện tại ròng). ■ Rủi ro mức tổng quát (High-level Risks): ■ Các trởngại lớn nhất có thểlàm dựán đổbểhoặc không đạt được giá trịkỳ vọng (ví dụ: nhân sựphản kháng không chịu dùng hệthống mới, nguy cơrò rỉdữliệu). ■ Ước tính chi phí và lộtrình triển khai tổng quát (High-level Costs & Timeline): ■ Ngân sách dựtoán tổng thể(Capex -chi phí đầu tưban đầu & Opex -chi phí vận hành hàng năm) cùng các mốc thời gian lớn (milestones). 12"
+    },
+    {
+      "page": 13,
+      "text": "Luận chứng kinh doanh (Business Case) Đầu tưXây dựng Hệthống Cổng thông tin Quản lý Đào tạo Sau đại học (GradPortal) 1. Lý do thực hiện (Business Need) ■ Hiện trạng: Việc quản lý học viên cao học và nghiên cứu sinh đang thực hiện thủcông qua email và nộp hồsơgiấy. ■ Hệquảtiêu cực: ■ 35% nghiên cứu sinh và học viên bịtrễhạn nộp chuyên đề/luận văn do thiếu hệthống thông báo và theo dõi tập trung. ■ Mỗi đợt xét duyệt đềcương hoặc thành lập hội đồng bảo vệ, chuyên viên phòng Sau đại học mất trung bình 3–4 tuần chỉđểrà soát điều kiện công bốkhoa học và chuyển phát hồsơcho phản biện. ■ Tỷlệhọc viên tốt nghiệp đúng hạn chỉđạt 62%, ảnh hưởng đến uy tín đào tạo và chỉsốkiểm định chất lượng của nhà trường 2. Các phương án đã được xem xét (Options Considered) ■ Phương án A: Giữnguyên hiện trạng (Do nothing): Không tốn chi phí đầu tư, nhưng tỷlệhoàn thành đúng hạn tiếp tục giảm, khối lượng công việc hành chính quá tải dễgây sai sót pháp lý khi cấp bằng. (Bị loại) ■ Phương án B: Thuê gói phần mềm đóng gói sẵn từnhà cung cấp bên ngoài (SaaS): Triển khai nhanh trong 2 tháng, nhưng chi phí thuê bao hàng năm cao (200 triệu/năm), không tương thích với cơsởdữ liệu xác thực định danh tập trung (SSO) hiện có của trường và khó tùy biến theo quy chếriêng. (Bịloại) ■ Phương án C: Tựthiết kếvà xây dựng hệthống may đo riêng (Custom Build): Tận dụng năng lực của Trung tâm CNTT nhà trường, tích hợp hoàn toàn vào hạtầng mạng sẵn có, chi phí bảo trì hàng năm thấp và linh hoạt chỉnh sửa theo quy chếđào tạo từng năm. (Phương án được chọn) 13"
+    },
+    {
+      "page": 14,
+      "text": "Luận chứng kinh doanh (Business Case) Đầu tưXây dựng Hệthống Cổng thông tin Quản lý Đào tạo Sau đại học (GradPortal) 3. Phân tích Chi phí -Lợi ích (Cost-Benefit Analysis) ■ Tổng chi phí ước tính (Total Cost): 850 triệu VNĐ ■ Phát triển phần mềm (nhân công dev, tester, UI/UX): 650 triệu. ■ Hạtầng máy chủ, bảo mật và bản quyền liên quan: 120 triệu. ■ Đào tạo chuyển giao, truyền thông và dựphòng rủi ro: 80 triệu. ■ Chi phí bảo trì ước tính (từnăm 2 trởđi): 50 triệu/năm. ■ Lợi ích tài chính & vận hành đo lường được (Quantifiable Benefits): ■ Tiết kiệm 450 triệu VNĐ/năm chi phí văn phòng phẩm (in ấn hồsơluận văn, tài liệu hội đồng, chuyển phát nhanh bưu điện). ■ Tiết kiệm tương đương 600 giờlàm việc hành chính/năm của các chuyên viên và giáo vụkhoa, cho phép tái phân bổnhân lực sang công tác hỗtrợnghiên cứu và tuyển sinh. ■ Chỉsốtài chính: ■ Thời gian thu hồi vốn (Payback Period): Khoảng 2 năm sau khi vận hành chính thức. ■ Lợi ích phi tài chính (Intangible Benefits): Nâng tỷlệhọc viên tốt nghiệp đúng hạn lên trên 85%; tăng mức độ hài lòng của nghiên cứu sinh và giảng viên hướng dẫn lên 90%; hồsơminh chứng sẵn sàng phục vụkiểm định quốc tế(AUN-QA/ABET). 4. Rủi ro tổng quát (High-level Risks) & Giải pháp sơbộ ■ Rủi ro 1: Người dùng ngại thay đổi (User Adoption Risk): Giảng viên lớn tuổi hoặc chuyên viên quen làm giấy tờtừ chối thao tác trên phần mềm. ■ Giải pháp: Thiết kếgiao diện tối giản trên thiết bịdi động, tổchức tập huấn trực tiếp và ban hành quyết định bắt buộc nộp hồsơtrực tuyến từkỳ mới. ■ Rủi ro 2: Rò rỉthông tin cá nhân và đềtài chưa công bố(Data Security Risk): ■ Giải pháp: Áp dụng mã hóa dữliệu đầu cuối, phân quyền nghiêm ngặt theo vai trò (Role-based Access Control) và xác thực 2 bước (2FA). 14"
+    },
+    {
+      "page": 15,
+      "text": "Luận chứng kinh doanh (Business Case) Đầu tưXây dựng Hệthống Cổng thông tin Quản lý Đào tạo Sau đại học (GradPortal) 5. Kếhoạch và Lộtrình tổng quát (High-level Schedule) ■Tháng 1 –2: Khảo sát quy trình, thu thập yêu cầu và phê duyệt thiết kếkiến trúc. ■Tháng 3 –5: Lập trình các module cốt lõi (Quản lý hồsơ, Theo dõi tiến độđềtài, Quản lý hội đồng bảo vệ). ■Tháng 6 –7: Chạy thửnghiệm UAT với 2 khoa thí điểm, làm sạch dữliệu cũ. ■Tháng 8: Đào tạo toàn diện và chính thức Go-Live trước đợt tuyển sinh cao học mới. Khi trình bản Business Casenày lên Hội đồng trường, các nhà lãnh đạo không chỉ nhìn thấy một phần mềm máy tính, mà nhìn thấy một quyết định đầu tư tài chính thông minh: bỏ ra 850 triệu đồng nhưng giúp trường thu hồi vốn sau 2 năm, tiết kiệm hàng trăm giờ lao động và nâng cao vị thế kiểm định học thuật. 15"
+    },
+    {
+      "page": 16,
+      "text": "Nghiên cứu tính khả thi (Feasibility Study) ■Mộtbảnđánhgiá/ướctínhtổngquátdùngđểxác địnhxemmộtdựáncụthểcónênđượcxúctiến tiếphaykhông. ■Đánhgiátínhkhảthithườngxéttrênnhiềukhía cạnh: ■Kỹthuật(làmđượckhông?), ■Kinhtế(cólãi/đủtiềnkhông?), ■Pháplý(cóviphạmkhông?), ■VậnhànhvàThờigian. ■Nếukhôngkhảthi,dựáncầndừnglạingayđể tránhlãngphí. 16"
+    },
+    {
+      "page": 17,
+      "text": "Mục tiêu kinh doanh và Dự án (Business Goals & Objectives) ■Cần hiểu rõ: ■Mục tiêu (Nhu cầu của dựán và các lợi ích có thểđo lường được). ■Phạm vi (Scope). ■Thời gian cần thiết đểhoàn thành. ■Ước tính tiến độ(timeline), yêu cầu tài nguyên và chi phí. ■SMART: ■S –Specific: Cụthể, rõ ràng. ■M –Measurable: Đo lường được (có sốliệu kiểm chứng). ■A –Agreed upon: Được các bên đồng thuận / nhất trí. ■R –Realistic: Thực tế, có khảnăng đạt được. ■T –Time related: Ràng buộc thời gian hoàn thành cụthể. ■ Thay vì đặt mục tiêu \"xây dựng website bán hàng tốt\", mục tiêu SMART sẽ là \"xây dựng website đạt 10.000 giao dịch/tháng trước ngày 31/12/2026 với thời gian tải trang dưới 2 giây\" 17"
+    },
+    {
+      "page": 18,
+      "text": "Bản mô tả phạm vi công việc ■Bản mô tả phạm vi công việc (Statement of Work –SOW) ■Tuyên bốmục đích dựán (Purpose statement) ■Tuyên bốphạm vi (Scope statement) ■Kết quảbàn giao của dựán (Deliverables) ■Mục tiêu dựán (Goals & objectives) ■Ước tính chi phí và tiến độ ■Các bên liên quan (Stakeholders) ■Chuỗi mệnh lệnh / Cơchếbáo cáo (Chain of command) ■Lợi ích và rủi ro ■Các giảđịnh và ràng buộc (Assumptions and constraints) ■Kếhoạch truyền thông / giao tiếp (Communication plan) 18"
+    },
+    {
+      "page": 19,
+      "text": "Bài tập ■Create a SOW for the case study –Purpose –Scope –Project deliverables –Goals and objectives –Cost and schedule estimates 19"
+    },
+    {
+      "page": 20,
+      "text": "Quản lý rủi ro (Risk Management) ■Rủirolànhữngbiếncốkhôngchắcchắncóthểảnhhưởng tiêucựcđếnmụctiêudựán. ■NhậndiệnrủirocàngsớmcànggiúpPMchủđộnglậpphươngán phòngvệ. ■Nhận diện các nguồn phát sinh rủi ro: ■Nguồn vốn / Tài chính (Funding) ■Thời gian / Tiến độ (Time) ■Nhân sự (Staffing) ■Quan hệ với khách hàng (Customer relations) ■Quy mô hoặc độ phức tạp của dự án ■Cơ cấu tổ chức tổng thể ■Sự phản kháng từ nội bộ tổ chức (Organizational resistance) ■Các yếu tố bên ngoài (pháp lý, thị trường, nhà cung cấp...) 20"
+    },
+    {
+      "page": 21,
+      "text": "Phân tích rủi ro (Risk Analysis) ■Xác suất xảy ra (Probability) ■Mức độảnh hưởng (Impact) ■Mức độrủi ro tổng thể(Overall exposure) = Xác suất (Probability) ×Ảnh hưởng (Impact) ■Đây là công thức phân tích rủi ro định tính cơbản (Ma trận Probability & Impact Matrix). ■Rủi ro có xác suất cao và hậu quảnghiêm trọng sẽđược ưu tiên xửlý hàng đầu. 21"
+    },
+    {
+      "page": 22,
+      "text": "Kế hoạch ứng phó rủi ro (Risk Plan) ■Các chiến lược xửlý rủi ro: ■Chấp nhận (Accept): Ghi nhận nhưng không hành động gì thêm do chi phí xử lý quá lớn hoặc ảnh hưởng nhỏ. ■Né tránh (Avoid): Thay đổi kếhoạch, phạm vi hoặc phương án kỹthuật đểloại bỏhoàn toàn rủi ro. ■Giảm thiểu (Mitigation): Thực hiện các biện pháp đểgiảm xác suất xảy ra hoặc giảm bớt thiệt hại nếu rủi ro ập đến. ■Dựphòng kèm điều kiện kích hoạt (Contingency with trigger): Chuẩn bịsẵn phương án B; khi gặp dấu hiệu kích hoạt (trigger), kếhoạch dựphòng sẽđược triển khai ngay. ■Chuyển giao (Transfer): Đẩy rủi ro cho bên thứba (mua bảo hiểm, thuê ngoài - outsource, điều khoản bảo hành). 22"
+    },
+    {
+      "page": 23,
+      "text": "Theo dõi và Kiểm soát rủi ro ■Theo dõi và Kiểm soát rủi ro (Risk Track and Control) ■Sổnhật ký rủi ro (Risk log / Risk register): Bảng theo dõi danh mục toàn bộrủi ro. ■Thường xuyên rà soát và cập nhật. ■Chỉđịnh người chịu trách nhiệm cho từng rủi ro (Assign ownership to risk). ■Quản lý rủi ro là quy trình liên tục suốt vòng đời dựán. ■Mỗi rủi ro phải có một \"Risk Owner\" (người sởhữu) chịu trách nhiệm theo dõi sát sao dấu hiệu kích hoạt và thực thi kếhoạch ứng phó khi cần. 23"
+    },
+    {
+      "page": 24,
+      "text": "Các ràng buộc của dự án (Constraints) ■Là những giới hạn trong thực tế. ■Các ràng buộc điển hình: ■Ngân sách (Budget) ■Tiến độ(Schedule) ■Con người / Nhân sự(People) ■Giới hạn thực tếtừmôi trường (Real world) ■Cơsởvật chất và trang thiết bị(Facilities and equipment) 24"
+    },
+    {
+      "page": 25,
+      "text": "Bài tập ■Nhận diện các rủi ro và ràng buộc trong bài tập tình huống (case study) ■Ràngbuộc(Constraints): Lànhữnggiớihạn, điềukiệnbiên cốđịnhtrongthựctếmàdựánbắtbuộcphảituânthủngay từđầu(đãbiếtchắcchắn100%). ■Rủiro(Risks): Lànhữngsựkiện, biếncốkhôngchắcchắn (cóthểxảyrahoặckhông, cóxácsuất) vànếuxảyrasẽtác độngxấuđếnmụctiêudựán. 25"
+    },
+    {
+      "page": 26,
+      "text": "Unit 2 Review ■Project Definition –Stakeholder identification –Business Case –Risk –Constraints 26"
+    },
+    {
+      "page": 27,
+      "text": "LOGO"
+    }
+  ],
+  "Slide 3 (ProjectPlanning)": [
+    {
+      "page": 1,
+      "text": "LOGO CHƯƠNG 2 LẬP KẾ HOẠCH DỰ ÁN CNTT PROJECT PLANNING 9/25/26 Project Planning 1"
+    },
+    {
+      "page": 2,
+      "text": "LẬP KẾ HOẠCH DỰ ÁN CNTT qMục tiêu cốt lõi: qLàm rõ và đóng băng các yêu cầu nghiệp vụ. qXác lập đường cơ sở (Baselines): Phạm vi (Scope), Tiến độ (Schedule), Chi phí (Cost). qHoàn thiện các kế hoạch bổ trợ: Nguồn lực, Rủi ro, Chất lượng, Mua sắm, Truyền thông. qĐạt được sự phê duyệt của Nhà tài trợ (Sponsor Approval) để sẵn sàng triển khai. 9/25/26 Project Planning 2"
+    },
+    {
+      "page": 3,
+      "text": "Xác định Phạm vi & Kỹ thuật thu thập yêu cầu qPhạm vi (Project Scope) là toàn bộ công việc cần thiết để tạo ra sản phẩm thành công. qPhân loại yêu cầu phần mềm: qChức năng (Functional):Tính năng, luồng xử lý nghiệp vụ. qPhi chức năng (Non-functional):Hiệu năng, an toàn thông tin, độ tin cậy, tính tương thích. qKỹ thuật thu thập yêu cầu (Scope Inputs): qPhỏng vấn sâu (Interviews), Khảo sát/Bảng hỏi (Surveys). qHội thảo thiết kế ứng dụng phối hợp (JAD -Joint Application Design). qLàm mẫu thử nghiệm nhanh (Prototyping) và Quan sát thực tế (Observation). 9/25/26 Project Planning 3"
+    },
+    {
+      "page": 4,
+      "text": "Tiêu chí đo lường yêu cầu & Bản mô tả phạm vi qNguyên tắc định lượng hóa yêu cầu: q ❌Không đo lường được: \"Giao diện thân thiện\", \"Tốc độ xử lý nhanh\". q ✔Đo lường được: \"Thời gian phản hồi < 1 giây đối với 75 giao dịch đồng thời trong chu kỳ 15 phút\"; “Chỉ số hài lòng người >= 5/7 trên thang đo chuẩn\". qBản mô tả phạm vi (Scope Statement): qIn-Scope: Các module, chức năng và dịch vụ được triển khai. qOut-of-Scope (Rất quan trọng): Những hạng mục dứt khoát KHÔNG thực hiện (ngăn ngừa phình to phạm vi).9/25/26 Project Planning 4"
+    },
+    {
+      "page": 5,
+      "text": "Ma trận truy vết yêu cầu -RTM qRequirements Traceability Matrix –RTM: công cụ quản lý liên kết yêu cầu trong công nghệ phần mềm. qLà Bảng kiểm soát liên kết xuyên suốt một yêu cầu từ lúc khởi tạo đến sản phẩm bàn giao cuối cùng. qCấu trúc bảng RTM tiêu chuẩn: qMã yêu cầu (Req ID): Định danh duy nhất. qMô tả (Description)& Nguồn gốc (Source): Ai yêu cầu, xuất phát từ văn bản nào. qMức độ ưu tiên (Priority): 1 (Bắt buộc), 2 (Nên có), 3 (Tùy chọn). qThiết kế kiến trúc (Architecture/Design Ref): Nằm ở bản vẽ/module nào. qMã kiểm thử (Test Case ID): Kịch bản test nào dùng để nghiệm thu tính năng này. qTrạng thái (Status): Chưa làm, Đang làm, Hoàn thành. 9/25/26 Project Planning 5"
+    },
+    {
+      "page": 6,
+      "text": "Cấu trúc phân rã công việc -WBS qWork Breakdown Structure –WBS: Kỹ thuật chia nhỏ dự án theo thứ bậc thành các đơn vị công việc có thể quản lý được. qHệ thống phân tầng WBS: qCấp 0: Tên dự án tổng thể. qCấp 1: Các giai đoạn hoặc gói sản phẩm bàn giao chính. qCấp 2: Các hoạt động tóm tắt (Summary Tasks). qCấp thấp nhất: Gói công việc (Work Package). qThuộc tính của một Work Package: qCó kết quả đầu ra đo lường được (Deliverable). qGán được cho một đầu mối chịu trách nhiệm duy nhất (Owner). qƯớc tính được thời gian, chi phí và tài nguyên độc lập. 9/25/26 Project Planning 6"
+    },
+    {
+      "page": 7,
+      "text": "Cấu trúc phân rã công việc -WBS qQuy tắc 100% (The 100% Rule): qTổng các phần tử con ở mỗi tầng phải đại diện chính xác 100% công việc của khối cha. qKhông thừa (không đưa việc ngoài lề vào), không thiếu (không bỏ sót hạng mục bắt buộc). qLưu ý cốt tử: qWBS tập trung vào KẾT QUẢ/SẢN PHẨM (Deliverables), KHÔNG biểu thị trình tự thời gian trước - sau. qÁp dụng mã số phân tầng đồng bộ (1.0, 1.1, 1.1.1...). qTích hợp các mốc kiểm soát (Milestones) tại cuối các chặng bàn giao lớn. 9/25/26 Project Planning 7"
+    },
+    {
+      "page": 8,
+      "text": "LẬP KẾ HOẠCH TIẾN ĐỘ & SƠ ĐỒ MẠNG"
+    },
+    {
+      "page": 9,
+      "text": "Lập kế hoạch tiến độ & sơ đồ mạng qSơ đồ mạng & Trình tự thực hiện công việc (Network Diagrams) qMô hình hóa mối quan hệ logic và thứ tự thời gian của các hoạt động. qSự khác biệt cốt lõi: qWBS = Danh mục công việc tĩnh (What needs to be done). qNetwork Diagram = Dòng chảy công việc động (Workflow & Sequence). qQuy tắc thể hiện sơ đồ (Activity on Node -AON): qCác hộp/khối (Boxes): Biểu diễn tên công việc và thời lượng. qCác đường mũi tên (Arrows): Thể hiện quan hệ phụ thuộc logic từ trái sang phải. qCác công việc song song (Parallel Activities): Bố trí trên cùng cột dọc. 9/25/26 Project Planning 9"
+    },
+    {
+      "page": 10,
+      "text": "Lập kế hoạch tiến độ & sơ đồ mạng qQuan hệ phụ thuộc, Độ sớm & Độ trễ (Dependencies, Lead & Lag) q4 loại quan hệ phụ thuộc (Task Dependencies): qFinish-to-Start (FS):A xong →B mới bắt đầu (cơ bản nhất, chiếm 80%). qStart-to-Start (SS):A bắt đầu →B có thể bắt đầu song song. qFinish-to-Finish (FF):A hoàn thành →B mới được hoàn thành. qStart-to-Finish (SF):A bắt đầu thì B mới được kết thúc (rất hiếm gặp). qKhái niệm Lead & Lag: qLag (+): Thời gian chờ trễ cưỡng bức (ví dụ: Chờ dữ liệu đồng bộ qua đêm). qLead (-): Cho phép việc sau gối đầu sớm trước khi việc trước xong hoàn toàn. 9/25/26 Project Planning 10"
+    },
+    {
+      "page": 11,
+      "text": "Lập kế hoạch tiến độ & sơ đồ mạng qKỹ thuật ước lượng thời gian & Công thức PERT 3 điểm qHướng dẫn ước lượng thời lượng có cơ sở khoa học thay vì phỏng đoán. qCác nguồn ước lượng:Tham khảo chuyên gia, công việc tương tự, định mức tham số. qPhương pháp PERT (Program Evaluation and Review Technique):Phù hợp với tính bất định cao của ngành phần mềm, sử dụng 3 mốc ước lượng: q𝑂(Optimistic): Thời lượng lạc quan nhất. q𝑀(Most Likely): Thời lượng có khả năng xảy ra cao nhất. q𝑃(Pessimistic): Thời lượng bi quan nhất khi gặp sự cố. qCông thức kỳ vọng Beta & Độ biến động: 9/25/26 Project Planning 11 Độ lệch chuẩn"
+    },
+    {
+      "page": 12,
+      "text": "Lập kế hoạch tiến độ & sơ đồ mạng qPhương pháp Đường găng (CPM) & Độ trễ an toàn (Float/Slack) qĐường găng (Critical Path): qLà chuỗi liên hoàn các công việc có tổng thời lượng dài nhất từ đầu đến cuối dự án. qQuyết định thời gian hoàn thành ngắn nhất có thể của dự án. qCác công việc trên đường găng có Độ trễ bằng 0 (Zero Float / Zero Slack). qĐộ trễ an toàn (Float/Slack): qKhoảng thời gian một công việc có thể trì hoãn mà không làm chậm ngày kết thúc toàn dự án. q𝐹𝑙𝑜𝑎𝑡=𝐿𝑆−𝐸𝑆=𝐿𝐹−𝐸𝐹 qPhân biệt:Total Float (ảnh hưởng tiến độ chung) và Free Float (chỉ ảnh hưởng việc kế tiếp). 9/25/26 Project Planning 12"
+    },
+    {
+      "page": 13,
+      "text": "Lập kế hoạch tiến độ & sơ đồ mạng qTrực quan hóa tiến độ bằng Biểu đồ Gantt & Cột mốc (Milestones) qBiểu đồ Gantt:Biểu diễn các thanh ngang theo trục lịch thực tế, dễ nhìn, trực quan. qCột mốc (Milestone): qĐiểm kiểm soát quan trọng, đánh dấu sự hoàn thành của một giai đoạn lớn. qThời lượng = 0 ngày(Không tiêu tốn thời gian, là mốc nghiệm thu). qSo sánh công cụ tiến độ: qSơ đồ mạng (Network Diagram): Công cụ nội bộ cho PM để tính toán đường găng và logic phụ thuộc. qBiểu đồ Gantt: Công cụgiaotiếphàngtuầnvớiNhàtàitrợ, Khách hàngvàBan Giámđốc 9/25/26 Project Planning 13"
+    },
+    {
+      "page": 14,
+      "text": "Lập kế hoạch nguồn lực & nhân sự qKếhoạchNhânsự& KháiniệmNgày-công(Person- Day) qĐơn vị nỗ lực:Giờ-công (Person-Hour) và Ngày-công (Person-Day / Man-Month). qPhân biệt Nỗ lực (Effort) vs. Thời lượng (Duration): qEffort:Số giờ thực tế cần làm (ví dụ: Code mất 40 giờ công). qDuration:Thời gian theo lịch để hoàn thành (ví dụ: 1 dev làm mất 5 ngày, 2 dev làm mất 2.5 ngày). qCác vai trò chủ chốt trong đội dự án CNTT: qProject Manager (PM), Solution Architect (SA), Developers, QA/Testers, UI/UX Designer, BA (Business Analyst) Project Planning9/25/26 14"
+    },
+    {
+      "page": 15,
+      "text": "Lập kế hoạch nguồn lực & nhân sự qCân bằng tải nguồn lực (Resource Loading & Leveling) qTải nguồn lực (Resource Load):Tỷ lệ phân bổ công việc của nhân sự theo thời gian. qPhân bổ vượt mức (Over-allocation):Khi một lập trình viên được xếp lịch làm việc > 100% công suất (dễ dẫn tới kiệt sức, sinh nhiều lỗi). qKỹ thuật Cân bằng tải (Resource Leveling): qDời các công việc có Float sang thời điểm nhân sự rảnh rỗi. qChuyển các công việc làm song song thành tuần tự nếu dùng chung nhân sự khan hiếm. qMục tiêu: Đưa biểu đồ nhân lực về mức ổn định, tiệm cận 100% hiệu suất thực tế. Project Planning9/25/26 15"
+    },
+    {
+      "page": 16,
+      "text": "Lập kế hoạch nguồn lực & nhân sự qCân bằng tải nguồn lực (Resource Loading & Leveling) qTải nguồn lực (Resource Load):Tỷ lệ phân bổ công việc của nhân sự theo thời gian. qPhân bổ vượt mức (Over-allocation):Khi một lập trình viên được xếp lịch làm việc > 100% công suất (dễ dẫn tới kiệt sức, sinh nhiều lỗi). qKỹ thuật Cân bằng tải (Resource Leveling): qDời các công việc có Float sang thời điểm nhân sự rảnh rỗi. qChuyển các công việc làm song song thành tuần tự nếu dùng chung nhân sự khan hiếm. qMục tiêu: Đưa biểu đồ nhân lực về mức ổn định, tiệm cận 100% hiệu suất thực tế. Project Planning9/25/26 16"
+    },
+    {
+      "page": 17,
+      "text": "Lập kế hoạch nguồn lực & nhân sự qĐịnh luật Brooks (The Mythical Man-Month) qĐịnh luật Brooks: q\"Ném thêm người vào một dự án phần mềm đang chậm tiến độ chỉ làm cho nó càng trễ hạn hơn!\" qCơ chế gây trễ hạn khi bổ sung nhân sự: qThời gian đào tạo (Ramp-up time):Kỹ sư cũ phải dừng việc chuyên môn để kèm cặp nhân sự mới. qBùng nổ kênh giao tiếp:Số kênh liên lạc tăng theo cấp số nhân !!\"#$ (Đội 4 người có 6 kênh; đội 8 người vọt lên 28 kênh). qBài học quản trị:Tối ưu hóa yêu cầu, thu hẹp phạm vi hoặc cải tiến quy trình thay vì tuyển người ồ ạt. Project Planning9/25/26 17"
+    },
+    {
+      "page": 18,
+      "text": "Lập kế hoạch nguồn lực & nhân sự qKỹ năng Đàm phán, Quản trị xung đột & Lãnh đạo trong mô hình Ma trận qThách thức:PM chịu trách nhiệm về kết quả nhưng không nắm quyền sinh sát nhân sự (quyền thuộc về Quản lý chức năng). q5 phong cách xử lý xung đột (Conflict Resolution Styles): qCollaborating (Hợp tác -Win-Win):Tìm giải pháp tối ưu cho cả hai bên. qCompromising (Thỏa hiệp):Mỗi bên nhượng bộ một phần. qAccommodating (Nhượng bộ)/ Avoiding (Né tránh)/ Forcing (Áp đặt quyền lực). qMô hình động lực:Tháp nhu cầu Maslow và Trí tuệ cảm xúc (EQ) trong gắn kết đội ngũ kỹ thuật. Project Planning9/25/26 18"
+    },
+    {
+      "page": 19,
+      "text": "Lập kế hoạch chi phí & ngân sách qCác cấp độ & Phương pháp Ước tính Chi phí Dự án q3 cấp độ ước tính theo độ chính xác: qƯớc tính sơ bộ (Ballpark / Rough Order of Magnitude -ROM): Sai số -25% đến +75% (dùng khi khởi tạo). qƯớc tính ngân sách (Budget Estimate):Sai số -10% đến +25%. qƯớc tính chi tiết (Definitive / Detailed Estimate):Sai số -5% đến +10% (dùng khi lập kế hoạch). qCác kỹ thuật ước tính chuẩn: qTương tự (Analogous / Top-down):Dựa vào lịch sử dự án trước (nhanh, ít tốn kém, độ chính xác thấp). qTham số (Parametric):Dựa trên thuật toán định mức (ví dụ: Số Function Points ×Đơn giá chuẩn). qTừ dưới lên (Bottom-up):Ước tính chi tiết từng Work Package trên WBS rồi cộng dồn (chính xác nhất). Project Planning9/25/26 19"
+    },
+    {
+      "page": 20,
+      "text": "Lập kế hoạch chi phí & ngân sách qCấu trúc Chi phí: Trực tiếp vs. Gián tiếp & Dòng tiền (Cash Flow) qCấu trúc ngân sách tổng thể:𝐵𝑢𝑑𝑔𝑒𝑡=𝑃𝑒𝑜𝑝𝑙𝑒+ 𝑅𝑒𝑠𝑜𝑢𝑟𝑐𝑒𝑠+𝑇𝑖𝑚𝑒 qPhân loại chi phí: qChi phí trực tiếp (Direct Costs):Lương trả trực tiếp cho lập trình viên dự án, chi phí mua bản quyền phần mềm máy chủ, chi phí thuê thiết bị chuyên biệt[cite: 2, 3]. qChi phí gián tiếp (Indirect Costs):Tiền điện, mặt bằng văn phòng, khấu hao cơ sở vật chất, chi phí hành chính dùng chung giữa nhiều dự án. qKế hoạch dòng tiền (Cash Flow Management):Lập lịch trình khi nào tiền được rót và khi nào phải chi trả để tránh đứt gãy tài chính. Project Planning9/25/26 20"
+    },
+    {
+      "page": 21,
+      "text": "Lập kế hoạch chi phí & ngân sách qQuản lý Quỹ dự phòng: Contingency Reserve vs. Management qDự phòng rủi ro (Contingency Reserve): qDành cho các rủi ro đã nhận diện được (\"Known-Unknowns\"). qĐịnh mức thông thường: 10% –15%tổng ngân sách. qNằm trong quyền tự quyết chi trả của Quản lý dự án (PM). qDự phòng quản lý (Management Reserve): qDành cho các biến cố bất khả kháng chưa lường trước (\"Unknown-Unknowns\"). qNằm ngoài Cost Baseline; PM muốn dùng phải có sự phê duyệt của Sponsor. qNguyên tắc đạo đức:Tuyệt đối không \"kê khống\" (padding) chi phí vào từng task riêng lẻ; phải minh bạch hóa quỹ dự phòng. Project Planning9/25/26 21"
+    },
+    {
+      "page": 22,
+      "text": "Lập kế hoạch chi phí & ngân sách qThiết lập Đường cơ sở chi phí (Cost Baseline) & Đường cong chữ S qĐường cơ sở chi phí (Cost Baseline):Bản ngân sách theo tiến độ được phê duyệt chính thức (chưa bao gồm Management Reserve). qĐường cong chữ S (S-Curve): qBiểu diễn tổng chi tiêu tích lũy theo trục thời gian. qĐầu dự án:Tiêu ít tiền (nghiên cứu, khảo sát). qGiữa dự án (Đoạn dốc):Tiêu tiền nhanh nhất (lập trình, kiểm thử tập trung). qCuối dự án:Chi tiêu chậm lại (nghiệm thu, chuyển giao). Project Planning9/25/26 22"
+    },
+    {
+      "page": 23,
+      "text": "Lập kế hoạch chi phí & ngân sách qGiới thiệu Phương pháp Quản lý Giá trị Thu được (Earned Value Management -EVM) q3 chỉ số cốt lõi trong mô hình EVM: qPV (Planned Value / BCWS):Giá trị kế hoạch dự kiến hoàn thành tại một thời điểm. qEV (Earned Value):Giá trị thực tế đã làm ra tính theo định mức ngân sách. qAC (Actual Cost):Chi phí thực tế đã bỏ ra để làm khối lượng việc đó. qChỉ số đánh giá sức khỏe dự án: qSai lệch chi phí:𝐶𝑉=𝐸𝑉−𝐴𝐶(Dương là tiết kiệm, Âm là vượt ngân sách). qSai lệch tiến độ:𝑆𝑉=𝐸𝑉−𝑃𝑉(Dương là vượt tiến độ, Âm là chậm trễ). qChỉ số hiệu năng:𝐶𝑃𝐼=𝐸𝑉/𝐴𝐶và 𝑆𝑃𝐼=𝐸𝑉/𝑃𝑉. Project Planning9/25/26 23"
+    },
+    {
+      "page": 24,
+      "text": "Lập kế hoạch quản trị rủi ro qĐịnh nghĩa & mức độ rủi ro (Risk Appetite & Threshold) qRủi ro dự án (PMBOK):Một sự kiện hoặc điều kiện không chắc chắn, nếu xảy ra sẽ tác động tích cực hoặc tiêu cực đến mục tiêu dự án (Phạm vi, Tiến độ, Chi phí, Chất lượng). qCác khái niệm định lượng hành vi rủi ro: qKhẩu vị rủi ro (Risk Appetite):Mức độ bất định mà tổ chức sẵn sàng chấp nhận để theo đuổi lợi nhuận. qKhả năng chịu đựng rủi ro (Risk Tolerance):Giới hạn thiệt hại tối đa mà tổ chức có thể gánh chịu. qNgưỡng rủi ro (Risk Threshold):Mức cảnh báo đỏ, vượt qua ngưỡng này bắt buộc phải kích hoạt hành động can thiệp khẩn cấp. Project Planning9/25/26 24"
+    },
+    {
+      "page": 25,
+      "text": "Lập kế hoạch quản trị rủi ro qCấu trúc phân rã rủi ro (Risk Breakdown Structure - RBS) & Nhận diện rủi ro qRBS (Risk Breakdown Structure):Khung phân loại rủi ro dự án theo cấu trúc thứ bậc. qCác nhóm nguồn phát sinh rủi ro CNTT phổ biến: qKỹ thuật (Technical):Công nghệ mới, độ phức tạp kiến trúc, lỗi bảo mật, hiệu năng tải. qTổ chức (Organizational):Tranh chấp tài nguyên, thiếu cam kết của lãnh đạo, sự phản kháng của người dùng. qQuản lý dự án (Project Management):Ước lượng sai, giao tiếp kém, trễ tiến độ. qBên ngoài (External):Thay đổi quy chế pháp lý, nhà cung cấp thứ ba chậm giao API. Project Planning9/25/26 25"
+    },
+    {
+      "page": 26,
+      "text": "Lập kế hoạch quản trị rủi ro qPhân tích Rủi ro Định tính: Ma trận Xác suất & Mức độ ảnh hưởng (P-I Matrix) qCông thức mức độ rủi ro tổng thể: OverallExposure=Xácsuất(Probability−P)×Mứcđộảnhhưởng(Impact−I) qMa trận P-I (Probability & Impact Matrix): qThang đo 5 mức: Rất thấp (1), Thấp (2), Trung bình (3), Cao (4), Rất cao (5). qKhu vực Đỏ (Góc trên bên phải):Điểm rủi ro cao →Ưu tiên xử lý khẩn cấp. qKhu vực Vàng:Theo dõi định kỳ. qKhu vực Xanh:Chấp nhận và đưa vào danh sách theo dõi thụ động. Project Planning9/25/26 26"
+    },
+    {
+      "page": 27,
+      "text": "Lập kế hoạch quản trị rủi ro qKế hoạch ứng phó rủi ro: 4 Chiến lược kinh điển q4 chiến lược ứng phó rủi ro tiêu cực: qNé tránh (Avoid):Thay đổi phương án thiết kế, đổi công nghệ hoặc cắt bỏ phạm vi để loại trừ 100% rủi ro. qChuyển giao (Transfer):Đẩy rủi ro sang bên thứ ba (mua bảo hiểm, thuê ngoài -outsource trọn gói, cam kết SLA). qGiảm thiểu (Mitigate):Giảm xác suất xảy ra hoặc giảm mức độ thiệt hại (viết tài liệu kỹ, kiểm thử sớm, đào tạo). qChấp nhận (Accept):Chấp nhận sống chung với rủi ro và chuẩn bị sẵn quỹ dự phòng. Project Planning9/25/26 27"
+    },
+    {
+      "page": 28,
+      "text": "Lập kế hoạch quản trị rủi ro qSổ nhật ký rủi ro (Risk Register) & Kế hoạch kiểm soát qCấu trúc Sổ nhật ký rủi ro (Risk Register): qNguyên tắc phân công người chịu trách nhiệm (Risk Ownership):Mỗi rủi ro phải có một người đứng tên theo dõi sát sao, không được để tình trạng “cha chung không ai khóc”. qRà soát định kỳ:Cập nhật lại điểm số rủi ro hàng tuần/hàng tháng; giải phóng quỹ dự phòng khi rủi ro qua đi. Project Planning9/25/26 28 Mã rủi ro Mô tả chi tiết Điểm P ×I Chiến lược ứng phó Dấu hiệu kích hoạt (Trigger) Người chịu trách nhiệm (Risk Owner)."
+    },
+    {
+      "page": 29,
+      "text": "Lập kế hoạch quản lý chất lượng qĐịnh nghĩa Chất lượng & Sự phù hợp với mục đích sử dụng qĐịnh nghĩa chất lượng (PMBOK/ISO):Mức độ mà một tập hợp các đặc tính vốn có đáp ứng được các yêu cầu đã thỏa thuận. qPhân biệt Chất lượng (Quality) vs. Cấp bậc (Grade): qGrade:Thể hiện sự đa dạng về tính năng (ví dụ: Bản miễn phí vs. Bản trả phí doanh nghiệp). qQuality:Tính ổn định, không có lỗi kỹ thuật (Cấp bậc thấp không phải vấn đề, nhưng chất lượng kém là thảm họa). qPhòng ngừa hơn sửa chữa (Prevention over Inspection):Chi phí phòng ngừa lỗi trong giai đoạn phân tích thiết kế luôn rẻ hơn gấp hàng chục lần chi phí sửa lỗi sau khi bàn giao.Project Planning9/25/26 29"
+    },
+    {
+      "page": 30,
+      "text": "Lập kế hoạch quản lý chất lượng qThống kê trong Quản lý Chất lượng: Giới hạn kiểm soát & Phân phối chuẩn qGiới hạn kiểm soát (Control Limits):Ngưỡng trên (UCL) và Ngưỡng dưới (LCL) của biến động cho phép. qQuy tắc thống kê thực nghiệm 68 –95 –99.7 (Quy tắc 3-Sigma): q𝜇±1𝜎: Chứa 68.3% tổng số phép đo đạt chuẩn. q𝜇±2𝜎: Chứa 95.4% tổng số phép đo đạt chuẩn. q𝜇±3𝜎: Chứa 99.7% tổng số phép đo đạt chuẩn (Tỷ lệ lỗi 3/1.000). qMục tiêu Six Sigma (6𝜎):Đạt 99.9999998% sự hoàn hảo (Tối đa 3.4 lỗi trên 1 triệu cơ hội). Project Planning9/25/26 30"
+    },
+    {
+      "page": 31,
+      "text": "Lập kế hoạch quản lý chất lượng qKế hoạch Đảm bảo Chất lượng (QA) vs. Kiểm soát Chất lượng (QC) qĐảm bảo chất lượng (Quality Assurance -QA): qĐịnh hướng quy trình (Process-oriented):Giám sát việc tuân thủ các quy chuẩn lập trình, quy trình review code, áp dụng chuẩn ISO 9000 hoặc CMMI. qMục tiêu: Ngăn chặn lỗi không phát sinh trong quy trình. qKiểm soát chất lượng (Quality Control -QC): qĐịnh hướng sản phẩm (Product-oriented):Kiểm thử thực tế trên phần mềm (Unit Test, Integration Test, Security Scan, Performance Test)[cite: 2, 10]. qMục tiêu: Tìm và loại bỏ các lỗi trước khi chuyển giao cho khách hàng Project Planning9/25/26 31"
+    },
+    {
+      "page": 32,
+      "text": "Lập kế hoạch quản lý chất lượng qCác công cụ kiểm soát chất lượng & Chi phí chất lượng (COQ) qCác công cụ chất lượng cốt lõi: qBiểu đồ Xương cá (Ishikawa/Fishbone):Truy tìm nguyên nhân gốc rễ (Root Cause) của sự cố phần mềm. qBiểu đồ Pareto (Nguyên lý 80/20):80% lỗi hệ thống xuất phát từ 20% nguyên nhân cốt lõi. qChi phí chất lượng (Cost of Quality -COQ): qChi phí phù hợp (Cost of Conformance):Tiền đào tạo, viết test case, mua tool quét bảo mật. qChi phí không phù hợp (Cost of Non-conformance):Tiền đền bù hợp đồng, vá lỗi khẩn cấp, mất uy tín thương hiệ Project Planning9/25/26 32"
+    },
+    {
+      "page": 33,
+      "text": "Lập kế hoạch truyền thông & mua sắm qPhân tích Nhu cầu & Thiết lập Kế hoạch Truyền thông (Communication Plan) qTầm quan trọng:Hơn một nửa số dự án thất bại do thông tin không thông suốt hoặc hiểu lầm yêu cầu. q5 câu hỏi cốt lõi khi lập kế hoạch truyền thông: qWho (Ai):Đối tượng nhận Xn (Sponsor, Team, Khách hàng, Ban chỉ đạo). qWhat (Cái gì):Báo cáo Xến độ, rủi ro khẩn cấp, biên bản họp. qWhen (Khi nào):Tần suất hàng ngày, hàng tuần hay hàng tháng. qHow (Bằng cách nào):Trực Xếp (Họp Stand-up), Email chính thức, Hệ thống Jira/Slack. qWho is responsible (Ai chịu trách nhiệm):Người phát ngôn và gửi tài liệu Project Planning9/25/26 33"
+    },
+    {
+      "page": 34,
+      "text": "Lập kế hoạch truyền thông & mua sắm qPhương thức Giao tiếp Đồng bộ & Bất đồng bộ trong kỷ nguyên số qGiao tiếp Đồng bộ (Synchronous): qHình thức:Họp mặt trực tiếp, Video call (Zoom/Teams), Daily Standup 15 phút. qƯu điểm:Giải quyết xung đột nhanh, phản hồi tức thì. qLưu ý:Chỉ mời đúng người liên quan, tránh bắt cả đội ngồi nghe việc của 1 cá nhân. qGiao tiếp Bất đồng bộ (Asynchronous): qHình thức:Email chính thức, cập nhật thẻ việc Jira, tài liệu hóa trên Wiki/Confluence. qƯu điểm:Lưu trữ minh chứng pháp lý, tôn trọng trạng thái tập trung sâu (Deep Work) của lập trình viên. Project Planning9/25/26 34"
+    },
+    {
+      "page": 35,
+      "text": "Lập kế hoạch truyền thông & mua sắm qPhân tích Tự làm hay Đi mua (Make-or-Buy Decision) qBản chất:Đánh giá xem tổ chức nên tự lập trình hay đi mua giải pháp đóng gói sẵn / thuê ngoài dịch vụ. qCác tiêu chí so sánh then chốt: qNăng lực cốt lõi (Expertise):Đội ngũ nội bộ có đủ trình độ chuyên môn để tự xây dựng không? qTính sẵn sàng của tài nguyên (Resource Availability):Có đủ nhân lực trong khung thời gian yêu cầu không? qChi phí & Thời gian đưa ra thị trường (Cost & Time to Market): Mua sẵn sẽ Go-Live nhanh hơn tự làm bao lâu? qBản quyền và Ràng buộc pháp lý (Licensing & Regulations). Project Planning9/25/26 35"
+    },
+    {
+      "page": 36,
+      "text": "Lập kế hoạch truyền thông & mua sắm qCác loại Hợp đồng Mua sắm & Phân bổ Rủi ro (Contract Types) q3 nhóm hợp đồng kinh điển trong dự án CNTT: qHợp đồng Trọn gói (Fixed Price -FP):Giá cố định không đổi. Rủi ro chi phí thuộc về Nhà thầu (thích hợp khi yêu cầu rất rõ ràng). qHợp đồng Hoàn trả chi phí (Cost-Reimbursable / Cost Plus -CR): Chủ đầu tư thanh toán toàn bộ chi phí thực tế + một khoản phí lợi nhuận. Rủi ro thuộc về Bên mua (thích hợp cho dự án R&D, công nghệ mới). qHợp đồng Thời gian & Vật liệu (Time and Materials -T&M):Trả tiền theo giờ công và vật tư thực tế (thường áp dụng cho thuê ngoài kỹ sư phần mềm). qQuy trình mua sắm (Procurement Cycle):Lập kế hoạch →Phát hành hồ sơ mời thầu (RFP/RFQ) →Đánh giá nhà thầu →Đàm phán và ký kết hợp đồng →Quản lý hợp đồng →Đóng hợp đồng. Project Planning9/25/26 36"
+    },
+    {
+      "page": 37,
+      "text": "Lập kế hoạch truyền thông & mua sắm qCác loại Hợp đồng Mua sắm & Phân bổ Rủi ro (Contract Types) q3 nhóm hợp đồng kinh điển trong dự án CNTT: qHợp đồng Trọn gói (Fixed Price -FP):Giá cố định không đổi. Rủi ro chi phí thuộc về Nhà thầu (thích hợp khi yêu cầu rất rõ ràng). qHợp đồng Hoàn trả chi phí (Cost-Reimbursable / Cost Plus -CR): Chủ đầu tư thanh toán toàn bộ chi phí thực tế + một khoản phí lợi nhuận. Rủi ro thuộc về Bên mua (thích hợp cho dự án R&D, công nghệ mới). qHợp đồng Thời gian & Vật liệu (Time and Materials -T&M):Trả tiền theo giờ công và vật tư thực tế (thường áp dụng cho thuê ngoài kỹ sư phần mềm). qQuy trình mua sắm (Procurement Cycle):Lập kế hoạch →Phát hành hồ sơ mời thầu (RFP/RFQ) →Đánh giá nhà thầu →Đàm phán và ký kết hợp đồng →Quản lý hợp đồng →Đóng hợp đồng. Project Planning9/25/26 37"
+    },
+    {
+      "page": 38,
+      "text": "Tổng kết qKế hoạch dự án là hệ thống tích hợp đa chiều: WBS →Schedule →Budget →Resource →Risk →Quality →Communication & Procurement. qSponsor ký duyệt bản kế hoạch chính thức là điều kiện tiên quyết để bước sang giai đoạn Thực thi (Implementation). qBÀI TẬP THỰC HÀNH qTích hợp cho dự án GRADPORTAL qMỗi nhóm hoàn thiện: 01 Cây WBS (3 cấp); 01 Sơ đồ mạng tìm Đường găng; 01 Bảng dự toán ngân sách Bottom- up kèm quỹ Contingency, và 01 Sổ nhật ký rủi ro (Risk Register) gồm 5 rủi ro ưu tiên. Project Planning9/25/26 38"
+    },
+    {
+      "page": 39,
+      "text": "LOGO 9/25/26 Project Planning 39"
+    }
+  ]
+}

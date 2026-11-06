@@ -1064,7 +1064,9 @@ export default function PlayQuiz() {
     setQuizLocked(true)
     setSubmitError('')
 
-    const finalTabCount = overrideTabCount !== null ? overrideTabCount : tabSwitchCountRef.current
+    // Đảm bảo overrideTabCount là số nguyên hợp lệ, tránh React SyntheticEvent từ onClick
+    const finalTabCount = typeof overrideTabCount === 'number' ? overrideTabCount : tabSwitchCountRef.current
+    const isDisqualified = typeof isDisqualifiedSubmit === 'boolean' ? isDisqualifiedSubmit : false
 
     try {
       const timeTaken = Math.round((Date.now() - startTime) / 1000)
@@ -1085,7 +1087,7 @@ export default function PlayQuiz() {
           studentEmail: user?.email,
           score: res.data?.result?.score,
           tabSwitchCount: finalTabCount,
-          isDisqualified: isDisqualifiedSubmit || finalTabCount > MAX_ALLOWED_VIOLATIONS
+          isDisqualified: isDisqualified || finalTabCount > MAX_ALLOWED_VIOLATIONS
         })
       }
 
@@ -1100,7 +1102,7 @@ export default function PlayQuiz() {
           quizTitle: quiz.title,
           quizCategory: quiz.category,
           tabSwitchCount: finalTabCount,
-          isDisqualified: isDisqualifiedSubmit || finalTabCount > MAX_ALLOWED_VIOLATIONS
+          isDisqualified: isDisqualified || finalTabCount > MAX_ALLOWED_VIOLATIONS
         }
       })
     } catch (e) {
@@ -2639,7 +2641,7 @@ export default function PlayQuiz() {
               </button>
               <button
                 type="button"
-                onClick={doSubmitQuiz}
+                onClick={() => doSubmitQuiz()}
                 disabled={submitting}
                 className="btn-primary flex-1 text-sm py-2.5 flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500"
               >
