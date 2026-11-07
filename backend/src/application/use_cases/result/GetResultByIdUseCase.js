@@ -29,7 +29,20 @@ class GetResultByIdUseCase {
 
     // 2. Sinh viên chỉ được xem kết quả của chính mình
     if (String(result.studentId) === String(currentUser.id)) {
-      return result.toJSON();
+      const data = result.toJSON();
+      let quizType = result.quiz?.quizType;
+      if (!quizType && this.quizRepository) {
+        const quiz = await this.quizRepository.findById(result.quizId);
+        if (quiz) quizType = quiz.quizType;
+      }
+
+      // CHÍNH SÁCH BẢO MẬT: Nếu là đề thi chính thức (exam), khóa đáp án chi tiết đối với sinh viên để chống tuồn đề
+      if (quizType === 'exam') {
+        data.isAnswerProtected = true;
+        data.review = [];
+        data.answers = [];
+      }
+      return data;
     }
 
     // 3. Giảng viên chỉ được xem nếu là người tạo đề thi đó

@@ -1026,12 +1026,15 @@ export default function PlayQuiz() {
       const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
       localStorage.removeItem(draftKey)
 
+      const isQuizPractice = Boolean(isPracticeMode || quiz?.quizType === 'practice')
       const resultId = res.data.result._id || res.data.result.id
       navigate(`/quiz/results/${resultId}`, {
         state: {
           result: res.data.result,
           quizTitle: quiz.title,
           quizCategory: quiz.category,
+          quizType: isQuizPractice ? 'practice' : 'exam',
+          isPractice: isQuizPractice,
           tabSwitchCount: finalTabCount,
           isDisqualified: isDisqualified || finalTabCount > MAX_ALLOWED_VIOLATIONS
         }

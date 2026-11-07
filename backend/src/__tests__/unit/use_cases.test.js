@@ -386,6 +386,7 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
       const testQuiz = new Quiz({
         id: 'quiz-1',
         title: 'OOP Test',
+        quizType: 'practice',
         isPublished: true,
         questions: [
           {
@@ -425,6 +426,41 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
       expect(result.review[0].isCorrect).toBe(true);
       expect(result.review[1].isCorrect).toBe(false);
     });
+
+    it('should protect exam answers and withhold review from student to prevent question leakage', async () => {
+      const examQuiz = new Quiz({
+        id: 'quiz-exam-1',
+        title: 'Final Exam',
+        quizType: 'exam',
+        isPublished: true,
+        questions: [
+          {
+            id: 'qe1',
+            questionText: 'SOLID là gì?',
+            options: ['Nguyên lý thiết kế', 'Ngôn ngữ lập trình'],
+            correctAnswerIndex: 0
+          }
+        ]
+      });
+      inMemoryQuizzes.push(examQuiz);
+
+      const useCase = new SubmitQuizUseCase({
+        quizRepository: mockQuizRepository,
+        resultRepository: mockResultRepository
+      });
+
+      const examResult = await useCase.execute({
+        quizId: 'quiz-exam-1',
+        currentUser: { id: 'student-2', role: 'student', status: 'active' },
+        answers: [0],
+        timeTaken: 30,
+        tabSwitchCount: 0
+      });
+
+      expect(examResult.score).toBe(1);
+      expect(examResult.isAnswerProtected).toBe(true);
+      expect(examResult.review).toHaveLength(0); // Giấu đáp án để bảo mật phòng thi
+    });
   });
 
   describe('GetResultByIdUseCase', () => {
@@ -449,6 +485,31 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
       const res = await useCase.execute('res-1', { id: 'student-1', role: 'student', status: 'active' });
       expect(res.id).toBe('res-1');
       expect(res.score).toBe(80);
+    });
+
+    it('should hide review and set isAnswerProtected=true when student views an exam result', async () => {
+      const mockExamResult = new QuizResult({
+        id: 'res-exam-1',
+        quizId: 'quiz-exam-1',
+        studentId: 'student-1',
+        score: 90,
+        totalQuestions: 10,
+        percentage: 90,
+        quiz: { id: 'quiz-exam-1', quizType: 'exam' },
+        review: [{ question: 'Q1', correctAnswer: 0, explanation: 'Secret answer' }]
+      });
+
+      mockResultRepository.findById = jest.fn(async (id) => id === 'res-exam-1' ? mockExamResult : null);
+
+      const useCase = new GetResultByIdUseCase({
+        resultRepository: mockResultRepository,
+        quizRepository: mockQuizRepository
+      });
+
+      const res = await useCase.execute('res-exam-1', { id: 'student-1', role: 'student', status: 'active' });
+      expect(res.id).toBe('res-exam-1');
+      expect(res.isAnswerProtected).toBe(true);
+      expect(res.review).toHaveLength(0);
     });
 
     it('should DENY another student from viewing someone else result', async () => {

@@ -74,7 +74,8 @@ class PostgresResultRepository extends IResultRepository {
   async findByStudentId(studentId) {
     const sql = `
       SELECT r.*,
-             q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty
+             q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty,
+             COALESCE(q.quiz_type, 'exam') as quiz_type
       FROM quiz_results r
       JOIN quizzes q ON r.quiz_id = q.id
       WHERE r.student_id = $1
@@ -98,7 +99,8 @@ class PostgresResultRepository extends IResultRepository {
         _id: row.quiz_id,
         title: row.quiz_title,
         category: row.quiz_category,
-        difficulty: row.quiz_difficulty
+        difficulty: row.quiz_difficulty,
+        quizType: row.quiz_type || 'exam'
       }
     }));
   }
@@ -138,6 +140,7 @@ class PostgresResultRepository extends IResultRepository {
     const sql = `
       SELECT r.*,
              q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty,
+             COALESCE(q.quiz_type, 'exam') as quiz_type,
              u.name as student_name, u.email as student_email
       FROM quiz_results r
       JOIN quizzes q ON r.quiz_id = q.id
@@ -206,7 +209,8 @@ class PostgresResultRepository extends IResultRepository {
         _id: row.quiz_id,
         title: row.quiz_title,
         category: row.quiz_category,
-        difficulty: row.quiz_difficulty
+        difficulty: row.quiz_difficulty,
+        quizType: row.quiz_type || 'exam'
       },
       student: {
         id: row.student_id,
@@ -251,7 +255,8 @@ class PostgresResultRepository extends IResultRepository {
         _id: row.quiz_id,
         title: row.quiz_title,
         category: row.quiz_category,
-        difficulty: row.quiz_difficulty
+        difficulty: row.quiz_difficulty,
+        quizType: row.quiz_type || 'exam'
       },
       student: {
         id: row.student_id,

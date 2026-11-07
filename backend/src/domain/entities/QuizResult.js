@@ -40,7 +40,8 @@ class QuizResult {
         id: this.quiz.id || this.quizId,
         title: this.quiz.title,
         category: this.quiz.category,
-        difficulty: this.quiz.difficulty
+        difficulty: this.quiz.difficulty,
+        quizType: this.quiz.quizType || 'exam'
       } : this.quizId,
       student: this.student ? {
         _id: this.student.id || this.studentId,

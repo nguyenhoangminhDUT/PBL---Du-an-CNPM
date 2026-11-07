@@ -1,6 +1,7 @@
 import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState, useEffect, useMemo } from 'react'
 import api from '../api'
+import { useAuth } from '../context/AuthContext'
 import {
   CheckCircle2,
   XCircle,
@@ -18,7 +19,10 @@ import {
   ChevronUp,
   BrainCircuit,
   Share2,
-  ShieldAlert
+  ShieldAlert,
+  Lock,
+  ShieldCheck,
+  BookOpen
 } from 'lucide-react'
 
 function ScoreRing({ pct }) {
@@ -56,6 +60,7 @@ export default function Results() {
   const { state } = useLocation()
   const { resultId } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
 
   const [result, setResult] = useState(state?.result || null)
   const [loading, setLoading] = useState(!state?.result)
@@ -134,6 +139,17 @@ export default function Results() {
   const violations = Number(result.tabSwitchCount) || Number(state?.tabSwitchCount) || 0
   const isDisqualified = state?.isDisqualified || violations > 3
 
+  const isTeacherOrAdmin = user?.role === 'teacher' || user?.role === 'admin'
+  const isPractice = Boolean(
+    state?.isPractice === true ||
+    state?.quizType === 'practice' ||
+    result?.quizType === 'practice' ||
+    result?.quiz?.quizType === 'practice'
+  )
+  const isProtected = Boolean(
+    result?.isAnswerProtected || (!isPractice && !isTeacherOrAdmin)
+  )
+
   const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D'
   const gradeColor = percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'
   const message = percentage >= 80
@@ -147,11 +163,11 @@ export default function Results() {
     result.finalTheta ||
     result.proficiencyLevel ||
     state?.isAdaptive ||
-    (Array.isArray(review) && review.some(r => r.thetaAfter !== undefined))
+    (!isProtected && Array.isArray(review) && review.some(r => r.thetaAfter !== undefined))
   )
 
   const finalTheta = result.finalTheta || (
-    Array.isArray(review) && review.length > 0 && review[review.length - 1].thetaAfter
+    !isProtected && Array.isArray(review) && review.length > 0 && review[review.length - 1].thetaAfter
       ? review[review.length - 1].thetaAfter
       : 1200
   )
@@ -163,7 +179,7 @@ export default function Results() {
   )
 
   const trajectoryData = result.trajectory || (
-    Array.isArray(review) ? review.map((r, i) => ({
+    !isProtected && Array.isArray(review) ? review.map((r, i) => ({
       step: i + 1,
       isCorrect: r.isCorrect,
       difficultyRating: r.difficultyRating,
@@ -171,8 +187,12 @@ export default function Results() {
     })) : []
   )
 
-  // INTRIGUING BRANCH 1: Luyện tập lại chỉ các câu làm sai
+  // INTRIGUING BRANCH 1: Luyện tập lại chỉ các câu làm sai (chỉ áp dụng cho chế độ ôn tập)
   const retryWrongQuestions = () => {
+    if (isProtected) {
+      navigate('/dashboard')
+      return
+    }
     if (!review) return
     const wrongQs = review
       .filter(item => !item.isCorrect)
@@ -205,7 +225,11 @@ export default function Results() {
         <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
           {quizTitle}
         </h1>
-        <p className="text-slate-500 dark:text-white/40 text-xs mt-1">Phân tích kết quả chi tiết & Đề xuất ôn tập cá nhân</p>
+        <p className="text-slate-500 dark:text-white/40 text-xs mt-1">
+          {isProtected
+            ? 'Báo cáo điểm số chính thức & Giám sát phòng thi (Nội dung đề thi được khóa bảo mật)'
+            : 'Phân tích kết quả chi tiết & Đề xuất ôn tập cá nhân'}
+        </p>
       </div>
 
       {/* THÔNG BÁO ĐÌNH CHỈ THI NẾU VI PHẠM QUÁ 3 LẦN */}
@@ -332,8 +356,28 @@ export default function Results() {
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {/* Branch 1: Chỉ luyện tập lại câu sai */}
-          {wrongCount > 0 ? (
+          {/* Branch 1: Chỉ luyện tập lại câu sai (cho ôn tập) hoặc Chuyển sang góc ôn tập (cho thi chính thức) */}
+          {isProtected ? (
+            <div
+              onClick={() => navigate('/dashboard')}
+              className="card border-brand-200 dark:border-brand-500/25 bg-brand-50/60 dark:bg-brand-500/5 hover:border-brand-400 dark:hover:bg-brand-500/10 cursor-pointer transition-all p-4 flex flex-col justify-between group"
+            >
+              <div>
+                <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-2 font-semibold">
+                  Tự học & Rèn luyện
+                </span>
+                <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
+                  Chuyển Sang Góc Ôn Tập
+                </h4>
+                <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
+                  Khám phá các bộ đề ôn tập tự do có hiển thị đáp án và lời giải chi tiết.
+                </p>
+              </div>
+              <span className="text-brand-600 dark:text-brand-400 text-xs font-semibold mt-4 flex items-center gap-1">
+                Góc ôn tập <ArrowRight size={13} />
+              </span>
+            </div>
+          ) : wrongCount > 0 ? (
             <div
               onClick={retryWrongQuestions}
               className="card border-red-200 dark:border-red-500/25 bg-red-50/60 dark:bg-red-500/5 hover:border-red-400 dark:hover:bg-red-500/10 cursor-pointer transition-all p-4 flex flex-col justify-between group"
@@ -403,8 +447,37 @@ export default function Results() {
         </div>
       </div>
 
-      {/* EXTRAS ON DEMAND: Review Chi Tiết Từng Câu & Lời Giải */}
-      {review && review.length > 0 && (
+      {/* EXTRAS ON DEMAND: Review Chi Tiết Từng Câu & Lời Giải HOẶC Hộp Khóa Bảo Mật Phòng Thi */}
+      {isProtected ? (
+        <div className="card border-2 border-brand-500/25 bg-gradient-to-br from-slate-50 via-brand-50/20 to-slate-50 dark:from-white/[0.02] dark:via-brand-500/[0.04] dark:to-white/[0.02] p-6 sm:p-8 text-center my-8 shadow-sm">
+          <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-4 border border-brand-500/20 shadow-inner">
+            <Lock size={26} />
+          </div>
+          <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-2">
+            Chính Sách Chống Gian Lận & Tuồn Đề
+          </span>
+          <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg sm:text-xl">
+            🔒 Đáp Án Chi Tiết Được Khóa Bảo Mật
+          </h3>
+          <p className="text-sm text-slate-600 dark:text-white/60 max-w-xl mx-auto mt-2 leading-relaxed">
+            Đây là <strong>Đề thi chính thức (Exam Mode)</strong>. Để bảo đảm tính nghiêm túc, công bằng và ngăn chặn nguy cơ thí sinh thi trước sao chép hoặc tuồn đề ra ngoài cho các thí sinh thi sau, hệ thống <strong>chỉ hiển thị kết quả và điểm số tổng kết</strong>. Chi tiết đề thi và lời giải được lưu trữ an toàn trong cơ sở dữ liệu để phục vụ công tác chấm thi và phúc khảo của Giảng viên.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
+            <button
+              onClick={() => navigate('/dashboard')}
+              className="btn-primary flex items-center gap-2 text-xs py-2.5 px-5"
+            >
+              <LayoutDashboard size={14} /> Quay Về Bảng Điều Khiển
+            </button>
+            <button
+              onClick={() => navigate('/my-results')}
+              className="btn-secondary flex items-center gap-2 text-xs py-2.5 px-5"
+            >
+              <Trophy size={14} /> Xem Lịch Sử Điểm Thi
+            </button>
+          </div>
+        </div>
+      ) : review && review.length > 0 ? (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-white/8">
             <div>
@@ -609,19 +682,31 @@ export default function Results() {
             ))}
           </div>
         </div>
-      )}
+      ) : null}
 
       {/* Bottom Navigation: BUTTON GROUPS & PROMINENT DONE ACTION */}
       <div className="flex flex-wrap items-center justify-center gap-3 mt-10 pt-6 border-t border-slate-200 dark:border-white/10">
-        <button
-          type="button"
-          onClick={() => navigate(`/quiz/play/${result?.quizId || result?.quiz?._id || result?.quiz?.id || ''}?mode=practice`)}
-          className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4"
-          title="Làm lại đề thi này ở chế độ Ôn tập có giải thích tức thì"
-        >
-          <RotateCcw size={15} />
-          <span>Làm Lại Đề Này</span>
-        </button>
+        {!isProtected ? (
+          <button
+            type="button"
+            onClick={() => navigate(`/quiz/play/${result?.quizId || result?.quiz?._id || result?.quiz?.id || ''}?mode=practice`)}
+            className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4"
+            title="Làm lại đề thi này ở chế độ Ôn tập có giải thích tức thì"
+          >
+            <RotateCcw size={15} />
+            <span>Làm Lại Đề Này</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => navigate('/dashboard')}
+            className="btn-secondary flex items-center gap-2 text-sm py-2.5 px-4"
+            title="Quay lại danh sách đề thi"
+          >
+            <RotateCcw size={15} />
+            <span>Chọn Đề Thi Khác</span>
+          </button>
+        )}
 
         <button
           type="button"

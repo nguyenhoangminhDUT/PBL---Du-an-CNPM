@@ -147,6 +147,14 @@ class SubmitQuizUseCase {
       await this.resultRepository.deleteDraft(quizId, studentId).catch(() => {});
     }
 
+    // CHÍNH SÁCH BẢO MẬT ĐỀ THI PHÒNG THI (ANTI-LEAK POLICY):
+    // Với đề thi chính thức (exam), tuyệt đối không trả về review chứa câu hỏi & đáp án cho thí sinh.
+    // Chỉ trả về điểm số, % đúng, thời gian thi và số lần vi phạm để chống tuồn đề cho ca sau.
+    // Với đề tự luyện (practice) hoặc giáo viên/admin, vẫn cho phép xem lại chi tiết để phục vụ học tập.
+    const isTeacherOrAdmin = currentUser && (currentUser.role === 'teacher' || currentUser.role === 'admin');
+    const isExam = quiz.quizType === 'exam';
+    const isAnswerProtected = isExam && !isTeacherOrAdmin;
+
     return {
       _id: savedResult.id,
       id: savedResult.id,
@@ -155,7 +163,9 @@ class SubmitQuizUseCase {
       percentage,
       timeTaken,
       tabSwitchCount: Number(tabSwitchCount) || 0,
-      review: reviewData
+      quizType: quiz.quizType || 'exam',
+      isAnswerProtected,
+      review: isAnswerProtected ? [] : reviewData
     };
   }
 }
