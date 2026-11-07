@@ -22,6 +22,7 @@ class CreateQuizUseCase {
     isAdaptive = false,
     minQuestions = 8,
     maxQuestions = 15,
+    quizType = 'exam',
     timeLimitMinutes,
     isPublished = true
   }) {
@@ -60,7 +61,8 @@ class CreateQuizUseCase {
       shuffleOptions: Boolean(shuffleOptions),
       isAdaptive: Boolean(isAdaptive),
       minQuestions: Number(minQuestions) || 8,
-      maxQuestions: Number(maxQuestions) || 15
+      maxQuestions: Number(maxQuestions) || 15,
+      quizType: quizType === 'practice' ? 'practice' : 'exam'
     });
 
     const savedQuiz = await this.quizRepository.create(newQuiz);

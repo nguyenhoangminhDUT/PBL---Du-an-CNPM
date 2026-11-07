@@ -332,6 +332,11 @@ export default function PlayQuiz() {
 
       setQuiz(qData)
 
+      // Phân tách dứt khoát theo loại đề:
+      // Nếu là đề thi chính thức (exam), TUYỆT ĐỐI không bật ôn tập để chống lộ đề
+      const isActuallyPractice = qData.quizType === 'practice'
+      setIsPracticeMode(isActuallyPractice)
+
       if (qData.isLocked || qData.requireAccessCode) {
         setQuizLocked(true)
         if (pinCode) {
@@ -1369,32 +1374,24 @@ export default function PlayQuiz() {
 
           {/* Quick Action Buttons */}
           <div className="flex items-center gap-3">
-            {/* Chuyển Đổi Chế Độ Ôn Tập (Instant Feedback & Explanations) vs Thi Thử */}
-            <button
-              type="button"
-              onClick={() => {
-                const nextMode = !isPracticeMode
-                setIsPracticeMode(nextMode)
-                setSearchParams(prev => {
-                  const p = new URLSearchParams(prev)
-                  if (nextMode) p.set('mode', 'practice')
-                  else p.delete('mode')
-                  return p
-                })
-                if (nextMode && (!quiz?.questions?.[0]?.correctAnswer && quiz?.questions?.[0]?.correctAnswer !== 0)) {
-                  loadQuiz('', true)
-                }
-              }}
-              className={`px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all shadow-sm ${
-                isPracticeMode
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-emerald-500/20 ring-2 ring-emerald-500/30'
-                  : 'dark:bg-white/5 dark:border-white/10 dark:text-white/70 dark:hover:text-emerald-400 bg-slate-100 border-slate-200 text-slate-700 hover:text-emerald-600'
-              }`}
-              title="Chuyển đổi giữa Chế độ Ôn tập (hiện đúng/sai và giải thích ngay) và Chế độ Thi thử"
-            >
-              <Lightbulb size={15} className={isPracticeMode ? 'text-amber-200 animate-pulse' : 'text-slate-400'} />
-              <span>{isPracticeMode ? '🎯 Đang Ôn Tập' : 'Chuyển sang Ôn tập'}</span>
-            </button>
+            {/* Huy hiệu định danh loại đề: Ôn tập vs Thi chính thức (Tuyệt đối không cho phép đổi chế độ để chống lộ đề) */}
+            {isPracticeMode ? (
+              <div
+                className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm ring-1 ring-emerald-500/30"
+                title="Góc Ôn Tập & Tự Luyện: Xem đúng/sai và lời giải thích chi tiết tức thì"
+              >
+                <Lightbulb size={15} className="text-amber-200 animate-pulse" />
+                <span>📚 Góc Ôn Tập & Tự Luyện</span>
+              </div>
+            ) : (
+              <div
+                className="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-2 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-white/80"
+                title="Phòng Thi Trực Tuyến Chính Thức: Khóa đáp án tuyệt đối, có tính giờ và giám sát vi phạm"
+              >
+                <ShieldAlert size={14} className="text-amber-500" />
+                <span>📝 Phòng Thi Chính Thức</span>
+              </div>
+            )}
 
             {/* Button Toàn Màn Hình Khóa Chống Gian Lận (ẩn khi ôn tập) */}
             {!isPracticeMode && (

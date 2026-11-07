@@ -26,7 +26,9 @@ import {
   KeyRound,
   Calendar,
   Search,
-  Check
+  Check,
+  ShieldAlert,
+  Lightbulb
 } from 'lucide-react'
 
 // Starter Templates (Tâm lý SATISFICING: Smart Defaults & 1-Click Templates)
@@ -86,7 +88,8 @@ export default function CreateQuiz() {
     shuffleOptions: false,
     isAdaptive: false,
     minQuestions: 8,
-    maxQuestions: 15
+    maxQuestions: 15,
+    quizType: 'exam' // 'exam' (Phòng thi chính thức) | 'practice' (Góc ôn tập tự luyện)
   })
 
   // Questions List
@@ -677,6 +680,7 @@ export default function CreateQuiz() {
         isAdaptive: Boolean(meta.isAdaptive),
         minQuestions: Number(meta.minQuestions) || 8,
         maxQuestions: Number(meta.maxQuestions) || 15,
+        quizType: meta.quizType || 'exam',
         questions: questions.map(({ _id, ...q }) => {
           const type = q.questionType || 'single_choice'
           let opts = []
@@ -842,6 +846,62 @@ export default function CreateQuiz() {
 
           <div className="card space-y-4">
             <h2 className="font-display font-semibold text-slate-900 dark:text-white text-lg">Thông Tin Bài Thi</h2>
+
+            {/* Phân tách độc lập giữa Đề Thi Chính Thức và Bộ Đề Ôn Tập */}
+            <div>
+              <label className="label font-bold text-slate-800 dark:text-white mb-2">
+                Mục đích đề thi (Phân tách độc lập chống lộ đề) *
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => setMet('quizType', 'exam')}
+                  className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
+                    (meta.quizType || 'exam') === 'exam'
+                      ? 'border-red-500 bg-red-50/60 dark:bg-red-950/20 ring-2 ring-red-500/30'
+                      : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] hover:border-slate-300'
+                  }`}
+                >
+                  <div className={`p-2 rounded-xl shrink-0 ${
+                    (meta.quizType || 'exam') === 'exam' ? 'bg-red-500 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
+                  }`}>
+                    <ShieldAlert size={18} />
+                  </div>
+                  <div>
+                    <span className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
+                      📝 Đề Thi / Kiểm Tra Chính Thức
+                    </span>
+                    <p className="text-[11px] text-slate-500 dark:text-white/50 mt-1 leading-relaxed">
+                      Giấu đáp án tuyệt đối trong lúc thi. Bắt buộc tính giờ, có giám sát chống gian lận (Anti-cheat) và ghi nhận bảng điểm.
+                    </p>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setMet('quizType', 'practice')}
+                  className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
+                    meta.quizType === 'practice'
+                      ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20 ring-2 ring-emerald-500/30'
+                      : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] hover:border-slate-300'
+                  }`}
+                >
+                  <div className={`p-2 rounded-xl shrink-0 ${
+                    meta.quizType === 'practice' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
+                  }`}>
+                    <Lightbulb size={18} />
+                  </div>
+                  <div>
+                    <span className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
+                      📚 Bộ Đề Ôn Tập & Tự Luyện
+                    </span>
+                    <p className="text-[11px] text-slate-500 dark:text-white/50 mt-1 leading-relaxed">
+                      Dành cho sinh viên tự học. Cung cấp đáp án và giải thích chi tiết tức thì cho từng câu, không tính giờ khắt khe và không phạt chuyển tab.
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </div>
 
             <div>
               <label className="label">Tiêu đề đề thi *</label>

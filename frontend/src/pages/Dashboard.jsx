@@ -150,6 +150,7 @@ export default function Dashboard() {
   const [searchTerm, setSearchTerm] = useState('')
   const [selectedDifficulty, setSelectedDifficulty] = useState('')
   const [selectedCategory, setSelectedCategory] = useState('')
+  const [selectedQuizType, setSelectedQuizType] = useState('all') // 'all' | 'exam' | 'practice'
   const searchInputRef = useRef(null)
   const [isCnpmExpanded, setIsCnpmExpanded] = useState(false)
   const [isQldaExpanded, setIsQldaExpanded] = useState(false)
@@ -374,9 +375,10 @@ export default function Dashboard() {
         q.category?.toLowerCase().includes(searchTerm.toLowerCase())
       const matchDiff = !selectedDifficulty || q.difficulty === selectedDifficulty
       const matchCat = !selectedCategory || q.category === selectedCategory
-      return matchSearch && matchDiff && matchCat
+      const matchType = selectedQuizType === 'all' || (selectedQuizType === 'practice' ? q.quizType === 'practice' : q.quizType !== 'practice')
+      return matchSearch && matchDiff && matchCat && matchType
     })
-  }, [displayedList, searchTerm, selectedDifficulty, selectedCategory])
+  }, [displayedList, searchTerm, selectedDifficulty, selectedCategory, selectedQuizType])
 
   // Danh mục độc nhất
   const categories = useMemo(() => {
@@ -1588,21 +1590,25 @@ export default function Dashboard() {
                       <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-white/5 text-xs">
                         <span className="text-slate-600 dark:text-white/50 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
                         <div className="flex items-center gap-1.5">
-                          <Link
-                            to={`/quiz/play/${qId}?mode=practice`}
-                            onClick={e => e.stopPropagation()}
-                            className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px] flex items-center gap-1"
-                            title="Chế độ Ôn tập: hiện Đúng/Sai và giải thích ngay"
-                          >
-                            <span>🎯 Ôn tập</span>
-                          </Link>
-                          <Link
-                            to={`/quiz/play/${qId}`}
-                            onClick={e => e.stopPropagation()}
-                            className="text-brand-600 dark:text-brand-400 hover:text-brand-500 flex items-center gap-1 font-semibold text-[11px]"
-                          >
-                            <span>Thi</span> <ArrowRight size={11} />
-                          </Link>
+                          {quiz.quizType === 'practice' ? (
+                            <Link
+                              to={`/quiz/play/${qId}?mode=practice`}
+                              onClick={e => e.stopPropagation()}
+                              className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px] flex items-center gap-1"
+                              title="Góc Ôn tập: xem Đúng/Sai và giải thích ngay"
+                            >
+                              <span>📚 Ôn tập</span> <ArrowRight size={11} />
+                            </Link>
+                          ) : (
+                            <Link
+                              to={`/quiz/play/${qId}`}
+                              onClick={e => e.stopPropagation()}
+                              className="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-bold text-[11px] flex items-center gap-1 shadow-sm"
+                              title="Phòng thi trực tuyến: tính giờ & giám sát vi phạm"
+                            >
+                              <span>📝 Vào Thi</span> <ArrowRight size={11} />
+                            </Link>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -1688,6 +1694,43 @@ export default function Dashboard() {
                   <kbd className="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-slate-400 dark:text-white/40 bg-slate-200/80 dark:bg-white/10 rounded pointer-events-none">
                     / hoặc ⌘K
                   </kbd>
+                </div>
+
+                {/* Bộ lọc Phân tách Độc lập: Thi vs Ôn tập */}
+                <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-white/10 p-0.5 border border-slate-300 dark:border-white/10 text-xs shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedQuizType('all')}
+                    className={`px-2.5 py-1.5 rounded-lg font-bold transition-all ${
+                      selectedQuizType === 'all'
+                        ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
+                        : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    Tất cả
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedQuizType('exam')}
+                    className={`px-2.5 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1 ${
+                      selectedQuizType === 'exam'
+                        ? 'bg-brand-600 text-white shadow-xs'
+                        : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <span>📝 Phòng Thi</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedQuizType('practice')}
+                    className={`px-2.5 py-1.5 rounded-lg font-bold transition-all flex items-center gap-1 ${
+                      selectedQuizType === 'practice'
+                        ? 'bg-emerald-600 text-white shadow-xs'
+                        : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
+                    }`}
+                  >
+                    <span>📚 Góc Ôn Tập</span>
+                  </button>
                 </div>
 
                 {/* Difficulty Filter */}
@@ -1918,24 +1961,27 @@ export default function Dashboard() {
                                         <span>{quiz.timeLimitMinutes || quiz.durationMinutes || 45}p</span>
                                       </div>
                                       <div className="flex items-center gap-1.5">
-                                        <Link
-                                          to={`/quiz/play/${qId}?mode=practice`}
-                                          onClick={(e) => e.stopPropagation()}
-                                          className="p-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 text-xs font-semibold flex items-center gap-1 transition-colors"
-                                          title="Ôn tập"
-                                        >
-                                          <Lightbulb size={12} />
-                                          <span className="hidden sm:inline">Ôn</span>
-                                        </Link>
-                                        <Link
-                                          to={`/quiz/play/${qId}`}
-                                          onClick={(e) => e.stopPropagation()}
-                                          className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 dark:bg-white/10 dark:hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1 transition-colors"
-                                          title="Thi thử"
-                                        >
-                                          <Play size={11} fill="currentColor" />
-                                          <span className="hidden sm:inline">Thi</span>
-                                        </Link>
+                                        {quiz.quizType === 'practice' ? (
+                                          <Link
+                                            to={`/quiz/play/${qId}?mode=practice`}
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 text-xs font-bold flex items-center gap-1 transition-colors"
+                                            title="Góc Ôn tập: xem đáp án và giải thích chi tiết"
+                                          >
+                                            <Lightbulb size={12} />
+                                            <span>Ôn tập</span>
+                                          </Link>
+                                        ) : (
+                                          <Link
+                                            to={`/quiz/play/${qId}`}
+                                            onClick={(e) => e.stopPropagation()}
+                                            className="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold flex items-center gap-1 transition-colors shadow-sm"
+                                            title="Phòng thi trực tuyến: tính giờ và giám sát vi phạm"
+                                          >
+                                            <Play size={11} fill="currentColor" />
+                                            <span>Vào Thi</span>
+                                          </Link>
+                                        )}
                                       </div>
                                     </div>
                                   </div>
@@ -2137,19 +2183,23 @@ export default function Dashboard() {
                                             </button>
                                           </div>
                                         )}
-                                        <Link
-                                          to={`/quiz/play/${qId}?mode=practice`}
-                                          className="px-2 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[10px] flex items-center gap-0.5"
-                                          title="Chế độ Ôn tập: Hiện đáp án và giải thích ngay"
-                                        >
-                                          🎯 Ôn tập
-                                        </Link>
-                                        <Link
-                                          to={`/quiz/play/${qId}`}
-                                          className="px-2.5 py-1 rounded-lg bg-slate-900 dark:bg-white/10 text-white hover:bg-slate-800 dark:hover:bg-white/20 font-semibold text-[10px] flex items-center gap-0.5"
-                                        >
-                                          <Play size={9} fill="currentColor" /> Thi
-                                        </Link>
+                                        {quiz.quizType === 'practice' ? (
+                                          <Link
+                                            to={`/quiz/play/${qId}?mode=practice`}
+                                            className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[10px] flex items-center gap-0.5"
+                                            title="Góc Ôn tập: Hiện đáp án và giải thích ngay"
+                                          >
+                                            📚 Ôn tập
+                                          </Link>
+                                        ) : (
+                                          <Link
+                                            to={`/quiz/play/${qId}`}
+                                            className="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-bold text-[10px] flex items-center gap-0.5 shadow-sm"
+                                            title="Phòng thi trực tuyến: tính giờ và giám sát vi phạm"
+                                          >
+                                            <Play size={9} fill="currentColor" /> Vào Thi
+                                          </Link>
+                                        )}
                                       </div>
                                     </div>
                                   </div>
@@ -2269,19 +2319,23 @@ export default function Dashboard() {
                                         </button>
                                       </div>
                                     )}
-                                    <Link
-                                      to={`/quiz/play/${qId}?mode=practice`}
-                                      className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
-                                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi chọn"
-                                    >
-                                      🎯 Ôn tập
-                                    </Link>
-                                    <Link
-                                      to={`/quiz/play/${qId}`}
-                                      className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none"
-                                    >
-                                      <Play size={10} fill="currentColor" /> Thi
-                                    </Link>
+                                    {quiz.quizType === 'practice' ? (
+                                      <Link
+                                        to={`/quiz/play/${qId}?mode=practice`}
+                                        className="px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
+                                        title="Góc Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi chọn"
+                                      >
+                                        📚 Ôn tập
+                                      </Link>
+                                    ) : (
+                                      <Link
+                                        to={`/quiz/play/${qId}`}
+                                        className="btn-primary text-xs py-1.5 px-3.5 ml-1 flex items-center gap-1 shadow-none font-bold"
+                                        title="Phòng thi trực tuyến: tính giờ & giám sát vi phạm"
+                                      >
+                                        <Play size={10} fill="currentColor" /> Vào Thi
+                                      </Link>
+                                    )}
                                   </div>
                                 </div>
                               </div>
@@ -2409,18 +2463,23 @@ export default function Dashboard() {
                                 </td>
                                 <td className="py-3 px-4 text-right">
                                   <div className="flex items-center justify-end gap-1.5" onClick={(e) => e.stopPropagation()}>
-                                    <Link
-                                      to={`/quiz/play/${qId}?mode=practice`}
-                                      className="px-2 py-1 rounded bg-sky-500/10 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 font-semibold text-xs"
-                                    >
-                                      Ôn tập
-                                    </Link>
-                                    <Link
-                                      to={`/quiz/play/${qId}`}
-                                      className="px-2 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs"
-                                    >
-                                      Thi
-                                    </Link>
+                                    {quiz.quizType === 'practice' ? (
+                                      <Link
+                                        to={`/quiz/play/${qId}?mode=practice`}
+                                        className="px-2.5 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 font-bold text-xs"
+                                        title="Góc Ôn tập: xem đáp án và giải thích"
+                                      >
+                                        Ôn tập
+                                      </Link>
+                                    ) : (
+                                      <Link
+                                        to={`/quiz/play/${qId}`}
+                                        className="px-2.5 py-1 rounded-lg bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-xs"
+                                        title="Phòng thi trực tuyến"
+                                      >
+                                        Vào Thi
+                                      </Link>
+                                    )}
                                   </div>
                                 </td>
                               </tr>
@@ -2558,18 +2617,23 @@ export default function Dashboard() {
                                         {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
                                       </button>
                                     )}
-                                    <Link
-                                      to={`/quiz/play/${qId}?mode=practice`}
-                                      className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px]"
-                                    >
-                                      🎯 Ôn tập
-                                    </Link>
-                                    <Link
-                                      to={`/quiz/play/${qId}`}
-                                      className="btn-primary text-[11px] py-0.5 px-2.5 ml-1"
-                                    >
-                                      Thi
-                                    </Link>
+                                    {quiz.quizType === 'practice' ? (
+                                      <Link
+                                        to={`/quiz/play/${qId}?mode=practice`}
+                                        className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 font-bold text-[11px]"
+                                        title="Góc Ôn tập: xem đáp án và giải thích"
+                                      >
+                                        📚 Ôn tập
+                                      </Link>
+                                    ) : (
+                                      <Link
+                                        to={`/quiz/play/${qId}`}
+                                        className="btn-primary text-[11px] py-1 px-3 ml-1 font-bold shadow-xs"
+                                        title="Phòng thi trực tuyến"
+                                      >
+                                        Vào Thi
+                                      </Link>
+                                    )}
                                   </div>
                                 </td>
                               </tr>
@@ -2651,19 +2715,23 @@ export default function Dashboard() {
                                         {deletingId === qId ? <Loader2 size={13} className="animate-spin" /> : <Trash2 size={13} />}
                                       </button>
                                     )}
-                                    <Link
-                                      to={`/quiz/play/${qId}?mode=practice`}
-                                      className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
-                                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích"
-                                    >
-                                      🎯 Ôn tập
-                                    </Link>
-                                    <Link
-                                      to={`/quiz/play/${qId}`}
-                                      className="btn-primary text-xs py-1 px-3 ml-1"
-                                    >
-                                      Thi
-                                    </Link>
+                                    {quiz.quizType === 'practice' ? (
+                                      <Link
+                                        to={`/quiz/play/${qId}?mode=practice`}
+                                        className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/25 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center gap-1 transition-colors"
+                                        title="Góc Ôn tập: Hiện đáp án đúng/sai & lời giải thích"
+                                      >
+                                        📚 Ôn tập
+                                      </Link>
+                                    ) : (
+                                      <Link
+                                        to={`/quiz/play/${qId}`}
+                                        className="btn-primary text-xs py-1 px-3 ml-1 font-bold shadow-xs"
+                                        title="Phòng thi trực tuyến"
+                                      >
+                                        Vào Thi
+                                      </Link>
+                                    )}
                                   </div>
                                 </td>
                               </tr>
@@ -2741,19 +2809,23 @@ export default function Dashboard() {
 
                   {/* Action Buttons */}
                   <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap gap-2">
-                    <Link
-                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}?mode=practice`}
-                      className="px-3 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích ngay khi làm"
-                    >
-                      🎯 Ôn tập
-                    </Link>
-                    <Link
-                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
-                      className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5 min-w-[130px]"
-                    >
-                      <Play size={13} fill="currentColor" /> Bắt Đầu Làm Bài
-                    </Link>
+                    {inspectQuiz.quizType === 'practice' ? (
+                      <Link
+                        to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}?mode=practice`}
+                        className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5 min-w-[130px] bg-emerald-600 hover:bg-emerald-500 font-bold"
+                        title="Vào Ôn Tập: Xem đáp án và lời giải chi tiết tức thì"
+                      >
+                        <Lightbulb size={14} /> Vào Ôn Tập Ngay
+                      </Link>
+                    ) : (
+                      <Link
+                        to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
+                        className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-1.5 min-w-[130px] font-bold"
+                        title="Vào Phòng Thi: Tính giờ & giám sát chống gian lận"
+                      >
+                        <Play size={13} fill="currentColor" /> Vào Phòng Thi Ngay
+                      </Link>
+                    )}
 
                     {/* Chia sẻ đề thi (Tâm lý Personal Recommendations) */}
                     <button
@@ -2895,19 +2967,23 @@ export default function Dashboard() {
                   </div>
 
                   <div className="pt-2 flex flex-wrap gap-2">
-                    <Link
-                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}?mode=practice`}
-                      className="px-3 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                      title="Chế độ Ôn tập: Hiện đáp án đúng/sai & lời giải thích"
-                    >
-                      🎯 Ôn tập
-                    </Link>
-                    <Link
-                      to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
-                      className="btn-primary flex-1 text-xs py-2 flex items-center justify-center gap-1.5"
-                    >
-                      <Play size={13} fill="currentColor" /> Vào Thi Ngay
-                    </Link>
+                    {inspectQuiz.quizType === 'practice' ? (
+                      <Link
+                        to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}?mode=practice`}
+                        className="btn-primary flex-1 text-xs py-2 flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 font-bold"
+                        title="Vào Ôn Tập: Hiện đáp án đúng/sai & lời giải thích"
+                      >
+                        <Lightbulb size={13} /> Vào Ôn Tập Ngay
+                      </Link>
+                    ) : (
+                      <Link
+                        to={`/quiz/play/${inspectQuiz._id || inspectQuiz.id}`}
+                        className="btn-primary flex-1 text-xs py-2 flex items-center justify-center gap-1.5 font-bold"
+                        title="Vào Phòng Thi: Tính giờ & giám sát chống gian lận"
+                      >
+                        <Play size={13} fill="currentColor" /> Vào Phòng Thi Ngay
+                      </Link>
+                    )}
                     <button
                       type="button"
                       onClick={() => {

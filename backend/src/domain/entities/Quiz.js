@@ -24,6 +24,7 @@ class Quiz {
     isAdaptive = false,
     minQuestions = 8,
     maxQuestions = 15,
+    quizType = 'exam', // 'exam' (Phòng thi chính thức) | 'practice' (Góc ôn tập tự luyện)
     createdAt = new Date(),
     updatedAt = new Date()
   }) {
@@ -49,6 +50,7 @@ class Quiz {
     this.isAdaptive = Boolean(isAdaptive);
     this.minQuestions = Number(minQuestions) || 8;
     this.maxQuestions = Number(maxQuestions) || 15;
+    this.quizType = quizType === 'practice' ? 'practice' : 'exam';
     this.createdAt = createdAt;
     this.updatedAt = updatedAt;
 
@@ -104,6 +106,7 @@ class Quiz {
       isAdaptive: this.isAdaptive,
       minQuestions: this.minQuestions,
       maxQuestions: this.maxQuestions,
+      quizType: this.quizType,
       createdAt: this.createdAt,
       updatedAt: this.updatedAt
     };

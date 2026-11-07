@@ -101,12 +101,13 @@ class PostgresQuizRepository extends IQuizRepository {
       isAdaptive: Boolean(row.is_adaptive),
       minQuestions: Number(row.min_questions) || 8,
       maxQuestions: Number(row.max_questions) || 15,
+      quizType: row.quiz_type || 'exam',
       createdAt: row.created_at,
       updatedAt: row.updated_at
     });
   }
 
-  async findAll({ category, difficulty, search, isPublished = true } = {}) {
+  async findAll({ category, difficulty, search, quizType, isPublished = true } = {}) {
     let sql = `
       SELECT q.*, u.name as creator_name
       FROM quizzes q
@@ -129,6 +130,11 @@ class PostgresQuizRepository extends IQuizRepository {
     if (difficulty) {
       sql += ` AND q.difficulty = $${idx++}`;
       params.push(difficulty);
+    }
+
+    if (quizType && quizType !== 'all') {
+      sql += ` AND q.quiz_type = $${idx++}`;
+      params.push(quizType);
     }
 
     if (search) {
@@ -192,9 +198,9 @@ class PostgresQuizRepository extends IQuizRepository {
         INSERT INTO quizzes (
           title, description, category, difficulty, subject_id, topic_id, created_by,
           is_published, time_limit_minutes, access_code, start_time, end_time, shuffle_questions, shuffle_options,
-          is_adaptive, min_questions, max_questions
+          is_adaptive, min_questions, max_questions, quiz_type
         )
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18)
         RETURNING *
       `;
       const quizParams = [
@@ -214,7 +220,8 @@ class PostgresQuizRepository extends IQuizRepository {
         quizEntity.shuffleOptions || false,
         quizEntity.isAdaptive || false,
         quizEntity.minQuestions || 8,
-        quizEntity.maxQuestions || 15
+        quizEntity.maxQuestions || 15,
+        quizEntity.quizType === 'practice' ? 'practice' : 'exam'
       ];
 
       const quizRes = await client.query(quizSql, quizParams);
@@ -366,6 +373,10 @@ class PostgresQuizRepository extends IQuizRepository {
       if (updateData.maxQuestions !== undefined) {
         fields.push(`max_questions = $${idx++}`);
         values.push(Number(updateData.maxQuestions) || 15);
+      }
+      if (updateData.quizType !== undefined) {
+        fields.push(`quiz_type = $${idx++}`);
+        values.push(updateData.quizType === 'practice' ? 'practice' : 'exam');
       }
 
       if (fields.length > 0) {

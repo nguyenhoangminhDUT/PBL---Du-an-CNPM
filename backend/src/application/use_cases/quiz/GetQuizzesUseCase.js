@@ -3,11 +3,12 @@ class GetQuizzesUseCase {
     this.quizRepository = quizRepository;
   }
 
-  async execute({ category, difficulty, search } = {}) {
+  async execute({ category, difficulty, search, quizType } = {}) {
     const quizzes = await this.quizRepository.findAll({
       category,
       difficulty,
       search,
+      quizType,
       isPublished: true
     });
 

@@ -27,8 +27,8 @@ class QuizController {
 
   async getAll(req, res, next) {
     try {
-      const { category, difficulty, search } = req.query;
-      const quizzes = await this.getQuizzesUseCase.execute({ category, difficulty, search });
+      const { category, difficulty, search, quizType } = req.query;
+      const quizzes = await this.getQuizzesUseCase.execute({ category, difficulty, search, quizType });
       res.json({ success: true, quizzes });
     } catch (error) {
       next(error);
@@ -82,7 +82,8 @@ class QuizController {
         shuffleQuestions,
         shuffleOptions,
         timeLimitMinutes,
-        isPublished
+        isPublished,
+        quizType
       } = req.body;
 
       const quiz = await this.createQuizUseCase.execute({
@@ -98,6 +99,7 @@ class QuizController {
         shuffleOptions,
         timeLimitMinutes,
         isPublished,
+        quizType,
         createdBy: req.user.id
       });
       res.status(201).json({

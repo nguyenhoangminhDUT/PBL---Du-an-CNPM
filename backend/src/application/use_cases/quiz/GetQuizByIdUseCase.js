@@ -26,8 +26,14 @@ class GetQuizByIdUseCase {
     // ABAC: chỉ người tạo / admin mới thấy đáp án đúng
     const isTeacherOrAdmin = AccessPolicy.can(currentUser, ACTIONS.QUIZ_READ_ANSWERS, quiz);
 
-    // Chế độ ôn tập (Practice Mode) hoặc Giáo viên/Admin: hiển thị đầy đủ đáp án & giải thích
-    if (isTeacherOrAdmin || mode === 'practice') {
+    // NGUYÊN TẮC BẢO MẬT & TÁCH BẠCH ĐỀ THI VỚI ĐỀ ÔN TẬP (ANTI-LEAK):
+    // 1. Nếu là Đề Thi Chính Thức (quizType === 'exam'):
+    //    TUYỆT ĐỐI KHÔNG gửi đáp án đúng và lời giải cho thí sinh khi đang làm bài.
+    //    Dù thí sinh có gửi query mode='practice' cũng KHÔNG được phép lộ đáp án!
+    // 2. Chỉ khi là Bộ Đề Ôn Tập (quizType === 'practice') HOẶC Giáo viên/Admin:
+    //    Mới cho phép gửi kèm đáp án & lời giải thích tức thì để học sinh tự ôn.
+    const isPracticeQuiz = quiz.quizType === 'practice';
+    if (isTeacherOrAdmin || isPracticeQuiz) {
       return quiz.toJSON(true);
     }
 
