@@ -425,7 +425,7 @@ class PostgresQuizRepository extends IQuizRepository {
     }
   }
 
-  async getQuestionBank({ difficulty, search, limit = 50 } = {}) {
+  async getQuestionBank({ difficulty, search, limit = 100, category } = {}) {
     let sql = `
       SELECT q.*, qz.title as quiz_title, qz.category as quiz_category
       FROM questions q
@@ -435,9 +435,13 @@ class PostgresQuizRepository extends IQuizRepository {
     const params = [];
     let idx = 1;
 
-    if (difficulty) {
+    if (difficulty && difficulty !== 'all') {
       sql += ` AND q.difficulty = $${idx++}`;
       params.push(difficulty);
+    }
+    if (category && category !== 'all') {
+      sql += ` AND qz.category = $${idx++}`;
+      params.push(category);
     }
     if (search && search.trim()) {
       sql += ` AND (q.question_text ILIKE $${idx} OR q.explanation ILIKE $${idx})`;
@@ -445,7 +449,9 @@ class PostgresQuizRepository extends IQuizRepository {
       idx++;
     }
 
-    params.push(limit);
+    const parsedLimit = parseInt(limit, 10);
+    const safeLimit = isNaN(parsedLimit) || parsedLimit <= 0 ? 100 : Math.min(parsedLimit, 500);
+    params.push(safeLimit);
     sql += ` ORDER BY q.created_at DESC LIMIT $${idx}`;
 
     const res = await query(sql, params);
@@ -466,10 +472,15 @@ class PostgresQuizRepository extends IQuizRepository {
     return res.rows.map(row => ({
       id: row.id,
       question: row.question_text,
+      questionText: row.question_text,
       options: optMap[row.id] || [],
       correctAnswer: row.correct_answer_index,
+      correctAnswerIndex: row.correct_answer_index,
+      correctAnswers: row.correct_answers,
       explanation: row.explanation,
       difficulty: row.difficulty,
+      questionType: row.question_type || 'single_choice',
+      difficultyRating: row.difficulty_rating,
       timeLimitSeconds: row.time_limit_seconds,
       quizTitle: row.quiz_title,
       category: row.quiz_category

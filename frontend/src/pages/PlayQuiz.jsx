@@ -986,11 +986,19 @@ export default function PlayQuiz() {
     const finalTabCount = typeof overrideTabCount === 'number' ? overrideTabCount : tabSwitchCountRef.current
     const isDisqualified = typeof isDisqualifiedSubmit === 'boolean' ? isDisqualifiedSubmit : false
 
+    // Khử triệt để mọi tham chiếu vòng hoặc đối tượng DOM ngoài ý muốn trong answers
+    const safeAnswers = Array.isArray(answers) ? answers.map(ans => {
+      if (typeof ans === 'number' && !isNaN(ans)) return ans
+      if (typeof ans === 'string') return ans
+      if (Array.isArray(ans)) return ans.map(a => typeof a === 'number' ? a : Number(a) || 0)
+      return -1
+    }) : []
+
     try {
       const timeTaken = Math.round((Date.now() - startTime) / 1000)
       const res = await api.post('/results/submit', {
         quizId: id,
-        answers,
+        answers: safeAnswers,
         timeTaken,
         tabSwitchCount: finalTabCount
       })

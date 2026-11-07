@@ -46,12 +46,12 @@ class QuizController {
 
   async getBankQuestions(req, res, next) {
     try {
-      const { difficulty, search, limit } = req.query;
+      const { difficulty, search, limit, category } = req.query;
       if (!this.quizRepository || typeof this.quizRepository.getQuestionBank !== 'function') {
         return res.json({ success: true, questions: [] });
       }
-      const questions = await this.quizRepository.getQuestionBank({ difficulty, search, limit });
-      res.json({ success: true, questions });
+      const questions = await this.quizRepository.getQuestionBank({ difficulty, search, limit, category });
+      res.json({ success: true, questions, total: questions.length });
     } catch (error) {
       next(error);
     }

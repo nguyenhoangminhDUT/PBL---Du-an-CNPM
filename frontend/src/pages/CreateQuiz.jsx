@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../api'
 import {
@@ -129,6 +129,7 @@ export default function CreateQuiz() {
   const [bankLoading, setBankLoading] = useState(false)
   const [bankSearch, setBankSearch] = useState('')
   const [bankDifficulty, setBankDifficulty] = useState('')
+  const [bankCategory, setBankCategory] = useState('')
   const [selectedBankIds, setSelectedBankIds] = useState([])
   const [randomCount, setRandomCount] = useState(5)
 
@@ -519,7 +520,7 @@ export default function CreateQuiz() {
     setBankLoading(true)
     setSelectedBankIds([])
     try {
-      const res = await api.get('/quizzes/bank/questions?limit=100')
+      const res = await api.get('/quizzes/bank/questions?limit=250')
       setBankQuestions(res.data.questions || [])
     } catch (err) {
       console.warn('Lỗi tải ngân hàng câu hỏi:', err)
@@ -534,32 +535,84 @@ export default function CreateQuiz() {
     )
   }
 
+  const availableCategories = useMemo(() => {
+    const set = new Set()
+    bankQuestions.forEach(q => {
+      const cat = q.category || q.quizCategory
+      if (cat && typeof cat === 'string') {
+        set.add(cat.trim())
+      }
+    })
+    return Array.from(set)
+  }, [bankQuestions])
+
+  const filteredBankQuestions = useMemo(() => {
+    return bankQuestions.filter(q => {
+      const qText = (q.questionText || q.question || '').toLowerCase()
+      const qExpl = (q.explanation || '').toLowerCase()
+      const qTitle = (q.quizTitle || '').toLowerCase()
+      const cat = (q.category || q.quizCategory || '').toLowerCase()
+      const s = bankSearch.trim().toLowerCase()
+      const matchSearch = !s || qText.includes(s) || qExpl.includes(s) || qTitle.includes(s) || cat.includes(s)
+      const matchDiff = !bankDifficulty || bankDifficulty === 'all' || q.difficulty === bankDifficulty
+      const matchCat = !bankCategory || bankCategory === 'all' || cat === bankCategory.toLowerCase()
+      return matchSearch && matchDiff && matchCat
+    })
+  }, [bankQuestions, bankSearch, bankDifficulty, bankCategory])
+
+  const toggleSelectAllBank = () => {
+    const allFilteredIds = filteredBankQuestions.map(q => q.id)
+    const isAllSelected = allFilteredIds.length > 0 && allFilteredIds.every(id => selectedBankIds.includes(id))
+    if (isAllSelected) {
+      setSelectedBankIds(prev => prev.filter(id => !allFilteredIds.includes(id)))
+    } else {
+      setSelectedBankIds(prev => Array.from(new Set([...prev, ...allFilteredIds])))
+    }
+  }
+
   const pickRandomBankQuestions = (count) => {
-    if (!bankQuestions.length) return
-    const shuffled = [...bankQuestions].sort(() => 0.5 - Math.random())
-    const selected = shuffled.slice(0, Math.min(count, bankQuestions.length))
+    const pool = filteredBankQuestions.length > 0 ? filteredBankQuestions : bankQuestions
+    if (!pool.length) return
+    const shuffled = [...pool].sort(() => 0.5 - Math.random())
+    const selected = shuffled.slice(0, Math.min(count, pool.length))
     setSelectedBankIds(selected.map(q => q.id))
   }
 
   const addBankQuestionsToQuiz = () => {
     const toAdd = bankQuestions
       .filter(q => selectedBankIds.includes(q.id))
-      .map(q => ({
-        _id: Math.random().toString(36).slice(2),
-        question: q.questionText,
-        options: (q.options || []).map(o => typeof o === 'string' ? o : (o.optionText || '')),
-        correctAnswer: q.correctAnswerIndex || 0,
-        explanation: q.explanation || '',
-        difficulty: q.difficulty || 'medium',
-        timeLimitSeconds: q.timeLimitSeconds || 30
-      }))
+      .map(q => {
+        const qText = (q.questionText || q.question || '').trim()
+        const rawOpts = Array.isArray(q.options) ? q.options : []
+        const cleanOpts = rawOpts.map(o => typeof o === 'string' ? o : (o.optionText || o.text || ''))
+        while (cleanOpts.length < 4) {
+          cleanOpts.push('')
+        }
+        const correctIdx = Number(q.correctAnswerIndex ?? q.correctAnswer ?? 0)
+        return {
+          _id: Math.random().toString(36).slice(2),
+          question: qText,
+          questionType: q.questionType || 'single_choice',
+          options: cleanOpts,
+          correctAnswer: isNaN(correctIdx) ? 0 : correctIdx,
+          correctAnswers: q.correctAnswers || [isNaN(correctIdx) ? 0 : correctIdx],
+          explanation: q.explanation || '',
+          difficulty: q.difficulty || 'medium',
+          difficultyRating: q.difficultyRating || (q.difficulty === 'easy' ? 950 : q.difficulty === 'hard' ? 1550 : 1200),
+          timeLimitSeconds: q.timeLimitSeconds || 30
+        }
+      })
 
     if (toAdd.length > 0) {
       setQuestions(prev => {
-        const clean = prev.filter(q => q.question.trim().length > 0)
+        const clean = prev.filter(q => q.question && q.question.trim().length > 0)
         return [...clean, ...toAdd]
       })
+      if (!meta.title.trim()) {
+        setMet('title', `Đề kiểm tra từ Ngân hàng câu hỏi (${toAdd.length} câu)`)
+      }
       setActiveQIndex(0)
+      setCurrentStep(2)
     }
     setShowBankModal(false)
   }
@@ -734,6 +787,38 @@ export default function CreateQuiz() {
       {/* STEP 1: BASIC INFO & TEMPLATES */}
       {currentStep === 1 && (
         <div className="space-y-6 max-w-3xl animate-fade-in">
+          {/* Quick Bank Decoupling: Tạo đề nhanh từ Ngân hàng câu hỏi */}
+          <div className="card p-5 border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-sm hover:border-emerald-500/60 transition-all">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+                  <Database size={22} />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
+                      Tạo Đề Nhanh Từ Ngân Hàng Câu Hỏi
+                    </h3>
+                    <span className="text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                      1,200+ câu CSDL
+                    </span>
+                  </div>
+                  <p className="text-slate-600 dark:text-white/60 text-xs mt-1 leading-relaxed">
+                    Bốc ngẫu nhiên hoặc chọn lọc câu hỏi từ kho dữ liệu PostgreSQL đã chuẩn hóa. Tự động đổ câu hỏi vào đề thi chỉ với 1 click.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={openQuestionBankModal}
+                className="btn-primary text-xs py-2.5 px-4.5 bg-emerald-600 hover:bg-emerald-500 text-white whitespace-nowrap flex items-center gap-2 shadow-md shadow-emerald-600/20 self-stretch sm:self-auto justify-center font-semibold"
+              >
+                <Database size={15} />
+                <span>Mở Ngân Hàng Câu Hỏi</span>
+              </button>
+            </div>
+          </div>
+
           {/* Satisficing: Smart Starter Templates */}
           <div className="card p-5">
             <div className="flex items-center gap-2 mb-3">
@@ -2008,132 +2093,249 @@ export default function CreateQuiz() {
       {/* ==================================================================== */}
       {showBankModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="modal-card max-w-3xl w-full max-h-[90vh] overflow-y-auto space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
+          <div className="modal-card max-w-4xl w-full max-h-[92vh] flex flex-col space-y-4">
+            {/* Header */}
+            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10 shrink-0">
               <div className="flex items-center gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-500 flex items-center justify-center">
-                  <Database size={18} />
+                <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-inner">
+                  <Database size={20} />
                 </div>
                 <div>
-                  <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">
-                    Kho Ngân Hàng Câu Hỏi Dùng Chung
-                  </h3>
-                  <p className="text-slate-500 dark:text-white/40 text-xs">
-                    Tái sử dụng câu hỏi từ kho đề thi chung, hỗ trợ bốc ngẫu nhiên theo số lượng
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">
+                      Kho Ngân Hàng Câu Hỏi Trắc Nghiệm Dùng Chung
+                    </h3>
+                    <span className="text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
+                      {bankQuestions.length} câu tải từ CSDL
+                    </span>
+                  </div>
+                  <p className="text-slate-500 dark:text-white/40 text-xs mt-0.5">
+                    Trích xuất câu hỏi từ cơ sở dữ liệu PostgreSQL. Hỗ trợ bốc ngẫu nhiên hoặc chọn lọc theo bộ lọc.
                   </p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setShowBankModal(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white p-1"
+                className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
               >
                 ✕
               </button>
             </div>
 
-            {/* Bộ lọc & Bốc ngẫu nhiên */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5">
-              <div className="relative flex-1">
+            {/* Thanh Công Cụ Bộ Lọc & Bốc Ngẫu Nhiên */}
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 shrink-0">
+              {/* Ô tìm kiếm từ khóa */}
+              <div className="sm:col-span-5 relative">
                 <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
-                  placeholder="Tìm kiếm nội dung câu hỏi..."
+                  placeholder="Tìm kiếm nội dung câu hỏi, từ khóa, đáp án..."
                   value={bankSearch}
                   onChange={e => setBankSearch(e.target.value)}
-                  className="input text-xs py-1.5 pl-8.5 w-full"
+                  className="input text-xs py-2 pl-8.5 w-full"
                 />
               </div>
 
-              {/* Bốc ngẫu nhiên N câu */}
-              <div className="flex items-center gap-2">
-                <span className="text-xs text-slate-500 dark:text-white/50 whitespace-nowrap">Bốc ngẫu nhiên:</span>
-                <input
-                  type="number"
-                  min="1"
-                  max={bankQuestions.length || 10}
-                  value={randomCount}
-                  onChange={e => setRandomCount(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="input text-center text-xs py-1.5 w-16"
-                />
+              {/* Lọc theo độ khó */}
+              <div className="sm:col-span-2">
+                <select
+                  value={bankDifficulty}
+                  onChange={e => setBankDifficulty(e.target.value)}
+                  className="input text-xs py-2 w-full cursor-pointer"
+                >
+                  <option value="">Tất cả độ khó</option>
+                  <option value="easy">🟢 Dễ</option>
+                  <option value="medium">🟡 Trung bình</option>
+                  <option value="hard">🔴 Nâng cao</option>
+                </select>
+              </div>
+
+              {/* Lọc theo môn học / danh mục */}
+              <div className="sm:col-span-2">
+                <select
+                  value={bankCategory}
+                  onChange={e => setBankCategory(e.target.value)}
+                  className="input text-xs py-2 w-full cursor-pointer"
+                >
+                  <option value="">Tất cả chủ đề</option>
+                  {availableCategories.map(cat => (
+                    <option key={cat} value={cat}>{cat}</option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Bốc ngẫu nhiên & Chọn tất cả */}
+              <div className="sm:col-span-3 flex items-center gap-1.5 justify-end">
                 <button
                   type="button"
-                  onClick={() => pickRandomBankQuestions(randomCount)}
-                  disabled={!bankQuestions.length}
-                  className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 whitespace-nowrap text-brand-600 dark:text-brand-300"
+                  onClick={toggleSelectAllBank}
+                  className="btn-secondary text-xs py-2 px-2.5 whitespace-nowrap text-slate-700 dark:text-white/80"
+                  title="Chọn hoặc bỏ chọn toàn bộ danh sách đang hiển thị"
                 >
-                  <Shuffle size={13} />
-                  <span>Bốc</span>
+                  {filteredBankQuestions.length > 0 && filteredBankQuestions.every(q => selectedBankIds.includes(q.id))
+                    ? 'Bỏ chọn hết'
+                    : 'Chọn tất cả'}
                 </button>
+                <div className="flex items-center gap-1 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl p-0.5">
+                  <input
+                    type="number"
+                    min="1"
+                    max={filteredBankQuestions.length || 10}
+                    value={randomCount}
+                    onChange={e => setRandomCount(Math.max(1, parseInt(e.target.value) || 1))}
+                    className="w-12 text-center text-xs py-1 bg-transparent border-none focus:outline-none font-bold"
+                    title="Số câu muốn bốc ngẫu nhiên"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => pickRandomBankQuestions(randomCount)}
+                    disabled={!filteredBankQuestions.length}
+                    className="btn-primary text-xs py-1 px-2.5 bg-brand-600 hover:bg-brand-500 flex items-center gap-1 whitespace-nowrap rounded-lg"
+                    title="Bốc ngẫu nhiên theo số lượng đã nhập"
+                  >
+                    <Shuffle size={12} />
+                    <span>Bốc</span>
+                  </button>
+                </div>
               </div>
             </div>
 
             {/* Danh sách câu hỏi trong ngân hàng */}
-            {bankLoading ? (
-              <div className="py-12 text-center text-xs text-slate-500">
-                <Loader2 size={24} className="animate-spin text-brand-500 mx-auto mb-2" />
-                Đang tải ngân hàng câu hỏi...
-              </div>
-            ) : bankQuestions.length === 0 ? (
-              <div className="card text-center py-10 border-dashed text-xs text-slate-500">
-                Chưa có câu hỏi nào trong ngân hàng. Hãy tạo thêm đề thi để làm phong phú kho câu hỏi.
-              </div>
-            ) : (
-              <div className="space-y-2 max-h-72 overflow-y-auto pr-1">
-                {bankQuestions
-                  .filter(q => !bankSearch || (q.questionText || '').toLowerCase().includes(bankSearch.toLowerCase()))
-                  .map(q => {
-                    const isSelected = selectedBankIds.includes(q.id)
-                    return (
-                      <div
-                        key={q.id}
-                        onClick={() => toggleSelectBankQuestion(q.id)}
-                        className={`p-3 rounded-xl border text-xs cursor-pointer transition-all flex items-start gap-3 ${
-                          isSelected
-                            ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/10'
-                            : 'border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15'
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          checked={isSelected}
-                          onChange={() => toggleSelectBankQuestion(q.id)}
-                          className="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500"
-                        />
-                        <div className="flex-1 min-w-0">
-                          <p className="font-semibold text-slate-900 dark:text-white line-clamp-2">
-                            {q.questionText}
-                          </p>
-                          <div className="flex items-center gap-2 mt-1.5 text-[11px] text-slate-500 dark:text-white/40">
-                            <span className="capitalize px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10">
-                              {q.difficulty || 'medium'}
-                            </span>
-                            <span>{q.options?.length || 4} phương án</span>
-                          </div>
-                        </div>
-                      </div>
-                    )
-                  })}
-              </div>
-            )}
+            <div className="flex-1 overflow-y-auto pr-1 min-h-[300px] max-h-[55vh] space-y-2.5">
+              {bankLoading ? (
+                <div className="py-20 text-center text-xs text-slate-500">
+                  <Loader2 size={28} className="animate-spin text-emerald-500 mx-auto mb-2.5" />
+                  <p className="font-medium text-slate-700 dark:text-white/70">Đang kết nối cơ sở dữ liệu PostgreSQL & tải câu hỏi…</p>
+                </div>
+              ) : filteredBankQuestions.length === 0 ? (
+                <div className="card text-center py-14 border-dashed text-xs text-slate-500 space-y-2">
+                  <p className="font-semibold text-slate-700 dark:text-white/70 text-sm">
+                    {bankQuestions.length === 0
+                      ? 'Chưa có câu hỏi nào trong ngân hàng dữ liệu.'
+                      : 'Không tìm thấy câu hỏi nào phù hợp với bộ lọc.'}
+                  </p>
+                  <p className="text-[11px] text-slate-400">
+                    Hãy thử xóa từ khóa tìm kiếm hoặc chọn lại danh mục / độ khó để xem thêm câu hỏi.
+                  </p>
+                  {(bankSearch || bankDifficulty || bankCategory) && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBankSearch('')
+                        setBankDifficulty('')
+                        setBankCategory('')
+                      }}
+                      className="btn-secondary text-xs py-1 px-3 mx-auto mt-2"
+                    >
+                      Xóa bộ lọc
+                    </button>
+                  )}
+                </div>
+              ) : (
+                filteredBankQuestions.map(q => {
+                  const isSelected = selectedBankIds.includes(q.id)
+                  const qText = q.questionText || q.question || 'Câu hỏi chưa có nội dung'
+                  const correctIdx = Number(q.correctAnswerIndex ?? q.correctAnswer ?? 0)
 
-            <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10">
-              <span className="text-xs text-slate-500 dark:text-white/40">
-                Đã chọn <strong>{selectedBankIds.length}</strong> câu hỏi
+                  return (
+                    <div
+                      key={q.id}
+                      onClick={() => toggleSelectBankQuestion(q.id)}
+                      className={`p-3.5 rounded-2xl border text-xs cursor-pointer transition-all flex items-start gap-3.5 ${
+                        isSelected
+                          ? 'border-emerald-500 bg-emerald-50/50 dark:bg-emerald-500/10 shadow-sm ring-1 ring-emerald-500/40'
+                          : 'border-slate-200 dark:border-white/5 bg-white dark:bg-white/[0.02] hover:border-slate-300 dark:hover:border-white/15 hover:bg-slate-50/60 dark:hover:bg-white/[0.04]'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={isSelected}
+                        onChange={() => toggleSelectBankQuestion(q.id)}
+                        className="mt-1 rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4 cursor-pointer"
+                      />
+                      <div className="flex-1 min-w-0">
+                        {/* Huy hiệu Độ khó, Môn học, Đề gốc */}
+                        <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${
+                            q.difficulty === 'easy' ? 'bg-emerald-500/15 text-emerald-600 border-emerald-500/30' :
+                            q.difficulty === 'hard' ? 'bg-red-500/15 text-red-600 border-red-500/30' :
+                            'bg-amber-500/15 text-amber-600 border-amber-500/30'
+                          }`}>
+                            {q.difficulty === 'easy' ? '🟢 Dễ' : q.difficulty === 'hard' ? '🔴 Nâng cao' : '🟡 Vừa'}
+                          </span>
+                          {(q.category || q.quizCategory) && (
+                            <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-white/60 font-medium">
+                              📚 {q.category || q.quizCategory}
+                            </span>
+                          )}
+                          {q.quizTitle && (
+                            <span className="text-[10px] text-slate-400 dark:text-white/40 truncate max-w-[240px]" title={q.quizTitle}>
+                              Thuộc đề: {q.quizTitle}
+                            </span>
+                          )}
+                        </div>
+
+                        {/* Tiêu đề câu hỏi */}
+                        <p className="font-semibold text-slate-900 dark:text-white text-xs sm:text-sm line-clamp-2 leading-relaxed">
+                          {qText}
+                        </p>
+
+                        {/* Các phương án A, B, C, D */}
+                        {q.options && q.options.length > 0 && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2.5">
+                            {q.options.slice(0, 4).map((opt, oi) => {
+                              const isCorrect = oi === correctIdx
+                              const optText = typeof opt === 'string' ? opt : (opt.optionText || opt.text || '')
+                              return (
+                                <div
+                                  key={oi}
+                                  className={`text-[11px] px-2.5 py-1.5 rounded-lg border flex items-center gap-2 ${
+                                    isCorrect
+                                      ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold'
+                                      : 'border-slate-200/80 dark:border-white/5 bg-slate-50/80 dark:bg-white/[0.02] text-slate-600 dark:text-white/60'
+                                  }`}
+                                >
+                                  <span className="font-mono text-[10px] text-slate-400 font-bold">{String.fromCharCode(65 + oi)}.</span>
+                                  <span className="truncate">{optText}</span>
+                                  {isCorrect && <Check size={12} className="text-emerald-500 ml-auto flex-shrink-0" />}
+                                </div>
+                              )
+                            })}
+                          </div>
+                        )}
+
+                        {/* Giải thích chi tiết nếu có */}
+                        {q.explanation && (
+                          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-2 line-clamp-1 italic">
+                            💡 Giải thích: {q.explanation}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="flex items-center justify-between pt-3 border-t border-slate-200 dark:border-white/10 shrink-0">
+              <span className="text-xs text-slate-600 dark:text-white/50">
+                Đã chọn <strong className="text-emerald-600 dark:text-emerald-400 font-bold">{selectedBankIds.length}</strong> / {filteredBankQuestions.length} câu (Tổng kho: {bankQuestions.length} câu)
               </span>
-              <div className="flex gap-2">
+              <div className="flex gap-2.5">
                 <button
                   type="button"
                   onClick={() => setShowBankModal(false)}
                   className="btn-secondary text-xs py-2 px-4"
                 >
-                  Hủy
+                  Đóng
                 </button>
                 <button
                   type="button"
                   onClick={addBankQuestionsToQuiz}
                   disabled={selectedBankIds.length === 0}
-                  className="btn-primary text-xs py-2 px-4 flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40"
+                  className="btn-primary text-xs py-2 px-4.5 flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-semibold shadow-md shadow-emerald-600/20"
                 >
                   <Plus size={14} />
                   <span>Thêm {selectedBankIds.length} câu vào đề thi</span>
