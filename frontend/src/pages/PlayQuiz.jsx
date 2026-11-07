@@ -129,6 +129,7 @@ export default function PlayQuiz() {
   const [isDisqualified, setIsDisqualified] = useState(false)
   const [disqualifiedCountdown, setDisqualifiedCountdown] = useState(3)
   const lastViolationTimeRef = useRef(0)
+  const quizLoadedAtRef = useRef(Date.now())
   const isFullscreenRef = useRef(false)
   const lastViewportWidthRef = useRef(typeof window !== 'undefined' ? window.innerWidth : 1440)
   const tabSwitchCountRef = useRef(0)
@@ -383,6 +384,8 @@ export default function PlayQuiz() {
     } finally {
       setLoading(false)
       setUnlocking(false)
+      quizLoadedAtRef.current = Date.now()
+      lastViewportWidthRef.current = typeof window !== 'undefined' ? window.innerWidth : 1440
     }
   }, [id, setupQuizQuestions])
 
@@ -467,7 +470,12 @@ export default function PlayQuiz() {
     if (isSubmittingRef.current) return // Đang trong quá trình nộp bài thì không ghi nhận thêm
 
     const now = Date.now()
-    if (now - lastViolationTimeRef.current < 800) return // debounce chống đúp sự kiện dồn dập
+    // THỜI GIAN ÂN HẠN KHỞI ĐỘNG (GRACE PERIOD 5 GIÂY):
+    // Khi vừa mở trang bài thi, trình duyệt cần ổn định DOM, layout, phông chữ và tiêu điểm window
+    // Tuyệt đối không phát sinh cảnh báo vi phạm trong 5 giây đầu tiên sau khi tải đề
+    if (!quizLoadedAtRef.current || now - quizLoadedAtRef.current < 5000) return
+
+    if (now - lastViolationTimeRef.current < 1500) return // debounce chống đúp sự kiện dồn dập
     lastViolationTimeRef.current = now
 
     setViolationReason(reason)
@@ -518,156 +526,60 @@ export default function PlayQuiz() {
     })
   }, [id, quiz?.title, user?.id, user?.name, user?.email, isPracticeMode])
 
-  // Lớp 1: Lắng nghe sự kiện chuyển tab, ẩn cửa sổ hoặc mất tiêu điểm window
+  // Lớp 1: Lắng nghe sự kiện chuyển tab hoặc ẩn cửa sổ thực tế
   useEffect(() => {
     if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const onVisibilityChange = () => {
+      // Khi tab thực sự bị ẩn (người dùng chuyển sang tab khác hoặc thu nhỏ trình duyệt)
       if (document.visibilityState === 'hidden') {
         handleViolation('tab_hidden')
       }
     }
 
     const onBlur = () => {
-      // Kiểm tra nếu tiêu điểm rơi vào iframe của extension
-      if (document.activeElement instanceof HTMLIFrameElement) {
-        handleViolation('extension_iframe_click')
-      } else {
-        handleViolation('window_blur')
-      }
-    }
-
-    const onFocusIn = (e) => {
-      const rootEl = document.getElementById('root')
-      if (rootEl && !rootEl.contains(e.target)) {
-        handleViolation('foreign_element_focus')
-      }
+      // Đợi 400ms để xác minh xem người dùng có thực sự chuyển sang ứng dụng/cửa sổ khác không
+      // Tránh việc click chuột vào thanh cuộn, dropdown hoặc các thành phần tương tác nội bộ của trang
+      setTimeout(() => {
+        if (document.visibilityState === 'hidden') {
+          handleViolation('tab_hidden')
+        }
+      }, 400)
     }
 
     document.addEventListener('visibilitychange', onVisibilityChange)
     window.addEventListener('blur', onBlur)
-    document.addEventListener('focusin', onFocusIn)
 
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('blur', onBlur)
-      document.removeEventListener('focusin', onFocusIn)
     }
   }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
 
-  // Lớp 2: Giám sát tiêu điểm liên tục (Focus Polling Heartbeat - Bắt 100% Extension Popup & Chrome Side Panel)
+  // Lớp 2: Loại bỏ và dọn dẹp các tiện ích AI can thiệp DOM nếu có (không phạt vi phạm giả đối với extension thông thường)
   useEffect(() => {
     if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
-    const focusCheckInterval = setInterval(() => {
-      // Khi người dùng mở Extension trên thanh công cụ hoặc mở Side Panel, document.hasFocus() sẽ ngay lập tức trả về false
-      if (!document.hasFocus() && !showTabWarningModal) {
-        handleViolation('loss_of_focus_extension')
-      }
-    }, 400) // kiểm tra chu kỳ 400ms
-
-    return () => clearInterval(focusCheckInterval)
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, showTabWarningModal, handleViolation, isPracticeMode])
-
-  // Lớp 3: Quét chủ động và tiêu diệt Extension can thiệp DOM / Sidebar (Monica, Sider, Merlin, ChatGPT Sidebar, AI Solvers)
-  useEffect(() => {
-    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
-
-    const purgeForeignExtensionElements = () => {
-      // 1. Quét các phần tử con trực tiếp của document.body nằm ngoài #root
-      const bodyChildren = Array.from(document.body.children)
-      for (const el of bodyChildren) {
-        if (el.id !== 'root' && el.tagName !== 'SCRIPT') {
-          try {
-            el.remove()
-          } catch {}
-          handleViolation('extension_sidebar_detected')
-          return
+    const purgeKnownAiSolvers = () => {
+      const aiCheatSelectors = [
+        '#monica-sidebar', '#sider-sidebar', '#harpa-app', '.ai-solver-panel',
+        '#merlin-sidebar', '[id*="ai-assistant-sidebar"]', '[id*="ai-solver"]'
+      ]
+      for (const sel of aiCheatSelectors) {
+        const el = document.querySelector(sel)
+        if (el) {
+          try { el.remove() } catch {}
         }
-      }
-
-      // 2. Quét iframe do extension tiêm vào bất kỳ đâu trong DOM
-      const iframes = document.querySelectorAll('iframe')
-      if (iframes.length > 0) {
-        for (const ifr of iframes) {
-          try { ifr.remove() } catch {}
-        }
-        handleViolation('extension_iframe_detected')
       }
     }
 
-    // Quét ngay khi mount
-    purgeForeignExtensionElements()
-    const domScanInterval = setInterval(purgeForeignExtensionElements, 400)
-
-    const extensionKeywords = [
-      'chrome-extension', 'moz-extension', 'monica', 'sider', 'harpa',
-      'chatgpt', 'ai-assistant', 'merlin', 'copilot', 'quillbot',
-      'grammarly', 'deepl', 'translater', 'web-assistant', 'ai-solver', 'sidebar'
-    ]
-
-    const observer = new MutationObserver((mutations) => {
-      for (const mutation of mutations) {
-        if (mutation.type === 'childList') {
-          for (const node of mutation.addedNodes) {
-            if (node.nodeType === 1) { // ELEMENT_NODE
-              const tag = node.tagName.toLowerCase()
-              const id = (node.id || '').toLowerCase()
-              const cls = (typeof node.className === 'string' ? node.className : '').toLowerCase()
-              const src = (node.src || node.getAttribute?.('src') || '').toLowerCase()
-
-              const isExtensionElement =
-                tag === 'iframe' ||
-                extensionKeywords.some(kw =>
-                  src.includes(kw) || id.includes(kw) || cls.includes(kw) || tag.includes(kw)
-                )
-
-              if (isExtensionElement) {
-                try {
-                  node.remove() // Tiêu diệt ngay phần tử extension vừa tiêm vào DOM
-                } catch {}
-                handleViolation('extension_injected')
-                return
-              }
-            }
-          }
-        }
-      }
-    })
-
-    observer.observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ['style', 'class', 'hidden']
-    })
+    purgeKnownAiSolvers()
+    const domScanInterval = setInterval(purgeKnownAiSolvers, 2000)
 
     return () => {
       clearInterval(domScanInterval)
-      observer.disconnect()
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
-
-  // Lớp 4: Giám sát con trỏ chuột rê lên vùng thanh công cụ / Extension puzzle icon
-  useEffect(() => {
-    if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
-
-    const handleMouseLeave = (e) => {
-      // e.clientY <= 0: Chuột vượt ra khỏi mép trên trình duyệt (thanh Extension / Tabs)
-      if (e.clientY <= 0) {
-        setTimeout(() => {
-          if (!document.hasFocus()) {
-            handleViolation('toolbar_extension_access')
-          }
-        }, 350)
-      }
-    }
-
-    document.documentElement.addEventListener('mouseleave', handleMouseLeave)
-    return () => {
-      document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
-    }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, isPracticeMode])
 
   // Lớp 5: Vô hiệu hóa bôi đen văn bản (Chặn Extension AI đọc đề thi)
   useEffect(() => {
@@ -790,12 +702,18 @@ export default function PlayQuiz() {
     if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
     const handleResize = () => {
+      const now = Date.now()
+      if (!quizLoadedAtRef.current || now - quizLoadedAtRef.current < 5000) {
+        lastViewportWidthRef.current = window.innerWidth
+        return
+      }
+
       const currentWidth = window.innerWidth
       const widthShrink = lastViewportWidthRef.current - currentWidth
 
       // Khi người dùng mở Side Panel của Chrome (Cmd+Option+B) hoặc Edge Copilot (Ctrl+Shift+.),
-      // chiều rộng của viewport web (window.innerWidth) bị thu hẹp đột ngột >= 120px
-      if (widthShrink >= 120 && !document.fullscreenElement) {
+      // chiều rộng của viewport web (window.innerWidth) bị thu hẹp đột ngột >= 160px trong khi tab đang hiển thị
+      if (widthShrink >= 160 && !document.fullscreenElement && document.visibilityState === 'visible') {
         handleViolation('sidebar_opened_violation')
       }
       lastViewportWidthRef.current = currentWidth
