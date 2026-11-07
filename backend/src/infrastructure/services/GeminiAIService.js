@@ -29,7 +29,16 @@ class GeminiAIService extends IAIService {
    * Gọi Google Generative AI với danh sách model ưu tiên (tự động chuyển sang model hoạt động nếu model trước quá tải/404)
    */
   async _callGeminiWithModelFallback(client, prompt) {
-    const candidateModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-flash-latest', 'gemini-1.5-pro'];
+    const candidateModels = [
+      'gemini-3.5-flash-lite',
+      'gemini-3.5-flash',
+      'gemini-3.8-flash',
+      'gemini-flash-latest',
+      'gemini-flash-lite-latest',
+      'gemini-pro-latest',
+      'gemini-2.5-flash',
+      'gemini-1.5-flash'
+    ];
     let lastError = null;
 
     for (const modelName of candidateModels) {
@@ -40,8 +49,17 @@ class GeminiAIService extends IAIService {
       } catch (err) {
         lastError = err;
         const msg = (err.message || '').toLowerCase();
-        // Nếu lỗi do model quá tải (503), không hỗ trợ (404), thử model tiếp theo trong danh sách
-        if (msg.includes('404') || msg.includes('503') || msg.includes('not found') || msg.includes('high demand') || msg.includes('no longer available')) {
+        // Nếu lỗi do model quá tải (503), không hỗ trợ (404), hết quota tạm thời (429), thử model tiếp theo trong danh sách
+        if (
+          msg.includes('404') ||
+          msg.includes('503') ||
+          msg.includes('429') ||
+          msg.includes('not found') ||
+          msg.includes('high demand') ||
+          msg.includes('no longer available') ||
+          msg.includes('resource exhausted') ||
+          msg.includes('quota')
+        ) {
           console.warn(`[Gemini Model Fallback] Model ${modelName} gặp lỗi: ${err.message}. Thử model kế tiếp...`);
           continue;
         }
@@ -49,6 +67,46 @@ class GeminiAIService extends IAIService {
       }
     }
     throw lastError;
+  }
+
+  /**
+   * Gọi Groq Cloud LLM tốc độ cao làm tầng AI đám mây thứ hai khi Gemini quá tải hoặc chưa có key
+   */
+  async _callGroqFallback(prompt) {
+    const groqKey = process.env.GROQ_API_KEY;
+    if (!groqKey || typeof groqKey !== 'string' || !groqKey.startsWith('gsk_')) {
+      return null;
+    }
+    const groqModels = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'];
+    for (const model of groqModels) {
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${groqKey}`
+          },
+          body: JSON.stringify({
+            model,
+            messages: [{ role: 'user', content: prompt }],
+            temperature: 0.3
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          console.warn(`[Groq Fallback] Model ${model} HTTP ${res.status}: ${errText}`);
+          continue;
+        }
+        const data = await res.json();
+        const content = data.choices?.[0]?.message?.content;
+        if (content) {
+          return this._extractJsonArray(content);
+        }
+      } catch (err) {
+        console.warn(`[Groq Fallback] Model ${model} error: ${err.message}`);
+      }
+    }
+    return null;
   }
 
   /**
@@ -73,18 +131,7 @@ class GeminiAIService extends IAIService {
 
   async generateQuestions({ topic, count = 5, difficulty = 'medium', apiKey = null }) {
     const activeKey = this._sanitizeApiKey(apiKey) || this.apiKey;
-
-    if (!activeKey) {
-      console.warn('⚠️ GEMINI_API_KEY không có hoặc chưa cấu hình. Kích hoạt bộ sinh câu hỏi dự phòng theo chủ đề.');
-      const questions = this._generateMockQuestions(topic, count, difficulty);
-      questions.source = 'topic_generator';
-      questions.warning = 'Đang sử dụng bộ tạo câu hỏi theo chủ đề nội bộ do chưa cấu hình Google Gemini API Key.';
-      return questions;
-    }
-
-    try {
-      const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
-      const prompt = `Generate ${count} multiple choice questions about "${topic}" at ${difficulty} difficulty level.
+    const prompt = `Generate ${count} multiple choice questions about "${topic}" at ${difficulty} difficulty level.
 
 Return ONLY a valid JSON array (no markdown code blocks, no backticks, no explanations outside the JSON) in this exact format:
 [
@@ -97,23 +144,47 @@ Return ONLY a valid JSON array (no markdown code blocks, no backticks, no explan
 ]
 
 Rules:
+- Generate EXACTLY ${count} questions.
 - correctAnswer is the integer index (0-3) of the correct option in options array
 - Options must be plausible, distinct, and high quality
 - Topic: ${topic}
 - Difficulty level: ${difficulty}`;
 
-      const text = await this._callGeminiWithModelFallback(client, prompt);
-      const parsed = this._extractJsonArray(text);
-
-      parsed.source = 'gemini_ai';
-      return parsed;
-    } catch (error) {
-      console.error('Gemini API Error:', error.message);
-      const questions = this._generateMockQuestions(topic, count, difficulty);
-      questions.source = 'topic_generator_fallback';
-      questions.warning = `Không thể gọi Google Gemini AI (${error.message}). Đã chuyển sang bộ tạo câu hỏi dự phòng.`;
-      return questions;
+    if (activeKey) {
+      try {
+        const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
+        const text = await this._callGeminiWithModelFallback(client, prompt);
+        const parsed = this._extractJsonArray(text);
+        parsed.source = 'gemini_ai';
+        return parsed;
+      } catch (error) {
+        console.warn('⚠️ Gemini API Error:', error.message);
+        // Thử Groq Cloud LLM
+        const groqResult = await this._callGroqFallback(prompt);
+        if (groqResult && groqResult.length > 0) {
+          groqResult.source = 'groq_ai';
+          groqResult.warning = `Đã kết nối qua máy chủ LLM Groq Cloud tốc độ cao do Gemini tạm bận (${error.message.slice(0, 80)}).`;
+          return groqResult;
+        }
+        const questions = this._generateMockQuestions(topic, count, difficulty);
+        questions.source = 'topic_generator_fallback';
+        questions.warning = `Không thể gọi Google Gemini AI (${error.message}). Đã chuyển sang bộ tạo câu hỏi dự phòng.`;
+        return questions;
+      }
     }
+
+    // Nếu không có Gemini key, thử Groq trước
+    const groqResult = await this._callGroqFallback(prompt);
+    if (groqResult && groqResult.length > 0) {
+      groqResult.source = 'groq_ai';
+      return groqResult;
+    }
+
+    console.warn('⚠️ GEMINI_API_KEY không có hoặc chưa cấu hình. Kích hoạt bộ sinh câu hỏi dự phòng theo chủ đề.');
+    const questions = this._generateMockQuestions(topic, count, difficulty);
+    questions.source = 'topic_generator';
+    questions.warning = 'Đang sử dụng bộ tạo câu hỏi theo chủ đề nội bộ do chưa cấu hình Google Gemini API Key.';
+    return questions;
   }
 
   async generateQuestionsFromDocument({ documentText, imagePart = null, count = 5, difficulty = 'medium', topic = '', apiKey = null }) {
@@ -127,7 +198,7 @@ Rules:
       try {
         const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
         const prompt = `Bạn là chuyên gia thị giác máy tính và khảo thí giáo dục. Trong ảnh đính kèm là ảnh chụp đề thi trắc nghiệm, bài tập hoặc slide bài giảng.
-Hãy đọc toàn bộ nội dung trong ảnh và trích xuất hoặc biên soạn ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
+Hãy đọc toàn bộ nội dung trong ảnh và trích xuất hoặc biên soạn ĐỦ CHÍNH XÁC ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
 ${topic ? `Chủ đề ưu tiên: "${topic}".` : ''}
 
 Yêu cầu định dạng:
@@ -142,6 +213,7 @@ Chỉ trả về DUY NHẤT một mảng JSON hợp lệ (không kèm markdown \
 ]
 
 Quy tắc:
+- Phải tạo ĐỦ CHÍNH XÁC ${count} câu hỏi độc lập.
 - correctAnswer là số nguyên từ 0 đến 3 (chỉ mục trong mảng options).
 - 4 lựa chọn A, B, C, D rõ ràng, bám sát ảnh chụp.
 - Ngôn ngữ: Tiếng Việt.`;
@@ -166,68 +238,96 @@ Quy tắc:
       }
     }
 
-    // 1. Nếu có API Key hợp lệ: Thử gọi Google Gemini với Semantic RAG Retrieval
-    if (activeKey) {
-      try {
-        const SemanticRAGService = require('./SemanticRAGService');
-        const ragService = new SemanticRAGService(this);
+    // Chuẩn bị ngữ cảnh tài liệu cho RAG
+    let context = (documentText || '').slice(0, 30000);
+    try {
+      const SemanticRAGService = require('./SemanticRAGService');
+      const ragService = new SemanticRAGService(this);
+      const relevantChunks = await ragService.retrieveRelevantChunks({
+        documentText,
+        documentName: topic ? `${topic}.pdf` : 'lecture_slide.pdf',
+        queryTopic: topic,
+        topK: 6
+      });
+      if (relevantChunks && relevantChunks.length > 0) {
+        context = relevantChunks.map((c, i) => `[Trích đoạn ${i + 1} - Chunk #${c.chunkIndex}]:\n${c.content}`).join('\n\n---\n\n');
+      }
+    } catch (ragErr) {
+      console.warn('Semantic RAG chunk retrieval warning:', ragErr.message);
+    }
 
-        const relevantChunks = await ragService.retrieveRelevantChunks({
-          documentText,
-          documentName: topic ? `${topic}.pdf` : 'lecture_slide.pdf',
-          queryTopic: topic,
-          topK: 5
-        });
-
-        const context = relevantChunks.length > 0
-          ? relevantChunks.map((c, i) => `[Trích đoạn ${i + 1} - Chunk #${c.chunkIndex}]:\n${c.content}`).join('\n\n---\n\n')
-          : (documentText || '').slice(0, 20000);
-
-        const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
-        const prompt = `Bạn là một chuyên gia giáo dục biên soạn đề thi trắc nghiệm đại học. Dưới đây là các trích đoạn tài liệu trọng tâm được tìm kiếm ngữ nghĩa (Semantic Chunks) từ bài giảng/slide:
+    const documentPrompt = `Bạn là một chuyên gia giáo dục biên soạn đề thi trắc nghiệm đại học. Dưới đây là nội dung trích xuất từ tài liệu bài giảng / slide giáo trình:
 ---
 ${context}
 ---
-Dựa HOÀN TOÀN vào các trích đoạn tài liệu trên, hãy trích xuất kiến thức và tạo ${count} câu hỏi trắc nghiệm với độ khó "${difficulty}".
-${topic ? `Chủ đề ưu tiên: "${topic}".` : ''}
+Hãy đọc kỹ nội dung tài liệu trên, trích xuất các kiến thức, khái niệm, mẫu thiết kế, quy tắc và nguyên tắc cốt lõi để biên soạn ĐỦ CHÍNH XÁC ${count} câu hỏi trắc nghiệm chất lượng cao ở độ khó "${difficulty}".
+${topic ? `Chủ đề trọng tâm: "${topic}".` : ''}
 
-Yêu cầu định dạng:
+YÊU CẦU BẮT BUỘC:
+1. SỐ LƯỢNG: Phải tạo ĐỦ ĐÚNG ${count} câu hỏi trắc nghiệm độc lập (đúng ${count} phần tử trong mảng JSON). Tuyệt đối không được chỉ trả về 1 câu hoặc ít hơn ${count} câu.
+2. NỘI DUNG CÂU HỎI: Câu hỏi phải rõ nghĩa, đầy đủ ngữ cảnh (ví dụ: "Theo tài liệu, mẫu thiết kế X được sử dụng trong trường hợp nào?", "Lợi ích chính của Y là gì?", "Phát biểu nào sau đây đúng về Z?"). Không cắt cụt câu.
+3. CÁC PHƯƠNG ÁN (A, B, C, D): Mỗi câu hỏi phải có đúng 4 phương án lựa chọn hoàn chỉnh, câu văn gãy gọn. Các phương án sai (distractors) phải là các khái niệm, đặc điểm hoặc trường hợp có thật từ các phần khác trong tài liệu để đảm bảo tính phân loại học thuật cao, không được dùng câu vô nghĩa hoặc cụt lủn.
+4. CHỈ MỤC ĐÁP ÁN: correctAnswer là số nguyên từ 0 đến 3 (chỉ mục trong mảng options). Hãy phân bổ đều các đáp án 0, 1, 2, 3 (không để tất cả đều là 0).
+5. GIẢI THÍCH: explanation giải thích chi tiết, trích dẫn rõ từ nội dung tài liệu vì sao phương án đó là đúng.
+6. NGÔN NGỮ: Tiếng Việt chuẩn.
+
+ĐỊNH DẠNG ĐẦU RA:
 Chỉ trả về DUY NHẤT một mảng JSON hợp lệ (không kèm markdown \`\`\`json, không có bất kỳ văn bản nào ngoài JSON) theo cấu trúc:
 [
   {
-    "question": "Nội dung câu hỏi bám sát tài liệu?",
-    "options": ["Lựa chọn A", "Lựa chọn B", "Lựa chọn C", "Lựa chọn D"],
+    "question": "Câu hỏi trắc nghiệm hoàn chỉnh?",
+    "options": ["Phương án A", "Phương án B", "Phương án C", "Phương án D"],
     "correctAnswer": 0,
-    "explanation": "Trích dẫn giải thích từ tài liệu vì sao lựa chọn này đúng"
+    "explanation": "Trích dẫn giải thích chi tiết từ tài liệu"
   }
-]
+]`;
 
-Quy tắc:
-- correctAnswer là số nguyên từ 0 đến 3 (chỉ mục trong mảng options).
-- 4 lựa chọn A, B, C, D phải rõ ràng, bám sát tài liệu giáo trình.
-- Ngôn ngữ: Tiếng Việt.`;
-
-        const text = await this._callGeminiWithModelFallback(client, prompt);
-        const parsed = this._extractJsonArray(text);
-
-        parsed.source = 'gemini_rag';
-        return parsed;
-      } catch (error) {
-        console.warn('⚠️ Gemini Document RAG Error:', error.message);
-        console.info('🔄 Tự động chuyển đổi sang bộ Trích xuất Nội dung Tài liệu (Document NLP Extractor)...');
-        const fallbackQs = this._extractQuestionsFromDocumentContent(documentText, count, difficulty, topic);
-        fallbackQs.source = 'document_nlp_extractor';
-        fallbackQs.warning = `Lỗi kết nối Gemini (${error.message.includes('API key not valid') ? 'Khóa API không hợp lệ' : error.message}). Hệ thống đã tự động trích xuất trực tiếp câu hỏi từ nội dung tệp PDF của bạn.`;
-        return fallbackQs;
-      }
+    // Nếu không có API Key, kích hoạt trực tiếp bộ Phân tích & Trích xuất Tài liệu Thông minh (Document NLP Extractor)
+    if (!activeKey) {
+      console.info('ℹ️ GEMINI_API_KEY chưa cấu hình. Kích hoạt bộ Phân tích & Trích xuất Tài liệu Thông minh (Document NLP Extractor).');
+      const questions = this._extractQuestionsFromDocumentContent(documentText, count, difficulty, topic);
+      questions.source = 'document_nlp_extractor';
+      questions.warning = 'Đã trích xuất và sinh câu hỏi trực tiếp từ nội dung tệp PDF của bạn bằng bộ xử lý ngôn ngữ nội bộ. Bạn có thể thêm Google Gemini API Key vào backend/.env hoặc giao diện để dùng mô hình đám mây Gemini.';
+      return questions;
     }
 
-    // 2. Nếu không có API Key hợp lệ: Kích hoạt trực tiếp bộ Phân tích & Trích xuất Nội dung Tài liệu PDF (Local Document NLP Extractor)
-    console.info('ℹ️ GEMINI_API_KEY chưa cấu hình. Kích hoạt bộ Phân tích & Trích xuất Tài liệu Thông minh (Document NLP Extractor).');
-    const questions = this._extractQuestionsFromDocumentContent(documentText, count, difficulty, topic);
-    questions.source = 'document_nlp_extractor';
-    questions.warning = 'Đã trích xuất và sinh câu hỏi trực tiếp từ nội dung tệp PDF của bạn bằng bộ xử lý ngôn ngữ nội bộ. Bạn có thể thêm Google Gemini API Key vào backend/.env hoặc giao diện để dùng mô hình đám mây Gemini 1.5 Flash.';
-    return questions;
+    // 1. Thử gọi Google Gemini RAG
+    try {
+      const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
+      const text = await this._callGeminiWithModelFallback(client, documentPrompt);
+      const parsed = this._extractJsonArray(text);
+      if (parsed.length >= count) {
+        const sliced = parsed.slice(0, count);
+        sliced.source = 'gemini_rag';
+        return sliced;
+      }
+      if (parsed.length > 0) {
+        parsed.source = 'gemini_rag';
+        return parsed;
+      }
+    } catch (error) {
+      console.warn('⚠️ Gemini Document RAG Error:', error.message);
+    }
+
+    // 2. Thử gọi Groq Cloud LLM tốc độ cao làm tầng AI đám mây thứ hai
+    try {
+      const groqResult = await this._callGroqFallback(documentPrompt);
+      if (groqResult && groqResult.length > 0) {
+        const sliced = groqResult.slice(0, count);
+        sliced.source = 'groq_ai_rag';
+        sliced.warning = 'Đã sinh câu hỏi thành công bằng mô hình LLM Groq Cloud kết hợp tài liệu tải lên.';
+        return sliced;
+      }
+    } catch (groqErr) {
+      console.warn('⚠️ Groq Document Fallback Error:', groqErr.message);
+    }
+
+    // 3. Fallback: Bộ Phân tích & Trích xuất Nội dung Tài liệu Cốt lõi (Document NLP Extractor)
+    console.info('🔄 Kích hoạt bộ Phân tích & Trích xuất Tài liệu Thông minh (Document NLP Extractor)...');
+    const fallbackQs = this._extractQuestionsFromDocumentContent(documentText, count, difficulty, topic);
+    fallbackQs.source = 'document_nlp_extractor';
+    fallbackQs.warning = 'Đã trích xuất và sinh câu hỏi trực tiếp từ tài liệu/slide của bạn bằng bộ phân tích cú pháp bài giảng chuyên sâu.';
+    return fallbackQs;
   }
 
   /**
@@ -239,158 +339,249 @@ Quy tắc:
       return this._generateMockQuestions(topic || 'Tài liệu bài giảng tải lên', count, difficulty);
     }
 
-    // 1. Làm sạch văn bản trích xuất từ PDF
-    const normalized = documentText
+    // 1. Làm sạch văn bản trích xuất từ PDF và loại bỏ metadata trang slide
+    const rawLines = documentText
       .replace(/\r\n/g, '\n')
       .replace(/\t/g, ' ')
-      .replace(/Page \d+( of \d+)?/gi, '')
-      .replace(/Trang \d+(\/\d+)?/gi, '');
+      .split('\n')
+      .map(l => l.trim())
+      .filter(Boolean);
 
-    // 2. Tách thành các đoạn/câu có ý nghĩa (> 20 ký tự)
-    const rawLines = normalized.split(/\n+/).map(l => l.trim()).filter(l => l.length >= 20);
-    const sentences = [];
+    const cleanLines = [];
     for (const line of rawLines) {
-      const parts = line.split(/(?<=[.!?])\s+|(?=^[0-9]+[.)]\s+)/m);
-      for (const p of parts) {
-        const cleaned = p.replace(/^[-*•0-9.)\s]+/, '').trim();
-        if (cleaned.length >= 25 && cleaned.length <= 400) {
-          sentences.push(cleaned);
+      if (
+        /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(line) ||
+        /^--\s*\d+\s*of\s*\d+\s*--$/i.test(line) ||
+        /^\d+$/.test(line) ||
+        /^Trang\s+\d+/i.test(line) ||
+        /^Page\s+\d+/i.test(line)
+      ) {
+        continue;
+      }
+      cleanLines.push(line);
+    }
+
+    // 2. Nối các dòng ngắt giữa chừng trong slide (Line stitching)
+    const stitched = [];
+    let cur = '';
+    for (const line of cleanLines) {
+      if (!cur) {
+        cur = line;
+        continue;
+      }
+      const isBullet = /^[•–\-\*]/.test(line) || /^[0-9]+[.)]\s+/.test(line);
+      const endsPunct = /[.:?!]$/.test(cur);
+      if (!endsPunct && !isBullet && cur.length < 130 && !line.includes('Các Mẫu Thiết Kế') && !line.includes('Bài Tập')) {
+        cur += ' ' + line;
+      } else {
+        stitched.push(cur);
+        cur = line;
+      }
+    }
+    if (cur) stitched.push(cur);
+
+    // 3. Trích xuất các Khối Khái niệm (Concept Cards) & Định nghĩa
+    const cards = [];
+    let currentCard = null;
+
+    const isMetaHeader = (str) => {
+      const s = str.toLowerCase();
+      return (
+        s.includes('các mẫu thiết kế') ||
+        s.includes('bài tập') ||
+        s.includes('làm sao sử dụng') ||
+        s.startsWith('chương ') ||
+        s.includes('mục tiêu') ||
+        s.includes('tổng quan')
+      );
+    };
+
+    for (const line of stitched) {
+      const isBullet = /^[•–\-\*]/.test(line) || /^[0-9]+[.)]\s+/.test(line);
+      const clean = line.replace(/^[•–\-\*\s]+/, '').replace(/^[0-9]+[.)]\s+/, '').trim();
+
+      // A. Nhận diện các câu định nghĩa đánh số/gạch đầu dòng (e.g. "Clean Architecture là...", "Tầng Domain chứa...")
+      const defMatch = clean.match(/^([^,:–-]+?)\s+(là|được định nghĩa là|quy định|chứa|bao gồm|chịu trách nhiệm|đóng vai trò)\s+(.+)$/i);
+      if (defMatch && defMatch[1].length >= 3 && defMatch[1].length <= 50 && defMatch[3].length >= 15) {
+        const defTitle = defMatch[1].trim();
+        const defContent = `${defMatch[2]} ${defMatch[3].trim()}`;
+        cards.push({
+          title: defTitle,
+          description: defContent,
+          usage: '',
+          why: '',
+          how: '',
+          points: [clean],
+          sourceSentence: clean
+        });
+        continue;
+      }
+
+      // B. Nhận diện tiêu đề Mẫu thiết kế / Tiêu đề Slide
+      if (!isBullet && clean.length >= 3 && clean.length <= 40 && !clean.includes('?') && !clean.startsWith('Ví dụ') && !isMetaHeader(clean)) {
+        const words = clean.split(/\s+/);
+        const half = Math.floor(words.length / 2);
+        let title = clean;
+        if (half > 0 && words.slice(0, half).join(' ') === words.slice(half).join(' ')) {
+          title = words.slice(0, half).join(' ');
+        }
+
+        if (!currentCard || currentCard.title !== title) {
+          currentCard = {
+            title,
+            description: '',
+            usage: '',
+            why: '',
+            how: '',
+            points: [],
+            sourceSentence: ''
+          };
+          cards.push(currentCard);
+        }
+        continue;
+      }
+
+      if (!currentCard) {
+        currentCard = {
+          title: topic || 'Nội dung bài giảng',
+          description: '',
+          usage: '',
+          why: '',
+          how: '',
+          points: [],
+          sourceSentence: ''
+        };
+        cards.push(currentCard);
+      }
+
+      if (/^Mô tả\s*[:–-]/i.test(clean)) {
+        currentCard.description = clean.replace(/^Mô tả\s*[:–-]\s*/i, '').trim();
+        currentCard.sourceSentence = clean;
+      } else if (/^(Sử dụng|Khi nào|Áp dụng)\s*[:–-]/i.test(clean)) {
+        let u = clean.replace(/^(Sử dụng|Khi nào|Áp dụng)\s*[:–-]\s*/i, '').trim();
+        u = u.replace(/(Button Groups|Hover Tools|Action Panel|Prominent|Smart Menu|Progress Indicator|Cancelability|Multi-level Undo|Command History|Macros).*$/i, '').trim();
+        currentCard.usage = u || clean;
+        currentCard.sourceSentence = clean;
+      } else if (/^Tại sao\s*[:–-]?/i.test(clean)) {
+        const after = clean.replace(/^Tại sao\s*[:–-]?\s*/i, '').trim();
+        if (after && after !== '?') {
+          currentCard.why = after;
+          currentCard.sourceSentence = clean;
+        }
+      } else if (/^Làm thế nào\s*[:–-]?/i.test(clean)) {
+        const after = clean.replace(/^Làm thế nào\s*[:–-]?\s*/i, '').trim();
+        if (after && after !== '?') {
+          currentCard.how = after;
+          currentCard.sourceSentence = clean;
+        }
+      } else {
+        if (clean.length >= 15 && !isMetaHeader(clean)) {
+          currentCard.points.push(clean);
+          if (!currentCard.sourceSentence) currentCard.sourceSentence = clean;
         }
       }
     }
 
-    if (sentences.length === 0) {
-      return this._generateMockQuestions(topic || 'Nội dung bài giảng', count, difficulty);
-    }
+    // Lọc các thẻ hợp lệ có dữ liệu
+    const validCards = cards.filter(c => c.description || c.usage || c.why || c.how || c.points.length > 0);
+    const realCards = validCards.filter(c => c.title !== 'Nội dung bài giảng' && c.title !== topic);
+    const targetPool = realCards.length >= 3 ? realCards : (validCards.length > 0 ? validCards : cards);
 
-    // 3. Lọc các câu mang tính định nghĩa, giải thích hoặc chứa thông tin cốt lõi
-    const defRegex = /\b(là|được định nghĩa|bao gồm|chịu trách nhiệm|đóng vai trò|nhằm mục đích|chứa|quy định|khởi xướng|cài đặt|nguyên tắc|mục tiêu|khái niệm|đặc điểm)\b/i;
-    const keyDefs = sentences.filter(s => defRegex.test(s));
-
-    // Nếu có topic, ưu tiên các câu chứa từ khóa topic
-    if (topic && topic.trim()) {
-      const topicLower = topic.toLowerCase();
-      keyDefs.sort((a, b) => {
-        const aHas = a.toLowerCase().includes(topicLower) ? 1 : 0;
-        const bHas = b.toLowerCase().includes(topicLower) ? 1 : 0;
-        return bHas - aHas;
-      });
-    }
-
-    const candidatePool = keyDefs.length >= count ? keyDefs : [...keyDefs, ...sentences];
-
-    // 4. Tạo kho Distractors (phương án gây nhiễu) lấy chính từ các câu khác trong tài liệu
-    const distractorCandidates = [];
-    for (const s of candidatePool) {
-      if (s.includes(':')) {
-        const afterColon = s.split(':')[1]?.trim();
-        if (afterColon && afterColon.length > 15) distractorCandidates.push(afterColon);
-      } else {
-        const m = s.match(/(là|chứa|chịu trách nhiệm|quy định|cài đặt|bao gồm|đóng vai trò)\s+(.+)$/i);
-        if (m && m[0].length > 15) distractorCandidates.push(m[0]);
-        else distractorCandidates.push(s.slice(0, 90));
-      }
-    }
+    // Kho phương án dự phòng chuẩn học thuật
+    const domainDistractors = [
+      'Tự động đồng bộ hóa các tác vụ nền mà không thông báo tiến trình cho người dùng.',
+      'Chỉ áp dụng cho các tác vụ mang tính hủy hoại không thể đảo ngược (destructive actions).',
+      'Yêu cầu người dùng xác nhận lại mật khẩu hệ thống trước mỗi lần thao tác giao diện.',
+      'Cố định vị trí của tất cả các nút lệnh ở góc dưới cùng bên phải màn hình làm việc.',
+      'Ẩn toàn bộ thanh công cụ và chỉ hiển thị khi có phím tắt đặc biệt từ quản trị viên.',
+      'Chuyển đổi giao diện sang chế độ toàn màn hình để giảm thiểu tối đa sự phân tâm.',
+      'Thành phần này không hỗ trợ khả năng phân tách trách nhiệm và mở rộng module.'
+    ];
 
     const results = [];
-    const usedSentences = new Set();
+    const total = Math.max(count, 1);
 
-    for (let i = 0; i < count; i++) {
-      let sentIndex = i % candidatePool.length;
-      if (usedSentences.has(sentIndex) && candidatePool.length > count) {
-        for (let k = 0; k < candidatePool.length; k++) {
-          if (!usedSentences.has(k)) {
-            sentIndex = k;
-            break;
-          }
-        }
-      }
-      usedSentences.add(sentIndex);
+    for (let i = 0; i < total; i++) {
+      const card = targetPool.length > 0 ? targetPool[i % targetPool.length] : null;
+      let questionText = '';
+      let correctAnswerText = '';
+      let distractorPool = [];
+      let quote = '';
 
-      const targetSent = candidatePool[sentIndex];
-      let cleanSent = targetSent.replace(/^[-*•0-9.)\s]+/, '').trim();
-      let subject = '';
-      let answer = '';
+      const qMode = i % 4;
 
-      // Tách theo dấu hai chấm nếu có
-      if (cleanSent.includes(':')) {
-        const colonIdx = cleanSent.indexOf(':');
-        const prefix = cleanSent.slice(0, colonIdx).trim();
-        const suffix = cleanSent.slice(colonIdx + 1).trim();
-        if (prefix.length >= 3 && prefix.length <= 60 && suffix.length >= 12) {
-          subject = prefix.replace(/^(Khái niệm|Định nghĩa|Mục tiêu|Nguyên tắc|Nội dung|Quy tắc|Đặc điểm)\s*/i, '').trim() || prefix;
-          answer = suffix;
-        }
-      }
-
-      // Nếu chưa có subject, tìm theo cấu trúc ngữ pháp
-      if (!subject) {
-        const match = cleanSent.match(/^([^,:–-]+?)\s+(là|được định nghĩa là|chứa|chịu trách nhiệm|đóng vai trò|quy định|nhằm|cài đặt|bao gồm)\s+(.+)$/i);
-        if (match) {
-          subject = match[1].trim();
-          answer = `${match[2]} ${match[3].trim()}`;
-        } else {
-          const words = cleanSent.split(/\s+/);
-          subject = words.slice(0, Math.min(5, words.length)).join(' ');
-          answer = cleanSent;
-        }
-      }
-
-      // Xây dựng tiêu đề câu hỏi đa dạng
-      let questionTitle = '';
-      const style = i % 3;
-      if (style === 0 && subject && answer) {
-        questionTitle = `Theo tài liệu bài giảng, nhận định nào sau đây mô tả đúng nhất về "${subject}"?`;
-      } else if (style === 1 && subject) {
-        questionTitle = `Dựa vào tài liệu tải lên, phát biểu nào sau đây là CHÍNH XÁC nhất về "${subject}"?`;
+      if (card && qMode === 0 && card.usage && card.usage.length >= 10) {
+        questionText = `Theo tài liệu bài giảng, mẫu thiết kế "${card.title}" nên được sử dụng trong trường hợp nào?`;
+        correctAnswerText = card.usage;
+        distractorPool = targetPool.filter(c => c !== card && c.usage && c.usage.length >= 10).map(c => c.usage);
+        quote = `Mẫu "${card.title}" được sử dụng: ${card.usage}`;
+      } else if (card && qMode === 1 && (card.description || card.usage) && card.title !== 'Nội dung bài giảng') {
+        const desc = card.description || card.usage;
+        const shortDesc = desc.length > 120 ? desc.slice(0, 115) + '...' : desc;
+        questionText = `Mẫu thiết kế nào sau đây có mô tả hoặc ứng dụng: "${shortDesc}"?`;
+        correctAnswerText = card.title;
+        distractorPool = targetPool.filter(c => c !== card && c.title && c.title !== card.title).map(c => c.title);
+        quote = `"${card.title}" có mô tả/ứng dụng: ${desc}`;
+      } else if (card && qMode === 2 && (card.why || card.description)) {
+        questionText = `Mục tiêu hoặc lợi ích cốt lõi của việc áp dụng "${card.title}" là gì?`;
+        correctAnswerText = card.why || card.description;
+        distractorPool = targetPool.filter(c => c !== card && (c.why || c.description)).map(c => c.why || c.description);
+        quote = `Mục tiêu/lợi ích của "${card.title}" là: ${correctAnswerText}`;
+      } else if (card && (card.description || card.points.length > 0)) {
+        const point = card.description || card.points[0];
+        questionText = `Phát biểu nào sau đây là CHÍNH XÁC nhất về đặc điểm của "${card.title}"?`;
+        correctAnswerText = point;
+        distractorPool = targetPool.filter(c => c !== card).map(c => c.description || c.points[0]).filter(Boolean);
+        quote = card.sourceSentence || `Về "${card.title}": ${point}`;
       } else {
-        questionTitle = `Trong nội dung tài liệu, phát biểu nào sau đây là ĐÚNG?`;
+        questionText = `Trong nội dung tài liệu, nhận định nào sau đây là ĐÚNG?`;
+        correctAnswerText = cleanLines[i % cleanLines.length] || 'Nguyên tắc chuẩn hóa thiết kế giao diện người dùng';
+        distractorPool = domainDistractors;
+        quote = correctAnswerText;
       }
 
-      // Lấy 3 distractors từ các đoạn khác trong tài liệu
-      const distractors = [];
-      let dPointer = (sentIndex + 1) % distractorCandidates.length;
-      let loopCount = 0;
+      // Chọn 3 phương án gây nhiễu độc nhất
+      const chosenDistractors = [];
+      const usedD = new Set();
+      usedD.add(correctAnswerText.trim().toLowerCase());
 
-      while (distractors.length < 3 && loopCount < distractorCandidates.length) {
-        const candidate = distractorCandidates[dPointer];
-        if (candidate && candidate !== answer && candidate !== cleanSent && !distractors.includes(candidate)) {
-          distractors.push(candidate);
+      for (const d of distractorPool) {
+        if (!d) continue;
+        const dKey = d.trim().toLowerCase();
+        if (!usedD.has(dKey)) {
+          chosenDistractors.push(d);
+          usedD.add(dKey);
+          if (chosenDistractors.length === 3) break;
         }
-        dPointer = (dPointer + 1) % distractorCandidates.length;
-        loopCount++;
       }
 
-      // Bổ sung phương án dự phòng học thuật nếu tài liệu quá ngắn
-      const educationalFallbacks = [
-        'Mô hình này chỉ được áp dụng trong môi trường kiểm thử cục bộ, không dùng cho hệ thống thực tế.',
-        'Nguyên tắc trên bỏ qua hoàn toàn tính trừu tượng và phụ thuộc trực tiếp vào tầng cơ sở dữ liệu.',
-        'Thành phần này không hỗ trợ khả năng module hóa và mở rộng khi hệ thống phát triển.',
-        'Đây là khái niệm đã lỗi thời và bị thay thế hoàn toàn trong các chuẩn thiết kế hiện đại.'
-      ];
-      while (distractors.length < 3) {
-        const fb = educationalFallbacks[distractors.length % educationalFallbacks.length];
-        if (!distractors.includes(fb)) distractors.push(fb);
+      let dIdx = 0;
+      while (chosenDistractors.length < 3) {
+        const fb = domainDistractors[dIdx++ % domainDistractors.length];
+        const fbKey = fb.trim().toLowerCase();
+        if (!usedD.has(fbKey)) {
+          chosenDistractors.push(fb);
+          usedD.add(fbKey);
+        }
       }
 
-      // Đảo vị trí đáp án đúng (0, 1, 2, 3)
+      // Phân bổ đáp án đúng vào vị trí 0-3
       const correctIdx = i % 4;
       const options = [];
-      let dIdx = 0;
-
+      let distIdx = 0;
       for (let o = 0; o < 4; o++) {
         if (o === correctIdx) {
-          options.push(answer);
+          options.push(correctAnswerText);
         } else {
-          options.push(distractors[dIdx++]);
+          options.push(chosenDistractors[distIdx++]);
         }
       }
 
       results.push({
-        question: questionTitle,
+        question: questionText,
         options,
         correctAnswer: correctIdx,
-        explanation: `Trích dẫn từ bài giảng: "${cleanSent}"`,
+        explanation: `Trích dẫn từ bài giảng: "${quote}"`,
         difficulty
       });
     }
