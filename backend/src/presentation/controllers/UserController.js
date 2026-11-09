@@ -1,12 +1,52 @@
 class UserController {
-  constructor({ getUsersUseCase, updateUserStatusUseCase, updateUserRoleUseCase }) {
+  constructor({
+    getUsersUseCase,
+    updateUserStatusUseCase,
+    updateUserRoleUseCase,
+    createUserByAdminUseCase,
+    resetPasswordByAdminUseCase
+  }) {
     this.getUsersUseCase = getUsersUseCase;
     this.updateUserStatusUseCase = updateUserStatusUseCase;
     this.updateUserRoleUseCase = updateUserRoleUseCase;
+    this.createUserByAdminUseCase = createUserByAdminUseCase;
+    this.resetPasswordByAdminUseCase = resetPasswordByAdminUseCase;
 
     this.getUsers = this.getUsers.bind(this);
     this.updateStatus = this.updateStatus.bind(this);
     this.updateRole = this.updateRole.bind(this);
+    this.createUser = this.createUser.bind(this);
+    this.resetPassword = this.resetPassword.bind(this);
+  }
+
+  async createUser(req, res, next) {
+    try {
+      const { name, email, password, role } = req.body;
+      const result = await this.createUserByAdminUseCase.execute({
+        name,
+        email,
+        password,
+        role,
+        currentUser: req.user
+      });
+      res.status(201).json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async resetPassword(req, res, next) {
+    try {
+      const { password } = req.body;
+      const result = await this.resetPasswordByAdminUseCase.execute({
+        userId: req.params.id,
+        newPassword: password,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
   }
 
   async getUsers(req, res, next) {

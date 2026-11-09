@@ -1,0 +1,79 @@
+const AccessPolicy = require('../../../domain/services/AccessPolicy');
+const { NotFoundError, ValidationError, ForbiddenError } = require('../../../domain/errors/DomainError');
+const AuditService = require('../../../infrastructure/services/AuditService');
+const { query } = require('../../../infrastructure/database/postgres');
+
+class UpdateResultScoreUseCase {
+  constructor({ resultRepository, quizRepository }) {
+    this.resultRepository = resultRepository;
+    this.quizRepository = quizRepository;
+  }
+
+  /**
+   * @param {string} resultId
+   * @param {number} newScore
+   * @param {string} reason
+   * @param {object} currentUser - { id, name, role, status }
+   */
+  async execute({ resultId, newScore, reason, currentUser }) {
+    if (!resultId) {
+      throw new ValidationError('Result ID is required');
+    }
+    if (newScore === undefined || newScore === null || isNaN(newScore) || Number(newScore) < 0) {
+      throw new ValidationError('Điểm số mới không hợp lệ');
+    }
+    if (!reason || typeof reason !== 'string' || reason.trim().length < 5) {
+      throw new ValidationError('Bắt buộc phải ghi rõ lý do sửa điểm (tối thiểu 5 ký tự)');
+    }
+
+    const result = await this.resultRepository.findById(resultId);
+    if (!result) {
+      throw new NotFoundError('Không tìm thấy kết quả bài thi');
+    }
+
+    const quiz = this.quizRepository ? await this.quizRepository.findById(result.quizId) : null;
+
+    // RBAC & ABAC:
+    // Giáo viên chỉ sửa điểm bài thi thuộc đề của mình, Admin sửa điểm tất cả
+    AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.SCORE_UPDATE, quiz);
+
+    const oldScore = result.score;
+    const totalQuestions = result.totalQuestions || 10;
+    const cleanScore = Math.min(totalQuestions, Math.max(0, Number(newScore)));
+    const percentage = totalQuestions > 0 ? Math.round((cleanScore / totalQuestions) * 100) : 0;
+
+    // Cập nhật CSDL qua ResultRepository
+    const updated = await this.resultRepository.updateScore(resultId, {
+      score: cleanScore,
+      percentage,
+      originalScore: oldScore,
+      reason: reason.trim(),
+      adjustedBy: currentUser.id
+    });
+
+    // BẮT BUỘC GHI AUDIT LOG (Đặc biệt bắt buộc đối với Admin theo quy định)
+    await AuditService.log({
+      user: currentUser,
+      action: 'UPDATE_SCORE',
+      targetType: 'result',
+      targetId: resultId,
+      details: {
+        studentId: result.studentId,
+        quizId: result.quizId,
+        oldScore,
+        newScore: cleanScore,
+        percentage,
+        reason: reason.trim(),
+        role: currentUser.role
+      }
+    });
+
+    return {
+      success: true,
+      message: 'Cập nhật điểm số thành công và đã ghi nhận vào nhật ký kiểm toán (Audit Log)',
+      result: updated
+    };
+  }
+}
+
+module.exports = UpdateResultScoreUseCase;

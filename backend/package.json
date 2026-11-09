@@ -11,7 +11,7 @@
     "db:seed": "node src/infrastructure/database/seed.js",
     "db:seed:questions": "node scripts/seed_all_comprehensive_questions.js",
     "db:setup": "npm run db:migrate && npm run db:seed && npm run db:seed:questions",
-    "test": "jest --runInBand"
+    "test": "jest --runInBand --forceExit"
   },
   "dependencies": {
     "@google/generative-ai": "^0.15.0",

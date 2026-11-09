@@ -154,6 +154,11 @@ CREATE TABLE quiz_results (
     percentage INT NOT NULL DEFAULT 0,
     time_taken_seconds INT NOT NULL DEFAULT 0,
     tab_switch_count INT NOT NULL DEFAULT 0, -- Số lần rời màn hình thi (Chống gian lận)
+    is_disqualified BOOLEAN NOT NULL DEFAULT false, -- Đã bị hủy bài do gian lận
+    disqualification_reason TEXT DEFAULT NULL,
+    original_score INT DEFAULT NULL, -- Điểm gốc trước khi sửa
+    score_adjustment_reason TEXT DEFAULT NULL, -- Lý do sửa điểm
+    score_adjusted_by UUID REFERENCES users(id) ON DELETE SET NULL,
     completed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
 );
@@ -239,6 +244,63 @@ CREATE TABLE ai_generation_logs (
 );
 
 CREATE INDEX idx_ai_logs_teacher_id ON ai_generation_logs(teacher_id);
+
+-- 14. Classrooms Table (Quản lý Lớp học)
+CREATE TABLE IF NOT EXISTS classrooms (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(150) NOT NULL,
+    code VARCHAR(50) UNIQUE NOT NULL,
+    description TEXT DEFAULT '',
+    teacher_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_classrooms_teacher_id ON classrooms(teacher_id);
+CREATE INDEX IF NOT EXISTS idx_classrooms_code ON classrooms(code);
+
+-- 15. Classroom Students Table (Sinh viên trong lớp)
+CREATE TABLE IF NOT EXISTS classroom_students (
+    classroom_id UUID NOT NULL REFERENCES classrooms(id) ON DELETE CASCADE,
+    student_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    joined_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (classroom_id, student_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_class_students_student_id ON classroom_students(student_id);
+
+-- 16. Audit Logs Table (Nhật ký kiểm toán hệ thống bắt buộc)
+CREATE TABLE IF NOT EXISTS audit_logs (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    user_name VARCHAR(150),
+    user_role VARCHAR(20),
+    action VARCHAR(100) NOT NULL,
+    target_type VARCHAR(50) NOT NULL,
+    target_id VARCHAR(100),
+    details JSONB DEFAULT '{}',
+    ip_address VARCHAR(50) DEFAULT '127.0.0.1',
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_user_id ON audit_logs(user_id);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_action ON audit_logs(action);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_created_at ON audit_logs(created_at DESC);
+
+-- 17. System Settings Table (Cấu hình hệ thống & Ngưỡng gian lận mặc định)
+CREATE TABLE IF NOT EXISTS system_settings (
+    key VARCHAR(50) PRIMARY KEY,
+    value JSONB NOT NULL,
+    description TEXT,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO system_settings (key, value, description)
+VALUES 
+    ('max_cheat_threshold', '{"threshold": 3}'::jsonb, 'Số lần rời tab tối đa trước khi khóa đề và đình chỉ thi'),
+    ('allow_teacher_score_edit', '{"allowed": true}'::jsonb, 'Cho phép giáo viên sửa điểm có ghi lý do')
+ON CONFLICT (key) DO NOTHING;
 
 -- Trigger function to automatically update `updated_at` timestamps
 CREATE OR REPLACE FUNCTION update_timestamp()

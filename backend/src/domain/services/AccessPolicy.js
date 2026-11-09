@@ -29,6 +29,7 @@ const ROLES = Object.freeze({
 });
 
 const ACTIONS = Object.freeze({
+  // Quản lý đề thi & câu hỏi
   QUIZ_CREATE: 'quiz:create',
   QUIZ_LIST_OWN: 'quiz:list_own',
   QUIZ_READ: 'quiz:read',
@@ -37,6 +38,26 @@ const ACTIONS = Object.freeze({
   QUIZ_DELETE: 'quiz:delete',
   QUIZ_SUBMIT: 'quiz:submit',
   QUIZ_VIEW_RESULTS: 'quiz:view_results',
+  QUIZ_INVALIDATE: 'quiz:invalidate', // Hủy bài thi do gian lận (GV đề của mình, Admin tất cả)
+
+  // Điểm số & Nhật ký gian lận
+  SCORE_UPDATE: 'score:update', // Sửa điểm (GV đề/lớp mình có lý do, Admin tất cả ghi audit log)
+  CHEAT_LOG_VIEW: 'cheat_log:view', // Xem log gian lận (GV đề của mình, Admin tất cả)
+  CHEAT_THRESHOLD_MANAGE: 'cheat_threshold:manage', // Đặt ngưỡng gian lận mặc định (Chỉ Admin)
+  AUDIT_LOG_VIEW: 'audit_log:view', // Xem audit log hệ thống (Chỉ Admin)
+
+  // Lớp học
+  CLASS_CREATE: 'class:create', // Tạo lớp học (GV, Admin)
+  CLASS_ADD_STUDENT: 'class:add_student', // Thêm SV vào lớp (GV lớp mình, Admin mọi lớp)
+  CLASS_VIEW: 'class:view', // Xem danh sách lớp học
+
+  // Quản lý tài khoản
+  USER_CREATE: 'user:create', // Tạo tài khoản sinh viên/giáo viên (Admin)
+  USER_LOCK: 'user:lock', // Tạo/khóa tài khoản giáo viên/sinh viên (Admin)
+  USER_CHANGE_ROLE: 'user:change_role', // Đổi vai trò người dùng (Admin)
+  USER_RESET_PASSWORD: 'user:reset_password', // Reset mật khẩu (Admin tất cả, GV lớp mình)
+
+  // Nghiệp vụ chung
   RESULT_READ_OWN: 'result:read_own',
   AI_GENERATE: 'ai:generate',
   SUBJECT_READ: 'subject:read',
@@ -57,6 +78,13 @@ const ROLE_PERMISSIONS = Object.freeze({
     ACTIONS.QUIZ_DELETE,
     ACTIONS.QUIZ_SUBMIT,
     ACTIONS.QUIZ_VIEW_RESULTS,
+    ACTIONS.QUIZ_INVALIDATE,
+    ACTIONS.SCORE_UPDATE,
+    ACTIONS.CHEAT_LOG_VIEW,
+    ACTIONS.CLASS_CREATE,
+    ACTIONS.CLASS_ADD_STUDENT,
+    ACTIONS.CLASS_VIEW,
+    ACTIONS.USER_RESET_PASSWORD,
     ACTIONS.RESULT_READ_OWN,
     ACTIONS.AI_GENERATE,
     ACTIONS.SUBJECT_READ
@@ -65,7 +93,8 @@ const ROLE_PERMISSIONS = Object.freeze({
     ACTIONS.QUIZ_READ,
     ACTIONS.QUIZ_SUBMIT,
     ACTIONS.RESULT_READ_OWN,
-    ACTIONS.SUBJECT_READ
+    ACTIONS.SUBJECT_READ,
+    ACTIONS.CLASS_VIEW
   ]
 });
 
@@ -117,6 +146,21 @@ const ABAC_RULES = Object.freeze({
     }
     if (getQuestionCount(resource) === 0) return 'Đề thi chưa có câu hỏi nào.';
     return null;
+  },
+
+  [ACTIONS.QUIZ_INVALIDATE]: ({ user, resource }) =>
+    isOwner(user, resource) ? null : 'Chỉ người tạo đề thi này hoặc Quản trị viên mới có quyền hủy bài thi do gian lận.',
+
+  [ACTIONS.SCORE_UPDATE]: ({ user, resource }) =>
+    isOwner(user, resource) ? null : 'Chỉ giảng viên phụ trách đề thi này hoặc Quản trị viên mới có quyền chỉnh sửa điểm.',
+
+  [ACTIONS.CHEAT_LOG_VIEW]: ({ user, resource }) =>
+    isOwner(user, resource) ? null : 'Chỉ giảng viên tạo đề hoặc Quản trị viên mới được xem nhật ký gian lận của bài thi này.',
+
+  [ACTIONS.CLASS_ADD_STUDENT]: ({ user, resource }) => {
+    if (!resource) return null;
+    const isClassTeacher = resource.teacherId && String(resource.teacherId) === String(user.id);
+    return isClassTeacher ? null : 'Giáo viên chỉ được thêm sinh viên vào lớp học do chính mình phụ trách.';
   }
 });
 

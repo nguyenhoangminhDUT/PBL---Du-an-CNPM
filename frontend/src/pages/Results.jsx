@@ -137,7 +137,8 @@ export default function Results() {
   const review = Array.isArray(result.review) ? result.review : []
   const wrongCount = Math.max(0, totalQuestions - score)
   const violations = Number(result.tabSwitchCount) || Number(state?.tabSwitchCount) || 0
-  const isDisqualified = state?.isDisqualified || violations > 3
+  const isDisqualified = Boolean(state?.isDisqualified || result?.isDisqualified || result?.is_disqualified || violations > 3)
+  const disqualificationReason = result?.disqualificationReason || result?.disqualification_reason || (violations > 3 ? `Rời tab quá ${violations} lần vi phạm quy chế thi` : '')
 
   const isTeacherOrAdmin = user?.role === 'teacher' || user?.role === 'admin'
   const isPractice = Boolean(
@@ -240,10 +241,10 @@ export default function Results() {
           </div>
           <div>
             <p className="font-display font-bold text-base text-slate-900 dark:text-white">
-              Bài thi đã bị đình chỉ và nộp tự động do vi phạm quy chế!
+              Bài thi đã bị đình chỉ / hủy kết quả do vi phạm quy chế!
             </p>
             <p className="text-xs text-slate-600 dark:text-white/70 mt-0.5 leading-relaxed">
-              Thí sinh đã vi phạm <strong>{violations} lần</strong> (vượt quá giới hạn cho phép là 3 lần). Toàn bộ hành vi đã được hệ thống ghi nhận vào nhật ký giám sát phòng thi của Giảng viên.
+              {disqualificationReason || `Thí sinh đã vi phạm ${violations} lần (vượt quá giới hạn cho phép).`} Toàn bộ hành vi đã được hệ thống ghi nhận vào nhật ký giám sát phòng thi và Audit Log hệ thống.
             </p>
           </div>
         </div>

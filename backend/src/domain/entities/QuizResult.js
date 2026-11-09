@@ -13,7 +13,12 @@ class QuizResult {
     quiz = null,
     student = null,
     answers = [],
-    review = []
+    review = [],
+    isDisqualified = false,
+    disqualificationReason = null,
+    originalScore = null,
+    scoreAdjustmentReason = null,
+    scoreAdjustedBy = null
   }) {
     this.id = id;
     this.quizId = quizId;
@@ -29,6 +34,11 @@ class QuizResult {
     this.student = student;
     this.answers = answers;
     this.review = review;
+    this.isDisqualified = Boolean(isDisqualified);
+    this.disqualificationReason = disqualificationReason;
+    this.originalScore = originalScore;
+    this.scoreAdjustmentReason = scoreAdjustmentReason;
+    this.scoreAdjustedBy = scoreAdjustedBy;
   }
 
   toJSON() {
@@ -54,6 +64,11 @@ class QuizResult {
       percentage: this.percentage,
       timeTaken: this.timeTakenSeconds,
       tabSwitchCount: this.tabSwitchCount,
+      isDisqualified: this.isDisqualified,
+      disqualificationReason: this.disqualificationReason,
+      originalScore: this.originalScore,
+      scoreAdjustmentReason: this.scoreAdjustmentReason,
+      scoreAdjustedBy: this.scoreAdjustedBy,
       completedAt: this.completedAt,
       createdAt: this.createdAt,
       review: this.review

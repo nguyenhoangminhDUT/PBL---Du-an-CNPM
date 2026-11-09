@@ -7,6 +7,8 @@ const createAdaptiveRoutes = require('./adaptiveRoutes');
 const createAIRoutes = require('./aiRoutes');
 const createSubjectRoutes = require('./subjectRoutes');
 const createUserRoutes = require('./userRoutes');
+const createAdminRoutes = require('./adminRoutes');
+const createClassroomRoutes = require('./classroomRoutes');
 
 function createApiRouter(container) {
   const router = express.Router();
@@ -18,6 +20,8 @@ function createApiRouter(container) {
   router.use('/adaptive', createAdaptiveRoutes(container));
   router.use('/ai', createAIRoutes(container));
   router.use('/subjects', createSubjectRoutes(container));
+  router.use('/admin', createAdminRoutes(container));
+  router.use('/classrooms', createClassroomRoutes(container));
 
   // Health check endpoint
   router.get('/health', async (req, res) => {

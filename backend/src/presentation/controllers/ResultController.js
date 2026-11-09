@@ -5,6 +5,8 @@ class ResultController {
     getQuizResultsUseCase,
     getResultByIdUseCase,
     getTeacherSubmissionsUseCase,
+    updateResultScoreUseCase,
+    invalidateResultUseCase,
     resultRepository
   }) {
     this.submitQuizUseCase = submitQuizUseCase;
@@ -12,6 +14,8 @@ class ResultController {
     this.getQuizResultsUseCase = getQuizResultsUseCase;
     this.getResultByIdUseCase = getResultByIdUseCase;
     this.getTeacherSubmissionsUseCase = getTeacherSubmissionsUseCase;
+    this.updateResultScoreUseCase = updateResultScoreUseCase;
+    this.invalidateResultUseCase = invalidateResultUseCase;
     this.resultRepository = resultRepository;
 
     this.submit = this.submit.bind(this);
@@ -19,9 +23,40 @@ class ResultController {
     this.getByQuiz = this.getByQuiz.bind(this);
     this.getById = this.getById.bind(this);
     this.getTeacherSubmissions = this.getTeacherSubmissions.bind(this);
+    this.updateScore = this.updateScore.bind(this);
+    this.invalidate = this.invalidate.bind(this);
     this.exportExcel = this.exportExcel.bind(this);
     this.saveDraft = this.saveDraft.bind(this);
     this.getDraft = this.getDraft.bind(this);
+  }
+
+  async updateScore(req, res, next) {
+    try {
+      const { score, reason } = req.body;
+      const result = await this.updateResultScoreUseCase.execute({
+        resultId: req.params.id,
+        newScore: score,
+        reason,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async invalidate(req, res, next) {
+    try {
+      const { reason } = req.body;
+      const result = await this.invalidateResultUseCase.execute({
+        resultId: req.params.id,
+        reason,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
   }
 
   async exportExcel(req, res, next) {

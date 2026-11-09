@@ -27,6 +27,12 @@ function createResultRoutes({ resultController, authMiddleware }) {
   // Xem chi tiết kết quả bài thi theo ID (có phân quyền sinh viên sở hữu / người tạo đề / admin)
   router.get('/:id', protect, requirePermission(ACTIONS.RESULT_READ_OWN), resultController.getById);
 
+  // Sửa điểm bài thi (Giáo viên lớp mình kèm lý do, Admin tất cả ghi audit log)
+  router.patch('/:id/score', protect, requirePermission(ACTIONS.SCORE_UPDATE), resultController.updateScore);
+
+  // Hủy bài thi do gian lận (Giáo viên bài của mình, Admin tất cả)
+  router.patch('/:id/invalidate', protect, requirePermission(ACTIONS.QUIZ_INVALIDATE), resultController.invalidate);
+
   return router;
 }
 

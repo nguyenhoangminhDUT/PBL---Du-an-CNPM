@@ -92,6 +92,11 @@ class PostgresResultRepository extends IResultRepository {
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
       tabSwitchCount: row.tab_switch_count || 0,
+      isDisqualified: row.is_disqualified || false,
+      disqualificationReason: row.disqualification_reason || null,
+      originalScore: row.original_score || null,
+      scoreAdjustmentReason: row.score_adjustment_reason || null,
+      scoreAdjustedBy: row.score_adjusted_by || null,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       quiz: {
@@ -125,6 +130,11 @@ class PostgresResultRepository extends IResultRepository {
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
       tabSwitchCount: row.tab_switch_count || 0,
+      isDisqualified: row.is_disqualified || false,
+      disqualificationReason: row.disqualification_reason || null,
+      originalScore: row.original_score || null,
+      scoreAdjustmentReason: row.score_adjustment_reason || null,
+      scoreAdjustedBy: row.score_adjusted_by || null,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       student: {
@@ -201,6 +211,11 @@ class PostgresResultRepository extends IResultRepository {
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
       tabSwitchCount: row.tab_switch_count || 0,
+      isDisqualified: row.is_disqualified || false,
+      disqualificationReason: row.disqualification_reason || null,
+      originalScore: row.original_score || null,
+      scoreAdjustmentReason: row.score_adjustment_reason || null,
+      scoreAdjustedBy: row.score_adjusted_by || null,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       review,
@@ -248,6 +263,11 @@ class PostgresResultRepository extends IResultRepository {
       percentage: row.percentage,
       timeTakenSeconds: row.time_taken_seconds,
       tabSwitchCount: row.tab_switch_count || 0,
+      isDisqualified: row.is_disqualified || false,
+      disqualificationReason: row.disqualification_reason || null,
+      originalScore: row.original_score || null,
+      scoreAdjustmentReason: row.score_adjustment_reason || null,
+      scoreAdjustedBy: row.score_adjusted_by || null,
       completedAt: row.completed_at,
       createdAt: row.created_at,
       quiz: {
@@ -305,6 +325,41 @@ class PostgresResultRepository extends IResultRepository {
   async deleteDraft(quizId, studentId) {
     const sql = `DELETE FROM exam_drafts WHERE quiz_id = $1 AND student_id = $2`;
     await query(sql, [quizId, studentId]);
+  }
+
+  // ====================================================================
+  // SCORE ADJUSTMENT & INVALIDATION
+  // ====================================================================
+  async updateScore(resultId, { score, percentage, originalScore, reason, adjustedBy }) {
+    const isUuid = (id) => typeof id === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+    const validAdjustedBy = isUuid(adjustedBy) ? adjustedBy : null;
+    const sql = `
+      UPDATE quiz_results
+      SET score = $1,
+          percentage = $2,
+          original_score = COALESCE(original_score, $3),
+          score_adjustment_reason = $4,
+          score_adjusted_by = $5
+      WHERE id = $6
+      RETURNING *
+    `;
+    const res = await query(sql, [score, percentage, originalScore, reason, validAdjustedBy, resultId]);
+    return res.rows[0];
+  }
+
+  async invalidate(resultId, { reason }) {
+    const sql = `
+      UPDATE quiz_results
+      SET is_disqualified = TRUE,
+          disqualification_reason = $1,
+          original_score = COALESCE(original_score, score),
+          score = 0,
+          percentage = 0
+      WHERE id = $2
+      RETURNING *
+    `;
+    const res = await query(sql, [reason, resultId]);
+    return res.rows[0];
   }
 }
 

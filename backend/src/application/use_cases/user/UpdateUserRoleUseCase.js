@@ -32,6 +32,20 @@ class UpdateUserRoleUseCase {
 
     const updated = await this.userRepository.update(userId, { role });
 
+    const AuditService = require('../../../infrastructure/services/AuditService');
+    await AuditService.log({
+      user: currentUser,
+      action: 'CHANGE_USER_ROLE',
+      targetType: 'user',
+      targetId: userId,
+      details: {
+        targetEmail: targetUser.email,
+        targetName: targetUser.name,
+        oldRole: targetUser.role,
+        newRole: role
+      }
+    });
+
     return {
       id: updated.id,
       _id: updated.id,

@@ -24,6 +24,8 @@ const ChangePasswordUseCase = require('./application/use_cases/auth/ChangePasswo
 const GetUsersUseCase = require('./application/use_cases/user/GetUsersUseCase');
 const UpdateUserStatusUseCase = require('./application/use_cases/user/UpdateUserStatusUseCase');
 const UpdateUserRoleUseCase = require('./application/use_cases/user/UpdateUserRoleUseCase');
+const CreateUserByAdminUseCase = require('./application/use_cases/user/CreateUserByAdminUseCase');
+const ResetPasswordByAdminUseCase = require('./application/use_cases/user/ResetPasswordByAdminUseCase');
 
 const CreateQuizUseCase = require('./application/use_cases/quiz/CreateQuizUseCase');
 const GetQuizzesUseCase = require('./application/use_cases/quiz/GetQuizzesUseCase');
@@ -41,6 +43,15 @@ const GetStudentResultsUseCase = require('./application/use_cases/result/GetStud
 const GetQuizResultsUseCase = require('./application/use_cases/result/GetQuizResultsUseCase');
 const GetResultByIdUseCase = require('./application/use_cases/result/GetResultByIdUseCase');
 const GetTeacherSubmissionsUseCase = require('./application/use_cases/result/GetTeacherSubmissionsUseCase');
+const UpdateResultScoreUseCase = require('./application/use_cases/result/UpdateResultScoreUseCase');
+const InvalidateResultUseCase = require('./application/use_cases/result/InvalidateResultUseCase');
+
+const ManageSystemSettingsUseCase = require('./application/use_cases/admin/ManageSystemSettingsUseCase');
+const {
+  CreateClassroomUseCase,
+  AddStudentToClassroomUseCase,
+  GetClassroomsUseCase
+} = require('./application/use_cases/classroom/ClassroomUseCases');
 
 const GenerateQuestionsUseCase = require('./application/use_cases/ai/GenerateQuestionsUseCase');
 
@@ -55,6 +66,8 @@ const ResultController = require('./presentation/controllers/ResultController');
 const AdaptiveController = require('./presentation/controllers/AdaptiveController');
 const AIController = require('./presentation/controllers/AIController');
 const SubjectController = require('./presentation/controllers/SubjectController');
+const AdminController = require('./presentation/controllers/AdminController');
+const ClassroomController = require('./presentation/controllers/ClassroomController');
 
 function createContainer() {
   // --- Infrastructure Layer ---
@@ -77,6 +90,8 @@ function createContainer() {
   const getUsersUseCase = new GetUsersUseCase({ userRepository });
   const updateUserStatusUseCase = new UpdateUserStatusUseCase({ userRepository });
   const updateUserRoleUseCase = new UpdateUserRoleUseCase({ userRepository });
+  const createUserByAdminUseCase = new CreateUserByAdminUseCase({ userRepository, passwordHasher });
+  const resetPasswordByAdminUseCase = new ResetPasswordByAdminUseCase({ userRepository, passwordHasher });
 
   const createQuizUseCase = new CreateQuizUseCase({ quizRepository });
   const getQuizzesUseCase = new GetQuizzesUseCase({ quizRepository });
@@ -90,6 +105,13 @@ function createContainer() {
   const getQuizResultsUseCase = new GetQuizResultsUseCase({ quizRepository, resultRepository });
   const getResultByIdUseCase = new GetResultByIdUseCase({ resultRepository, quizRepository });
   const getTeacherSubmissionsUseCase = new GetTeacherSubmissionsUseCase({ resultRepository });
+  const updateResultScoreUseCase = new UpdateResultScoreUseCase({ resultRepository, quizRepository });
+  const invalidateResultUseCase = new InvalidateResultUseCase({ resultRepository, quizRepository });
+
+  const manageSystemSettingsUseCase = new ManageSystemSettingsUseCase();
+  const createClassroomUseCase = new CreateClassroomUseCase();
+  const addStudentToClassroomUseCase = new AddStudentToClassroomUseCase();
+  const getClassroomsUseCase = new GetClassroomsUseCase();
 
   // Adaptive Testing Use Cases
   const startAdaptiveSessionUseCase = new StartAdaptiveSessionUseCase({ quizRepository, adaptiveRepository });
@@ -114,7 +136,9 @@ function createContainer() {
   const userController = new UserController({
     getUsersUseCase,
     updateUserStatusUseCase,
-    updateUserRoleUseCase
+    updateUserRoleUseCase,
+    createUserByAdminUseCase,
+    resetPasswordByAdminUseCase
   });
 
   const quizController = new QuizController({
@@ -133,6 +157,8 @@ function createContainer() {
     getQuizResultsUseCase,
     getResultByIdUseCase,
     getTeacherSubmissionsUseCase,
+    updateResultScoreUseCase,
+    invalidateResultUseCase,
     resultRepository
   });
 
@@ -149,6 +175,16 @@ function createContainer() {
   const subjectController = new SubjectController({
     getSubjectsUseCase,
     createSubjectUseCase
+  });
+
+  const adminController = new AdminController({
+    manageSystemSettingsUseCase
+  });
+
+  const classroomController = new ClassroomController({
+    createClassroomUseCase,
+    addStudentToClassroomUseCase,
+    getClassroomsUseCase
   });
 
   return {
@@ -168,7 +204,9 @@ function createContainer() {
     resultController,
     adaptiveController,
     aiController,
-    subjectController
+    subjectController,
+    adminController,
+    classroomController
   };
 }
 

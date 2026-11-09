@@ -31,6 +31,21 @@ class UpdateUserStatusUseCase {
 
     const updated = await this.userRepository.update(userId, { status });
 
+    const AuditService = require('../../../infrastructure/services/AuditService');
+    await AuditService.log({
+      user: currentUser,
+      action: status === 'active' ? 'ACTIVATE_USER' : 'LOCK_USER',
+      targetType: 'user',
+      targetId: userId,
+      details: {
+        targetEmail: targetUser.email,
+        targetName: targetUser.name,
+        targetRole: targetUser.role,
+        oldStatus: targetUser.status,
+        newStatus: status
+      }
+    });
+
     return {
       id: updated.id,
       _id: updated.id,
