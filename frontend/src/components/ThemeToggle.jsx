@@ -24,8 +24,8 @@ export default function ThemeToggle({ className = '' }) {
   ]
 
   // Icon hiển thị chuẩn xác theo trạng thái thực tế hiện tại:
-  // - Sáng (hoặc hệ thống đang sáng): Hiển thị Mặt trời ☀️
-  // - Tối (hoặc hệ thống đang tối): Hiển thị Mặt trăng 🌙
+  // - Chế độ sáng: hiển thị biểu tượng mặt trời.
+  // - Chế độ tối: hiển thị biểu tượng mặt trăng.
   const CurrentIcon = isDark ? Moon : Sun
 
   // Xử lý chuyển đổi nhanh khi click nút chính

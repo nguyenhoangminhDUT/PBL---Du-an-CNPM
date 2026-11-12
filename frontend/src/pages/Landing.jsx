@@ -1,156 +1,113 @@
 import { Link } from 'react-router-dom'
-import { Zap, BookOpen, Trophy, Brain, ArrowRight, CheckCircle, Sparkles, Activity, Layers } from 'lucide-react'
+import { Badge, Button, Card } from '../components/ui'
+import { Activity, ArrowRight, BookOpen, Brain, CheckCircle, GraduationCap } from 'lucide-react'
+
+const features = [
+  {
+    icon: Brain,
+    title: 'Tạo đề bằng AI',
+    description: 'Mô tả chủ đề và độ khó để tạo bộ câu hỏi trắc nghiệm có đáp án.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Làm bài trực tuyến',
+    description: 'Luyện tập trong phòng thi tập trung, theo dõi tiến độ và thời gian làm bài.',
+  },
+  {
+    icon: Activity,
+    title: 'Theo dõi kết quả',
+    description: 'Xem điểm số, đáp án và quá trình học tập sau mỗi lần hoàn thành bài thi.',
+  },
+]
+
+const roles = [
+  {
+    icon: BookOpen,
+    title: 'Dành cho giảng viên',
+    description: 'Soạn đề, tạo câu hỏi bằng AI và theo dõi kết quả làm bài.',
+    benefits: ['Tạo và quản lý đề thi', 'Theo dõi bài nộp', 'Xem bảng điểm'],
+  },
+  {
+    icon: GraduationCap,
+    title: 'Dành cho sinh viên',
+    description: 'Khám phá đề thi, luyện tập và theo dõi kết quả cá nhân.',
+    benefits: ['Làm bài trực tuyến', 'Ôn nhanh 5 phút', 'Xem lại kết quả'],
+  },
+]
 
 export default function Landing() {
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      {/* Ambient Lighting Aura */}
-      <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-brand-500/10 dark:bg-brand-600/10 blur-[140px] rounded-full pointer-events-none -z-10" />
-
-      {/* Hero */}
-      <section className="max-w-5xl mx-auto px-4 pt-24 pb-16 text-center animate-fade-in">
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-500/10 border border-brand-200 dark:border-brand-500/20 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-semibold mb-8 shadow-sm backdrop-blur-md">
-          <Sparkles size={14} className="text-brand-600 dark:text-brand-400 animate-pulse" />
-          <span>Nền tảng thi trắc nghiệm AI & Khảo thí Thích ứng CAT thế hệ mới</span>
-        </div>
-
-        <h1 className="font-display text-5xl sm:text-6xl md:text-7xl font-extrabold text-slate-900 dark:text-white mb-6 leading-[1.08] tracking-tight">
-          Quản lý đề thi.<br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-indigo-600 to-purple-600 dark:from-brand-400 dark:via-indigo-400 dark:to-purple-400">
-            Đánh giá năng lực chuẩn xác.
-          </span>
+    <main className="mx-auto max-w-[1160px] px-4 pb-16 sm:px-6">
+      <section className="my-8 rounded-3xl bg-brand-50 px-5 py-12 text-center dark:bg-brand-500/10 sm:my-10 sm:px-10 sm:py-16">
+        <Badge className="mb-5 bg-white text-brand-700 dark:bg-white/10 dark:text-brand-300">
+          Nền tảng ôn thi và tạo đề trắc nghiệm bằng AI
+        </Badge>
+        <h1 className="mx-auto max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+          Ôn thi chủ động, tạo đề nhanh cùng DUTQuiz
         </h1>
-
-        <p className="text-slate-600 dark:text-white/60 text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-          Tạo ngân hàng câu hỏi tự động bằng AI, tổ chức thi trực tuyến với thuật toán trắc nghiệm thích ứng thích nghi theo năng lực người học theo thời gian thực.
+        <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
+          Công cụ dành cho sinh viên luyện tập và giảng viên xây dựng đề thi trắc nghiệm trong một nơi.
         </p>
-
-        <div className="flex flex-col sm:flex-row gap-3.5 justify-center">
-          <Link to="/register" className="btn-primary text-base py-3 px-8 flex items-center justify-center gap-2 shadow-lg shadow-brand-500/25">
-            Bắt đầu miễn phí <ArrowRight size={17} />
-          </Link>
-          <Link to="/login" className="btn-secondary text-base py-3 px-8 backdrop-blur-md">
-            Đăng nhập hệ thống
-          </Link>
-        </div>
-
-        {/* Quick Highlights / Stats */}
-        <div className="mt-14 pt-8 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-mono">100%</p>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1 font-medium">PostgreSQL & Clean Arch</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-brand-600 dark:text-brand-400 font-mono">CAT IRT</p>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1 font-medium">Trắc nghiệm Thích ứng</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-purple-600 dark:text-purple-400 font-mono">Gemini AI</p>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1 font-medium">Sinh đề & Đáp án tự động</p>
-          </div>
-          <div>
-            <p className="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">0.05s</p>
-            <p className="text-xs text-slate-500 dark:text-white/50 mt-1 font-medium">Chấm điểm & Phân tích tức thì</p>
-          </div>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Button as={Link} to="/register" className="inline-flex items-center justify-center gap-2">
+            Tạo tài khoản <ArrowRight size={17} />
+          </Button>
+          <Button as={Link} to="/login" variant="secondary" className="inline-flex items-center justify-center">
+            Đăng nhập
+          </Button>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="max-w-5xl mx-auto px-4 pb-20">
-        <div className="text-center mb-10">
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-            Tính Năng Nổi Bật Hệ Thống
-          </h2>
-          <p className="text-slate-500 dark:text-white/50 text-sm mt-1.5">
-            Được thiết kế tối ưu cho cả Giảng viên biên soạn và Sinh viên ôn luyện
+      <section id="features" className="py-8 sm:py-10">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold">Học và ra đề hiệu quả hơn</h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Các công cụ cần thiết để chuẩn bị, thực hiện và xem lại bài thi.
           </p>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {[
-            {
-              icon: Brain,
-              color: 'text-brand-600 dark:text-brand-400',
-              bg: 'bg-brand-50 dark:bg-brand-500/10 border-brand-200 dark:border-brand-500/20',
-              title: 'Sinh câu hỏi bằng AI',
-              desc: 'Nhập chủ đề bất kỳ. Gemini AI lập tức tạo bộ câu hỏi trắc nghiệm kèm 4 phương án và giải thích đáp án chi tiết.'
-            },
-            {
-              icon: Activity,
-              color: 'text-purple-600 dark:text-purple-400',
-              bg: 'bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-500/20',
-              title: 'Trắc nghiệm Thích ứng (CAT)',
-              desc: 'Tự động tăng hoặc giảm độ khó dựa trên câu trả lời trước đó, giúp đo lường chính xác năng lực thực tế của người thi.'
-            },
-            {
-              icon: Trophy,
-              color: 'text-amber-600 dark:text-amber-400',
-              bg: 'bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/20',
-              title: 'Chấm điểm & Xếp hạng',
-              desc: 'Kết quả hiển thị ngay sau khi nộp, đối chiếu đáp án đúng - sai, phân tích điểm mạnh yếu và vinh danh bảng vàng.'
-            }
-          ].map(({ icon: Icon, color, bg, title, desc }) => (
-            <div key={title} className="interactive-card p-6">
-              <div className={`w-11 h-11 rounded-xl border ${bg} flex items-center justify-center mb-4`}>
-                <Icon size={22} className={color} />
-              </div>
-              <h3 className="font-display font-semibold text-slate-900 dark:text-white text-lg mb-2">{title}</h3>
-              <p className="text-slate-600 dark:text-white/60 text-sm leading-relaxed">{desc}</p>
-            </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {features.map(({ icon: Icon, title, description }) => (
+            <Card as="article" key={title} className="interactive-card">
+              <span className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
+                <Icon size={22} />
+              </span>
+              <h3 className="text-lg font-bold">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
+            </Card>
           ))}
         </div>
       </section>
 
-      {/* Roles */}
-      <section className="max-w-5xl mx-auto px-4 pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {[
-            {
-              role: 'Giảng viên',
-              color: 'brand',
-              perks: [
-                'Tạo và quản lý ngân hàng đề thi trắc nghiệm',
-                'Hỗ trợ Gemini AI sinh tự động câu hỏi theo độ khó',
-                'Theo dõi danh sách sinh viên nộp bài & phổ điểm',
-                'Tùy chỉnh ma trận câu hỏi và cấu hình thi thích ứng'
-              ],
-              roleParam: 'teacher'
-            },
-            {
-              role: 'Sinh viên',
-              color: 'purple',
-              perks: [
-                'Khám phá danh sách đề thi tiêu chuẩn và bài thi thích ứng CAT',
-                'Làm bài trực tuyến với giao diện hiện đại tập trung cao độ',
-                'Xem giải thích cặn kẽ từng câu sau khi hoàn thành bài thi',
-                'Lưu trữ hồ sơ năng lực và theo dõi tiến trình cá nhân'
-              ],
-              roleParam: 'student'
-            }
-          ].map(({ role, perks }) => (
-            <div key={role} className="card p-7 flex flex-col justify-between">
-              <div>
-                <h3 className="font-display font-bold text-xl text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-brand-500" />
-                  Dành cho {role}
-                </h3>
-                <ul className="space-y-3">
-                  {perks.map(p => (
-                    <li key={p} className="flex items-start gap-2.5 text-sm text-slate-600 dark:text-white/60">
-                      <CheckCircle size={16} className="text-brand-600 dark:text-brand-400 shrink-0 mt-0.5" />
-                      <span>{p}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <Link to="/register" className="mt-8 btn-primary w-full flex items-center justify-center gap-2 text-sm py-2.5">
-                Tham gia với vai trò {role} <ArrowRight size={14} />
-              </Link>
-            </div>
+      <section className="py-8 sm:py-10">
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold">Bắt đầu theo cách của bạn</h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Chọn vai trò phù hợp để tạo tài khoản.
+          </p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {roles.map(({ icon: Icon, title, description, benefits }) => (
+            <Card as="article" key={title} className="flex flex-col">
+              <span className="mb-4 grid h-10 w-10 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
+                <Icon size={20} />
+              </span>
+              <h3 className="text-xl font-bold">{title}</h3>
+              <p className="mt-2 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
+              <ul className="mt-5 grid gap-3 text-sm text-slate-700 dark:text-slate-200 sm:grid-cols-3">
+                {benefits.map(benefit => (
+                  <li key={benefit} className="flex items-center gap-2">
+                    <CheckCircle size={16} className="shrink-0 text-brand-600 dark:text-brand-300" />
+                    {benefit}
+                  </li>
+                ))}
+              </ul>
+              <Button as={Link} to="/register" className="mt-6 inline-flex items-center justify-center gap-2">
+                Đăng ký <ArrowRight size={16} />
+              </Button>
+            </Card>
           ))}
         </div>
       </section>
-    </div>
+    </main>
   )
 }

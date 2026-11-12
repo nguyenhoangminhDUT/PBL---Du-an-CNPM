@@ -90,13 +90,13 @@ export default function Navbar() {
   )
 
   return (
-    <nav className="site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#1E1E28]/95">
+    <nav className="site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)]">
       <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="DUTQuiz - Trang chủ">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E11D2E] text-white shadow-sm">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white shadow-sm">
             <BookOpen size={19} strokeWidth={2.4} />
           </span>
-          <span className="text-lg font-bold tracking-tight text-[#E11D2E]">DUTQuiz</span>
+          <span className="text-lg font-bold tracking-tight text-brand-600">DUTQuiz</span>
         </Link>
 
         {user && (
@@ -118,7 +118,7 @@ export default function Navbar() {
 
           {user ? (
             <div className="hidden items-center gap-2 border-l border-slate-200 pl-3 dark:border-white/10 sm:flex">
-              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#FDECEE] text-sm font-bold text-[#E11D2E] dark:bg-[#FF5A68]/15 dark:text-[#FF5A68]">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-50 text-sm font-bold text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
                 {user.name ? user.name[0].toUpperCase() : 'U'}
               </span>
               <span className="hidden max-w-36 lg:block">
@@ -127,7 +127,7 @@ export default function Navbar() {
               </span>
               <button
                 onClick={() => setShowPasswordModal(true)}
-                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#E11D2E] dark:text-slate-400 dark:hover:bg-white/5"
+                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-brand-600 dark:text-slate-400 dark:hover:bg-white/5 dark:hover:text-brand-400"
                 title="Đổi mật khẩu"
                 aria-label="Đổi mật khẩu"
               >
@@ -135,7 +135,7 @@ export default function Navbar() {
               </button>
               <button
                 onClick={handleLogout}
-                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-[#C21423] dark:text-slate-400 dark:hover:bg-red-500/10"
+                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-700 dark:text-slate-400 dark:hover:bg-red-500/10"
                 title="Đăng xuất"
                 aria-label="Đăng xuất"
               >
@@ -154,7 +154,7 @@ export default function Navbar() {
               <Menu size={19} />
               <span className="sr-only">Mở menu</span>
             </summary>
-            <div className="absolute right-0 top-12 z-50 grid w-[min(90vw,320px)] gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-white/10 dark:bg-[#1E1E28]">
+            <div className="absolute right-0 top-12 z-50 grid w-[min(90vw,320px)] gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-white/10 dark:bg-[var(--card-bg)]">
               {user ? (
                 <>
                   {dashboardLinks}
@@ -164,7 +164,7 @@ export default function Navbar() {
                     <button onClick={() => setShowPasswordModal(true)} className="mobile-nav-item w-full text-left">
                       <KeyRound size={16} /> Đổi mật khẩu
                     </button>
-                    <button onClick={handleLogout} className="mobile-nav-item w-full text-left text-[#C21423]">
+                    <button onClick={handleLogout} className="mobile-nav-item w-full text-left text-red-700 dark:text-red-400">
                       <LogOut size={16} /> Đăng xuất
                     </button>
                   </div>

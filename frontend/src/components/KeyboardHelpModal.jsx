@@ -17,23 +17,23 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
 
   const shortcutSections = [
     {
-      title: '🌐 Toàn Hệ Thống (Global & Điều Hướng)',
+      title: 'Điều hướng chung',
       items: [
-        { key: '?', alt: 'Help', desc: 'Bật / Tắt bảng tra cứu phím tắt này bất kỳ lúc nào' },
-        { key: 'Tab', alt: 'Shift+Tab', desc: 'Di chuyển con trỏ giữa các nút bấm, ô nhập & đề thi' },
-        { key: 'Esc', alt: 'Escape', desc: 'Đóng mọi cửa sổ bật lên (Modal), Drawer hoặc hủy tìm kiếm' }
+        { key: '?', alt: 'Help', desc: 'Hiện hoặc ẩn bảng phím tắt này' },
+        { key: 'Tab', alt: 'Shift+Tab', desc: 'Di chuyển giữa các nút, ô nhập và nội dung' },
+        { key: 'Esc', alt: 'Escape', desc: 'Đóng cửa sổ đang mở hoặc hủy tìm kiếm' }
       ]
     },
     {
-      title: '📊 Bảng Điều Khiển (Dashboard)',
+      title: 'Bảng điều khiển',
       items: [
         { key: '/', alt: '⌘K / Ctrl+K', desc: 'Nhảy nhanh đến ô tìm kiếm đề thi' },
-        { key: '1, 2, 3', alt: 'Tabs', desc: 'Chuyển đổi giữa Đề thi của tôi / Bảng điểm / Khám phá' },
-        { key: 'Enter', alt: 'Space', desc: 'Mở xem chi tiết (Drawer Inspector) đề thi đang chọn' }
+        { key: '1, 2, 3', alt: 'Tabs', desc: 'Chuyển giữa đề thi, bảng điểm và mục khám phá' },
+        { key: 'Enter', alt: 'Space', desc: 'Xem chi tiết đề thi đang chọn' }
       ]
     },
     {
-      title: '📝 Phòng Thi & Khảo Thí Thích Ứng (Play Quiz & CAT)',
+      title: 'Phòng thi',
       items: [
         { key: '1, 2, 3, 4', alt: 'A, B, C, D', desc: 'Chọn phương án trả lời tương ứng' },
         { key: '↑, ↓', alt: 'Arrow', desc: 'Di chuyển chọn qua lại giữa các phương án A - D' },

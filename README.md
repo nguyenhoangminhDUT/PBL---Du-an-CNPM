@@ -1,7 +1,7 @@
-# 🧠 AI-Powered Quiz & Exam Platform (PBL3 - Công Nghệ Phần Mềm)
+# DUTQuiz — Nền tảng ôn thi và tạo đề trắc nghiệm bằng AI
 
-> **Hệ thống Quản lý Ngân hàng Câu hỏi và Tự động Sinh Đề thi Sử dụng Trí tuệ Nhân tạo (AI Exam / Quiz Platform)**  
-> Đồ án PBL3 - Đại Học Bách Khoa, Đại Học Đà Nẵng  
+> **Dành cho sinh viên ôn thi và giảng viên xây dựng đề trắc nghiệm.**
+> Đồ án Công nghệ phần mềm — Đại học Bách khoa, Đại học Đà Nẵng
 > Kiến trúc: **Clean Architecture** (Uncle Bob) | Database: **PostgreSQL 16** | Frontend: **React + Vite + TailwindCSS**
 
 ---
@@ -39,7 +39,7 @@ Bất kỳ ai kéo code từ nhánh `main` về chỉ cần làm theo **4 bướ
 ### Bước 1: Kéo Code & Cài Đặt Thư Viện
 ```bash
 git clone <URL_REPO_CUA_BAN>
-cd "PBL - Công nghệ phần mềm"
+cd "PBL---Du-an-CNPM"
 
 # Cài đặt toàn bộ dependencies cho Root, Backend và Frontend
 pnpm install
@@ -118,7 +118,7 @@ Hệ thống đã nạp sẵn các tài khoản thử nghiệm theo phân quyề
 Dự án tuân thủ nghiêm ngặt nguyên lý **Dependency Rule** của Uncle Bob: Tầng bên trong không phụ thuộc vào tầng bên ngoài.
 
 ```
-PBL - Công nghệ phần mềm/
+DUTQuiz/
 ├── backend/                              # Backend Node.js / Express Clean Architecture
 │   ├── src/
 │   │   ├── domain/                       # [TẦNG 1: DOMAIN CORE] Nghiệp vụ bất biến
