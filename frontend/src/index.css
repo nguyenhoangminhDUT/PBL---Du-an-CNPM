@@ -398,3 +398,43 @@ select.input {
     transition-duration: 0.01ms !important;
   }
 }
+
+.site-nav {
+  min-height: 64px;
+}
+
+.nav-item,
+.mobile-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 9px 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.nav-item:hover,
+.mobile-nav-item:hover,
+.nav-item.is-active {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.nav-alert-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+}
+
+.site-nav summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-footer {
+  border-top: 1px solid var(--card-border);
+  color: var(--text-secondary);
+}

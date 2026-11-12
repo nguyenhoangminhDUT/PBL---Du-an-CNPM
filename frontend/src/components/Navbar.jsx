@@ -4,7 +4,19 @@ import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from './KeyboardHelpModal'
 import ChangePasswordModal from './ChangePasswordModal'
 import ThemeToggle from './ThemeToggle'
-import { LogOut, LayoutDashboard, Plus, Trophy, Zap, Keyboard, Users, KeyRound } from 'lucide-react'
+import {
+  BarChart2,
+  BookOpen,
+  Coffee,
+  Keyboard,
+  KeyRound,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Plus,
+  Trophy,
+  Users
+} from 'lucide-react'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -13,7 +25,6 @@ export default function Navbar() {
   const [showHelp, setShowHelp] = useState(false)
   const [showPasswordModal, setShowPasswordModal] = useState(false)
 
-  // KEYBOARD ONLY: Lắng nghe phím tắt '?' toàn hệ thống
   useEffect(() => {
     const handleGlobalKeyDown = (e) => {
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target?.tagName)) return
@@ -30,144 +41,144 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleGlobalKeyDown)
   }, [])
 
-  const handleLogout = () => { logout(); navigate('/') }
+  const handleLogout = () => {
+    logout()
+    navigate('/')
+  }
 
   const isActive = (path) => location.pathname === path
-
   const roleText = {
     teacher: 'Giảng viên',
     student: 'Sinh viên',
     admin: 'Quản trị viên'
   }
+  const canManage = user?.role === 'teacher' || user?.role === 'admin'
+
+  const dashboardLinks = (
+    <>
+      <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
+        <LayoutDashboard size={16} /> Trang chủ
+      </Link>
+      <Link to="/dashboard#quiz-library" className="nav-item">
+        <BookOpen size={16} /> Kho đề thi
+      </Link>
+      {canManage && (
+        <Link to="/dashboard#recent-submissions" className="nav-item">
+          <BarChart2 size={16} /> Giám sát
+          <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
+        </Link>
+      )}
+      <Link to="/dashboard#quick-review" className="nav-item">
+        <Coffee size={16} /> Ôn nhanh
+      </Link>
+      {user?.role === 'admin' && (
+        <Link to="/admin/users" className={`nav-item ${isActive('/admin/users') ? 'is-active' : ''}`}>
+          <Users size={16} /> Người dùng
+        </Link>
+      )}
+      {user?.role === 'student' && (
+        <Link to="/my-results" className={`nav-item ${isActive('/my-results') ? 'is-active' : ''}`}>
+          <Trophy size={16} /> Kết quả
+        </Link>
+      )}
+      {canManage && (
+        <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
+          <Plus size={16} /> Tạo đề
+        </Link>
+      )}
+    </>
+  )
 
   return (
-    <nav className="sticky top-0 z-50 border-b dark:border-white/8 border-slate-200 dark:bg-black/50 bg-white/85 backdrop-blur-xl transition-colors duration-200">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center group-hover:bg-brand-500 transition-colors shadow-sm shadow-brand-500/30">
-            <Zap size={16} className="text-white" fill="white" />
-          </div>
-          <span className="font-display font-bold text-lg dark:text-white text-slate-900 tracking-tight transition-colors">
-            AI Exam Platform
+    <nav className="site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#1E1E28]/95">
+      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="DUTQuiz - Trang chủ">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#E11D2E] text-white shadow-sm">
+            <BookOpen size={19} strokeWidth={2.4} />
           </span>
+          <span className="text-lg font-bold tracking-tight text-[#E11D2E]">DUTQuiz</span>
         </Link>
 
-        {user ? (
-          <div className="flex items-center gap-2">
-            {/* Nav links */}
-            <Link
-              to="/dashboard"
-              className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive('/dashboard')
-                  ? 'dark:bg-white/10 bg-slate-100 dark:text-white text-slate-900 font-semibold'
-                  : 'dark:text-white/60 text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
-              }`}
-            >
-              <LayoutDashboard size={14} />
-              Bảng Điều Khiển
-            </Link>
-
-            {user.role === 'admin' && (
-              <Link
-                to="/admin/users"
-                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive('/admin/users')
-                    ? 'dark:bg-white/10 bg-slate-100 dark:text-white text-slate-900 font-semibold'
-                    : 'dark:text-white/60 text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
-                }`}
-              >
-                <Users size={14} />
-                Quản Trị Người Dùng
-              </Link>
-            )}
-
-            {(user.role === 'teacher' || user.role === 'admin') && (
-              <Link
-                to="/quiz/create"
-                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive('/quiz/create')
-                    ? 'dark:bg-white/10 bg-slate-100 dark:text-white text-slate-900 font-semibold'
-                    : 'dark:text-white/60 text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
-                }`}
-              >
-                <Plus size={14} />
-                Tạo Đề Thi
-              </Link>
-            )}
-
-            {(user.role === 'student' || user.role === 'admin') && (
-              <Link
-                to="/my-results"
-                className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
-                  isActive('/my-results')
-                    ? 'dark:bg-white/10 bg-slate-100 dark:text-white text-slate-900 font-semibold'
-                    : 'dark:text-white/60 text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'
-                }`}
-              >
-                <Trophy size={14} />
-                Kết Quả Của Tôi
-              </Link>
-            )}
-
-            {/* Theme Toggle Button */}
-            <ThemeToggle className="ml-1" />
-
-            {/* Keyboard Help Button */}
-            <button
-              onClick={() => setShowHelp(true)}
-              className="p-2 rounded-xl dark:text-white/50 text-slate-500 hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/10 hover:bg-slate-100 transition-colors border dark:border-white/10 border-slate-200 flex items-center gap-1.5"
-              title="Hướng dẫn phím tắt (?)"
-            >
-              <Keyboard size={15} />
-              <span className="kbd text-[10px] hidden sm:inline-block">?</span>
-            </button>
-
-            {/* User chip */}
-            <div className="flex items-center gap-2 ml-1 pl-2 border-l dark:border-white/10 border-slate-200">
-              <div className="w-7 h-7 rounded-full bg-brand-600/20 border border-brand-500/30 flex items-center justify-center text-brand-500 text-xs font-bold">
-                {user.name ? user.name[0].toUpperCase() : 'U'}
-              </div>
-              <div className="hidden sm:block">
-                <p className="text-xs font-semibold dark:text-white text-slate-900 leading-none">{user.name}</p>
-                <p className="text-[11px] dark:text-white/40 text-slate-500 mt-0.5">{roleText[user.role] || user.role}</p>
-              </div>
-
-              {/* Change password button */}
-              <button
-                onClick={() => setShowPasswordModal(true)}
-                className="p-1.5 rounded-lg dark:text-white/40 text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors ml-1"
-                title="Đổi mật khẩu"
-              >
-                <KeyRound size={14} />
-              </button>
-
-              {/* Logout button */}
-              <button
-                onClick={handleLogout}
-                className="p-1.5 rounded-lg dark:text-white/40 text-slate-400 hover:text-red-500 hover:bg-red-500/10 transition-colors"
-                title="Đăng xuất"
-              >
-                <LogOut size={14} />
-              </button>
-            </div>
-          </div>
-        ) : (
-          <div className="flex items-center gap-2">
-            {/* Keyboard Help Button (Guest) */}
-            <button
-              onClick={() => setShowHelp(true)}
-              className="p-2 rounded-xl dark:text-white/50 text-slate-500 hover:text-slate-900 dark:hover:text-white dark:hover:bg-white/10 hover:bg-slate-100 transition-colors border dark:border-white/10 border-slate-200 flex items-center gap-1.5"
-              title="Hướng dẫn phím tắt (?)"
-            >
-              <Keyboard size={15} />
-              <span className="kbd text-[10px] hidden sm:inline-block">?</span>
-            </button>
-            <ThemeToggle />
-            <Link to="/login" className="btn-secondary text-sm py-2 px-4">Đăng nhập</Link>
-            <Link to="/register" className="btn-primary text-sm py-2 px-4">Đăng ký ngay</Link>
+        {user && (
+          <div className="hidden items-center gap-1 xl:flex">
+            {dashboardLinks}
           </div>
         )}
+
+        <div className="flex shrink-0 items-center gap-2">
+          <ThemeToggle />
+          <button
+            onClick={() => setShowHelp(true)}
+            className="hidden rounded-xl border border-slate-200 p-2 text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-900 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/5 sm:inline-flex"
+            title="Hướng dẫn phím tắt (?)"
+            aria-label="Hướng dẫn phím tắt"
+          >
+            <Keyboard size={16} />
+          </button>
+
+          {user ? (
+            <div className="hidden items-center gap-2 border-l border-slate-200 pl-3 dark:border-white/10 sm:flex">
+              <span className="grid h-9 w-9 place-items-center rounded-full bg-[#FDECEE] text-sm font-bold text-[#E11D2E] dark:bg-[#FF5A68]/15 dark:text-[#FF5A68]">
+                {user.name ? user.name[0].toUpperCase() : 'U'}
+              </span>
+              <span className="hidden max-w-36 lg:block">
+                <span className="block truncate text-xs font-semibold text-slate-900 dark:text-white">{user.name}</span>
+                <span className="mt-0.5 block text-[11px] text-slate-500 dark:text-slate-400">{roleText[user.role] || user.role}</span>
+              </span>
+              <button
+                onClick={() => setShowPasswordModal(true)}
+                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-[#E11D2E] dark:text-slate-400 dark:hover:bg-white/5"
+                title="Đổi mật khẩu"
+                aria-label="Đổi mật khẩu"
+              >
+                <KeyRound size={16} />
+              </button>
+              <button
+                onClick={handleLogout}
+                className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-red-50 hover:text-[#C21423] dark:text-slate-400 dark:hover:bg-red-500/10"
+                title="Đăng xuất"
+                aria-label="Đăng xuất"
+              >
+                <LogOut size={16} />
+              </button>
+            </div>
+          ) : (
+            <div className="hidden items-center gap-2 sm:flex">
+              <Link to="/login" className="btn-primary rounded-xl px-4 py-2 text-sm">Đăng nhập</Link>
+              <Link to="/register" className="btn-primary rounded-xl px-4 py-2 text-sm">Đăng ký</Link>
+            </div>
+          )}
+
+          <details className="relative xl:hidden">
+            <summary className="grid h-10 w-10 cursor-pointer list-none place-items-center rounded-xl border border-slate-200 text-slate-700 dark:border-white/10 dark:text-slate-200">
+              <Menu size={19} />
+              <span className="sr-only">Mở menu</span>
+            </summary>
+            <div className="absolute right-0 top-12 z-50 grid w-[min(90vw,320px)] gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-white/10 dark:bg-[#1E1E28]">
+              {user ? (
+                <>
+                  {dashboardLinks}
+                  <div className="my-1 border-t border-slate-200 pt-2 dark:border-white/10">
+                    <span className="block px-3 py-1 text-sm font-semibold text-slate-900 dark:text-white">{user.name}</span>
+                    <span className="block px-3 pb-2 text-xs text-slate-500 dark:text-slate-400">{roleText[user.role] || user.role}</span>
+                    <button onClick={() => setShowPasswordModal(true)} className="mobile-nav-item w-full text-left">
+                      <KeyRound size={16} /> Đổi mật khẩu
+                    </button>
+                    <button onClick={handleLogout} className="mobile-nav-item w-full text-left text-[#C21423]">
+                      <LogOut size={16} /> Đăng xuất
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <Link to="/login" className="mobile-nav-item"><Users size={16} /> Đăng nhập</Link>
+                  <Link to="/register" className="mobile-nav-item"><Plus size={16} /> Đăng ký</Link>
+                  <Link to="/#features" className="mobile-nav-item"><BookOpen size={16} /> Tính năng</Link>
+                </>
+              )}
+            </div>
+          </details>
+        </div>
       </div>
 
       <KeyboardHelpModal isOpen={showHelp} onClose={() => setShowHelp(false)} />
