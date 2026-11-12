@@ -157,18 +157,18 @@ export default function EditQuiz() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 animate-fade-in">
+    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
       <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/8">
         <div>
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 text-xs mb-2 transition-colors font-medium"
+            className="mb-2 flex items-center gap-1.5 text-sm font-medium text-slate-600 transition-colors hover:text-brand-600 dark:text-slate-300 dark:hover:text-brand-300"
           >
-            <ArrowLeft size={14} /> Quay về Bảng điều khiển
+            <ArrowLeft size={14} /> Quay về trang chủ
           </button>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Chỉnh Sửa Đề Thi</h1>
-          <p className="text-slate-500 dark:text-white/40 text-xs mt-0.5">Cập nhật nội dung câu hỏi và thuộc tính đề thi</p>
+          <h1 className="text-3xl font-bold sm:text-4xl">Chỉnh sửa đề thi</h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Cập nhật nội dung câu hỏi và thông tin đề thi.</p>
         </div>
 
         <button
@@ -178,7 +178,7 @@ export default function EditQuiz() {
           className="btn-primary flex items-center gap-2 text-sm py-2 px-5"
         >
           {saving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />}
-          <span>{saving ? 'Đang lưu…' : 'Lưu Thay Đổi'}</span>
+          <span>{saving ? 'Đang lưu…' : 'Lưu thay đổi'}</span>
         </button>
       </div>
 
@@ -196,7 +196,7 @@ export default function EditQuiz() {
 
       {/* Meta Card */}
       <div className="card space-y-4 mb-6">
-        <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base">Thông Tin Chung</h2>
+        <h2 className="text-lg font-bold">Thông tin chung</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
             <label className="label">Tiêu đề đề thi</label>
@@ -318,7 +318,7 @@ export default function EditQuiz() {
           <div className="card space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
               <h3 className="font-display font-semibold text-slate-900 dark:text-white text-base">
-                Câu Hỏi Số {activeQIndex + 1}
+                Câu hỏi số {activeQIndex + 1}
               </h3>
               <button
                 type="button"

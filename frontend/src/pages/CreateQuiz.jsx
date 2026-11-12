@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../api'
+import { Tabs } from '../components/ui'
 import {
   Plus,
   Trash2,
@@ -735,17 +736,17 @@ export default function CreateQuiz() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8 animate-fade-in">
+    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
 
       {/* WIZARD HEADER (Kiến trúc thông tin Wizard) */}
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">Biên Soạn Đề Thi Mới</h1>
-        <p className="text-slate-500 dark:text-white/40 text-sm mt-1">
-          Thiết kế đề thi thông minh từng bước (Incremental Construction) hoặc tự động sinh với AI
+        <h1 className="text-3xl font-bold sm:text-4xl">Tạo đề thi mới</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+          Soạn câu hỏi theo từng bước hoặc để AI hỗ trợ tạo đề.
         </p>
 
         {/* Wizard Stepper Tabs */}
-        <div className="flex items-center justify-between max-w-2xl mt-6 relative">
+        <Tabs label="Các bước tạo đề" className="relative mt-6 flex max-w-2xl items-center justify-between">
           <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 dark:bg-white/10 -translate-y-1/2 z-0" />
           {[
             { step: 1, label: 'Thông tin cơ bản', icon: FileText },
@@ -758,6 +759,9 @@ export default function CreateQuiz() {
               <button
                 key={step}
                 type="button"
+                role="tab"
+                aria-selected={isActive}
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => {
                   if (step < currentStep || validateQuestions()) setCurrentStep(step)
                 }}
@@ -778,7 +782,7 @@ export default function CreateQuiz() {
               </button>
             )
           })}
-        </div>
+        </Tabs>
       </div>
 
       {error && (
@@ -801,7 +805,7 @@ export default function CreateQuiz() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-display font-bold text-slate-900 dark:text-white text-sm">
-                      Tạo Đề Nhanh Từ Ngân Hàng Câu Hỏi
+                      Tạo đề từ ngân hàng câu hỏi
                     </h3>
                     <span className="text-[10px] bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold px-2 py-0.5 rounded-full border border-emerald-500/30">
                       1,200+ câu CSDL
@@ -815,10 +819,10 @@ export default function CreateQuiz() {
               <button
                 type="button"
                 onClick={openQuestionBankModal}
-                className="btn-primary text-xs py-2.5 px-4.5 bg-emerald-600 hover:bg-emerald-500 text-white whitespace-nowrap flex items-center gap-2 shadow-md shadow-emerald-600/20 self-stretch sm:self-auto justify-center font-semibold"
+                className="btn-primary flex items-center justify-center gap-2 self-stretch whitespace-nowrap text-xs font-semibold sm:self-auto"
               >
                 <Database size={15} />
-                <span>Mở Ngân Hàng Câu Hỏi</span>
+                <span>Mở ngân hàng câu hỏi</span>
               </button>
             </div>
           </div>
@@ -827,7 +831,7 @@ export default function CreateQuiz() {
           <div className="card p-5">
             <div className="flex items-center gap-2 mb-3">
               <Sparkles size={16} className="text-brand-600 dark:text-brand-400" />
-              <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Gợi Ý Mẫu Đề Nhanh (Smart Starter Templates)</h3>
+              <h3 className="text-base font-bold">Gợi ý mẫu đề</h3>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {STARTER_TEMPLATES.map((tmpl, idx) => (
@@ -845,12 +849,12 @@ export default function CreateQuiz() {
           </div>
 
           <div className="card space-y-4">
-            <h2 className="font-display font-semibold text-slate-900 dark:text-white text-lg">Thông Tin Bài Thi</h2>
+            <h2 className="text-xl font-bold">Thông tin đề thi</h2>
 
             {/* Phân tách độc lập giữa Đề Thi Chính Thức và Bộ Đề Ôn Tập */}
             <div>
               <label className="label font-bold text-slate-800 dark:text-white mb-2">
-                Mục đích đề thi (Phân tách độc lập chống lộ đề) *
+                Mục đích đề thi *
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
@@ -858,21 +862,21 @@ export default function CreateQuiz() {
                   onClick={() => setMet('quizType', 'exam')}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                     (meta.quizType || 'exam') === 'exam'
-                      ? 'border-red-500 bg-red-50/60 dark:bg-red-950/20 ring-2 ring-red-500/30'
+                      ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-500/10 ring-2 ring-brand-500/30'
                       : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] hover:border-slate-300'
                   }`}
                 >
                   <div className={`p-2 rounded-xl shrink-0 ${
-                    (meta.quizType || 'exam') === 'exam' ? 'bg-red-500 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
+                    (meta.quizType || 'exam') === 'exam' ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
                   }`}>
                     <ShieldAlert size={18} />
                   </div>
                   <div>
                     <span className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                      📝 Đề Thi / Kiểm Tra Chính Thức
+                      Đề thi chính thức
                     </span>
                     <p className="text-[11px] text-slate-500 dark:text-white/50 mt-1 leading-relaxed">
-                      Giấu đáp án tuyệt đối trong lúc thi. Bắt buộc tính giờ, có giám sát chống gian lận (Anti-cheat) và ghi nhận bảng điểm.
+                      Đáp án được ẩn trong khi thi. Bài làm có giới hạn thời gian, giám sát gian lận và ghi nhận kết quả.
                     </p>
                   </div>
                 </button>
@@ -882,18 +886,18 @@ export default function CreateQuiz() {
                   onClick={() => setMet('quizType', 'practice')}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                     meta.quizType === 'practice'
-                      ? 'border-emerald-500 bg-emerald-50/60 dark:bg-emerald-950/20 ring-2 ring-emerald-500/30'
+                      ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-500/10 ring-2 ring-brand-500/30'
                       : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] hover:border-slate-300'
                   }`}
                 >
                   <div className={`p-2 rounded-xl shrink-0 ${
-                    meta.quizType === 'practice' ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
+                    meta.quizType === 'practice' ? 'bg-brand-600 text-white' : 'bg-slate-200 dark:bg-white/10 text-slate-500'
                   }`}>
                     <Lightbulb size={18} />
                   </div>
                   <div>
                     <span className="font-bold text-xs text-slate-900 dark:text-white flex items-center gap-1.5">
-                      📚 Bộ Đề Ôn Tập & Tự Luyện
+                      Bộ đề ôn tập
                     </span>
                     <p className="text-[11px] text-slate-500 dark:text-white/50 mt-1 leading-relaxed">
                       Dành cho sinh viên tự học. Cung cấp đáp án và giải thích chi tiết tức thì cho từng câu, không tính giờ khắt khe và không phạt chuyển tab.
@@ -1217,10 +1221,10 @@ export default function CreateQuiz() {
                           {q.question.trim() || 'Câu hỏi chưa đặt tiêu đề…'}
                         </p>
                         <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5 font-medium">
-                          {q.questionType === 'multiple_choice' ? '☑️ Nhiều đáp án'
-                            : q.questionType === 'true_false' ? (q.correctAnswer === 1 ? '⚖️ Đáp án: Sai' : '⚖️ Đáp án: Đúng')
-                            : q.questionType === 'fill_blank' ? '✍️ Điền khuyết'
-                            : q.questionType === 'short_answer' ? '🤖 Tự luận AI'
+                          {q.questionType === 'multiple_choice' ? 'Nhiều đáp án'
+                            : q.questionType === 'true_false' ? (q.correctAnswer === 1 ? 'Đáp án: Sai' : 'Đáp án: Đúng')
+                            : q.questionType === 'fill_blank' ? 'Điền khuyết'
+                            : q.questionType === 'short_answer' ? 'Tự luận AI'
                             : `Đáp án: ${String.fromCharCode(65 + (q.correctAnswer || 0))}`}
                         </p>
                       </div>
@@ -1316,11 +1320,11 @@ export default function CreateQuiz() {
                         updateCurrentQuestion(updates)
                       }}
                     >
-                      <option value="single_choice">🔘 Trắc nghiệm 1 đáp án (Single Choice)</option>
-                      <option value="multiple_choice">☑️ Trắc nghiệm nhiều đáp án (Multiple Select)</option>
-                      <option value="true_false">⚖️ Đúng / Sai (True / False)</option>
-                      <option value="fill_blank">✍️ Điền khuyết (Fill-in-the-Blank)</option>
-                      <option value="short_answer">🤖 Tự luận ngắn (LLM-as-a-Judge Rubric)</option>
+                      <option value="single_choice">Trắc nghiệm một đáp án</option>
+                      <option value="multiple_choice">Trắc nghiệm nhiều đáp án</option>
+                      <option value="true_false">Đúng / Sai</option>
+                      <option value="fill_blank">Điền khuyết</option>
+                      <option value="short_answer">Tự luận ngắn (AI đánh giá)</option>
                     </select>
                   </div>
                   <div>
@@ -1665,10 +1669,10 @@ export default function CreateQuiz() {
               type="button"
               onClick={submitQuiz}
               disabled={saving}
-              className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6 bg-gradient-to-r from-brand-600 to-emerald-600 hover:from-brand-500 hover:to-emerald-500"
+              className="btn-primary flex items-center gap-2 text-sm py-2.5 px-6"
             >
               {saving ? <Loader2 size={16} className="animate-spin" /> : <CheckCircle2 size={16} />}
-              <span>Xuất Bản Đề Thi Ngay</span>
+              <span>Xuất bản đề thi</span>
             </button>
           </div>
         </div>
@@ -1686,8 +1690,8 @@ export default function CreateQuiz() {
                 <Sparkles size={20} />
               </div>
               <div>
-                <h3 className="font-display font-bold text-lg text-slate-900 dark:text-white">Trợ Lý AI Sinh Câu Hỏi</h3>
-                <p className="text-slate-500 dark:text-white/40 text-xs">Mô hình Google Gemini Flash tự động tạo bộ trắc nghiệm</p>
+                <h3 className="text-lg font-bold">Trợ lý AI tạo câu hỏi</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">Tạo bộ câu hỏi trắc nghiệm từ chủ đề hoặc tài liệu.</p>
               </div>
             </div>
 
@@ -1835,7 +1839,7 @@ export default function CreateQuiz() {
             {aiSourceMode === 'document' && (
               <div className="space-y-4 my-4">
                 <div className="p-3 rounded-xl bg-brand-500/10 border border-brand-500/20 text-xs text-brand-700 dark:text-brand-300">
-                  <p className="font-semibold mb-0.5">💡 Công nghệ RAG (Retrieval-Augmented Generation):</p>
+                  <p className="mb-0.5 font-semibold">Tạo câu hỏi theo tài liệu:</p>
                   <span>Backend sẽ trích xuất văn bản từ Slide/PDF bài giảng, sau đó ép AI tạo câu hỏi bám sát 100% nội dung tài liệu học tập của trường.</span>
                 </div>
 
@@ -1990,7 +1994,7 @@ export default function CreateQuiz() {
                 className="btn-primary flex-1 text-xs py-2.5 flex items-center justify-center gap-2"
               >
                 {aiLoading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={14} />}
-                <span>{aiLoading ? 'Đang tạo câu hỏi…' : 'Bắt đầu sinh AI'}</span>
+                <span>{aiLoading ? 'Đang tạo câu hỏi…' : 'Tạo câu hỏi'}</span>
               </button>
             </div>
           </div>
@@ -2205,9 +2209,9 @@ export default function CreateQuiz() {
                   className="input text-xs py-2 w-full cursor-pointer"
                 >
                   <option value="">Tất cả độ khó</option>
-                  <option value="easy">🟢 Dễ</option>
-                  <option value="medium">🟡 Trung bình</option>
-                  <option value="hard">🔴 Nâng cao</option>
+                  <option value="easy">Dễ</option>
+                  <option value="medium">Trung bình</option>
+                  <option value="hard">Khó</option>
                 </select>
               </div>
 
@@ -2322,11 +2326,11 @@ export default function CreateQuiz() {
                             q.difficulty === 'hard' ? 'bg-red-500/15 text-red-600 border-red-500/30' :
                             'bg-amber-500/15 text-amber-600 border-amber-500/30'
                           }`}>
-                            {q.difficulty === 'easy' ? '🟢 Dễ' : q.difficulty === 'hard' ? '🔴 Nâng cao' : '🟡 Vừa'}
+                            {q.difficulty === 'easy' ? 'Dễ' : q.difficulty === 'hard' ? 'Khó' : 'Vừa'}
                           </span>
                           {(q.category || q.quizCategory) && (
                             <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-white/60 font-medium">
-                              📚 {q.category || q.quizCategory}
+                              {q.category || q.quizCategory}
                             </span>
                           )}
                           {q.quizTitle && (
@@ -2368,7 +2372,7 @@ export default function CreateQuiz() {
                         {/* Giải thích chi tiết nếu có */}
                         {q.explanation && (
                           <p className="text-[11px] text-slate-500 dark:text-white/40 mt-2 line-clamp-1 italic">
-                            💡 Giải thích: {q.explanation}
+                            Giải thích: {q.explanation}
                           </p>
                         )}
                       </div>

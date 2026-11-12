@@ -30,7 +30,7 @@ function ScoreRing({ pct }) {
   const circ = 2 * Math.PI * r
   const pctNum = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)))
   const dash = circ * (pctNum / 100)
-  const color = pctNum >= 80 ? '#10b981' : pctNum >= 50 ? '#f59e0b' : '#ef4444'
+  const color = pctNum >= 80 ? 'var(--color-success)' : pctNum >= 50 ? 'var(--color-warning)' : 'var(--color-primary)'
 
   return (
     <div className="relative w-40 h-40 flex items-center justify-center mx-auto my-3">
@@ -154,10 +154,10 @@ export default function Results() {
   const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D'
   const gradeColor = percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'
   const message = percentage >= 80
-    ? '🎉 Xuất sắc! Bạn đã nắm rất vững kiến thức phần này!'
+    ? 'Xuất sắc! Bạn đã nắm rất vững kiến thức phần này.'
     : percentage >= 60
-      ? '👍 Làm tốt lắm! Chỉ cần ôn lại một số câu chưa chính xác.'
-      : '📚 Cần cố gắng thêm! Hãy luyện tập lại các câu sai để ghi nhớ tốt hơn.'
+      ? 'Làm tốt lắm! Chỉ cần ôn lại một số câu chưa chính xác.'
+      : 'Hãy luyện tập lại các câu sai để ghi nhớ tốt hơn.'
 
   // Trắc nghiệm Thích ứng (CAT Diagnostics)
   const hasAdaptiveData = Boolean(
@@ -216,20 +216,20 @@ export default function Results() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-8 animate-fade-in">
+    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
 
       {/* Top Banner & Header */}
       <div className="text-center mb-6">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-2 border border-amber-200 dark:border-amber-500/20">
-          <Trophy size={14} /> Tổng Kết Điểm Số
+        <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700 dark:border-brand-500/20 dark:bg-brand-500/10 dark:text-brand-300">
+          <Trophy size={14} /> Tổng kết điểm số
         </div>
-        <h1 className="font-display font-bold text-2xl sm:text-3xl text-slate-900 dark:text-white">
+        <h1 className="text-3xl font-bold sm:text-4xl">
           {quizTitle}
         </h1>
-        <p className="text-slate-500 dark:text-white/40 text-xs mt-1">
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
           {isProtected
-            ? 'Báo cáo điểm số chính thức & Giám sát phòng thi (Nội dung đề thi được khóa bảo mật)'
-            : 'Phân tích kết quả chi tiết & Đề xuất ôn tập cá nhân'}
+            ? 'Kết quả chính thức và thông tin giám sát phòng thi.'
+            : 'Phân tích kết quả và gợi ý nội dung ôn tập.'}
         </p>
       </div>
 
@@ -240,11 +240,11 @@ export default function Results() {
             <ShieldAlert size={28} />
           </div>
           <div>
-            <p className="font-display font-bold text-base text-slate-900 dark:text-white">
-              Bài thi đã bị đình chỉ / hủy kết quả do vi phạm quy chế!
+            <p className="font-bold text-base text-slate-900 dark:text-white">
+              Bài thi đã bị đình chỉ do vi phạm quy chế.
             </p>
             <p className="text-xs text-slate-600 dark:text-white/70 mt-0.5 leading-relaxed">
-              {disqualificationReason || `Thí sinh đã vi phạm ${violations} lần (vượt quá giới hạn cho phép).`} Toàn bộ hành vi đã được hệ thống ghi nhận vào nhật ký giám sát phòng thi và Audit Log hệ thống.
+              {disqualificationReason || `Bạn đã vi phạm ${violations} lần (vượt quá giới hạn cho phép).`} Hành vi đã được ghi nhận trong nhật ký giám sát phòng thi.
             </p>
           </div>
         </div>
@@ -260,7 +260,7 @@ export default function Results() {
         </div>
 
         {/* Property Sheet Thống Kê 3 Chỉ Số */}
-        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto border-t border-slate-200 dark:border-white/10 pt-5 mt-2">
+        <div className="mx-auto mt-2 grid max-w-md grid-cols-1 gap-3 border-t border-slate-200 pt-5 dark:border-white/10 sm:grid-cols-3">
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
             <p className="font-display font-bold text-xl text-emerald-600 dark:text-emerald-400">{score}/{totalQuestions}</p>
             <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Số câu đúng</p>
@@ -280,7 +280,7 @@ export default function Results() {
 
       {/* BÁO CÁO CHẨN ĐOÁN TRẮC NGHIỆM THÍCH ỨNG (CAT DIAGNOSTICS & TRAJECTORY) */}
       {hasAdaptiveData && (
-        <div className="card mb-8 p-6 bg-gradient-to-br from-brand-500/[0.05] via-purple-500/[0.02] to-emerald-500/[0.05] border-brand-500/30">
+        <div className="card mb-8 p-6">
           <div className="flex items-center justify-between pb-4 mb-5 border-b border-slate-200 dark:border-white/10 flex-wrap gap-2">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold border border-brand-500/30 shadow-inner">
@@ -288,7 +288,7 @@ export default function Results() {
               </div>
               <div>
                 <h3 className="font-display font-bold text-slate-900 dark:text-white text-base">
-                  Báo Cáo Chẩn Đoán Thích Ứng (Computerized Adaptive Testing)
+                  Báo cáo năng lực thích ứng
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-white/40">
                   Ước lượng năng lực tự động theo mô hình tâm trắc học Item Response Theory & Elo Rating
@@ -349,11 +349,10 @@ export default function Results() {
         </div>
       )}
 
-      {/* INTRIGUING BRANCHES: Các nhánh rẽ hành động hấp dẫn sau khi thi */}
       <div className="mb-10">
-        <h2 className="font-display font-semibold text-slate-900 dark:text-white text-base mb-3 flex items-center gap-2">
+        <h2 className="mb-3 flex items-center gap-2 text-xl font-bold">
           <BrainCircuit size={17} className="text-brand-600 dark:text-brand-400" />
-          <span>Bước Tiếp Theo Dành Cho Bạn (Intriguing Branches)</span>
+          <span>Khám phá thêm kiến thức</span>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -368,7 +367,7 @@ export default function Results() {
                   Tự học & Rèn luyện
                 </span>
                 <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
-                  Chuyển Sang Góc Ôn Tập
+                  Chuyển sang góc ôn tập
                 </h4>
                 <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
                   Khám phá các bộ đề ôn tập tự do có hiển thị đáp án và lời giải chi tiết.
@@ -388,7 +387,7 @@ export default function Results() {
                   Khắc phục {wrongCount} lỗ hổng
                 </span>
                 <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-red-600 dark:group-hover:text-red-300 transition-colors">
-                  Luyện Tập Lại Câu Sai
+                  Luyện tập lại câu sai
                 </h4>
                 <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
                   Chỉ làm lại {wrongCount} câu chưa chính xác để củng cố ngay lập tức.
@@ -416,7 +415,7 @@ export default function Results() {
             <div>
               <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-2 font-semibold">Trợ lý AI</span>
               <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
-                Tạo Đề Mới Cùng Chủ Đề
+                Tạo đề mới cùng chủ đề
               </h4>
               <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
                 Sử dụng AI Gemini sinh nhanh 5 câu hỏi mới để thử thách mức độ cao hơn.
@@ -435,7 +434,7 @@ export default function Results() {
             <div>
               <span className="badge bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white/60 text-[11px] mb-2 font-semibold">Lịch sử</span>
               <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-white transition-colors">
-                Xem Lịch Sử Thi Đấu
+                Xem lịch sử làm bài
               </h4>
               <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
                 Đối chiếu bảng điểm tiến bộ qua các lần làm bài trước đây.
@@ -450,15 +449,15 @@ export default function Results() {
 
       {/* EXTRAS ON DEMAND: Review Chi Tiết Từng Câu & Lời Giải HOẶC Hộp Khóa Bảo Mật Phòng Thi */}
       {isProtected ? (
-        <div className="card border-2 border-brand-500/25 bg-gradient-to-br from-slate-50 via-brand-50/20 to-slate-50 dark:from-white/[0.02] dark:via-brand-500/[0.04] dark:to-white/[0.02] p-6 sm:p-8 text-center my-8 shadow-sm">
+        <div className="card my-8 border-2 border-brand-500/25 bg-brand-50/60 p-6 text-center dark:bg-brand-500/5 sm:p-8">
           <div className="w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center mx-auto mb-4 border border-brand-500/20 shadow-inner">
             <Lock size={26} />
           </div>
           <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-2">
-            Chính Sách Chống Gian Lận & Tuồn Đề
+            Chính sách bảo mật đề thi
           </span>
           <h3 className="font-display font-bold text-slate-900 dark:text-white text-lg sm:text-xl">
-            🔒 Đáp Án Chi Tiết Được Khóa Bảo Mật
+            Đáp án chi tiết được bảo vệ
           </h3>
           <p className="text-sm text-slate-600 dark:text-white/60 max-w-xl mx-auto mt-2 leading-relaxed">
             Đây là <strong>Đề thi chính thức (Exam Mode)</strong>. Để bảo đảm tính nghiêm túc, công bằng và ngăn chặn nguy cơ thí sinh thi trước sao chép hoặc tuồn đề ra ngoài cho các thí sinh thi sau, hệ thống <strong>chỉ hiển thị kết quả và điểm số tổng kết</strong>. Chi tiết đề thi và lời giải được lưu trữ an toàn trong cơ sở dữ liệu để phục vụ công tác chấm thi và phúc khảo của Giảng viên.
@@ -468,13 +467,13 @@ export default function Results() {
               onClick={() => navigate('/dashboard')}
               className="btn-primary flex items-center gap-2 text-xs py-2.5 px-5"
             >
-              <LayoutDashboard size={14} /> Quay Về Bảng Điều Khiển
+              <LayoutDashboard size={14} /> Quay về bảng điều khiển
             </button>
             <button
               onClick={() => navigate('/my-results')}
               className="btn-secondary flex items-center gap-2 text-xs py-2.5 px-5"
             >
-              <Trophy size={14} /> Xem Lịch Sử Điểm Thi
+              <Trophy size={14} /> Xem lịch sử điểm thi
             </button>
           </div>
         </div>
@@ -571,7 +570,7 @@ export default function Results() {
                           className="max-h-60 w-auto object-contain rounded-lg shadow-sm"
                         />
                         <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                          📐 Lược đồ minh họa đi kèm câu hỏi
+                          Lược đồ minh họa đi kèm câu hỏi
                         </span>
                       </div>
                     )}
@@ -582,7 +581,7 @@ export default function Results() {
                 {item.questionType === 'short_answer' ? (
                   <div className="space-y-3 ml-7">
                     <div className="p-3 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs">
-                      <span className="font-semibold text-slate-700 dark:text-white/70 block mb-1">✍️ Bài làm của bạn:</span>
+                      <span className="font-semibold text-slate-700 dark:text-white/70 block mb-1">Bài làm của bạn:</span>
                       <p className="text-slate-900 dark:text-white whitespace-pre-line leading-relaxed">
                         {item.selectedAnswers || 'Chưa nhập câu trả lời'}
                       </p>
@@ -675,7 +674,7 @@ export default function Results() {
                 {/* Explanation */}
                 {item.explanation && (
                   <div className="mt-3 ml-7 p-3 rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70">
-                    <span className="text-brand-600 dark:text-brand-400 font-semibold">💡 Giải thích chi tiết: </span>
+                    <span className="text-brand-600 dark:text-brand-400 font-semibold">Giải thích chi tiết: </span>
                     <span>{item.explanation}</span>
                   </div>
                 )}

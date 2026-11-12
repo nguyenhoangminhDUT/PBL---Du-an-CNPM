@@ -19,14 +19,14 @@ export default function MyResults() {
   const best = results.length ? Math.max(...results.map(r => r.percentage)) : 0
 
   return (
-    <div className="max-w-4xl mx-auto px-4 py-10 animate-fade-in">
+    <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
       <div className="mb-8">
-        <h1 className="font-display text-3xl font-bold text-slate-900 dark:text-white">Kết Quả Của Tôi</h1>
-        <p className="text-slate-500 dark:text-white/40 text-sm mt-1">Lịch sử làm bài và thống kê kết quả thi trực tuyến</p>
+        <h1 className="text-3xl font-bold sm:text-4xl">Kết quả của tôi</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Lịch sử làm bài và thống kê kết quả thi trực tuyến.</p>
       </div>
 
       {!loading && results.length > 0 && (
-        <div className="grid grid-cols-3 gap-4 mb-8">
+        <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
             { icon: BookOpen, label: 'Bài thi đã làm', value: results.length, color: 'text-brand-600 dark:text-brand-400' },
             { icon: TrendingUp, label: 'Điểm trung bình', value: `${avg}%`, color: 'text-amber-600 dark:text-amber-400' },
@@ -49,7 +49,7 @@ export default function MyResults() {
           <Trophy size={36} className="text-slate-300 dark:text-white/20 mx-auto mb-3" />
           <p className="text-slate-800 dark:text-white/70 font-semibold">Bạn chưa làm bài kiểm tra nào</p>
           <p className="text-slate-500 dark:text-white/40 text-sm mt-1 mb-5">Hãy chọn một đề thi để thử thách kiến thức của mình</p>
-          <Link to="/dashboard" className="btn-primary inline-flex items-center gap-2"><BookOpen size={14} />Xem Danh Sách Đề Thi</Link>
+          <Link to="/dashboard" className="btn-primary inline-flex items-center gap-2"><BookOpen size={14} />Xem danh sách đề thi</Link>
         </div>
       )}
 
@@ -62,7 +62,7 @@ export default function MyResults() {
               ? 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/25'
               : 'text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25'
           return (
-            <div key={result._id || result.id} className="card hover:border-brand-500/40 transition-all flex items-center gap-4">
+            <div key={result._id || result.id} className="card flex flex-col items-start gap-4 transition-all hover:border-brand-500/40 sm:flex-row sm:items-center">
               <div className={`w-14 h-14 rounded-xl border flex flex-col items-center justify-center flex-shrink-0 ${color}`}>
                 <span className="font-display font-bold text-lg leading-none">{pct}%</span>
                 <span className="text-[10px] font-medium opacity-80">Điểm</span>
