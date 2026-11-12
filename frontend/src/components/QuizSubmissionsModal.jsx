@@ -406,12 +406,12 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
 
                           <td className="py-3 px-4 text-center">
                             {violations > 0 ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/25">
-                                ⚠️ {violations} lần rời tab
+                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold text-amber-800 dark:bg-amber-500/15 dark:text-amber-200">
+                                {violations} lần rời tab
                               </span>
                             ) : (
                               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-mono font-semibold text-[11px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
-                                ✓ Nghiêm túc (0)
+                                ✓ Không có vi phạm (0)
                               </span>
                             )}
                           </td>
@@ -579,7 +579,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
           <div className="card w-full max-w-sm p-6 bg-white dark:bg-slate-900 border border-red-500/30 shadow-2xl animate-scaleUp">
             <div className="flex items-center justify-between mb-3">
               <h3 className="font-bold text-sm text-red-600 dark:text-red-400 flex items-center gap-2">
-                <Ban size={16} /> Hủy Bài Thi Do Gian Lận
+                <Ban size={16} /> Hủy bài thi do gian lận
               </h3>
               <button
                 onClick={() => setInvalidateTarget(null)}
@@ -589,9 +589,9 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
               </button>
             </div>
 
-            <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-[11px] text-red-700 dark:text-red-300 mb-3 space-y-1">
-              <p className="font-semibold">⚠️ Cảnh báo hành động:</p>
-              <p>Bài thi của <strong>{invalidateTarget.student?.name}</strong> sẽ bị chuyển về 0 điểm và gắn nhãn vi phạm quy chế thi. Thao tác này sẽ được ghi vào <strong>Audit Log</strong>.</p>
+            <div className="mb-3 space-y-1 rounded-xl border border-amber-300 bg-amber-100 p-3 text-[11px] text-amber-950 dark:border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-100">
+              <p className="font-semibold">Lưu ý trước khi tiếp tục</p>
+              <p>Bài thi của <strong>{invalidateTarget.student?.name}</strong> sẽ được chuyển về 0 điểm và gắn nhãn vi phạm quy chế. Thao tác này sẽ được ghi vào <strong>nhật ký kiểm toán</strong>.</p>
             </div>
 
             <form onSubmit={handleInvalidateQuiz} className="space-y-3 text-xs">

@@ -64,7 +64,7 @@ function formatDuration(seconds) {
   return `${m}p ${s < 10 ? '0' : ''}${s}s`
 }
 
-// KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES (Jenifer Tidwell Chapter 2)
+// Nội dung khám phá kiến thức liên quan.
 const INTRIGUING_BRANCHES_DATA = [
   {
     id: 'cat-irt',
@@ -159,7 +159,7 @@ export default function Dashboard() {
   // Quick Inspector Panel (Two-Panel / One-Window Drilldown)
   const [inspectQuiz, setInspectQuiz] = useState(null)
 
-  // KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCHES (Nhánh rẽ tri thức chuyên sâu)
+  // Nội dung gợi ý khám phá kiến thức chuyên sâu.
   const [selectedBranch, setSelectedBranch] = useState(null)
 
   // PHÂN NHÓM & BỐ CỤC: MOVABLE PANELS (Khung kiểm tra chi tiết có thể kéo thả di chuyển)
@@ -672,19 +672,19 @@ export default function Dashboard() {
         </div>
       )}
 
-      <section className="mb-6 overflow-hidden rounded-[24px] border border-[#F3C7CC] bg-[#FDECEE] dark:border-[#64343A] dark:bg-[#2B2025]">
+      <section className="mb-6 overflow-hidden rounded-[24px] border border-brand-200 bg-brand-50 dark:border-brand-800 dark:bg-[var(--color-primary-soft)]">
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.4fr_0.8fr] lg:items-center lg:p-8">
           <div>
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-[#C21423] dark:bg-white/10 dark:text-[#FF8A94]">
+              <span className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand-700 dark:bg-white/10 dark:text-brand-400">
                 {isAdmin ? 'Không gian quản trị' : isTeacher ? 'Không gian giảng viên' : 'Không gian học tập'}
               </span>
               <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{isAdmin ? 'Quản trị viên' : isTeacher ? 'Giảng viên' : 'Sinh viên'}</span>
             </div>
-            <h1 className="max-w-2xl text-2xl font-bold leading-tight text-[#1B1B24] dark:text-white sm:text-3xl lg:text-[38px]">
+            <h1 className="max-w-2xl text-2xl font-bold leading-tight sm:text-3xl lg:text-[38px]">
               Chào {user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'}, hôm nay mình ra đề gì?
             </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6B6B7B] dark:text-slate-300 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] sm:text-base">
               Tạo đề bằng AI, theo dõi kết quả lớp học và giúp sinh viên ôn tập hiệu quả hơn.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -698,7 +698,7 @@ export default function Dashboard() {
                 </button>
               )}
               {canManage && (
-                <button type="button" onClick={() => setActiveTab('submissions')} className="inline-flex items-center gap-2 rounded-xl border border-[#E8A6AE] bg-white px-4 py-3 text-sm font-semibold text-[#A91B29] transition hover:bg-[#FFF7F8] dark:border-[#70434A] dark:bg-white/5 dark:text-[#FF9AA3] dark:hover:bg-white/10">
+                <button type="button" onClick={() => setActiveTab('submissions')} className="btn-secondary inline-flex items-center gap-2 px-4 py-3 text-sm">
                   <BarChart2 size={16} /> Xem bảng điểm
                 </button>
               )}
@@ -706,32 +706,32 @@ export default function Dashboard() {
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <button type="button" onClick={() => { setActiveTab('submissions'); setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all') }} className="flex items-center justify-between rounded-2xl border border-amber-200 bg-[#FEF3C7] p-4 text-left dark:border-amber-800 dark:bg-amber-950/40">
+            <button type="button" onClick={() => { setActiveTab('submissions'); setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all') }} className="flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-100 p-4 text-left dark:border-amber-800 dark:bg-amber-950/40">
               <span>
                 <span className="block text-xs font-medium text-amber-900 dark:text-amber-200">Ca rời tab nghi vấn</span>
                 <span className="mt-1 block text-2xl font-bold text-amber-900 dark:text-amber-100">{totalViolationsCount}</span>
               </span>
               <ShieldAlert size={20} className="text-amber-700 dark:text-amber-300" />
             </button>
-            <a href="#quick-review" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-[#E8A6AE] dark:border-slate-700 dark:bg-[#1E1E28]">
+            <a href="#quick-review" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)]">
               <span>
                 <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">Có 5 phút rảnh?</span>
                 <span className="mt-1 block text-base font-semibold text-slate-900 dark:text-white">Ôn nhanh 5 phút</span>
               </span>
-              <Coffee size={20} className="text-[#E11D2E] dark:text-[#FF5A68]" />
+              <Coffee size={20} className="text-brand-600 dark:text-brand-400" />
             </a>
-            <button type="button" onClick={() => setActiveTab('main')} className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left transition hover:border-[#E8A6AE] dark:border-slate-700 dark:bg-[#1E1E28]">
+            <button type="button" onClick={() => setActiveTab('main')} className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 text-left transition hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)]">
               <span>
                 <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">Bộ đề giữa kỳ</span>
                 <span className="mt-1 block text-base font-semibold text-slate-900 dark:text-white">{qldaMidtermMaster?.questions?.length || 385} câu hỏi</span>
               </span>
-              <BookOpen size={20} className="text-[#E11D2E] dark:text-[#FF5A68]" />
+              <BookOpen size={20} className="text-brand-600 dark:text-brand-400" />
             </button>
           </div>
         </div>
 
         {canManage && (
-          <div className="flex flex-wrap gap-2 border-t border-[#F3C7CC] bg-white/60 px-5 py-3 dark:border-[#64343A] dark:bg-black/10 sm:px-7">
+          <div className="flex flex-wrap gap-2 border-t border-brand-200 bg-white/60 px-5 py-3 dark:border-brand-800 dark:bg-black/10 sm:px-7">
             <button type="button" onClick={() => setActiveTab('main')} className={`dashboard-tab ${activeTab === 'main' ? 'is-active' : ''}`}>
               <BookOpen size={15} /> {isAdmin ? 'Tất cả đề thi' : 'Đề thi của tôi'}
             </button>
@@ -748,7 +748,7 @@ export default function Dashboard() {
 
       {/* Bốn chỉ số quan trọng trên dashboard */}
       {canManage && (
-        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-slate-200 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:shadow-sm dark:sm:divide-slate-700 dark:sm:border-slate-700 dark:sm:bg-[#1E1E28]">
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-slate-200 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:shadow-sm dark:sm:divide-slate-700 dark:sm:border-slate-700 dark:sm:bg-[var(--card-bg)]">
           <button type="button" onClick={() => setActiveTab('main')} className="dashboard-metric">
             <span className="dashboard-metric-value">{quizzes.length}</span>
             <span className="dashboard-metric-label">{isAdmin ? 'Tổng số đề thi' : 'Đề đã tạo'}</span>
@@ -772,7 +772,7 @@ export default function Dashboard() {
         <section id="quiz-library" className="mb-8 scroll-mt-24">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold text-[#E11D2E] dark:text-[#FF5A68]">Thư viện học tập</p>
+              <p className="text-sm font-semibold text-brand-600 dark:text-brand-400">Thư viện học tập</p>
               <h2 className="mt-1 text-[22px] font-bold text-slate-900 dark:text-white">Kho đề theo chủ đề</h2>
             </div>
             <span className="text-sm text-slate-500 dark:text-slate-400">{categories.length} chủ đề</span>
@@ -819,7 +819,7 @@ export default function Dashboard() {
       {canManage && activeTab === 'submissions' && (
         <div className="space-y-6">
           {/* Section Header */}
-          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[#1E1E28] sm:flex-row sm:items-center">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-[var(--card-bg)] sm:flex-row sm:items-center">
             <div>
               <div className="flex items-center gap-2">
                 <span className="p-1.5 rounded-lg bg-brand-500 text-white">
@@ -1128,7 +1128,7 @@ export default function Dashboard() {
                           {/* Trạng thái giám sát gian lận */}
                           <td className="py-3 px-4 text-center">
                             {violations > 0 ? (
-                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-[#FEF3C7] px-2.5 py-0.5 text-[11px] font-semibold text-[#92400E] dark:border-amber-700 dark:bg-amber-900/40 dark:text-amber-200">
+                              <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:border-amber-700 dark:bg-amber-900/40 dark:text-amber-200">
                                 <AlertCircle size={12} />
                                 <span>{violations} lần rời tab</span>
                               </span>
@@ -1193,10 +1193,10 @@ export default function Dashboard() {
         <>
           {/* LIVE RECENT SUBMISSIONS FEED BANNER (TÂM LÝ NGƯỜI DÙNG: CẬP NHẬT TỨC THÌ TRÊN TRANG CHỦ) */}
           {canManage && activeTab !== 'submissions' && (
-            <section id="recent-submissions" className="mb-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[#1E1E28] sm:p-5">
+            <section id="recent-submissions" className="mb-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[var(--card-bg)] sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-[#FDECEE] text-[#E11D2E] dark:bg-[#FF5A68]/15 dark:text-[#FF5A68]">
+                  <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400">
                     <Users size={17} />
                   </span>
                   <div>
@@ -1206,7 +1206,7 @@ export default function Dashboard() {
                 </div>
                 <button
                   onClick={() => setActiveTab('submissions')}
-                  className="inline-flex items-center gap-1 text-sm font-semibold text-[#E11D2E] hover:underline dark:text-[#FF5A68]"
+                  className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
                 >
                   Xem toàn bộ bảng điểm ({submissions.length}) <ArrowRight size={15} />
                 </button>
@@ -1233,13 +1233,13 @@ export default function Dashboard() {
                       </span>
                       <span className="col-span-2 flex items-center gap-3 sm:col-span-1">
                         <span className="h-2 flex-1 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
-                          <span className="block h-full rounded-full bg-[#12A36B]" style={{ width: `${Math.min(Math.max(pct, 0), 100)}%` }} />
+                          <span className="block h-full rounded-full bg-[var(--color-success)]" style={{ width: `${Math.min(Math.max(pct, 0), 100)}%` }} />
                         </span>
                         <span className="w-10 text-right text-xs font-semibold text-slate-700 dark:text-slate-200">{pct}%</span>
                       </span>
                       <span className="justify-self-end">
                         {violations > 0 ? (
-                          <span className="whitespace-nowrap rounded-full bg-[#FEF3C7] px-2.5 py-1 text-[11px] font-semibold text-[#92400E] dark:bg-amber-900/40 dark:text-amber-200">
+                          <span className="whitespace-nowrap rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-semibold text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">
                             Rời tab {violations} lần
                           </span>
                         ) : (
@@ -1262,7 +1262,7 @@ export default function Dashboard() {
           )}
 
           {/* BANNER NỔI BẬT: KHU VỰC ÔN THI TRỌNG TÂM CÁC MÔN HỌC (QUẢN LÝ DỰ ÁN CNTT & CÔNG NGHỆ PHẦN MỀM) */}
-          <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-[#1E1E28]">
+          <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-[var(--card-bg)]">
 
             {/* Subject Switcher Tabs */}
             <div className="px-5 sm:px-6 pt-4 pb-2 border-b border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 relative z-10">
@@ -1453,8 +1453,8 @@ export default function Dashboard() {
             )}
           </div>
 
-          {/* TITLED SECTION: MICROBREAKS - GÓC ÔN TẬP NHANH (Tâm lý MICROBREAKS) */}
-          <section id="quick-review" className="mb-6 flex flex-col gap-4 rounded-2xl bg-[#E11D2E] p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          {/* Khu vực ôn nhanh 5 phút. */}
+          <section id="quick-review" className="mb-6 flex flex-col gap-4 rounded-2xl bg-brand-600 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-center gap-3.5">
               <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
                 <Coffee size={20} />
@@ -1474,12 +1474,12 @@ export default function Dashboard() {
             {popularQuizzes[0] ? (
               <Link
                 to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}?mode=practice`}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[#C21423] transition-colors hover:bg-[#FDECEE]"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50"
               >
                 <span>Vào ôn nhanh</span> <ArrowRight size={15} />
               </Link>
             ) : (
-              <button type="button" onClick={() => setActiveTab('browse')} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-[#C21423] transition-colors hover:bg-[#FDECEE]">
+              <button type="button" onClick={() => setActiveTab('browse')} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50">
                 Chọn đề ôn tập <ArrowRight size={15} />
               </button>
             )}
@@ -1751,7 +1751,7 @@ export default function Dashboard() {
                   <div>
                     {/* MASTER SUBJECT HUB: QUẢN LÝ DỰ ÁN CNTT (GỘP TOÀN BỘ 27 ĐỀ THI & CHUYÊN ĐỀ VÀO 1 MỤC DUY NHẤT) */}
                     {qldaQuizzes.length > 0 && (
-                      <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[#1E1E28] dark:hover:border-brand-500">
+                      <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)] dark:hover:border-brand-500">
                         {/* Subject Header */}
                         <div className="p-5 sm:p-6">
                           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -1929,7 +1929,7 @@ export default function Dashboard() {
 
                     {/* MASTER SUBJECT HUB: CÔNG NGHỆ PHẦN MỀM (GỘP TOÀN BỘ 9 ĐỀ THI & CHUYÊN ĐỀ VÀO 1 MỤC DUY NHẤT) */}
                     {cnpmQuizzes.length > 0 && (
-                      <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[#1E1E28] dark:hover:border-brand-500">
+                      <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)] dark:hover:border-brand-500">
                         {/* Subject Header */}
                         <div className="p-5 sm:p-6">
                           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
@@ -2680,7 +2680,7 @@ export default function Dashboard() {
 
               {/* TWO-PANEL QUICK INSPECTOR DRAWER (One-Window Drilldown & Property Sheet - Docked Mode) */}
               {inspectQuiz && !isFloatingInspector && (
-                <div className="lg:col-span-4 rounded-2xl p-5 border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#111628] shadow-lg sticky top-20 animate-fade-in space-y-4">
+                <div className="lg:col-span-4 sticky top-20 space-y-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-lg dark:border-white/10 dark:bg-[var(--card-bg)]">
                   <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-200 dark:border-white/10">
                     <div>
                       <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-1 font-semibold">Chi tiết đề thi</span>
@@ -2693,7 +2693,7 @@ export default function Dashboard() {
                         type="button"
                         onClick={() => setIsFloatingInspector(true)}
                         className="p-1.5 rounded-lg text-slate-400 hover:text-slate-900 dark:text-white/40 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
-                        title="Tách thành Khung di động nổi (Movable Panel - Kéo thả tự do)"
+                        title="Tách thành khung nổi có thể kéo thả"
                       >
                         <Move size={15} />
                       </button>
@@ -2819,27 +2819,27 @@ export default function Dashboard() {
                   position: 'fixed',
                   left: `${inspectorPos.x}px`,
                   top: `${inspectorPos.y}px`,
-                  width: '380px',
+                  width: 'min(380px, calc(100vw - 32px))',
                   zIndex: 45
                 }}
-                className="rounded-2xl border-2 border-indigo-500/50 dark:border-indigo-500/60 bg-white/95 dark:bg-[#111628]/95 backdrop-blur-xl shadow-2xl shadow-indigo-500/25 overflow-hidden animate-scale-up select-none space-y-3"
+                className="select-none space-y-3 overflow-hidden rounded-2xl border-2 border-brand-300 bg-white shadow-2xl dark:border-brand-500/60 dark:bg-[var(--card-bg)]"
               >
                 {/* Header as Drag Handle */}
                 <div
                   onMouseDown={handleInspectorDragStart}
-                  className="flex items-center justify-between px-4 py-2.5 bg-indigo-500/10 dark:bg-indigo-500/20 border-b border-indigo-200/50 dark:border-indigo-500/30 cursor-grab active:cursor-grabbing text-xs text-indigo-950 dark:text-indigo-200"
-                  title="Nhấn và giữ chuột để kéo di chuyển Khung chi tiết (Movable Panel)"
+                  className="flex cursor-grab items-center justify-between border-b border-brand-200 bg-brand-50 px-4 py-2.5 text-xs text-brand-900 active:cursor-grabbing dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-200"
+                  title="Nhấn giữ và kéo để di chuyển khung chi tiết"
                 >
                   <div className="flex items-center gap-1.5 font-bold">
-                    <GripVertical size={16} className="text-indigo-500" />
-                    <span>Chi tiết đề thi (Movable)</span>
+                    <GripVertical size={16} className="text-brand-600 dark:text-brand-300" />
+                    <span>Chi tiết đề thi</span>
                   </div>
                   <div className="flex items-center gap-1">
                     <button
                       type="button"
                       onClick={() => setIsFloatingInspector(false)}
-                      className="px-2 py-0.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 dark:bg-white/10 dark:hover:bg-white/20 text-indigo-700 dark:text-white font-medium text-[11px] transition-colors"
-                      title="Ghim lại vào trang (Docking Panel)"
+                      className="rounded-lg bg-brand-100 px-2 py-0.5 text-[11px] font-medium text-brand-700 transition-colors hover:bg-brand-200 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                      title="Ghim lại vào trang"
                     >
                       Ghim lại
                     </button>
@@ -2943,17 +2943,17 @@ export default function Dashboard() {
       {selectedBranch && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
           <div
-            className="modal-card max-w-2xl w-full border border-indigo-500/40 bg-white dark:bg-[#0f111a] shadow-2xl p-6 relative animate-scale-up"
+            className="modal-card relative w-full max-w-2xl p-6 shadow-2xl"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-200 dark:border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
                   <Compass size={24} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="badge bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-[10px] font-bold uppercase tracking-wider">
+                    <span className="badge border border-brand-500/20 bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
                       {selectedBranch.badge}
                     </span>
                     <span className="text-[11px] text-slate-400 dark:text-white/40">{selectedBranch.time}</span>

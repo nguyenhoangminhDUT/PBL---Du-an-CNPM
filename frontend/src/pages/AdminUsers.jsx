@@ -210,7 +210,7 @@ export default function AdminUsers() {
   }, [activeTab, fetchAuditLogs])
 
   // -------------------------------------------------------------
-  // TAB 3: SETTINGS (ANTI-CHEAT THRESHOLD)
+  // Tab cấu hình ngưỡng giám sát gian lận.
   // -------------------------------------------------------------
   const [cheatThreshold, setCheatThreshold] = useState(3)
   const [settingsLoading, setSettingsLoading] = useState(false)
@@ -338,21 +338,21 @@ export default function AdminUsers() {
   const totalAuditPages = Math.ceil(totalLogs / auditLimit) || 1
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="badge bg-purple-500/15 text-purple-600 dark:text-purple-400 border border-purple-500/25 text-xs font-semibold">
-              Quản Trị Hệ Thống Toàn Quyền
+            <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
+              Quản trị hệ thống
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
-            Trung Tâm Điều Hành & Phân Quyền
+          <h1 className="text-3xl font-bold sm:text-4xl">
+            Quản lý người dùng
           </h1>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-white/50 mt-1">
-            Quản lý tài khoản, giám sát nhật ký kiểm toán (Audit Log), cấu hình chống gian lận và lớp học
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            Quản lý tài khoản, nhật ký kiểm toán, giám sát gian lận và lớp học.
           </p>
         </div>
 
@@ -363,7 +363,7 @@ export default function AdminUsers() {
             className="btn-primary text-xs py-2.5 px-4 flex items-center gap-2 self-start sm:self-auto"
           >
             <UserPlus size={16} />
-            <span>Tạo Tài Khoản Mới</span>
+            <span>Tạo tài khoản</span>
           </button>
         )}
         {activeTab === 'classrooms' && (
@@ -372,7 +372,7 @@ export default function AdminUsers() {
             className="btn-primary text-xs py-2.5 px-4 flex items-center gap-2 self-start sm:self-auto"
           >
             <Plus size={16} />
-            <span>Tạo Lớp Học Mới</span>
+            <span>Tạo lớp học</span>
           </button>
         )}
       </div>
@@ -388,7 +388,7 @@ export default function AdminUsers() {
           }`}
         >
           <Users size={16} />
-          <span>Người Dùng & Phân Quyền</span>
+          <span>Người dùng và phân quyền</span>
           <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-white/10">
             {totalUsers}
           </span>
@@ -398,36 +398,36 @@ export default function AdminUsers() {
           onClick={() => setActiveTab('audit')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
             activeTab === 'audit'
-              ? 'border-purple-500 text-purple-600 dark:text-purple-400 bg-purple-500/5'
+              ? 'border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-500/5'
               : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <History size={16} />
-          <span>Nhật Ký Kiểm Toán (Audit Log)</span>
+          <span>Nhật ký kiểm toán</span>
         </button>
 
         <button
           onClick={() => setActiveTab('settings')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
             activeTab === 'settings'
-              ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-500/5'
+              ? 'border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-500/5'
               : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <Settings size={16} />
-          <span>Cấu Hình Chống Gian Lận</span>
+          <span>Giám sát gian lận</span>
         </button>
 
         <button
           onClick={() => setActiveTab('classrooms')}
           className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
             activeTab === 'classrooms'
-              ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-500/5'
+              ? 'border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-500/5'
               : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
           }`}
         >
           <School size={16} />
-          <span>Quản Lý Lớp Học</span>
+          <span>Quản lý lớp học</span>
         </button>
       </div>
 
@@ -516,7 +516,7 @@ export default function AdminUsers() {
                   <thead className="bg-slate-50 dark:bg-white/5 border-b border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/60 font-semibold uppercase tracking-wider">
                     <tr>
                       <th className="py-3.5 px-4">Người dùng</th>
-                      <th className="py-3.5 px-4">Vai trò (Role)</th>
+                      <th className="py-3.5 px-4">Vai trò</th>
                       <th className="py-3.5 px-4 text-center">Trạng thái</th>
                       <th className="py-3.5 px-4">Ngày đăng ký</th>
                       <th className="py-3.5 px-4 text-right">Thao tác</th>
@@ -820,7 +820,7 @@ export default function AdminUsers() {
       )}
 
       {/* ------------------------------------------------------------- */}
-      {/* TAB 3: SETTINGS (ANTI-CHEAT THRESHOLD) */}
+      {/* Tab cấu hình giám sát gian lận. */}
       {/* ------------------------------------------------------------- */}
       {activeTab === 'settings' && (
         <div className="max-w-3xl">
