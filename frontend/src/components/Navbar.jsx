@@ -59,18 +59,18 @@ export default function Navbar() {
       <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
         <LayoutDashboard size={16} /> Trang chủ
       </Link>
-      <Link to="/dashboard#quiz-library" className="nav-item">
+      <a href="/dashboard#quiz-library" className="nav-item">
         <BookOpen size={16} /> Kho đề thi
-      </Link>
+      </a>
       {canManage && (
-        <Link to="/dashboard#recent-submissions" className="nav-item">
+        <a href="/dashboard#recent-submissions" className="nav-item">
           <BarChart2 size={16} /> Giám sát
           <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
-        </Link>
+        </a>
       )}
-      <Link to="/dashboard#quick-review" className="nav-item">
+      <a href="/dashboard#quick-review" className="nav-item">
         <Coffee size={16} /> Ôn nhanh
-      </Link>
+      </a>
       {user?.role === 'admin' && (
         <Link to="/admin/users" className={`nav-item ${isActive('/admin/users') ? 'is-active' : ''}`}>
           <Users size={16} /> Người dùng

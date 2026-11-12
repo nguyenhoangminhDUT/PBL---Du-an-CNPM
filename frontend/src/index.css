@@ -423,6 +423,19 @@ select.input {
   color: var(--color-primary);
 }
 
+.mobile-nav-item {
+  width: 100%;
+}
+
+.mobile-nav-item:hover {
+  text-decoration: none;
+}
+
+.dashboard-metric:is(button):hover {
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
 .nav-alert-dot {
   width: 7px;
   height: 7px;
@@ -436,5 +449,110 @@ select.input {
 
 .site-footer {
   border-top: 1px solid var(--card-border);
+  color: var(--text-secondary);
+}
+
+.dashboard-tab {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dashboard-tab:hover,
+.dashboard-tab.is-active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.dashboard-tab-count {
+  display: inline-flex;
+  min-width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.dashboard-metric {
+  display: flex;
+  min-height: 100px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 16px;
+  background-color: var(--card-bg);
+  padding: 16px;
+  text-align: left;
+}
+
+.dashboard-metric-value {
+  color: var(--text-primary);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.dashboard-metric-label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.topic-card {
+  display: flex;
+  min-height: 156px;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  background-color: var(--card-bg);
+  padding: 16px;
+  text-align: left;
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.topic-card:hover,
+.topic-card.is-selected {
+  border-color: var(--color-primary);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+  transform: translateY(-1px);
+}
+
+.topic-icon,
+.topic-create-icon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 12px;
+  background-color: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.topic-hot {
+  border-radius: 9999px;
+  background-color: var(--color-primary-soft);
+  padding: 4px 8px;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.topic-card-create {
+  justify-content: center;
+  border-style: dashed;
   color: var(--text-secondary);
 }
