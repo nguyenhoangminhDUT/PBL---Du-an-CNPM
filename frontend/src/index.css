@@ -4,35 +4,50 @@
 
 @layer base {
   :root {
-    --bg-page: #f8fafc;
-    --text-primary: #0f172a;
-    --text-secondary: #334155;
-    --text-muted: #64748b;
-    --text-faint: #94a3b8;
-    --card-bg: #ffffff;
-    --card-border: rgba(15, 23, 42, 0.08);
-    --modal-bg: #ffffff;
-    --modal-border: rgba(15, 23, 42, 0.12);
-    --input-bg: #ffffff;
-    --input-border: rgba(15, 23, 42, 0.14);
-    --panel-bg: #f8fafc;
-    --grid-line: rgba(15, 23, 42, 0.03);
+    --page-bg: #FAFAFB;
+    --bg-page: #FAFAFB;
+    --text-primary: #1B1B24;
+    --text-secondary: #6B6B7B;
+    --text-muted: #6B6B7B;
+    --text-faint: #8A8A98;
+    --card-bg: #FFFFFF;
+    --card-border: #E8E8EC;
+    --modal-bg: #FFFFFF;
+    --modal-border: #E8E8EC;
+    --input-bg: #FFFFFF;
+    --input-border: #D8D8DE;
+    --panel-bg: #FFFFFF;
+    --grid-line: transparent;
+    --color-primary: #E11D2E;
+    --color-primary-hover: #C21423;
+    --color-primary-soft: #FDECEE;
+    --color-warning: #B45309;
+    --color-warning-soft: #FEF3C7;
+    --color-success: #12A36B;
+    --font-family: 'Be Vietnam Pro', sans-serif;
   }
 
   html.dark {
-    --bg-page: #090d16;
-    --text-primary: #f8fafc;
-    --text-secondary: #cbd5e1;
-    --text-muted: #94a3b8;
-    --text-faint: #64748b;
-    --card-bg: #111628;
-    --card-border: rgba(255, 255, 255, 0.08);
-    --modal-bg: #151b32;
-    --modal-border: rgba(255, 255, 255, 0.12);
-    --input-bg: #171d36;
-    --input-border: rgba(255, 255, 255, 0.12);
-    --panel-bg: #0d1222;
-    --grid-line: rgba(255, 255, 255, 0.03);
+    --page-bg: #14141B;
+    --bg-page: #14141B;
+    --text-primary: #F4F4F6;
+    --text-secondary: #B4B4C0;
+    --text-muted: #A0A0AE;
+    --text-faint: #858592;
+    --card-bg: #1E1E28;
+    --card-border: #34343F;
+    --modal-bg: #1E1E28;
+    --modal-border: #34343F;
+    --input-bg: #191922;
+    --input-border: #41414C;
+    --panel-bg: #1E1E28;
+    --grid-line: transparent;
+    --color-primary: #FF5A68;
+    --color-primary-hover: #FF7480;
+    --color-primary-soft: rgba(255, 90, 104, 0.14);
+    --color-warning: #FBBF24;
+    --color-warning-soft: rgba(180, 83, 9, 0.2);
+    --color-success: #38C98C;
   }
 
   * { box-sizing: border-box; }
@@ -40,16 +55,17 @@
 
   /* Universal Accessible Keyboard Focus Ring (Tâm lý Keyboard Only Pattern) */
   :focus-visible {
-    outline: 2px solid #6366f1 !important;
-    outline-offset: 2px !important;
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25) !important;
+    outline: 2px solid var(--color-primary) !important;
+    outline-offset: 3px !important;
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 22%, transparent) !important;
     border-radius: inherit;
   }
 
   body {
-    font-family: 'Be Vietnam Pro', 'Plus Jakarta Sans', sans-serif;
+    font-family: var(--font-family);
     background-color: var(--bg-page);
     color: var(--text-primary);
+    min-width: 320px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -57,8 +73,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
-    letter-spacing: -0.02em;
+    font-family: var(--font-family);
+    letter-spacing: -0.03em;
   }
 }
 
@@ -258,3 +274,127 @@ html.dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border
 html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.25); }
 html:not(.dark) ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.18); border-radius: 99px; }
 html:not(.dark) ::-webkit-scrollbar-thumb:hover { background: rgba(0,0,0,0.3); }
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body,
+.grid-bg {
+  background-color: var(--page-bg);
+  color: var(--text-primary);
+}
+
+.grid-bg {
+  min-height: 100vh;
+  background-image: none;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button,
+input,
+textarea,
+select,
+.font-display,
+.font-body,
+.font-mono {
+  font-family: var(--font-family);
+}
+
+:is(.btn-primary, a.btn-primary, button.btn-primary) {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--color-primary) 18%, transparent);
+}
+
+:is(.btn-primary, a.btn-primary, button.btn-primary):hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.btn-secondary {
+  color: var(--text-primary);
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+}
+
+.card,
+.center-stage-card,
+.panel-sidebar,
+.interactive-card,
+.modal-card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  border-radius: 18px;
+  color: var(--text-primary);
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+.input,
+input.input,
+textarea.input,
+select.input {
+  background-color: var(--input-bg);
+  border-color: var(--input-border);
+  color: var(--text-primary);
+}
+
+.text-brand-400,
+.text-brand-500,
+.text-brand-600,
+.text-brand-700 {
+  color: var(--color-primary);
+}
+
+.bg-brand-50,
+.bg-brand-100 {
+  background-color: var(--color-primary-soft);
+}
+
+.bg-brand-500,
+.bg-brand-600 {
+  background-color: var(--color-primary);
+}
+
+.border-brand-200,
+.border-brand-300,
+.border-brand-400,
+.border-brand-500,
+.border-brand-600 {
+  border-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+}
+
+.text-emerald-500,
+.text-emerald-600,
+.text-emerald-700,
+.dark .text-emerald-300,
+.dark .text-emerald-400 {
+  color: var(--color-success);
+}
+
+.text-amber-600,
+.text-amber-700,
+.dark .text-amber-300,
+.dark .text-amber-400 {
+  color: var(--color-warning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

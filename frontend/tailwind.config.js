@@ -6,22 +6,22 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#f0f4ff',
-          100: '#e0e9ff',
-          200: '#c7d6fe',
-          300: '#a5b8fd',
-          400: '#8196fa',
-          500: '#6272f5',
-          600: '#4f55e9',
-          700: '#4244d0',
-          800: '#3739a8',
-          900: '#313585',
+          50: '#FDECEE',
+          100: '#FBD9DD',
+          200: '#F5AAB5',
+          300: '#EF7787',
+          400: '#E94B5D',
+          500: '#E11D2E',
+          600: '#D9192A',
+          700: '#C21423',
+          800: '#9F1623',
+          900: '#76141D',
         }
       },
       fontFamily: {
-        display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
-        body: ['"Be Vietnam Pro"', '"Plus Jakarta Sans"', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace']
+        display: ['"Be Vietnam Pro"', 'sans-serif'],
+        body: ['"Be Vietnam Pro"', 'sans-serif'],
+        mono: ['"Be Vietnam Pro"', 'sans-serif']
       },
       animation: {
         'fade-in': 'fadeIn 0.4s ease-out',
