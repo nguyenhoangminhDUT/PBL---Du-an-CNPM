@@ -1111,6 +1111,46 @@ html.dark .login-page {
   font-weight: 400;
 }
 
+.login-demo-group {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--landing-line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+}
+
+.login-demo-label {
+  font-size: 13px;
+  color: var(--landing-muted);
+}
+
+.login-demo-chips {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.login-demo-chip {
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: 1px solid var(--landing-line);
+  background: var(--landing-soft);
+  color: var(--landing-brand-dark);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.login-demo-chip:hover {
+  background: var(--landing-brand);
+  color: #fff;
+  border-color: var(--landing-brand);
+}
+
 .login-register {
   margin: 10px 0 0;
   color: var(--landing-muted);
