@@ -1,202 +1,216 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import { Button, Card, Input } from '../components/ui'
-import { BookOpen, Eye, EyeOff, Loader2, Sparkles, UserCheck, ShieldCheck, GraduationCap, ArrowRight } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  Eye,
+  EyeOff,
+  GraduationCap,
+  Loader2,
+  ShieldCheck,
+  Sparkles,
+  UserRound
+} from 'lucide-react'
+
+const roles = {
+  teacher: {
+    name: 'Giảng viên',
+    description: 'Soạn đề, theo dõi lớp và giám sát',
+    email: 'mn@gmail.com',
+    welcome: 'Minh',
+    icon: UserRound,
+    heading: 'Soạn đề trong vài giây.'
+  },
+  student: {
+    name: 'Sinh viên',
+    description: 'Ôn luyện, làm bài thi, xem kết quả',
+    email: 'student@pbl.edu.vn',
+    welcome: 'bạn',
+    icon: GraduationCap,
+    heading: 'Làm bài đúng sức của bạn.'
+  },
+  admin: {
+    name: 'Quản trị',
+    description: 'Quản lý người dùng và hệ thống',
+    email: 'admin@pbl.edu.vn',
+    welcome: 'quản trị viên',
+    icon: ShieldCheck,
+    heading: 'Nắm toàn bộ hệ thống.'
+  }
+}
 
 export default function Login() {
   const { login } = useAuth()
   const navigate = useNavigate()
+  const [role, setRole] = useState('teacher')
+  const [step, setStep] = useState(1)
   const [form, setForm] = useState({ email: '', password: '' })
-  const [showPw, setShowPw] = useState(false)
+  const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
-  const [selectedDemoRole, setSelectedDemoRole] = useState(null)
+  const [ready, setReady] = useState(false)
 
-  const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
+  const selectRole = selectedRole => {
+    setRole(selectedRole)
+    setForm({ email: '', password: '' })
+    setError('')
+    setReady(false)
+    setStep(2)
+  }
 
-  // 1-Click Quick Demo Login (Satisficing & Instant Gratification)
-  const handleQuickLogin = async (email, password, roleLabel) => {
-    setSelectedDemoRole(roleLabel)
-    setForm({ email, password })
+  const fillDemo = () => {
+    setForm({ email: roles[role].email, password: '123456' })
+    setError('')
+  }
+
+  const submit = async event => {
+    event.preventDefault()
     setError('')
     setLoading(true)
+    setReady(false)
+    setStep(3)
+
     try {
-      await login(email, password)
-      navigate('/dashboard')
+      await login(form.email.trim(), form.password)
+      setReady(true)
     } catch (err) {
-      setError(err.message === 'Invalid credentials' ? 'Email hoặc mật khẩu không chính xác' : err.message)
+      setError(err.message === 'Invalid credentials' ? 'Email hoặc mật khẩu không chính xác.' : err.message)
+      setStep(2)
     } finally {
       setLoading(false)
     }
   }
 
-  const submit = async (e) => {
-    e.preventDefault()
-    setError('')
-    setLoading(true)
-    try {
-      await login(form.email, form.password)
-      navigate('/dashboard')
-    } catch (err) {
-      setError(err.message === 'Invalid credentials' ? 'Email hoặc mật khẩu không chính xác' : err.message)
-    } finally {
-      setLoading(false)
-    }
-  }
+  const activeRole = roles[role]
+  const ActiveRoleIcon = activeRole.icon
 
   return (
-    <div className="auth-page mx-auto flex min-h-[calc(100vh-10rem)] max-w-[1160px] items-center justify-center px-4 py-10 sm:py-14">
-      <div className="w-full max-w-md">
-        {/* Brand Header */}
-        <div className="text-center mb-8">
-          <div className="mb-6 inline-flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-600 text-white">
-              <BookOpen size={22} />
-            </span>
-            <span className="text-xl font-bold text-brand-600">DUTQuiz</span>
-          </div>
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Chào mừng trở lại
-          </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            Đăng nhập để tiếp tục ôn thi và quản lý đề trắc nghiệm.
-          </p>
+    <main className="login-page">
+      <section className="login-showcase">
+        <Link to="/" className="login-logo" aria-label="DUTQuiz - Trang chủ">
+          <img src="/images/dutquiz-logo.png" alt="" />
+          <span>DUTQuiz</span>
+        </Link>
+        <div className="login-showcase-heading">
+          <span>{role === 'teacher' ? 'Dành cho giảng viên' : role === 'student' ? 'Dành cho sinh viên' : 'Dành cho quản trị viên'}</span>
+          <h2>{activeRole.heading}</h2>
         </div>
-
-        {/* 1-Click Demo Accounts Selector (Satisficing Pattern) */}
-        <div className="mb-6 p-3.5 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200/80 dark:border-white/10 backdrop-blur-md">
-          <div className="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-white/60 mb-2.5 px-0.5">
-            <span className="flex items-center gap-1.5 text-slate-900 dark:text-white">
-              <Sparkles size={13} className="text-brand-500 animate-pulse" />
-              Đăng nhập nhanh để dùng thử
-            </span>
-            <span className="text-[10px] text-slate-500 dark:text-slate-400">Mật khẩu demo: 123456</span>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleQuickLogin('mn@gmail.com', '123456', 'teacher')}
-              className={`p-2.5 rounded-xl border text-center transition-all text-xs font-semibold flex flex-col items-center gap-1 group ${
-                selectedDemoRole === 'teacher'
-                  ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 shadow-sm'
-                  : 'border-slate-200 dark:border-white/5 bg-white dark:bg-white/5 text-slate-700 dark:text-white/80 hover:border-brand-400 hover:bg-slate-50 dark:hover:bg-white/10'
-              }`}
-            >
-              <UserCheck size={16} className="text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform" />
-              <span>Giảng viên</span>
-            </button>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleQuickLogin('student@pbl.edu.vn', '123456', 'student')}
-              className={`p-2.5 rounded-xl border text-center transition-all text-xs font-semibold flex flex-col items-center gap-1 group ${
-                selectedDemoRole === 'student'
-                  ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 shadow-sm'
-                  : 'border-slate-200 dark:border-white/5 bg-white dark:bg-white/5 text-slate-700 dark:text-white/80 hover:border-brand-400 hover:bg-slate-50 dark:hover:bg-white/10'
-              }`}
-            >
-              <GraduationCap size={16} className="text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform" />
-              <span>Sinh viên</span>
-            </button>
-
-            <button
-              type="button"
-              disabled={loading}
-              onClick={() => handleQuickLogin('admin@pbl.edu.vn', '123456', 'admin')}
-              className={`p-2.5 rounded-xl border text-center transition-all text-xs font-semibold flex flex-col items-center gap-1 group ${
-                selectedDemoRole === 'admin'
-                  ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 shadow-sm'
-                  : 'border-slate-200 dark:border-white/5 bg-white dark:bg-white/5 text-slate-700 dark:text-white/80 hover:border-brand-400 hover:bg-slate-50 dark:hover:bg-white/10'
-              }`}
-            >
-              <ShieldCheck size={16} className="text-brand-600 dark:text-brand-400 group-hover:scale-110 transition-transform" />
-              <span>Quản trị viên</span>
-            </button>
+        <div className="login-preview">
+          <span className="login-preview-tag"><Check size={15} /> Đã soạn xong 3 câu</span>
+          <div className="login-preview-title"><Sparkles size={18} /> Tạo đề bằng AI</div>
+          <div className="login-preview-prompt">3 câu về PERT và đường găng, mức vừa</div>
+          <div className="login-preview-question">
+            <strong>Câu 1. Thời gian kỳ vọng của PERT 3 điểm là gì?</strong>
+            <span className="is-correct"><i>A</i>(O + 4M + P) / 6</span>
+            <span><i>B</i>(O + M + P) / 3</span>
+            <span><i>C</i>(O + P) / 2</span>
           </div>
         </div>
+      </section>
 
-        {/* Main Login Card */}
-        <Card className="p-6 sm:p-8">
-          {error && (
-            <div className="bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 rounded-xl px-4 py-3 text-rose-600 dark:text-rose-400 text-xs sm:text-sm mb-5 flex items-center gap-2 animate-fade-in font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping shrink-0" />
-              <span>{error}</span>
+      <section className="login-main">
+        <Link to="/" className="login-back"><ArrowLeft size={17} /> Về trang chủ</Link>
+        <div className="login-box">
+          <div className="login-progress" aria-label={`Bước ${step} trên 3`}>
+            {[1, 2, 3].map(item => <i key={item} className={step >= item ? 'is-active' : ''} />)}
+          </div>
+
+          {step === 1 && (
+            <div className="login-step">
+              <h1>Bạn đăng nhập với vai trò nào?</h1>
+              <p className="login-subtitle">Chọn một vai trò, bước sau là nhập tài khoản.</p>
+              <div className="login-role-list">
+                {Object.entries(roles).map(([key, item]) => {
+                  const Icon = item.icon
+                  return (
+                    <button className="login-role" key={key} type="button" onClick={() => selectRole(key)}>
+                      <span className="login-role-icon"><Icon size={22} /></span>
+                      <span className="login-role-copy"><strong>{item.name}</strong><small>{item.description}</small></span>
+                      <ArrowRight size={19} className="login-role-arrow" />
+                    </button>
+                  )
+                })}
+              </div>
             </div>
           )}
 
-          <form onSubmit={submit} className="space-y-4">
-            <div>
-              <label className="label">Địa chỉ email</label>
-              <Input
-                type="email"
-                placeholder="Nhập địa chỉ email"
-                value={form.email}
-                onChange={e => set('email', e.target.value)}
-                required
-                autoFocus
-              />
-            </div>
+          {step === 2 && (
+            <div className="login-step">
+              <span className="login-selected-role"><ActiveRoleIcon size={17} /> {activeRole.name}</span>
+              <h1>Chào mừng trở lại</h1>
+              <p className="login-subtitle">Nhập email và mật khẩu của bạn.</p>
 
-            <div>
-              <div className="flex items-center justify-between mb-1.5">
-                <label className="label mb-0">Mật khẩu</label>
-              </div>
-              <div className="relative">
-                <Input
-                  type={showPw ? 'text' : 'password'}
-                  className="pr-11"
-                  placeholder="Nhập mật khẩu của bạn…"
-                  value={form.password}
-                  onChange={e => set('password', e.target.value)}
-                  required
-                />
-                <button
-                  type="button"
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:text-white/40 dark:hover:text-white transition-colors p-1"
-                  onClick={() => setShowPw(s => !s)}
-                  title={showPw ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
-                >
-                  {showPw ? <EyeOff size={16} /> : <Eye size={16} />}
+              {error && <div className="login-error" role="alert">{error}</div>}
+
+              <form className="login-form" onSubmit={submit}>
+                <div className="login-field">
+                  <input
+                    id="login-email"
+                    type="email"
+                    placeholder=" "
+                    autoComplete="email"
+                    required
+                    value={form.email}
+                    onChange={event => setForm(current => ({ ...current, email: event.target.value }))}
+                  />
+                  <label htmlFor="login-email">Địa chỉ email</label>
+                </div>
+                <div className="login-field">
+                  <input
+                    id="login-password"
+                    type={showPassword ? 'text' : 'password'}
+                    placeholder=" "
+                    autoComplete="current-password"
+                    required
+                    value={form.password}
+                    onChange={event => setForm(current => ({ ...current, password: event.target.value }))}
+                  />
+                  <label htmlFor="login-password">Mật khẩu</label>
+                  <button
+                    className="login-password-toggle"
+                    type="button"
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
+                    onClick={() => setShowPassword(value => !value)}
+                  >
+                    {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                  </button>
+                </div>
+                <button className="login-submit" type="submit" disabled={loading}>
+                  {loading ? <><Loader2 size={18} className="login-spinner" /> Đang xác thực...</> : <>Đăng nhập <ArrowRight size={18} /></>}
                 </button>
-              </div>
+              </form>
+
+              <button className="login-back-role" type="button" onClick={() => { setError(''); setStep(1) }}>
+                <ArrowLeft size={16} /> Chọn vai trò khác
+              </button>
+              <button className="login-demo" type="button" onClick={fillDemo}>
+                Dùng tài khoản demo <span>(mật khẩu 123456)</span>
+              </button>
+              <p className="login-register">Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link></p>
             </div>
+          )}
 
-            <Button
-              type="submit"
-              className="mt-2 flex w-full items-center justify-center gap-2 py-3"
-              disabled={loading}
-            >
-              {loading ? (
-                <>
-                  <Loader2 size={16} className="animate-spin" />
-                  <span>Đang xác thực thông tin…</span>
-                </>
-              ) : (
-                <>
-                  <span>Đăng nhập</span>
-                  <ArrowRight size={15} />
-                </>
-              )}
-            </Button>
-          </form>
-        </Card>
-
-        {/* Footer Navigation */}
-        <div className="text-center mt-6 space-y-2">
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Chưa có tài khoản?{' '}
-            <Link to="/register" className="text-brand-600 dark:text-brand-400 hover:underline font-semibold">
-              Đăng ký tài khoản mới
-            </Link>
-          </p>
-          <p className="text-xs text-slate-600 dark:text-slate-400">
-            Tài khoản của bạn được bảo vệ an toàn.
-          </p>
+          {step === 3 && (
+            <div className="login-step login-ready-step">
+              <h1>{ready ? `Chào ${activeRole.welcome}, mọi thứ đã sẵn sàng` : 'Đang chuẩn bị cho bạn…'}</h1>
+              <p className="login-subtitle">{ready ? 'Bạn đã đăng nhập thành công.' : 'Đang xác thực thông tin đăng nhập.'}</p>
+              <ul className="login-checklist">
+                <li className={ready ? 'is-done' : 'is-running'}>
+                  <i>{ready ? <Check size={15} /> : <Loader2 size={15} />}</i>
+                  Xác thực tài khoản
+                </li>
+                <li className={ready ? 'is-done' : ''}><i>{ready ? <Check size={15} /> : null}</i>Tải đề thi và dữ liệu lớp</li>
+                <li className={ready ? 'is-done' : ''}><i>{ready ? <Check size={15} /> : null}</i>Sẵn sàng</li>
+              </ul>
+              <button className="login-submit" type="button" disabled={!ready} onClick={() => navigate('/dashboard')}>
+                {ready ? <>Vào bảng điều khiển <ArrowRight size={18} /></> : <><Loader2 size={18} className="login-spinner" /> Đang xác thực...</>}
+              </button>
+            </div>
+          )}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   )
 }

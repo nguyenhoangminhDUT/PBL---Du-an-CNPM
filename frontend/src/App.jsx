@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { useAuth } from './context/AuthContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -32,9 +32,11 @@ function PrivateRoute({ children, allowedRoles, role }) {
 
 export default function App() {
   const { user } = useAuth()
+  const { pathname } = useLocation()
+  const hasCustomLayout = pathname === '/' || pathname === '/login'
   return (
-    <div className="min-h-screen grid-bg">
-      <Navbar />
+    <div className={hasCustomLayout ? 'min-h-screen' : 'min-h-screen grid-bg'}>
+      {!hasCustomLayout && <Navbar />}
       <Routes>
         <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Landing />} />
         <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
@@ -48,7 +50,7 @@ export default function App() {
         <Route path="/my-results" element={<PrivateRoute><MyResults /></PrivateRoute>} />
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
-      <Footer />
+      {!hasCustomLayout && <Footer />}
     </div>
   )
 }

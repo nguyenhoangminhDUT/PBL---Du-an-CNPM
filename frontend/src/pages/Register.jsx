@@ -38,9 +38,7 @@ export default function Register() {
         {/* Brand Header */}
         <div className="text-center mb-8">
           <div className="mb-6 inline-flex items-center gap-3">
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-brand-600 text-white">
-              <BookOpen size={22} />
-            </span>
+            <img src="/images/dutquiz-logo.png" alt="" className="h-11 w-11 rounded-xl object-cover" />
             <span className="text-xl font-bold text-brand-600">DUTQuiz</span>
           </div>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
