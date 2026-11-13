@@ -48,6 +48,7 @@ export default function Navbar() {
 
   const isActive = (path) => location.pathname === path
   const isDashboardPage = location.pathname === '/dashboard'
+  const isAuthPage = ['/login', '/register'].includes(location.pathname)
   const roleText = {
     teacher: 'Giảng viên',
     student: 'Sinh viên',
@@ -91,7 +92,7 @@ export default function Navbar() {
   )
 
   return (
-    <nav className={`site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-nav' : ''}`}>
+    <nav className={`site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-nav' : ''} ${isAuthPage ? 'auth-nav' : ''}`}>
       <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="DUTQuiz - Trang chủ">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white shadow-sm">

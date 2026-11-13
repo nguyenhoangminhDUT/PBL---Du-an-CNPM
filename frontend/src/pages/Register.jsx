@@ -33,7 +33,7 @@ export default function Register() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-10rem)] max-w-[1160px] items-center justify-center px-4 py-10 sm:py-14">
+    <div className="auth-page mx-auto flex min-h-[calc(100vh-10rem)] max-w-[1160px] items-center justify-center px-4 py-10 sm:py-14">
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="text-center mb-8">

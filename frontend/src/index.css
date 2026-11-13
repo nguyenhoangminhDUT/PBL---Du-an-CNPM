@@ -2430,3 +2430,105 @@ html.dark .dashboard-table td {
     gap: 7px;
   }
 }
+
+.auth-page {
+  --color-primary: #3F72D9;
+  --color-primary-hover: #315DB6;
+  --color-primary-soft: #EDF3FF;
+}
+
+html.dark .auth-page {
+  --color-primary: #78A0FF;
+  --color-primary-hover: #5D8AF2;
+  --color-primary-soft: rgba(91, 137, 238, 0.15);
+}
+
+.auth-page [class*="text-brand-"] {
+  color: var(--color-primary);
+}
+
+.auth-page [class*="bg-brand-50"],
+.auth-page [class*="bg-brand-100"] {
+  background-color: var(--color-primary-soft);
+}
+
+.auth-page [class~="bg-brand-500"],
+.auth-page [class~="bg-brand-600"] {
+  background-color: var(--color-primary);
+}
+
+.dark .auth-page [class*="dark:bg-brand-500/15"] {
+  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+}
+
+.dark .auth-page [class*="dark:bg-brand-500/20"] {
+  background-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+}
+
+.auth-page [class*="border-brand-"],
+.auth-page [class*="ring-brand-"] {
+  --tw-ring-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  border-color: color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+
+.auth-page [class*="hover:border-brand-"]:hover {
+  border-color: var(--color-primary);
+}
+
+.auth-page .btn-primary {
+  background-color: var(--color-primary);
+}
+
+.auth-page .btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.auth-page .input:focus {
+  --tw-ring-color: color-mix(in srgb, var(--color-primary) 45%, transparent);
+  border-color: var(--color-primary);
+}
+
+.auth-nav {
+  --color-primary: #3F72D9;
+  --color-primary-hover: #315DB6;
+  --color-primary-soft: #EDF3FF;
+}
+
+html.dark .auth-nav {
+  --color-primary: #78A0FF;
+  --color-primary-hover: #5D8AF2;
+  --color-primary-soft: rgba(91, 137, 238, 0.15);
+}
+
+.auth-nav .bg-brand-600 {
+  background-color: var(--color-primary);
+}
+
+.auth-nav .text-brand-600,
+.auth-nav .text-brand-400 {
+  color: var(--color-primary);
+}
+
+.auth-nav .btn-primary {
+  background-color: var(--color-primary);
+}
+
+.auth-nav .btn-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+}
+
+.auth-footer {
+  --color-primary: #3F72D9;
+}
+
+html.dark .auth-footer {
+  --color-primary: #78A0FF;
+}
+
+.auth-footer .text-brand-600 {
+  color: var(--color-primary);
+}
+
+.auth-footer .bg-brand-600 {
+  background-color: var(--color-primary);
+}
