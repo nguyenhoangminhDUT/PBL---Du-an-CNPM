@@ -1338,27 +1338,41 @@ export default function Dashboard() {
                   </div>
                 </div>
 
-                {/* Main CTA QLDA */}
-                <div className="featured-exam__actions">
-                  {qldaMidtermMaster && (
-                    <Link
-                      to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
-                      className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
-                    >
-                      <Lightbulb size={16} />
-                      <span>Vào ôn giữa kỳ ({qldaMidtermMaster?.questions?.length || 385} câu)</span>
-                    </Link>
-                  )}
-                  {qldaMidtermTest && (
-                    <Link
-                      to={`/quiz/play/${qldaMidtermTest._id || qldaMidtermTest.id}`}
-                      className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
-                    >
-                      <Play size={12} fill="currentColor" />
-                      <span>Thi Thử Giữa Kỳ (40 Câu • 45p)</span>
-                    </Link>
-                  )}
-                </div>
+                <aside className="featured-exam__spotlight">
+                  <div className="featured-exam__stat">
+                    <span className="featured-exam__stat-label">Ngân hàng câu hỏi</span>
+                    <div className="featured-exam__stat-value">
+                      <strong>{qldaMidtermMaster?.questions?.length || 385}</strong>
+                      <span>câu</span>
+                    </div>
+                    <span className="featured-exam__stat-detail">
+                      {qldaQuizzes.length > 0 ? `${qldaQuizzes.length} bộ đề theo chủ đề` : 'Đang cập nhật chủ đề'}
+                    </span>
+                  </div>
+                  <div className="featured-exam__actions">
+                    {qldaMidtermMaster && (
+                      <Link
+                        to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
+                        className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
+                      >
+                        <Lightbulb size={16} />
+                        <span>Vào ôn giữa kỳ</span>
+                      </Link>
+                    )}
+                    {qldaMidtermTest && (
+                      <Link
+                        to={`/quiz/play/${qldaMidtermTest._id || qldaMidtermTest.id}`}
+                        className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
+                      >
+                        <Play size={12} fill="currentColor" />
+                        <span>Thi thử · 40 câu · 45 phút</span>
+                      </Link>
+                    )}
+                    {!qldaMidtermMaster && !qldaMidtermTest && (
+                      <p className="featured-exam__empty">Bộ đề đang cập nhật. Bạn có thể khám phá kho đề bên dưới.</p>
+                    )}
+                  </div>
+                </aside>
               </div>
             )}
 
@@ -1417,27 +1431,41 @@ export default function Dashboard() {
                         </div>
                       </div>
 
-                      {/* Main CTA */}
-                      <div className="featured-exam__actions">
-                        {finalExamQuiz && (
-                          <Link
-                            to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
-                            className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
-                          >
-                            <Lightbulb size={16} />
-                            <span>Vào ôn cuối kỳ ({allCount} câu)</span>
-                          </Link>
-                        )}
-                        {midtermQuiz && (
-                          <Link
-                            to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
-                            className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
-                          >
-                            <BookOpen size={13} />
-                            <span>Ôn Trọng Tâm Giữa Kỳ ({midtermCount} Câu)</span>
-                          </Link>
-                        )}
-                      </div>
+                      <aside className="featured-exam__spotlight">
+                        <div className="featured-exam__stat">
+                          <span className="featured-exam__stat-label">Ngân hàng câu hỏi</span>
+                          <div className="featured-exam__stat-value">
+                            <strong>{allCount}</strong>
+                            <span>câu</span>
+                          </div>
+                          <span className="featured-exam__stat-detail">
+                            {topicQuizzes.length > 0 ? `${topicQuizzes.length} bộ đề theo chủ đề` : 'Đang cập nhật chủ đề'}
+                          </span>
+                        </div>
+                        <div className="featured-exam__actions">
+                          {finalExamQuiz && (
+                            <Link
+                              to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
+                              className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold"
+                            >
+                              <Lightbulb size={16} />
+                              <span>Vào ôn cuối kỳ</span>
+                            </Link>
+                          )}
+                          {midtermQuiz && (
+                            <Link
+                              to={`/quiz/play/${midtermQuiz._id || midtermQuiz.id}?mode=practice`}
+                              className="btn-secondary py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 text-slate-700 dark:text-white/80 hover:text-slate-900 dark:hover:text-white"
+                            >
+                              <BookOpen size={13} />
+                              <span>Ôn giữa kỳ · {midtermCount} câu</span>
+                            </Link>
+                          )}
+                          {!finalExamQuiz && !midtermQuiz && (
+                            <p className="featured-exam__empty">Bộ đề đang cập nhật. Bạn có thể khám phá kho đề bên dưới.</p>
+                          )}
+                        </div>
+                      </aside>
                     </>
                   )
                 })()}
@@ -1448,7 +1476,8 @@ export default function Dashboard() {
           {/* Khu vực ôn nhanh 5 phút. */}
           <section id="quick-review" className="quick-review-panel mb-6">
             <div className="quick-review-mark">
-                <Coffee size={20} />
+                <span>05</span>
+                <small>phút</small>
             </div>
             <div className="quick-review-copy">
                 <p className="quick-review-eyebrow">Khoảng nghỉ có ích</p>
