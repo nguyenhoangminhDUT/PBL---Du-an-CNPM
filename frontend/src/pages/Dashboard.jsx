@@ -1262,74 +1262,66 @@ export default function Dashboard() {
           )}
 
           {/* BANNER NỔI BẬT: KHU VỰC ÔN THI TRỌNG TÂM CÁC MÔN HỌC (QUẢN LÝ DỰ ÁN CNTT & CÔNG NGHỆ PHẦN MỀM) */}
-          <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-[var(--card-bg)]">
+          <div className="featured-exam mb-6">
 
             {/* Subject Switcher Tabs */}
-            <div className="px-5 sm:px-6 pt-4 pb-2 border-b border-slate-200/60 dark:border-white/10 flex flex-wrap items-center justify-between gap-3 relative z-10">
-              <div className="flex items-center gap-1.5 p-1 rounded-2xl bg-white/70 dark:bg-black/30 border border-slate-200/80 dark:border-white/10">
+            <div className="featured-exam__tabs">
+              <div className="featured-exam__tab-list">
                 <button
                   type="button"
                   onClick={() => setBannerSubjectTab('qlda')}
-                  className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
-                    bannerSubjectTab === 'qlda'
-                      ? 'bg-brand-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  className={`featured-exam__tab ${bannerSubjectTab === 'qlda' ? 'is-active' : ''}`}
                 >
                   <Sparkles size={13} />
                   <span>Quản lý dự án CNTT · Ôn giữa kỳ</span>
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">{qldaMidtermMaster?.questions?.length || 385} câu</span>
+                  <span className="featured-exam__tab-count">{qldaMidtermMaster?.questions?.length || 385} câu</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setBannerSubjectTab('cnpm')}
-                  className={`px-3 py-1.5 rounded-xl font-bold text-xs flex items-center gap-1.5 transition-all ${
-                    bannerSubjectTab === 'cnpm'
-                      ? 'bg-brand-600 text-white shadow-sm'
-                      : 'text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  className={`featured-exam__tab ${bannerSubjectTab === 'cnpm' ? 'is-active' : ''}`}
                 >
                   <GraduationCap size={13} />
                   <span>Công nghệ phần mềm · Ôn cuối kỳ</span>
-                  <span className="ml-1 px-1.5 py-0.2 rounded-full text-[10px] bg-white/20 text-white font-mono">133 câu</span>
+                  <span className="featured-exam__tab-count">133 câu</span>
                 </button>
               </div>
 
-              <div className="hidden sm:flex items-center gap-2 text-[11px] font-semibold text-slate-500 dark:text-white/50">
+              <div className="featured-exam__aside-note">
                 <span>Có đáp án và giải thích chi tiết cho từng câu</span>
               </div>
             </div>
 
             {/* Tab 1: QUẢN LÝ DỰ ÁN CNTT (ÔN THI GIỮA KỲ) */}
             {bannerSubjectTab === 'qlda' && (
-              <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10 animate-fade-in">
-                <div className="max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2 mb-2">
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-800 dark:text-sky-300 border border-sky-500/30 flex items-center gap-1">
+              <div className="featured-exam__body animate-fade-in">
+                <div className="featured-exam__copy">
+                  <div className="featured-exam__meta">
+                    <span className="featured-exam__pill featured-exam__pill--school">
                       <GraduationCap size={13} /> Ôn Thi Giữa Kỳ Bách Khoa
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/25">
+                    <span className="featured-exam__pill">
                       Bám sát 3 Slide: 1.TongQuanQLDA • 2.ProjectDefinition • 3.Project planning
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                    <span className="featured-exam__pill featured-exam__pill--count">
                       {qldaMidtermMaster?.questions?.length || 385} câu giữa kỳ · 27 bộ đề
                     </span>
                   </div>
-                  <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                  <h2 className="featured-exam__title">
                     Ngân hàng ôn thi giữa kỳ: Quản lý dự án CNTT
                   </h2>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
-                    <span className="font-semibold text-slate-900 dark:text-white">Đề ôn giữa kỳ ({qldaMidtermMaster?.questions?.length || 385} câu):</span>
+                  <p className="featured-exam__description">
+                    <strong>Đề ôn giữa kỳ ({qldaMidtermMaster?.questions?.length || 385} câu):</strong>
                     <span> Ôn tập quản lý dự án, lập kế hoạch, tiến độ, chi phí, rủi ro và chất lượng phần mềm.</span>
                   </p>
 
                   {/* Chuyên đề tags QLDA */}
-                  <div className="flex flex-wrap gap-2 mt-3.5 text-xs">
+                  <div className="featured-exam__topics">
                     {qldaMidtermMaster && (
                       <Link
                         to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
-                        className="px-3 py-1.5 rounded-xl bg-white/95 dark:bg-white/10 hover:bg-sky-50 dark:hover:bg-sky-950/40 border border-sky-300 dark:border-sky-500/30 text-sky-700 dark:text-sky-300 font-bold transition-all flex items-center gap-1.5 shadow-sm"
+                        className="featured-exam__topic"
                       >
                         <span>Toàn diện giữa kỳ ({qldaMidtermMaster.questions?.length || 385} câu)</span>
                       </Link>
@@ -1338,7 +1330,7 @@ export default function Dashboard() {
                       <Link
                         key={q._id || q.id}
                         to={`/quiz/play/${q._id || q.id}?mode=practice`}
-                        className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-indigo-600 dark:hover:text-indigo-400 transition-all flex items-center gap-1.5 shadow-sm"
+                        className="featured-exam__topic"
                       >
                         <span>{q.title.replace('Đề Ôn Thi Giữa Kỳ Trọng Tâm - Quản Lý Dự Án CNTT ', '').replace('Chuyên Đề ', '')}</span>
                       </Link>
@@ -1347,7 +1339,7 @@ export default function Dashboard() {
                 </div>
 
                 {/* Main CTA QLDA */}
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                <div className="featured-exam__actions">
                   {qldaMidtermMaster && (
                     <Link
                       to={`/quiz/play/${qldaMidtermMaster._id || qldaMidtermMaster.id}?mode=practice`}
@@ -1372,7 +1364,7 @@ export default function Dashboard() {
 
             {/* Tab 2: CÔNG NGHỆ PHẦN MỀM (ÔN THI CUỐI KỲ) */}
             {bannerSubjectTab === 'cnpm' && (
-              <div className="p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10 animate-fade-in">
+              <div className="featured-exam__body animate-fade-in">
                 {(() => {
                   const allCount = finalExamQuiz?.questions?.length || 133
                   const midtermCount = midtermQuiz?.questions?.length || 99
@@ -1380,28 +1372,28 @@ export default function Dashboard() {
 
                   return (
                     <>
-                      <div className="max-w-2xl">
-                        <div className="flex flex-wrap items-center gap-2 mb-2">
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                      <div className="featured-exam__copy">
+                        <div className="featured-exam__meta">
+                          <span className="featured-exam__pill featured-exam__pill--school">
                             <GraduationCap size={13} /> Ôn Thi Cuối Kỳ Bách Khoa
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/25">
+                          <span className="featured-exam__pill">
                             Trọn bộ 133 câu hỏi chuẩn hóa SE1–SE5
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-800 dark:text-amber-300">
+                          <span className="featured-exam__pill featured-exam__pill--count">
                             Có lời giải chi tiết
                           </span>
                         </div>
-                        <h2 className="font-display font-extrabold text-xl sm:text-2xl text-slate-900 dark:text-white leading-tight">
+                        <h2 className="featured-exam__title">
                           Ngân hàng ôn thi cuối kỳ: Công nghệ phần mềm
                         </h2>
-                        <p className="text-xs sm:text-sm text-slate-600 dark:text-white/70 mt-1.5 leading-relaxed">
-                          <span className="font-semibold text-slate-900 dark:text-white">Đề ôn cuối kỳ ({allCount} câu):</span>
+                        <p className="featured-exam__description">
+                          <strong>Đề ôn cuối kỳ ({allCount} câu):</strong>
                           <span> Gồm năm chuyên đề từ kiến thức nền tảng đến thiết kế, kiến trúc và kiểm thử phần mềm.</span>
                         </p>
 
                         {/* Chuyên đề tags */}
-                        <div className="flex flex-wrap gap-2 mt-3.5 text-xs">
+                        <div className="featured-exam__topics">
                           {topicQuizzes.map(q => {
                             const count = q.questions?.length || 0
                             let label = q.title
@@ -1416,7 +1408,7 @@ export default function Dashboard() {
                               <Link
                                 key={q._id || q.id}
                                 to={`/quiz/play/${q._id || q.id}?mode=practice`}
-                                className="px-3 py-1.5 rounded-xl bg-white/90 dark:bg-white/10 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-white/15 text-slate-800 dark:text-white font-medium hover:text-emerald-600 dark:hover:text-emerald-400 transition-all flex items-center gap-1.5 shadow-sm"
+                                className="featured-exam__topic"
                               >
                                 <span>{label}</span>
                               </Link>
@@ -1426,7 +1418,7 @@ export default function Dashboard() {
                       </div>
 
                       {/* Main CTA */}
-                      <div className="flex flex-col sm:flex-row lg:flex-col gap-2 shrink-0">
+                      <div className="featured-exam__actions">
                         {finalExamQuiz && (
                           <Link
                             to={`/quiz/play/${finalExamQuiz._id || finalExamQuiz.id}?mode=practice`}
@@ -1454,49 +1446,47 @@ export default function Dashboard() {
           </div>
 
           {/* Khu vực ôn nhanh 5 phút. */}
-          <section id="quick-review" className="mb-6 flex flex-col gap-4 rounded-2xl bg-brand-600 p-5 text-white sm:flex-row sm:items-center sm:justify-between sm:p-6">
-            <div className="flex items-center gap-3.5">
-              <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
+          <section id="quick-review" className="quick-review-panel mb-6">
+            <div className="quick-review-mark">
                 <Coffee size={20} />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="text-base font-bold text-white">
-                    Có 5 phút rảnh?
-                  </h3>
-                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white">Ôn nhanh 5 phút</span>
+            </div>
+            <div className="quick-review-copy">
+                <p className="quick-review-eyebrow">Khoảng nghỉ có ích</p>
+                <div className="quick-review-heading">
+                  <h3>Có 5 phút rảnh?</h3>
+                  <span>Ôn nhanh 5 phút</span>
                 </div>
-                <p className="mt-1 text-sm text-white/85">
+                <p className="quick-review-description">
                   Chọn một đề luyện tập ngắn và xem giải thích ngay sau mỗi câu.
                 </p>
-              </div>
             </div>
             {popularQuizzes[0] ? (
               <Link
                 to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}?mode=practice`}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50"
+                className="quick-review-action"
               >
                 <span>Vào ôn nhanh</span> <ArrowRight size={15} />
               </Link>
             ) : (
-              <button type="button" onClick={() => setActiveTab('browse')} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-bold text-brand-700 transition-colors hover:bg-brand-50">
+              <button type="button" onClick={() => setActiveTab('browse')} className="quick-review-action">
                 Chọn đề ôn tập <ArrowRight size={15} />
               </button>
             )}
           </section>
 
-          {/* TITLED SECTION: PERSONAL RECOMMENDATIONS & OTHER PEOPLE'S ADVICE */}
+          {/* Đề được làm nhiều */}
           {popularQuizzes.length > 0 && (
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-3">
-                <Flame size={16} className="text-amber-500" />
-                <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
-                  Đề được làm nhiều
-                </h2>
+            <section className="popular-section mb-8">
+              <div className="dashboard-editorial-heading">
+                <div>
+                  <p className="dashboard-section-eyebrow">Luyện tập cùng cộng đồng</p>
+                  <h2><Flame size={19} /> Đề được làm nhiều</h2>
+                </div>
+                <span className="dashboard-section-count">{popularQuizzes.length} bộ đề</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {popularQuizzes.map(quiz => {
+              <div className="popular-quiz-grid">
+                {popularQuizzes.map((quiz, index) => {
                   const qId = quiz._id || quiz.id
                   const rating = Number(quiz.rating)
                   const author = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
@@ -1504,31 +1494,32 @@ export default function Dashboard() {
                     <div
                       key={qId}
                       onClick={() => setInspectQuiz(quiz)}
-                      className="card hover:border-brand-500/40 p-4 cursor-pointer transition-all flex flex-col justify-between group"
+                      className="popular-quiz-card group"
                     >
-                      <div>
-                        <div className="mb-3 flex items-center justify-between gap-2">
+                      <span className="popular-quiz-rank" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                      <div className="popular-quiz-content">
+                        <div className="popular-quiz-meta">
                           <DifficultyBadge level={quiz.difficulty} />
-                          <span className="flex items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400">
-                            {rating > 0 && <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-300"><Star size={13} fill="currentColor" /> {rating.toFixed(1)}</span>}
+                          <span className="popular-quiz-attempts">
+                            {rating > 0 && <span className="popular-quiz-rating"><Star size={13} fill="currentColor" /> {rating.toFixed(1)}</span>}
                             <span>{quiz.totalAttempts || 0} lượt thi</span>
                           </span>
                         </div>
-                        <h4 className="font-display font-semibold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors line-clamp-1">
+                        <h3 className="popular-quiz-title">
                           {quiz.title}
-                        </h4>
-                        {quiz.description && <p className="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-300">{quiz.description}</p>}
-                        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">Tác giả: {author}</p>
+                        </h3>
+                        {quiz.description && <p className="popular-quiz-description">{quiz.description}</p>}
+                        <p className="popular-quiz-author">Biên soạn bởi {author}</p>
                       </div>
 
-                      <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-200 dark:border-white/5 text-xs">
-                        <span className="text-slate-600 dark:text-white/50 text-[11px] font-medium">{quiz.category || 'Chung'}</span>
-                        <div className="flex items-center gap-1.5">
+                      <div className="popular-quiz-footer">
+                        <span className="popular-quiz-category">{quiz.category || 'Chung'}</span>
+                        <div>
                           {quiz.quizType === 'practice' ? (
                             <Link
                               to={`/quiz/play/${qId}?mode=practice`}
                               onClick={e => e.stopPropagation()}
-                              className="btn-primary inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold"
+                              className="popular-quiz-action"
                               title="Góc Ôn tập: xem Đúng/Sai và giải thích ngay"
                             >
                               <span>Ôn tập</span> <ArrowRight size={11} />
@@ -1537,7 +1528,7 @@ export default function Dashboard() {
                             <Link
                               to={`/quiz/play/${qId}`}
                               onClick={e => e.stopPropagation()}
-                              className="btn-primary inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold"
+                              className="popular-quiz-action"
                               title="Phòng thi trực tuyến: tính giờ & giám sát vi phạm"
                             >
                               <span>Vào thi</span> <ArrowRight size={11} />
@@ -1549,65 +1540,61 @@ export default function Dashboard() {
                   )
                 })}
               </div>
-            </div>
+            </section>
           )}
 
           {/* Khám phá thêm kiến thức */}
-          <div className="mb-8">
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
-                  <Compass size={14} />
-                </div>
-                <h2 className="text-[22px] font-bold text-slate-900 dark:text-white">
-                  Khám phá thêm kiến thức
-                </h2>
+          <section className="knowledge-section mb-8">
+            <div className="dashboard-editorial-heading">
+              <div>
+                <p className="dashboard-section-eyebrow">Mở rộng góc nhìn</p>
+                <h2><Compass size={19} /> Khám phá thêm kiến thức</h2>
               </div>
-              <span className="hidden text-xs font-medium text-slate-500 dark:text-slate-400 sm:inline">
+              <span className="dashboard-section-note">
                 Khám phá sâu kiến thức bổ trợ mà không làm gián đoạn luồng làm việc chính
               </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="knowledge-grid">
               {INTRIGUING_BRANCHES_DATA.map((branch) => {
                 const IconComp = branch.icon
                 return (
                   <div
                     key={branch.id}
                     onClick={() => setSelectedBranch(branch)}
-                    className="card group flex cursor-pointer flex-col justify-between p-4 transition-all hover:border-brand-300 hover:shadow-md dark:hover:border-brand-500"
+                    className="knowledge-card group"
                   >
-                    <div>
-                      <div className="flex items-center justify-between gap-2 mb-2.5">
-                        <span className="badge bg-brand-50 text-brand-700 border border-brand-200 text-[10px] font-bold dark:bg-brand-500/10 dark:text-brand-300 dark:border-brand-500/20">
+                    <div className="knowledge-card-content">
+                      <div className="knowledge-card-meta">
+                        <span className="knowledge-card-category">
                           {branch.badge}
                         </span>
-                        <span className="text-[11px] text-slate-400 dark:text-white/40 flex items-center gap-1 font-mono">
+                        <span className="knowledge-card-time">
                           <Clock size={11} /> {branch.time}
                         </span>
                       </div>
-                      <div className="flex items-start gap-2.5 mb-2">
-                        <div className="shrink-0 rounded-xl bg-brand-50 p-2 text-brand-600 transition-transform group-hover:scale-105 dark:bg-brand-500/10 dark:text-brand-300">
+                      <div className="knowledge-card-heading">
+                        <div className="knowledge-card-icon">
                           <IconComp size={16} />
                         </div>
-                        <h3 className="font-display text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-brand-600 dark:text-white dark:group-hover:text-brand-300">
+                        <h3 className="knowledge-card-title">
                           {branch.title}
                         </h3>
                       </div>
-                      <p className="text-slate-600 dark:text-white/60 text-xs leading-relaxed line-clamp-2">
+                      <p className="knowledge-card-summary">
                         {branch.summary}
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between border-t border-slate-200/80 pt-3 text-xs font-semibold text-brand-600 dark:border-white/5 dark:text-brand-300">
+                    <div className="knowledge-card-footer">
                       <span>Đọc thêm</span>
-                      <ArrowRight size={13} className="group-hover:translate-x-1 transition-transform" />
+                      <ArrowRight size={13} />
                     </div>
                   </div>
                 )
               })}
             </div>
-          </div>
+          </section>
 
           {/* TITLED SECTION: ALL QUIZZES WITH FILTERS & ALTERNATIVE VIEWS */}
           <div>
