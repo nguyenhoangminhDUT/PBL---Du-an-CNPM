@@ -158,157 +158,154 @@ export default function StudentDashboard({ user }) {
 
   const firstName = user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+  const navItems = [
+    { id: 'exams', label: 'Phòng thi & Luyện tập', icon: BookOpen, count: quizzes.length },
+    { id: 'results', label: 'Kết quả & Bài làm của tôi', icon: Trophy, count: myResults.length },
+    { id: 'classrooms', label: 'Lớp học của tôi', icon: School, count: classrooms.length },
+    { id: 'quick-review', label: 'Ôn nhanh 5 phút', icon: Coffee }
+  ]
 
-      {/* Visual Hierarchy: Header & Hero Section */}
-      <div className="rounded-3xl border border-brand-200/80 bg-gradient-to-r from-brand-500/10 via-brand-500/5 to-transparent p-6 sm:p-8 mb-8 relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+  return (
+    <div className="dashboard-page mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 animate-fade-in">
+      <div className="dashboard-workspace has-sidebar">
+
+        {/* ============================================================== */}
+        {/* THANH SIDEBAR ĐIỀU HƯỚNG BÊN TRÁI (LEFT SIDEBAR PATTERN)      */}
+        {/* ============================================================== */}
+        <aside className="dashboard-sidebar">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="badge bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/30 text-xs font-semibold">
-                🎓 Không gian Học tập & Khảo thí Sinh viên
+            <div className="px-3 py-2 mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-white/40">
+                Menu Sinh Viên
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
-              Chào bạn, {firstName}! Sẵn sàng cho bài kiểm tra?
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60 mt-1 max-w-xl">
-              Luyện tập củng cố kiến thức, tham gia các kỳ thi chính thức và xem lại chi tiết bài làm cá nhân.
-            </p>
+            <nav className="dashboard-sidebar-nav" aria-label="Điều hướng sinh viên">
+              {navItems.map(({ id, label, icon: Icon, count }) => {
+                const isActive = activeTab === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setActiveTab(id)}
+                    className={`dashboard-sidebar-link ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <Icon size={18} />
+                    <span className="truncate">{label}</span>
+                    {count !== undefined && (
+                      <span className="dashboard-sidebar-count">{count}</span>
+                    )}
+                  </button>
+                )
+              })}
+            </nav>
           </div>
 
-          {/* Action Panel: Vào thi nhanh bằng mã PIN (Instant Gratification Pattern) */}
-          <form onSubmit={handleJoinByPin} className="flex items-center gap-2 bg-white dark:bg-slate-900/90 p-2 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm self-start lg:self-auto">
-            <KeyRound size={18} className="text-brand-500 ml-2" />
-            <input
-              type="text"
-              placeholder="Nhập mã PIN phòng thi..."
-              value={pinCode}
-              onChange={e => setPinCode(e.target.value)}
-              className="input border-0 py-1.5 px-2 text-xs w-44 font-mono font-bold focus:ring-0"
-            />
-            <button
-              type="submit"
-              className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap"
-            >
-              <span>Vào thi</span>
-              <ArrowRight size={14} />
-            </button>
-          </form>
-        </div>
-      </div>
-
-      {/* 4 Summary Metrics (Designing Interface: Visual Framework) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
-            <BookOpen size={20} />
+          {/* User profile at bottom of sidebar */}
+          <div className="dashboard-sidebar-user">
+            <span className="dashboard-sidebar-avatar">
+              {(user?.name || 'S').charAt(0).toUpperCase()}
+            </span>
+            <div className="dashboard-sidebar-user-copy">
+              <strong>{user?.name || 'Sinh viên'}</strong>
+              <span>Sinh viên DUT</span>
+            </div>
           </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Bài thi đã làm</span>
-            <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{totalCompleted}</span>
+        </aside>
+
+        {/* ============================================================== */}
+        {/* VÙNG LÀM VIỆC TRỌNG TÂM (CENTER STAGE MAIN WORKSPACE)         */}
+        {/* ============================================================== */}
+        <main className="dashboard-main space-y-6">
+
+          {/* Visual Hierarchy: Header & Hero Section */}
+          <div className="rounded-3xl border border-brand-200/80 bg-gradient-to-r from-brand-500/10 via-brand-500/5 to-transparent p-6 sm:p-8 relative overflow-hidden">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="badge bg-brand-500/15 text-brand-700 dark:text-brand-300 border border-brand-500/30 text-xs font-semibold">
+                    🎓 Không gian Học tập & Khảo thí Sinh viên
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
+                  Chào bạn, {firstName}! Sẵn sàng cho bài kiểm tra?
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60 mt-1 max-w-xl">
+                  Luyện tập củng cố kiến thức, tham gia các kỳ thi chính thức và xem lại chi tiết bài làm cá nhân.
+                </p>
+              </div>
+
+              {/* Action Panel: Vào thi nhanh bằng mã PIN (Instant Gratification Pattern) */}
+              <form onSubmit={handleJoinByPin} className="flex items-center gap-2 bg-white dark:bg-slate-900/90 p-2 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm self-start lg:self-auto">
+                <KeyRound size={18} className="text-brand-500 ml-2" />
+                <input
+                  type="text"
+                  placeholder="Nhập mã PIN phòng thi..."
+                  value={pinCode}
+                  onChange={e => setPinCode(e.target.value)}
+                  className="input border-0 py-1.5 px-2 text-xs w-44 font-mono font-bold focus:ring-0"
+                />
+                <button
+                  type="submit"
+                  className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap"
+                >
+                  <span>Vào thi</span>
+                  <ArrowRight size={14} />
+                </button>
+              </form>
+            </div>
           </div>
-        </div>
 
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
-            <TrendingUp size={20} />
+          {/* 4 Summary Metrics (Designing Interface: Visual Framework) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                <BookOpen size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Bài thi đã làm</span>
+                <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{totalCompleted}</span>
+              </div>
+            </div>
+
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold">
+                <TrendingUp size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Điểm trung bình</span>
+                <span className="text-2xl font-bold font-display text-emerald-600 dark:text-emerald-400">{avgScore}%</span>
+              </div>
+            </div>
+
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+                <Trophy size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Điểm cao nhất</span>
+                <span className="text-2xl font-bold font-display text-amber-600 dark:text-amber-400">{maxScore}%</span>
+              </div>
+            </div>
+
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+                <School size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Lớp học tham gia</span>
+                <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{classrooms.length}</span>
+              </div>
+            </div>
           </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Điểm trung bình</span>
-            <span className="text-2xl font-bold font-display text-emerald-600 dark:text-emerald-400">{avgScore}%</span>
-          </div>
-        </div>
 
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
-            <Trophy size={20} />
-          </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Điểm cao nhất</span>
-            <span className="text-2xl font-bold font-display text-amber-600 dark:text-amber-400">{maxScore}%</span>
-          </div>
-        </div>
-
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
-            <School size={20} />
-          </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Lớp học tham gia</span>
-            <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{classrooms.length}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Card Stack Tabs Navigation (Designing Interface Pattern: Card Stack) */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 mb-6 overflow-x-auto pb-1">
-        <button
-          onClick={() => setActiveTab('exams')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'exams'
-              ? 'border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <BookOpen size={16} />
-          <span>Phòng Thi & Đề Ôn Tập</span>
-          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-white/10">
-            {quizzes.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('results')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'results'
-              ? 'border-emerald-500 text-emerald-600 dark:text-emerald-400 bg-emerald-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <Trophy size={16} />
-          <span>Kết Quả & Bài Làm Của Tôi</span>
-          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-white/10">
-            {myResults.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('classrooms')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'classrooms'
-              ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <School size={16} />
-          <span>Lớp Học Của Tôi</span>
-          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-white/10">
-            {classrooms.length}
-          </span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('quick-review')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'quick-review'
-              ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <Coffee size={16} />
-          <span>Ôn Nhanh 5 Phút (Microbreaks)</span>
-        </button>
-      </div>
-
-      {/* Notifications */}
-      {error && (
-        <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
-          <AlertCircle size={16} className="text-red-500 flex-shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
+          {/* Notifications */}
+          {error && (
+            <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/25 text-red-700 dark:text-red-300 text-xs flex items-center gap-2">
+              <AlertCircle size={16} className="text-red-500 flex-shrink-0" />
+              <span>{error}</span>
+            </div>
+          )}
 
       {/* ------------------------------------------------------------- */}
       {/* TAB 1: PHÒNG THI & ĐỀ ÔN TẬP */}
@@ -729,6 +726,9 @@ export default function StudentDashboard({ user }) {
         </div>
       )}
 
+        </main>
+      </div>
     </div>
   )
 }
+

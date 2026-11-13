@@ -419,230 +419,248 @@ export default function TeacherDashboard({ user }) {
 
   const firstName = user?.name ? user.name.split(' ').slice(-1)[0] : 'Thầy/Cô'
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+  const navItems = [
+    { id: 'quizzes', label: 'Kho đề thi của tôi', icon: BookOpen, count: quizzes.length },
+    { id: 'proctoring', label: 'Bảng điểm & Giám sát', icon: ShieldAlert, count: totalViolationsCount > 0 ? `${totalViolationsCount}` : submissions.length },
+    { id: 'classrooms', label: 'Lớp học của tôi', icon: School, count: classrooms.length },
+    { id: 'knowledge', label: 'Gợi ý Khảo thí & Tri thức', icon: Compass }
+  ]
 
-      {/* Visual Hierarchy: Header & Hero Section (Diagonal Balance Pattern) */}
-      <div className="rounded-3xl border border-indigo-200/80 bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-transparent p-6 sm:p-8 mb-8 relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+  return (
+    <div className="dashboard-page mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 animate-fade-in">
+      <div className="dashboard-workspace has-sidebar">
+
+        {/* ============================================================== */}
+        {/* THANH SIDEBAR ĐIỀU HƯỚNG BÊN TRÁI (LEFT SIDEBAR PATTERN)      */}
+        {/* ============================================================== */}
+        <aside className="dashboard-sidebar">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="badge bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-xs font-semibold">
-                👨‍🏫 Không gian Giảng viên & Khảo thí
-              </span>
-              <span className="badge bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs">
-                DUT Quiz Master
+            <div className="px-3 py-2 mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-white/40">
+                Menu Giảng Viên
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
-              Chào {firstName}, hôm nay mình chuẩn bị đề thi nào?
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60 mt-1 max-w-xl">
-              Biên soạn đề thi thông minh với AI, quản lý danh sách lớp học phụ trách, theo dõi giám sát gian lận trực tuyến và chấm thi minh bạch.
-            </p>
+            <nav className="dashboard-sidebar-nav" aria-label="Điều hướng giảng viên">
+              {navItems.map(({ id, label, icon: Icon, count }) => {
+                const isActive = activeTab === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setActiveTab(id)}
+                    className={`dashboard-sidebar-link ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <Icon size={18} />
+                    <span className="truncate">{label}</span>
+                    {count !== undefined && (
+                      <span className="dashboard-sidebar-count">{count}</span>
+                    )}
+                  </button>
+                )
+              })}
+            </nav>
+
+            {/* Quick Actions in Sidebar */}
+            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 px-1 space-y-2">
+              <Link
+                to="/quiz/create"
+                className="btn-primary text-xs w-full py-2 flex items-center justify-center gap-1.5 rounded-xl shadow-sm"
+              >
+                <Plus size={15} />
+                <span>Soạn đề thi mới</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowCreateClassModal(true)}
+                className="btn-secondary text-xs w-full py-2 flex items-center justify-center gap-1.5 rounded-xl shadow-sm"
+              >
+                <School size={15} />
+                <span>+ Tạo lớp học</span>
+              </button>
+            </div>
           </div>
 
-          {/* Action Panel: Quick Actions (Prominent "Done" / Primary Action Pattern) */}
-          <div className="flex items-center gap-3 flex-wrap">
-            <button
-              onClick={() => setShowCreateClassModal(true)}
-              className="btn-secondary text-xs py-2 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap shadow-sm"
-            >
-              <School size={16} className="text-indigo-600 dark:text-indigo-400" />
-              <span>+ Tạo lớp học</span>
-            </button>
-            <Link
-              to="/quiz/create"
-              className="btn-primary text-xs py-2.5 px-4 flex items-center gap-2 rounded-xl whitespace-nowrap shadow-md hover:shadow-indigo-500/20 transition-all"
-            >
-              <Plus size={16} />
-              <span className="font-semibold">Soạn đề thi mới</span>
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Notifications Alert Banner */}
-      {actionSuccess && (
-        <div className="mb-6 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 flex items-center gap-3 animate-fade-in shadow-sm">
-          <CheckCircle2 size={20} className="text-emerald-600 flex-shrink-0" />
-          <p className="text-xs sm:text-sm font-medium">{actionSuccess}</p>
-        </div>
-      )}
-
-      {error && (
-        <div className="mb-6 p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 flex items-center gap-3 animate-fade-in shadow-sm">
-          <AlertCircle size={20} className="text-rose-600 flex-shrink-0" />
-          <p className="text-xs sm:text-sm font-medium">{error}</p>
-        </div>
-      )}
-
-      {/* Real-time Violation Banner */}
-      {liveAlerts.length > 0 && (
-        <div className="mb-6 p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-100 flex items-center justify-between gap-4 animate-fade-in">
-          <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-amber-200 text-amber-800 dark:bg-amber-800/60 dark:text-amber-100">
-              <ShieldAlert size={22} />
+          {/* User profile at bottom of sidebar */}
+          <div className="dashboard-sidebar-user">
+            <span className="dashboard-sidebar-avatar">
+              {(user?.name || 'T').charAt(0).toUpperCase()}
             </span>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="flex items-center gap-1 rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:bg-amber-800/60 dark:text-amber-100">
-                  <Radio size={10} className="animate-pulse" /> Giám sát trực tiếp
+            <div className="dashboard-sidebar-user-copy">
+              <strong>{user?.name || 'Giảng viên'}</strong>
+              <span>Giảng viên DUT</span>
+            </div>
+          </div>
+        </aside>
+
+        {/* ============================================================== */}
+        {/* VÙNG LÀM VIỆC TRỌNG TÂM (CENTER STAGE MAIN WORKSPACE)         */}
+        {/* ============================================================== */}
+        <main className="dashboard-main space-y-6">
+
+          {/* Visual Hierarchy: Header & Hero Section (Diagonal Balance Pattern) */}
+          <div className="rounded-3xl border border-indigo-200/80 bg-gradient-to-r from-indigo-500/10 via-purple-500/5 to-transparent p-6 sm:p-8 relative overflow-hidden">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="badge bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 text-xs font-semibold">
+                    👨‍🏫 Không gian Giảng viên & Khảo thí
+                  </span>
+                  <span className="badge bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs">
+                    DUT Quiz Master
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
+                  Chào {firstName}, hôm nay mình chuẩn bị đề thi nào?
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60 mt-1 max-w-xl">
+                  Biên soạn đề thi thông minh với AI, quản lý danh sách lớp học phụ trách, theo dõi giám sát gian lận trực tuyến và chấm thi minh bạch.
+                </p>
+              </div>
+
+              {/* Action Panel: Quick Actions (Prominent "Done" / Primary Action Pattern) */}
+              <div className="flex items-center gap-3 flex-wrap">
+                <button
+                  onClick={() => setShowCreateClassModal(true)}
+                  className="btn-secondary text-xs py-2 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap shadow-sm"
+                >
+                  <School size={16} className="text-indigo-600 dark:text-indigo-400" />
+                  <span>+ Tạo lớp học</span>
+                </button>
+                <Link
+                  to="/quiz/create"
+                  className="btn-primary text-xs py-2.5 px-4 flex items-center gap-2 rounded-xl whitespace-nowrap shadow-md hover:shadow-indigo-500/20 transition-all"
+                >
+                  <Plus size={16} />
+                  <span className="font-semibold">Soạn đề thi mới</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Notifications Alert Banner */}
+          {actionSuccess && (
+            <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200 flex items-center gap-3 animate-fade-in shadow-sm">
+              <CheckCircle2 size={20} className="text-emerald-600 flex-shrink-0" />
+              <p className="text-xs sm:text-sm font-medium">{actionSuccess}</p>
+            </div>
+          )}
+
+          {error && (
+            <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-800 text-rose-900 dark:text-rose-200 flex items-center gap-3 animate-fade-in shadow-sm">
+              <AlertCircle size={20} className="text-rose-600 flex-shrink-0" />
+              <p className="text-xs sm:text-sm font-medium">{error}</p>
+            </div>
+          )}
+
+          {/* Real-time Violation Banner */}
+          {liveAlerts.length > 0 && (
+            <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-100 flex items-center justify-between gap-4 animate-fade-in">
+              <div className="flex items-center gap-3">
+                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-2xl bg-amber-200 text-amber-800 dark:bg-amber-800/60 dark:text-amber-100">
+                  <ShieldAlert size={22} />
                 </span>
-                <span className="text-xs font-semibold">
-                  Phát hiện {liveAlerts[0].type === 'tab_switch' ? 'rời tab làm bài' : 'hành vi bất thường'}: {liveAlerts[0].studentName} ({liveAlerts[0].count} lần)
+                <div>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="flex items-center gap-1 rounded-full bg-amber-200 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-900 dark:bg-amber-800/60 dark:text-amber-100">
+                      <Radio size={10} className="animate-pulse" /> Giám sát trực tiếp
+                    </span>
+                    <span className="text-xs font-semibold">
+                      Phát hiện {liveAlerts[0].type === 'tab_switch' ? 'rời tab làm bài' : 'hành vi bất thường'}: {liveAlerts[0].studentName} ({liveAlerts[0].count} lần)
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-amber-800/80 dark:text-amber-200/80 mt-0.5">
+                    Đề thi: {liveAlerts[0].quizTitle || 'Bài kiểm tra'} — Lúc {new Date().toLocaleTimeString('vi-VN')}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setActiveTab('proctoring')}
+                className="text-xs font-bold text-amber-900 dark:text-amber-200 underline hover:no-underline whitespace-nowrap"
+              >
+                Xem bảng điểm & xử lý &rarr;
+              </button>
+            </div>
+          )}
+
+          {/* Center Stage: Key Metrics Grid (4 Titled Cards) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              onClick={() => setActiveTab('quizzes')}
+              className="card p-5 cursor-pointer hover:border-indigo-500/50 transition-all hover:shadow-md group relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-slate-500 dark:text-white/50">Đề thi của tôi</span>
+                <span className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
+                  <BookOpen size={18} />
                 </span>
               </div>
-              <p className="text-[11px] text-amber-800/80 dark:text-amber-200/80 mt-0.5">
-                Đề thi: {liveAlerts[0].quizTitle || 'Bài kiểm tra'} — Lúc {new Date().toLocaleTimeString('vi-VN')}
+              <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
+                {quizzesLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : quizzes.length}
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
+                <span>Ngân hàng đề đã tạo</span>
+                <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </p>
+            </div>
+
+            <div
+              onClick={() => setActiveTab('classrooms')}
+              className="card p-5 cursor-pointer hover:border-indigo-500/50 transition-all hover:shadow-md group relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-slate-500 dark:text-white/50">Lớp học phụ trách</span>
+                <span className="p-2 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">
+                  <School size={18} />
+                </span>
+              </div>
+              <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
+                {classroomsLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : classrooms.length}
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
+                <span>Lớp đang hoạt động</span>
+                <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </p>
+            </div>
+
+            <div
+              onClick={() => setActiveTab('proctoring')}
+              className="card p-5 cursor-pointer hover:border-indigo-500/50 transition-all hover:shadow-md group relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-slate-500 dark:text-white/50">Lượt nộp bài</span>
+                <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
+                  <Users size={18} />
+                </span>
+              </div>
+              <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
+                {submissionsLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : submissions.length}
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
+                <span>Tổng bài thi tiếp nhận</span>
+                <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+              </p>
+            </div>
+
+            <div
+              onClick={() => { setActiveTab('proctoring'); setProctoringFilter('flagged') }}
+              className="card p-5 cursor-pointer hover:border-amber-500/50 transition-all hover:shadow-md group relative overflow-hidden"
+            >
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-medium text-slate-500 dark:text-white/50">Cảnh báo rời tab</span>
+                <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">
+                  <ShieldAlert size={18} />
+                </span>
+              </div>
+              <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
+                {submissionsLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : totalViolationsCount}
+              </div>
+              <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
+                <span>Ca vi phạm cần xử lý</span>
+                <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </p>
             </div>
           </div>
-          <button
-            onClick={() => setActiveTab('proctoring')}
-            className="text-xs font-bold text-amber-900 dark:text-amber-200 underline hover:no-underline whitespace-nowrap"
-          >
-            Xem bảng điểm & xử lý &rarr;
-          </button>
-        </div>
-      )}
-
-      {/* Center Stage: Key Metrics Grid (4 Titled Cards) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div
-          onClick={() => setActiveTab('quizzes')}
-          className="card p-5 cursor-pointer hover:border-indigo-500/50 transition-all hover:shadow-md group relative overflow-hidden"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium text-slate-500 dark:text-white/50">Đề thi của tôi</span>
-            <span className="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform">
-              <BookOpen size={18} />
-            </span>
-          </div>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-            {quizzesLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : quizzes.length}
-          </div>
-          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
-            <span>Ngân hàng đề đã tạo</span>
-            <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-          </p>
-        </div>
-
-        <div
-          onClick={() => setActiveTab('classrooms')}
-          className="card p-5 cursor-pointer hover:border-indigo-500/50 transition-all hover:shadow-md group relative overflow-hidden"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium text-slate-500 dark:text-white/50">Lớp học phụ trách</span>
-            <span className="p-2 rounded-xl bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform">
-              <School size={18} />
-            </span>
-          </div>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-            {classroomsLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : classrooms.length}
-          </div>
-          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
-            <span>Lớp đang hoạt động</span>
-            <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-          </p>
-        </div>
-
-        <div
-          onClick={() => setActiveTab('proctoring')}
-          className="card p-5 cursor-pointer hover:border-indigo-500/50 transition-all hover:shadow-md group relative overflow-hidden"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium text-slate-500 dark:text-white/50">Lượt nộp bài</span>
-            <span className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 group-hover:scale-110 transition-transform">
-              <Users size={18} />
-            </span>
-          </div>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-            {submissionsLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : submissions.length}
-          </div>
-          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
-            <span>Tổng bài thi tiếp nhận</span>
-            <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-          </p>
-        </div>
-
-        <div
-          onClick={() => { setActiveTab('proctoring'); setProctoringFilter('flagged') }}
-          className="card p-5 cursor-pointer hover:border-amber-500/50 transition-all hover:shadow-md group relative overflow-hidden"
-        >
-          <div className="flex items-center justify-between mb-3">
-            <span className="text-xs font-medium text-slate-500 dark:text-white/50">Cảnh báo rời tab</span>
-            <span className="p-2 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform">
-              <ShieldAlert size={18} />
-            </span>
-          </div>
-          <div className="text-2xl font-bold font-display text-slate-900 dark:text-white">
-            {submissionsLoading ? <Loader2 size={24} className="animate-spin text-slate-400" /> : totalViolationsCount}
-          </div>
-          <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1 flex items-center gap-1">
-            <span>Ca vi phạm cần xử lý</span>
-            <ChevronRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
-          </p>
-        </div>
-      </div>
-
-      {/* Card Stack Pattern: Navigation Tabs (<= 5 tabs, clear labels & icons) */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 mb-6 overflow-x-auto pb-1">
-        <button
-          onClick={() => setActiveTab('quizzes')}
-          className={`flex items-center gap-2 py-3 px-4 border-b-2 font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
-            activeTab === 'quizzes'
-              ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400 font-semibold'
-              : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white'
-          }`}
-        >
-          <BookOpen size={16} />
-          <span>Kho đề thi của tôi</span>
-          <span className="badge text-[10px] py-0.5 px-1.5 bg-slate-100 dark:bg-white/10">{quizzes.length}</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('proctoring')}
-          className={`flex items-center gap-2 py-3 px-4 border-b-2 font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
-            activeTab === 'proctoring'
-              ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400 font-semibold'
-              : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white'
-          }`}
-        >
-          <ShieldAlert size={16} />
-          <span>Bảng điểm & Giám sát phòng thi</span>
-          {totalViolationsCount > 0 && (
-            <span className="badge text-[10px] py-0.5 px-1.5 bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold">
-              {totalViolationsCount} vi phạm
-            </span>
-          )}
-        </button>
-
-        <button
-          onClick={() => setActiveTab('classrooms')}
-          className={`flex items-center gap-2 py-3 px-4 border-b-2 font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
-            activeTab === 'classrooms'
-              ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400 font-semibold'
-              : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white'
-          }`}
-        >
-          <School size={16} />
-          <span>Lớp học của tôi</span>
-          <span className="badge text-[10px] py-0.5 px-1.5 bg-slate-100 dark:bg-white/10">{classrooms.length}</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('knowledge')}
-          className={`flex items-center gap-2 py-3 px-4 border-b-2 font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
-            activeTab === 'knowledge'
-              ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400 font-semibold'
-              : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-white/60 dark:hover:text-white'
-          }`}
-        >
-          <Compass size={16} />
-          <span>Gợi ý Khảo thí & Tri thức</span>
-        </button>
-      </div>
 
       {/* ========================================================================= */}
       {/* TAB 1: KHO ĐỀ THI CỦA TÔI */}
@@ -1749,6 +1767,9 @@ export default function TeacherDashboard({ user }) {
         />
       )}
 
+        </main>
+      </div>
     </div>
   )
 }
+

@@ -345,153 +345,166 @@ export default function AdminDashboard({ user: currentUser }) {
   const totalUserPages = Math.ceil(totalUsers / userLimit) || 1
   const totalAuditPages = Math.ceil(totalLogs / auditLimit) || 1
 
-  return (
-    <div className="max-w-7xl mx-auto px-4 py-8">
+  const navItems = [
+    { id: 'users', label: 'Người dùng & Quyền', icon: Users, count: totalUsers },
+    { id: 'quizzes', label: 'Đề thi toàn trường', icon: BookOpen, count: allQuizzes.length },
+    { id: 'audit', label: 'Nhật ký Kiểm toán', icon: History, count: totalLogs },
+    { id: 'classrooms', label: 'Quản lý Lớp học', icon: School, count: classrooms.length },
+    { id: 'settings', label: 'Cấu hình Gian lận', icon: Settings }
+  ]
 
-      {/* Visual Hierarchy: Header Section */}
-      <div className="rounded-3xl border border-purple-500/20 bg-gradient-to-r from-purple-500/10 via-brand-500/5 to-transparent p-6 sm:p-8 mb-8 relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+  return (
+    <div className="dashboard-page mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 animate-fade-in">
+      <div className="dashboard-workspace has-sidebar">
+
+        {/* ============================================================== */}
+        {/* THANH SIDEBAR ĐIỀU HƯỚNG BÊN TRÁI (LEFT SIDEBAR PATTERN)      */}
+        {/* ============================================================== */}
+        <aside className="dashboard-sidebar">
           <div>
-            <div className="flex items-center gap-2 mb-2">
-              <span className="badge bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 text-xs font-semibold">
-                🛡️ Trung Tâm Điều Hành & Quản Trị Hệ Thống Toàn Quyền
+            <div className="px-3 py-2 mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-white/40">
+                Menu Quản Trị
               </span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
-              Bảng Điều Khiển Quản Trị Viên (Admin)
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60 mt-1 max-w-xl">
-              Điều hành tài khoản thành viên, giám sát đề thi toàn trường, theo dõi nhật ký kiểm toán và thiết lập cấu hình phòng thi.
-            </p>
+            <nav className="dashboard-sidebar-nav" aria-label="Điều hướng quản trị">
+              {navItems.map(({ id, label, icon: Icon, count }) => {
+                const isActive = activeTab === id
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setActiveTab(id)}
+                    className={`dashboard-sidebar-link ${isActive ? 'is-active' : ''}`}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <Icon size={18} />
+                    <span className="truncate">{label}</span>
+                    {count !== undefined && (
+                      <span className="dashboard-sidebar-count">{count}</span>
+                    )}
+                  </button>
+                )
+              })}
+            </nav>
+
+            {/* Quick Actions in Sidebar */}
+            <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10 px-1 space-y-2">
+              <button
+                type="button"
+                onClick={() => setShowCreateUserModal(true)}
+                className="btn-primary text-xs w-full py-2 flex items-center justify-center gap-1.5 rounded-xl shadow-sm"
+              >
+                <UserPlus size={15} />
+                <span>+ Tạo tài khoản</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowCreateClassModal(true)}
+                className="btn-secondary text-xs w-full py-2 flex items-center justify-center gap-1.5 rounded-xl shadow-sm"
+              >
+                <School size={15} />
+                <span>+ Tạo lớp học</span>
+              </button>
+            </div>
           </div>
 
-          {/* Action Panel: Buttons to quickly trigger administrative tasks (Button Groups Pattern) */}
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <button
-              onClick={() => setShowCreateUserModal(true)}
-              className="btn-primary text-xs py-2.5 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap shadow-xs"
-            >
-              <UserPlus size={15} />
-              <span>Tạo Người Dùng</span>
-            </button>
-            <button
-              onClick={() => setShowCreateClassModal(true)}
-              className="btn-secondary text-xs py-2.5 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap border border-slate-300 dark:border-white/10"
-            >
-              <Plus size={15} />
-              <span>Tạo Lớp Học</span>
-            </button>
+          {/* User profile at bottom of sidebar */}
+          <div className="dashboard-sidebar-user">
+            <span className="dashboard-sidebar-avatar">
+              {(currentUser?.name || 'A').charAt(0).toUpperCase()}
+            </span>
+            <div className="dashboard-sidebar-user-copy">
+              <strong>{currentUser?.name || 'Quản trị viên'}</strong>
+              <span>Quản trị viên DUT</span>
+            </div>
           </div>
-        </div>
-      </div>
+        </aside>
 
-      {/* 4 Summary Metrics (Visual Framework Pattern) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
-            <Users size={20} />
+        {/* ============================================================== */}
+        {/* VÙNG LÀM VIỆC TRỌNG TÂM (CENTER STAGE MAIN WORKSPACE)         */}
+        {/* ============================================================== */}
+        <main className="dashboard-main space-y-6">
+
+          {/* Visual Hierarchy: Header Section */}
+          <div className="rounded-3xl border border-purple-500/20 bg-gradient-to-r from-purple-500/10 via-brand-500/5 to-transparent p-6 sm:p-8 relative overflow-hidden">
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="badge bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 text-xs font-semibold">
+                    🛡️ Trung Tâm Điều Hành & Quản Trị Hệ Thống Toàn Quyền
+                  </span>
+                </div>
+                <h1 className="text-2xl sm:text-3xl font-bold font-display text-slate-900 dark:text-white">
+                  Bảng Điều Khiển Quản Trị Viên (Admin)
+                </h1>
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60 mt-1 max-w-xl">
+                  Điều hành tài khoản thành viên, giám sát đề thi toàn trường, theo dõi nhật ký kiểm toán và thiết lập cấu hình phòng thi.
+                </p>
+              </div>
+
+              {/* Action Panel: Buttons to quickly trigger administrative tasks (Button Groups Pattern) */}
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <button
+                  onClick={() => setShowCreateUserModal(true)}
+                  className="btn-primary text-xs py-2.5 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap shadow-xs"
+                >
+                  <UserPlus size={15} />
+                  <span>Tạo Người Dùng</span>
+                </button>
+                <button
+                  onClick={() => setShowCreateClassModal(true)}
+                  className="btn-secondary text-xs py-2.5 px-3.5 flex items-center gap-1.5 rounded-xl whitespace-nowrap border border-slate-300 dark:border-white/10"
+                >
+                  <Plus size={15} />
+                  <span>Tạo Lớp Học</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Tổng người dùng</span>
-            <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{totalUsers}</span>
+
+          {/* 4 Summary Metrics (Visual Framework Pattern) */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center font-bold">
+                <Users size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Tổng người dùng</span>
+                <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{totalUsers}</span>
+              </div>
+            </div>
+
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
+                <BookOpen size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Đề thi toàn trường</span>
+                <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{allQuizzes.length}</span>
+              </div>
+            </div>
+
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
+                <School size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Lớp học hệ thống</span>
+                <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{classrooms.length}</span>
+              </div>
+            </div>
+
+            <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
+                <History size={20} />
+              </div>
+              <div>
+                <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Bản ghi kiểm toán</span>
+                <span className="text-2xl font-bold font-display text-amber-600 dark:text-amber-400">{totalLogs}</span>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold">
-            <BookOpen size={20} />
-          </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Đề thi toàn trường</span>
-            <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{allQuizzes.length}</span>
-          </div>
-        </div>
-
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center font-bold">
-            <School size={20} />
-          </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Lớp học hệ thống</span>
-            <span className="text-2xl font-bold font-display text-slate-900 dark:text-white">{classrooms.length}</span>
-          </div>
-        </div>
-
-        <div className="card p-4 flex items-center gap-3.5 shadow-sm border border-slate-200 dark:border-white/10">
-          <div className="w-11 h-11 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center font-bold">
-            <History size={20} />
-          </div>
-          <div>
-            <span className="text-[11px] text-slate-500 dark:text-white/50 block font-medium">Bản ghi kiểm toán</span>
-            <span className="text-2xl font-bold font-display text-amber-600 dark:text-amber-400">{totalLogs}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Card Stack Tabs Navigation (Card Stack Pattern: max 5 tabs) */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-white/10 mb-6 overflow-x-auto pb-1">
-        <button
-          onClick={() => setActiveTab('users')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'users'
-              ? 'border-purple-500 text-purple-600 dark:text-purple-400 bg-purple-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <Users size={16} />
-          <span>Người Dùng & Phân Quyền</span>
-          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-white/10">{totalUsers}</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('quizzes')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'quizzes'
-              ? 'border-brand-500 text-brand-600 dark:text-brand-400 bg-brand-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <BookOpen size={16} />
-          <span>Quản Lý Đề Thi Toàn Trường</span>
-          <span className="ml-1 px-2 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-white/10">{allQuizzes.length}</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('audit')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'audit'
-              ? 'border-amber-500 text-amber-600 dark:text-amber-400 bg-amber-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <History size={16} />
-          <span>Nhật Ký Kiểm Toán (Audit Log)</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('classrooms')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'classrooms'
-              ? 'border-blue-500 text-blue-600 dark:text-blue-400 bg-blue-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <School size={16} />
-          <span>Quản Lý Lớp Học</span>
-        </button>
-
-        <button
-          onClick={() => setActiveTab('settings')}
-          className={`flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-t-xl transition-all border-b-2 whitespace-nowrap ${
-            activeTab === 'settings'
-              ? 'border-rose-500 text-rose-600 dark:text-rose-400 bg-rose-500/5'
-              : 'border-transparent text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-          }`}
-        >
-          <Settings size={16} />
-          <span>Cấu Hình Chống Gian Lận</span>
-        </button>
-      </div>
 
       {/* Notifications */}
       {actionSuccess && (
@@ -1049,6 +1062,9 @@ export default function AdminDashboard({ user: currentUser }) {
         <QuizSubmissionsModal quiz={submissionsQuiz} onClose={() => setSubmissionsQuiz(null)} />
       )}
 
+        </main>
+      </div>
     </div>
   )
 }
+
