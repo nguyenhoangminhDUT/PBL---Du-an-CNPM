@@ -66,13 +66,15 @@ export default function Navbar() {
       </a>
       {canManage && (
         <a href="/dashboard#recent-submissions" className="nav-item">
-          <BarChart2 size={16} /> Giám sát
+          <BarChart2 size={16} /> {user?.role === 'admin' ? 'Giám sát toàn hệ thống' : 'Giám sát'}
           <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
         </a>
       )}
-      <a href="/dashboard#quick-review" className="nav-item">
-        <Coffee size={16} /> Ôn nhanh
-      </a>
+      {user?.role !== 'admin' && (
+        <a href="/dashboard#quick-review" className="nav-item">
+          <Coffee size={16} /> Ôn nhanh
+        </a>
+      )}
       {user?.role === 'admin' && (
         <Link to="/admin/users" className={`nav-item ${isActive('/admin/users') ? 'is-active' : ''}`}>
           <Users size={16} /> Người dùng

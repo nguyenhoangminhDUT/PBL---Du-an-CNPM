@@ -42,7 +42,9 @@ import {
   ChevronDown,
   ChevronUp,
   Layers,
-  FolderOpen
+  FolderOpen,
+  Target,
+  TrendingUp
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
 
@@ -65,19 +67,34 @@ function formatDuration(seconds) {
 }
 
 function DashboardSidebar({ user, activeTab, totalViolationsCount, onTabChange, onScrollTo }) {
-  const navItems = [
-    { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
-    { id: 'quizzes', label: 'Đề thi của tôi', icon: BookOpen },
-    { id: 'submissions', label: 'Giám sát gian lận', icon: ShieldAlert },
-    { id: 'browse', label: 'Khám phá', icon: Compass }
-  ]
+  const navItems = user?.role === 'student'
+    ? [
+        { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
+        { id: 'browse', label: 'Khám phá đề thi', icon: Compass },
+        { id: 'results', label: 'Kết quả của tôi', icon: Award, to: '/my-results' }
+      ]
+    : [
+        { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
+        { id: 'quizzes', label: user?.role === 'admin' ? 'Tất cả đề thi' : 'Đề thi của tôi', icon: BookOpen },
+        { id: 'submissions', label: user?.role === 'admin' ? 'Giám sát toàn hệ thống' : 'Giám sát gian lận', icon: ShieldAlert },
+        { id: 'browse', label: 'Khám phá', icon: Compass }
+      ]
 
   return (
     <aside className="dashboard-sidebar">
       <nav className="dashboard-sidebar-nav" aria-label="Điều hướng bảng điều khiển">
-        {navItems.map(({ id, label, icon: Icon }) => {
+        {navItems.map(({ id, label, icon: Icon, to }) => {
           const tab = id === 'quizzes' ? 'main' : id
-          const isActive = activeTab === tab && id !== 'quizzes'
+          const isActive = activeTab === tab && id !== 'quizzes' && !to
+          if (to) {
+            return (
+              <Link key={id} to={to} className="dashboard-sidebar-link">
+                <Icon size={18} />
+                <span>{label}</span>
+              </Link>
+            )
+          }
+
           return (
             <button
               key={id}
@@ -94,10 +111,12 @@ function DashboardSidebar({ user, activeTab, totalViolationsCount, onTabChange, 
             </button>
           )
         })}
-        <button type="button" onClick={() => onScrollTo('quick-review')} className="dashboard-sidebar-link">
-          <Coffee size={18} />
-          <span>Ôn nhanh 5 phút</span>
-        </button>
+        {user?.role !== 'admin' && (
+          <button type="button" onClick={() => onScrollTo('quick-review')} className="dashboard-sidebar-link">
+            <Coffee size={18} />
+            <span>Ôn nhanh 5 phút</span>
+          </button>
+        )}
       </nav>
 
       <div className="dashboard-sidebar-user">
@@ -106,7 +125,7 @@ function DashboardSidebar({ user, activeTab, totalViolationsCount, onTabChange, 
         </span>
         <span className="dashboard-sidebar-user-copy">
           <strong>{user?.name || 'Người dùng'}</strong>
-          <span>{user?.role === 'admin' ? 'Quản trị viên' : 'Giảng viên'}</span>
+          <span>{user?.role === 'admin' ? 'Quản trị viên' : user?.role === 'student' ? 'Sinh viên' : 'Giảng viên'}</span>
         </span>
       </div>
     </aside>
@@ -134,6 +153,7 @@ function DashboardOverview({
   topicPerformance
 }) {
   const firstName = user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'
+  const isAdmin = user?.role === 'admin'
   const maxActivity = Math.max(1, ...activityDays.map(day => day.count))
   const recentSubmissions = [...submissions]
     .sort((a, b) => new Date(b.completedAt || b.createdAt) - new Date(a.completedAt || a.createdAt))
@@ -167,14 +187,71 @@ function DashboardOverview({
 
       <header className="dashboard-welcome">
         <div>
-          <p className="dashboard-welcome-kicker">Không gian giảng viên</p>
-          <h1>Chào {firstName}, hôm nay lớp thế nào?</h1>
-          <p>Tạo đề mới, theo dõi bài nộp và hỗ trợ sinh viên ôn tập hiệu quả hơn.</p>
+          <p className="dashboard-welcome-kicker">{isAdmin ? 'Trung tâm quản trị hệ thống' : 'Không gian giảng viên'}</p>
+          <h1>{isAdmin ? `Xin chào ${firstName}, quản trị hệ thống` : `Chào ${firstName}, hôm nay lớp thế nào?`}</h1>
+          <p>{isAdmin
+            ? 'Theo dõi đề thi, kết quả và hoạt động trên toàn hệ thống.'
+            : 'Tạo đề, theo dõi lớp học và hỗ trợ sinh viên ôn tập hiệu quả hơn.'}</p>
         </div>
         <span className="dashboard-welcome-role">
-          {user?.role === 'admin' ? 'Quản trị viên' : 'Giảng viên'}
+          {isAdmin ? 'Quản trị viên' : 'Giảng viên'}
         </span>
       </header>
+
+      <section className={`mb-5 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between ${isAdmin
+        ? 'border-violet-200 bg-violet-50 dark:border-violet-500/30 dark:bg-violet-500/10'
+        : 'border-sky-200 bg-sky-50 dark:border-sky-500/30 dark:bg-sky-500/10'}`}>
+        <div>
+          <p className={`text-xs font-bold uppercase tracking-wide ${isAdmin ? 'text-violet-700 dark:text-violet-300' : 'text-sky-700 dark:text-sky-300'}`}>
+            {isAdmin ? 'Phạm vi quyền: toàn hệ thống' : 'Phạm vi quyền: nội dung bạn phụ trách'}
+          </p>
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">
+            {isAdmin
+              ? 'Admin quản lý mọi đề thi, lớp học, tài khoản và kết quả; được cấu hình giám sát và xem nhật ký kiểm toán.'
+              : 'Giảng viên quản lý đề thi, lớp học, điểm và nhật ký gian lận thuộc phạm vi mình phụ trách; không quản lý tài khoản hay cấu hình hệ thống.'}
+          </p>
+        </div>
+        {isAdmin && (
+          <Link to="/admin/users" className="btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold">
+            <Users size={16} /> Mở trung tâm quản trị
+          </Link>
+        )}
+      </section>
+
+      {isAdmin && activeTab === 'main' && (
+        <section className="dashboard-panel mb-5 border-violet-200 dark:border-violet-500/30">
+          <div className="dashboard-panel-heading">
+            <div>
+              <span className="dashboard-eyebrow">Chỉ dành cho quản trị viên</span>
+              <h2><ShieldAlert size={18} /> Quản trị toàn hệ thống</h2>
+            </div>
+            <span className="dashboard-panel-note">Các quyền giảng viên không có</span>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[
+              { title: 'Tài khoản & vai trò', detail: 'Tạo, khóa/mở, đổi vai trò và reset mật khẩu', tab: 'users', icon: Users },
+              { title: 'Nhật ký kiểm toán', detail: 'Theo dõi thao tác quản trị toàn hệ thống', tab: 'audit', icon: FileSpreadsheet },
+              { title: 'Ngưỡng gian lận', detail: 'Cấu hình mặc định cho các kỳ thi', tab: 'settings', icon: ShieldAlert },
+              { title: 'Lớp học toàn hệ thống', detail: 'Xem lớp và thêm sinh viên vào mọi lớp', tab: 'classrooms', icon: GraduationCap }
+            ].map(({ title, detail, tab, icon: Icon }) => (
+              <Link
+                key={tab}
+                to={`/admin/users?tab=${tab}`}
+                className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-violet-300 hover:bg-violet-50/60 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-500/40 dark:hover:bg-violet-500/10"
+              >
+                <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+                  <Icon size={18} />
+                </span>
+                <strong className="block text-sm text-slate-900 dark:text-white">{title}</strong>
+                <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">{detail}</span>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-4 rounded-lg bg-violet-50 px-3 py-2 text-xs text-violet-800 dark:bg-violet-500/10 dark:text-violet-200">
+            Admin còn có thể sửa đề thi và xem điểm của mọi giảng viên. Mọi lần sửa điểm đều cần ghi lý do và được lưu vào audit log.
+          </p>
+        </section>
+      )}
 
       {activeTab === 'main' && (
         <div className="dashboard-overview-grid">
@@ -281,8 +358,8 @@ function DashboardOverview({
 
           <section className="dashboard-stat-grid" aria-label="Chỉ số tổng quan">
             {[
-              { label: 'Đề đã tạo', value: quizzes.length, icon: BookOpen },
-              { label: 'Lượt làm bài', value: totalAttempts, icon: Users },
+              { label: isAdmin ? 'Đề thi toàn hệ thống' : 'Đề đã tạo', value: quizzes.length, icon: BookOpen },
+              { label: isAdmin ? 'Lượt làm bài toàn hệ thống' : 'Lượt làm bài', value: totalAttempts, icon: Users },
               { label: 'Điểm trung bình', value: `${avgSystemScore}%`, icon: BarChart2 },
               { label: 'Bài có cảnh báo', value: totalViolationsCount, icon: ShieldAlert, warning: true }
             ].map(({ label, value, icon: Icon, warning }) => (
@@ -298,7 +375,7 @@ function DashboardOverview({
             <div className="dashboard-panel-heading">
               <div>
                 <span className="dashboard-eyebrow">Phân tích lớp học</span>
-                <h2>Điểm theo chủ đề</h2>
+                <h2>{isAdmin ? 'Điểm theo chủ đề toàn hệ thống' : 'Điểm theo chủ đề lớp mình'}</h2>
               </div>
               <span className="dashboard-panel-note">Trung bình bài nộp</span>
             </div>
@@ -342,7 +419,7 @@ function DashboardOverview({
             <div className="dashboard-panel-heading">
               <div>
                 <span className="dashboard-eyebrow">Hoạt động gần đây</span>
-                <h2>Bài nộp gần nhất</h2>
+                <h2>{isAdmin ? 'Bài nộp gần nhất toàn hệ thống' : 'Bài nộp gần nhất của lớp'}</h2>
               </div>
               <button type="button" className="dashboard-text-action" onClick={onOpenSubmissions}>
                 Xem bảng điểm <ArrowRight size={14} />
@@ -393,6 +470,241 @@ function DashboardOverview({
         </div>
       )}
     </>
+  )
+}
+
+function StudentLearningWidgets({ results, loading, error, userId, onSelectTopic }) {
+  const [weeklyGoal, setWeeklyGoal] = useState(3)
+  const [goalStorageError, setGoalStorageError] = useState('')
+  const goalStorageKey = `dutquiz.weekly-goal:${userId}`
+
+  useEffect(() => {
+    setWeeklyGoal(3)
+    setGoalStorageError('')
+    try {
+      const savedGoal = Number(window.localStorage.getItem(goalStorageKey))
+      if (Number.isInteger(savedGoal) && savedGoal >= 1 && savedGoal <= 20) {
+        setWeeklyGoal(savedGoal)
+      }
+    } catch {
+      setGoalStorageError('Không thể tải mục tiêu tuần đã lưu trên trình duyệt.')
+    }
+  }, [goalStorageKey])
+
+  const completedResults = useMemo(
+    () => results.filter(result => Number.isFinite(Number(result.percentage))),
+    [results]
+  )
+  const averageScore = completedResults.length
+    ? Math.round(completedResults.reduce((sum, result) => sum + Number(result.percentage), 0) / completedResults.length)
+    : 0
+  const bestScore = completedResults.length
+    ? Math.max(...completedResults.map(result => Number(result.percentage)))
+    : 0
+  const latestResult = useMemo(
+    () => [...results].sort((a, b) =>
+      new Date(b.completedAt || b.createdAt).getTime() - new Date(a.completedAt || a.createdAt).getTime()
+    )[0],
+    [results]
+  )
+  const categoryPerformance = useMemo(() => {
+    const categories = new Map()
+    results.forEach(result => {
+      const category = result.quiz?.category?.trim()
+      const percentage = Number(result.percentage)
+      if (!category || !Number.isFinite(percentage)) return
+
+      const current = categories.get(category) || { attempts: 0, total: 0 }
+      current.attempts += 1
+      current.total += percentage
+      categories.set(category, current)
+    })
+
+    return Array.from(categories, ([category, stats]) => ({
+      category,
+      attempts: stats.attempts,
+      average: Math.round(stats.total / stats.attempts)
+    }))
+      .filter(topic => topic.average < 70)
+      .sort((a, b) => a.average - b.average)
+      .slice(0, 3)
+  }, [results])
+  const completedThisWeek = useMemo(() => {
+    const weekStart = new Date()
+    weekStart.setHours(0, 0, 0, 0)
+    weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7))
+    const now = new Date()
+
+    return results.filter(result => {
+      const completedAt = new Date(result.completedAt || result.createdAt)
+      return !Number.isNaN(completedAt.getTime()) && completedAt >= weekStart && completedAt <= now
+    }).length
+  }, [results])
+
+  const latestQuiz = latestResult?.quiz
+  const latestQuizId = latestQuiz?.id || latestQuiz?._id
+  const latestResultId = latestResult?.id || latestResult?._id
+  const canRetryLatest = latestQuiz?.quizType === 'practice' && latestQuizId
+  const continueUrl = canRetryLatest
+    ? `/quiz/play/${latestQuizId}?mode=practice`
+    : latestResultId
+      ? `/quiz/results/${latestResultId}`
+      : '/my-results'
+
+  const changeWeeklyGoal = (change) => {
+    const nextGoal = Math.min(20, Math.max(1, weeklyGoal + change))
+    setWeeklyGoal(nextGoal)
+    try {
+      window.localStorage.setItem(goalStorageKey, String(nextGoal))
+      setGoalStorageError('')
+    } catch {
+      setGoalStorageError('Không thể lưu mục tiêu tuần trên trình duyệt.')
+    }
+  }
+
+  return (
+    <section className="mb-8 grid gap-4 xl:grid-cols-2" aria-label="Tiến độ và kế hoạch học tập">
+      {error && (
+        <div className="xl:col-span-2 flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300" role="alert">
+          <AlertCircle size={16} />
+          <span>Không tải được lịch sử kết quả cá nhân: {error}</span>
+        </div>
+      )}
+
+      <article className="dashboard-panel">
+        <div className="dashboard-panel-heading">
+          <div>
+            <span className="dashboard-eyebrow">Dựa trên kết quả của bạn</span>
+            <h2><TrendingUp size={18} /> Tiến độ cá nhân</h2>
+          </div>
+          <Link to="/my-results" className="dashboard-text-action">Lịch sử <ArrowRight size={14} /></Link>
+        </div>
+        {loading ? (
+          <div className="flex justify-center py-8"><Loader2 size={22} className="animate-spin text-brand-500" /></div>
+        ) : error ? (
+          <p className="py-5 text-sm text-slate-600 dark:text-slate-300">Chưa thể tính tiến độ cá nhân khi lịch sử làm bài chưa tải được.</p>
+        ) : completedResults.length ? (
+          <div className="grid grid-cols-3 gap-2">
+            {[
+              { label: 'Bài đã làm', value: completedResults.length },
+              { label: 'Điểm trung bình', value: `${averageScore}%` },
+              { label: 'Điểm cao nhất', value: `${bestScore}%` }
+            ].map(item => (
+              <div key={item.label} className="rounded-xl bg-slate-50 p-3 text-center dark:bg-white/[0.04]">
+                <strong className="block text-xl font-bold text-slate-900 dark:text-white">{item.value}</strong>
+                <span className="mt-1 block text-[11px] leading-4 text-slate-500 dark:text-slate-400">{item.label}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="py-5 text-center">
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">Chưa có kết quả để tổng hợp</p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">Hoàn thành một đề thi để theo dõi tiến độ của bạn.</p>
+          </div>
+        )}
+      </article>
+
+      <article className="dashboard-panel">
+        <div className="dashboard-panel-heading">
+          <div>
+            <span className="dashboard-eyebrow">Luyện tập gần đây</span>
+            <h2><RotateCcw size={18} /> Ôn tiếp từ đâu?</h2>
+          </div>
+        </div>
+        {loading ? (
+          <div className="flex justify-center py-8"><Loader2 size={22} className="animate-spin text-brand-500" /></div>
+        ) : error ? (
+          <p className="py-5 text-sm text-slate-600 dark:text-slate-300">Chưa thể gợi ý bài ôn tiếp theo.</p>
+        ) : latestResult ? (
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="min-w-0">
+              <strong className="block truncate text-sm text-slate-900 dark:text-white">{latestQuiz?.title || 'Bài làm gần nhất'}</strong>
+              <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400">
+                Kết quả gần nhất: {Math.round(Number(latestResult.percentage) || 0)}%
+                {latestQuiz?.category ? ` · ${latestQuiz.category}` : ''}
+              </span>
+            </div>
+            <Link to={continueUrl} className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-xs">
+              {canRetryLatest ? 'Ôn lại đề' : 'Xem kết quả'} <ArrowRight size={14} />
+            </Link>
+          </div>
+        ) : (
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-slate-600 dark:text-slate-300">Chọn một đề để bắt đầu hành trình ôn tập.</p>
+            <a href="#quiz-library" className="dashboard-text-action">Tìm đề thi <ArrowRight size={14} /></a>
+          </div>
+        )}
+      </article>
+
+      <article className="dashboard-panel">
+        <div className="dashboard-panel-heading">
+          <div>
+            <span className="dashboard-eyebrow">Gợi ý từ lịch sử làm bài</span>
+            <h2><BookOpen size={18} /> Chủ đề cần ôn lại</h2>
+          </div>
+        </div>
+        {loading ? (
+          <div className="flex justify-center py-8"><Loader2 size={22} className="animate-spin text-brand-500" /></div>
+        ) : error ? (
+          <p className="py-5 text-sm text-slate-600 dark:text-slate-300">Chưa thể phân tích chủ đề khi lịch sử làm bài chưa tải được.</p>
+        ) : categoryPerformance.length ? (
+          <div className="space-y-3">
+            {categoryPerformance.map(topic => (
+              <button
+                key={topic.category}
+                type="button"
+                onClick={() => onSelectTopic(topic.category)}
+                className="w-full rounded-xl bg-slate-50 p-3 text-left transition hover:bg-brand-50 dark:bg-white/[0.04] dark:hover:bg-brand-500/10"
+              >
+                <span className="flex items-center justify-between gap-3 text-xs">
+                  <strong className="truncate text-slate-800 dark:text-slate-200">{topic.category}</strong>
+                  <span className="shrink-0 font-semibold text-amber-700 dark:text-amber-300">{topic.average}% · {topic.attempts} bài</span>
+                </span>
+                <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
+                  <span className="block h-full rounded-full bg-amber-500" style={{ width: `${topic.average}%` }} />
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <p className="py-5 text-sm text-slate-600 dark:text-slate-300">
+            {completedResults.length
+              ? 'Bạn đang làm tốt ở các chủ đề đã có kết quả. Tiếp tục duy trì nhé!'
+              : 'Làm một vài đề để nhận gợi ý chủ đề cần ôn tập.'}
+          </p>
+        )}
+      </article>
+
+      <article className="dashboard-panel">
+        <div className="dashboard-panel-heading">
+          <div>
+            <span className="dashboard-eyebrow">Mục tiêu cá nhân</span>
+            <h2><Target size={18} /> Mục tiêu tuần</h2>
+          </div>
+          <span className="dashboard-panel-note">{completedThisWeek} / {weeklyGoal} bài</span>
+        </div>
+        {error ? (
+          <p className="text-xs text-slate-600 dark:text-slate-300">Chưa tải được số bài đã hoàn thành trong tuần.</p>
+        ) : (
+          <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-white/10" role="progressbar" aria-label="Tiến độ mục tiêu tuần" aria-valuemin={0} aria-valuemax={weeklyGoal} aria-valuenow={Math.min(completedThisWeek, weeklyGoal)}>
+            <span className="block h-full rounded-full bg-brand-500 transition-all" style={{ width: `${Math.min(100, (completedThisWeek / weeklyGoal) * 100)}%` }} />
+          </div>
+        )}
+        <div className="mt-4 flex items-center justify-between gap-3">
+          <p className="text-xs text-slate-600 dark:text-slate-300">Số bài muốn hoàn thành trong tuần này</p>
+          <div className="flex items-center gap-2">
+            <button type="button" onClick={() => changeWeeklyGoal(-1)} disabled={weeklyGoal <= 1} className="btn-secondary grid h-8 w-8 place-items-center p-0 disabled:opacity-40" aria-label="Giảm mục tiêu tuần">
+              <span aria-hidden="true">−</span>
+            </button>
+            <strong className="min-w-6 text-center text-sm text-slate-900 dark:text-white">{weeklyGoal}</strong>
+            <button type="button" onClick={() => changeWeeklyGoal(1)} disabled={weeklyGoal >= 20} className="btn-secondary grid h-8 w-8 place-items-center p-0 disabled:opacity-40" aria-label="Tăng mục tiêu tuần">
+              <Plus size={14} />
+            </button>
+          </div>
+        </div>
+        {goalStorageError && <p className="mt-2 text-xs text-rose-600 dark:text-rose-400" role="alert">{goalStorageError}</p>}
+      </article>
+    </section>
   )
 }
 
@@ -454,6 +766,9 @@ export default function Dashboard() {
   const [quizzes, setQuizzes] = useState([])
   const [browseQuizzes, setBrowseQuizzes] = useState([])
   const [submissions, setSubmissions] = useState([])
+  const [studentResults, setStudentResults] = useState([])
+  const [studentResultsLoading, setStudentResultsLoading] = useState(true)
+  const [studentResultsError, setStudentResultsError] = useState('')
   const [loadingSubmissions, setLoadingSubmissions] = useState(false)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -610,6 +925,18 @@ export default function Dashboard() {
         .then(r => setQuizzes(r.data.quizzes || []))
         .catch(e => setError(e.message))
         .finally(() => setLoading(false))
+
+      setStudentResultsLoading(true)
+      setStudentResultsError('')
+      api.get('/results/my')
+        .then(response => {
+          if (!Array.isArray(response.data?.results)) {
+            throw new Error('Dữ liệu lịch sử làm bài không hợp lệ.')
+          }
+          setStudentResults(response.data.results)
+        })
+        .catch(err => setStudentResultsError(err.message || 'Không thể tải lịch sử làm bài.'))
+        .finally(() => setStudentResultsLoading(false))
     }
   }, [user])
 
@@ -936,16 +1263,21 @@ export default function Dashboard() {
   // Summary Metrics
   const totalAttempts = canManage
     ? (submissions.length > 0 ? submissions.length : quizzes.reduce((sum, q) => sum + (q.totalAttempts || 0), 0))
-    : quizzes.reduce((sum, q) => sum + (q.totalAttempts || 0), 0)
+    : studentResults.length
 
   const avgSystemScore = useMemo(() => {
     if (canManage && submissions.length > 0) {
       return Math.round(submissions.reduce((sum, s) => sum + (Number(s.percentage) || 0), 0) / submissions.length)
     }
+    if (!canManage) {
+      return studentResults.length
+        ? Math.round(studentResults.reduce((sum, result) => sum + (Number(result.percentage) || 0), 0) / studentResults.length)
+        : 0
+    }
     return quizzes.length > 0
       ? Math.round(quizzes.reduce((sum, q) => sum + (q.averageScore || 0), 0) / quizzes.length)
       : 0
-  }, [canManage, submissions, quizzes])
+  }, [canManage, submissions, quizzes, studentResults])
 
   const totalViolationsCount = useMemo(() => {
     return submissions.filter(s => (Number(s.tabSwitchCount) || 0) > 0).length
@@ -1077,8 +1409,8 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className={`dashboard-workspace ${canManage ? 'has-sidebar' : ''}`}>
-        {canManage && (
+      <div className={`dashboard-workspace ${canManage || user?.role === 'student' ? 'has-sidebar' : ''}`}>
+        {(canManage || user?.role === 'student') && (
           <DashboardSidebar
             user={user}
             activeTab={activeTab}
@@ -1126,10 +1458,14 @@ export default function Dashboard() {
               <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{isAdmin ? 'Quản trị viên' : isTeacher ? 'Giảng viên' : 'Sinh viên'}</span>
             </div>
             <h1 className="max-w-2xl text-2xl font-bold leading-tight sm:text-3xl lg:text-[38px]">
-              Chào {user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'}, hôm nay mình ra đề gì?
+              {user?.role === 'student'
+                ? `Chào ${user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'}, hôm nay bạn muốn ôn môn nào?`
+                : `Chào ${user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'}, hôm nay mình ra đề gì?`}
             </h1>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] sm:text-base">
-              Tạo đề bằng AI, theo dõi kết quả lớp học và giúp sinh viên ôn tập hiệu quả hơn.
+              {user?.role === 'student'
+                ? 'Khám phá đề thi, luyện tập và theo dõi kết quả học tập của bạn.'
+                : 'Tạo đề bằng AI, theo dõi kết quả lớp học và giúp sinh viên ôn tập hiệu quả hơn.'}
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               {canManage ? (
@@ -1149,14 +1485,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
-            <button type="button" onClick={() => { setActiveTab('submissions'); setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all') }} className="flex items-center justify-between rounded-2xl border border-amber-200 bg-amber-100 p-4 text-left dark:border-amber-800 dark:bg-amber-950/40">
-              <span>
-                <span className="block text-xs font-medium text-amber-900 dark:text-amber-200">Ca rời tab nghi vấn</span>
-                <span className="mt-1 block text-2xl font-bold text-amber-900 dark:text-amber-100">{totalViolationsCount}</span>
-              </span>
-              <ShieldAlert size={20} className="text-amber-700 dark:text-amber-300" />
-            </button>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
             <a href="#quick-review" className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-4 transition hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)]">
               <span>
                 <span className="block text-xs font-medium text-slate-600 dark:text-slate-300">Có 5 phút rảnh?</span>
@@ -1193,12 +1522,12 @@ export default function Dashboard() {
 
       {/* Bốn chỉ số quan trọng trên dashboard */}
       {!canManage && (
-        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-slate-200 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:shadow-sm dark:sm:divide-slate-700 dark:sm:border-slate-700 dark:sm:bg-[var(--card-bg)]">
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-slate-200 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:shadow-sm dark:sm:divide-slate-700 dark:sm:border-slate-700 dark:sm:bg-[var(--card-bg)]">
           <button type="button" onClick={() => setActiveTab('main')} className="dashboard-metric">
             <span className="dashboard-metric-value">{quizzes.length}</span>
-            <span className="dashboard-metric-label">{isAdmin ? 'Tổng số đề thi' : 'Đề đã tạo'}</span>
+            <span className="dashboard-metric-label">{isAdmin ? 'Tổng số đề thi' : isTeacher ? 'Đề đã tạo' : 'Đề thi có sẵn'}</span>
           </button>
-          <button type="button" onClick={() => setActiveTab('submissions')} className="dashboard-metric">
+          <button type="button" onClick={() => navigate('/my-results')} className="dashboard-metric">
             <span className="dashboard-metric-value">{totalAttempts}</span>
             <span className="dashboard-metric-label">Lượt làm bài</span>
           </button>
@@ -1206,11 +1535,20 @@ export default function Dashboard() {
             <span className="dashboard-metric-value">{avgSystemScore}%</span>
             <span className="dashboard-metric-label">Điểm trung bình</span>
           </div>
-          <button type="button" onClick={() => { setActiveTab('submissions'); setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all') }} className="dashboard-metric">
-            <span className="dashboard-metric-value text-amber-700 dark:text-amber-300">{totalViolationsCount}</span>
-            <span className="dashboard-metric-label">Cảnh báo rời tab</span>
-          </button>
         </div>
+      )}
+
+      {user?.role === 'student' && (
+        <StudentLearningWidgets
+          results={studentResults}
+          loading={studentResultsLoading}
+          error={studentResultsError}
+          userId={user?.id}
+          onSelectTopic={category => {
+            setSelectedCategory(category)
+            scrollToDashboardSection('browse', 'quiz-library')
+          }}
+        />
       )}
 
       {activeTab !== 'submissions' && (categories.length > 0 || canManage) && (
@@ -1919,7 +2257,7 @@ export default function Dashboard() {
           </div>
 
           {/* Khu vực ôn nhanh 5 phút. */}
-          <section id="quick-review" className="quick-review-panel mb-6">
+          {!isAdmin && <section id="quick-review" className="quick-review-panel mb-6">
             <div className="quick-review-mark">
                 <span>05</span>
                 <small>phút</small>
@@ -1946,7 +2284,7 @@ export default function Dashboard() {
                 Chọn đề ôn tập <ArrowRight size={15} />
               </button>
             )}
-          </section>
+          </section>}
 
           {/* Đề được làm nhiều */}
           {popularQuizzes.length > 0 && (
@@ -2018,7 +2356,7 @@ export default function Dashboard() {
           )}
 
           {/* Khám phá thêm kiến thức */}
-          <section className="knowledge-section mb-8">
+          {!isAdmin && <section className="knowledge-section mb-8">
             <div className="dashboard-editorial-heading">
               <div>
                 <p className="dashboard-section-eyebrow">Mở rộng góc nhìn</p>
@@ -2068,7 +2406,7 @@ export default function Dashboard() {
                 )
               })}
             </div>
-          </section>
+          </section>}
 
           {/* TITLED SECTION: ALL QUIZZES WITH FILTERS & ALTERNATIVE VIEWS */}
           <div>
@@ -3404,7 +3742,7 @@ export default function Dashboard() {
       </div>
 
       {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCH READER MODAL (Jenifer Tidwell Chapter 2) */}
-      {selectedBranch && (
+      {selectedBranch && !isAdmin && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
           <div
             className="modal-card relative w-full max-w-2xl p-6 shadow-2xl"

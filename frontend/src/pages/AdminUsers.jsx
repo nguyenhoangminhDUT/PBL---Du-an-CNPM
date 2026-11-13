@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
 import {
@@ -29,9 +30,13 @@ import {
 
 export default function AdminUsers() {
   const { user: currentUser } = useAuth()
+  const [searchParams] = useSearchParams()
+  const requestedTab = searchParams.get('tab')
 
   // Active Tab: 'users' | 'audit' | 'settings' | 'classrooms'
-  const [activeTab, setActiveTab] = useState('users')
+  const [activeTab, setActiveTab] = useState(() =>
+    ['users', 'audit', 'settings', 'classrooms'].includes(requestedTab) ? requestedTab : 'users'
+  )
 
   // Common notification state
   const [actionSuccess, setActionSuccess] = useState('')

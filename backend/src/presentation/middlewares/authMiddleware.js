@@ -53,8 +53,9 @@ function createAuthMiddleware({ userRepository, tokenService }) {
 
   /** Giữ lại để tương thích ngược — nên dùng requirePermission. */
   const requireRole = (...roles) => (req, res, next) => {
-    if (!req.user || !roles.includes(req.user.role)) {
-      return next(new ForbiddenError(`Access denied. Required role: ${roles.join(' or ')}`));
+    const allowedRoles = roles.flat();
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return next(new ForbiddenError(`Access denied. Required role: ${allowedRoles.join(' or ')}`));
     }
     next();
   };
