@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import api from '../api'
 import { Tabs } from '../components/ui'
 import {
@@ -69,6 +69,7 @@ const createEmptyQuestion = (order = 1) => ({
 
 export default function CreateQuiz() {
   const navigate = useNavigate()
+  const location = useLocation()
 
   // Wizard Steps (Kiến trúc thông tin WIZARD):
   // 1: Thông tin cơ bản -> 2: Soạn câu hỏi / AI -> 3: Xem trước & Xuất bản
@@ -188,6 +189,23 @@ export default function CreateQuiz() {
       }
     } catch (_) {}
   }, [])
+
+  useEffect(() => {
+    const draft = location.state?.dashboardAiDraft
+    if (!draft) return
+
+    setAiTopic(draft.topic || '')
+    const requestedCount = Number(draft.count)
+    setAiCount([3, 5, 8, 10].includes(requestedCount) ? requestedCount : 5)
+    setMeta(current => ({
+      ...current,
+      difficulty: ['easy', 'medium', 'hard'].includes(draft.difficulty)
+        ? draft.difficulty
+        : current.difficulty
+    }))
+    setShowAiModal(true)
+    navigate(location.pathname, { replace: true, state: null })
+  }, [location.pathname, location.state, navigate])
 
   // Quản lý câu hỏi trong Two-Panel Selector
   const activeQuestion = questions[activeQIndex] || questions[0]

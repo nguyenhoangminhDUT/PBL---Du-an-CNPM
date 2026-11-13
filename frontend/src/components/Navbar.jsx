@@ -47,6 +47,7 @@ export default function Navbar() {
   }
 
   const isActive = (path) => location.pathname === path
+  const isDashboardPage = location.pathname === '/dashboard'
   const roleText = {
     teacher: 'Giảng viên',
     student: 'Sinh viên',
@@ -90,7 +91,7 @@ export default function Navbar() {
   )
 
   return (
-    <nav className="site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)]">
+    <nav className={`site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-nav' : ''}`}>
       <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="DUTQuiz - Trang chủ">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-white shadow-sm">
@@ -100,7 +101,7 @@ export default function Navbar() {
         </Link>
 
         {user && (
-          <div className="hidden items-center gap-1 xl:flex">
+          <div className={`hidden items-center gap-1 xl:flex ${isDashboardPage ? 'dashboard-desktop-links' : ''}`}>
             {dashboardLinks}
           </div>
         )}
@@ -157,7 +158,7 @@ export default function Navbar() {
             <div className="absolute right-0 top-12 z-50 grid w-[min(90vw,320px)] gap-1 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-white/10 dark:bg-[var(--card-bg)]">
               {user ? (
                 <>
-                  {dashboardLinks}
+                  <div className={isDashboardPage ? 'dashboard-mobile-links-hidden' : ''}>{dashboardLinks}</div>
                   <div className="my-1 border-t border-slate-200 pt-2 dark:border-white/10">
                     <span className="block px-3 py-1 text-sm font-semibold text-slate-900 dark:text-white">{user.name}</span>
                     <span className="block px-3 pb-2 text-xs text-slate-500 dark:text-slate-400">{roleText[user.role] || user.role}</span>

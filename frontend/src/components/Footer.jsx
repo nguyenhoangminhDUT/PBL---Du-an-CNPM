@@ -1,10 +1,12 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { BookOpen } from 'lucide-react'
 
 export default function Footer() {
+  const isDashboardPage = useLocation().pathname === '/dashboard'
+
   return (
-    <footer className="site-footer mt-12 bg-[var(--card-bg)]">
-      <div className="mx-auto flex max-w-[1160px] flex-col gap-3 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
+    <footer className={`site-footer mt-12 bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-footer' : ''}`}>
+      <div className={`mx-auto flex flex-col gap-3 px-4 py-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6 ${isDashboardPage ? 'max-w-[1440px]' : 'max-w-[1160px]'}`}>
         <Link to="/" className="inline-flex items-center gap-2 font-semibold text-brand-600">
           <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand-600 text-white">
             <BookOpen size={15} />

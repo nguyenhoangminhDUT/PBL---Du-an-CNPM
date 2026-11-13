@@ -64,6 +64,338 @@ function formatDuration(seconds) {
   return `${m}p ${s < 10 ? '0' : ''}${s}s`
 }
 
+function DashboardSidebar({ user, activeTab, totalViolationsCount, onTabChange, onScrollTo }) {
+  const navItems = [
+    { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
+    { id: 'quizzes', label: 'Đề thi của tôi', icon: BookOpen },
+    { id: 'submissions', label: 'Giám sát gian lận', icon: ShieldAlert },
+    { id: 'browse', label: 'Khám phá', icon: Compass }
+  ]
+
+  return (
+    <aside className="dashboard-sidebar">
+      <nav className="dashboard-sidebar-nav" aria-label="Điều hướng bảng điều khiển">
+        {navItems.map(({ id, label, icon: Icon }) => {
+          const tab = id === 'quizzes' ? 'main' : id
+          const isActive = activeTab === tab && id !== 'quizzes'
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => id === 'quizzes' ? onScrollTo('quiz-library') : onTabChange(tab)}
+              className={`dashboard-sidebar-link ${isActive ? 'is-active' : ''}`}
+              aria-current={isActive ? 'page' : undefined}
+            >
+              <Icon size={18} />
+              <span>{label}</span>
+              {id === 'submissions' && totalViolationsCount > 0 && (
+                <span className="dashboard-sidebar-count">{totalViolationsCount}</span>
+              )}
+            </button>
+          )
+        })}
+        <button type="button" onClick={() => onScrollTo('quick-review')} className="dashboard-sidebar-link">
+          <Coffee size={18} />
+          <span>Ôn nhanh 5 phút</span>
+        </button>
+      </nav>
+
+      <div className="dashboard-sidebar-user">
+        <span className="dashboard-sidebar-avatar">
+          {(user?.name || 'U').charAt(0).toUpperCase()}
+        </span>
+        <span className="dashboard-sidebar-user-copy">
+          <strong>{user?.name || 'Người dùng'}</strong>
+          <span>{user?.role === 'admin' ? 'Quản trị viên' : 'Giảng viên'}</span>
+        </span>
+      </div>
+    </aside>
+  )
+}
+
+function DashboardOverview({
+  user,
+  activeTab,
+  searchTerm,
+  onSearchChange,
+  searchInputRef,
+  promptRef,
+  onCreateFromPrompt,
+  onApplyPrompt,
+  onOpenSubmissions,
+  categories,
+  quizzes,
+  submissions,
+  liveAlerts,
+  totalAttempts,
+  avgSystemScore,
+  totalViolationsCount,
+  activityDays,
+  topicPerformance
+}) {
+  const firstName = user?.name ? user.name.split(' ').slice(-1)[0] : 'bạn'
+  const maxActivity = Math.max(1, ...activityDays.map(day => day.count))
+  const recentSubmissions = [...submissions]
+    .sort((a, b) => new Date(b.completedAt || b.createdAt) - new Date(a.completedAt || a.createdAt))
+    .slice(0, 4)
+
+  return (
+    <>
+      <div className="dashboard-topbar">
+        <label className="dashboard-search">
+          <Search size={17} />
+          <input
+            ref={searchInputRef}
+            type="search"
+            value={searchTerm}
+            onChange={event => onSearchChange(event.target.value)}
+            placeholder="Tìm đề, chủ đề..."
+            aria-label="Tìm kiếm đề thi và chủ đề"
+          />
+          <kbd>Ctrl K</kbd>
+        </label>
+        <button
+          type="button"
+          className="dashboard-notifications"
+          onClick={onOpenSubmissions}
+          aria-label={`Mở giám sát, ${totalViolationsCount} bài có cảnh báo`}
+        >
+          <BellRing size={18} />
+          {totalViolationsCount > 0 && <span>{totalViolationsCount}</span>}
+        </button>
+      </div>
+
+      <header className="dashboard-welcome">
+        <div>
+          <p className="dashboard-welcome-kicker">Không gian giảng viên</p>
+          <h1>Chào {firstName}, hôm nay lớp thế nào?</h1>
+          <p>Tạo đề mới, theo dõi bài nộp và hỗ trợ sinh viên ôn tập hiệu quả hơn.</p>
+        </div>
+        <span className="dashboard-welcome-role">
+          {user?.role === 'admin' ? 'Quản trị viên' : 'Giảng viên'}
+        </span>
+      </header>
+
+      {activeTab === 'main' && (
+        <div className="dashboard-overview-grid">
+          <form className="dashboard-panel dashboard-ai-panel" onSubmit={onCreateFromPrompt}>
+            <div className="dashboard-panel-heading">
+              <div>
+                <span className="dashboard-eyebrow">Soạn đề nhanh</span>
+                <h2><Sparkles size={18} /> Tạo đề bằng AI</h2>
+              </div>
+              <span className="dashboard-panel-note">Mô tả bằng lời của bạn</span>
+            </div>
+            <textarea
+              ref={promptRef}
+              name="topic"
+              required
+              rows={2}
+              placeholder="Ví dụ: 10 câu về PERT và đường găng, mức vừa, kèm giải thích..."
+              aria-label="Mô tả đề thi cần tạo"
+            />
+            <div className="dashboard-ai-options">
+              <fieldset>
+                <legend>Số câu</legend>
+                {['5', '8', '10'].map(count => (
+                  <label key={count} className="dashboard-choice">
+                    <input type="radio" name="count" value={count} defaultChecked={count === '10'} />
+                    <span>{count} câu</span>
+                  </label>
+                ))}
+              </fieldset>
+              <fieldset>
+                <legend>Độ khó</legend>
+                {[
+                  { value: 'easy', label: 'Dễ' },
+                  { value: 'medium', label: 'Vừa' },
+                  { value: 'hard', label: 'Khó' }
+                ].map((level, index) => (
+                  <label key={level.value} className="dashboard-choice">
+                    <input type="radio" name="difficulty" value={level.value} defaultChecked={index === 1} />
+                    <span>{level.label}</span>
+                  </label>
+                ))}
+              </fieldset>
+              <button type="submit" className="dashboard-create-button">
+                Tạo đề <ArrowRight size={16} />
+              </button>
+            </div>
+          </form>
+
+          <section className="dashboard-panel dashboard-suggestions">
+            <div className="dashboard-panel-heading">
+              <div>
+                <span className="dashboard-eyebrow">Bắt đầu từ gợi ý</span>
+                <h2><Sparkles size={18} /> Gợi ý cho bạn</h2>
+              </div>
+            </div>
+            {categories.length > 0 ? categories.slice(0, 2).map(category => {
+              const count = quizzes.filter(quiz => quiz.category === category).length
+              return (
+                <button
+                  type="button"
+                  key={category}
+                  className="dashboard-suggestion"
+                  onClick={() => onApplyPrompt(`Tạo 10 câu trắc nghiệm về ${category}, mức độ vừa, có giải thích.`)}
+                >
+                  <strong>{category}</strong>
+                  <span>{count} đề trong kho · Bấm để soạn thêm</span>
+                </button>
+              )
+            }) : (
+              <div className="dashboard-suggestion-empty">
+                <p>Chưa có chủ đề gợi ý trong kho đề.</p>
+                <span>Nhập chủ đề bạn muốn tạo ở khung bên cạnh.</span>
+              </div>
+            )}
+          </section>
+
+          <section className="dashboard-panel dashboard-live-panel">
+            <div className="dashboard-panel-heading">
+              <div>
+                <span className="dashboard-eyebrow">Cập nhật trực tiếp</span>
+                <h2><Radio size={18} /> Giám sát phòng thi</h2>
+              </div>
+              <button type="button" className="dashboard-text-action" onClick={onOpenSubmissions}>
+                Mở bảng giám sát <ArrowRight size={14} />
+              </button>
+            </div>
+            {liveAlerts.length > 0 ? (
+              <div className="dashboard-live-list">
+                {liveAlerts.slice(0, 3).map((alert, index) => (
+                  <div className="dashboard-live-item" key={`${alert.studentId || alert.studentName}-${alert.timestamp || index}`}>
+                    <span className="dashboard-live-indicator" />
+                    <span className="dashboard-live-copy">
+                      <strong>{alert.studentName || 'Thí sinh'}</strong>
+                      <span>{alert.quizTitle || 'Đề thi'} · Rời tab {alert.tabSwitchCount || 1} lần</span>
+                    </span>
+                    <span className="dashboard-warning-badge">Cần xem lại</span>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="dashboard-empty-inline">Chưa ghi nhận cảnh báo mới trong phiên giám sát này.</p>
+            )}
+          </section>
+
+          <section className="dashboard-stat-grid" aria-label="Chỉ số tổng quan">
+            {[
+              { label: 'Đề đã tạo', value: quizzes.length, icon: BookOpen },
+              { label: 'Lượt làm bài', value: totalAttempts, icon: Users },
+              { label: 'Điểm trung bình', value: `${avgSystemScore}%`, icon: BarChart2 },
+              { label: 'Bài có cảnh báo', value: totalViolationsCount, icon: ShieldAlert, warning: true }
+            ].map(({ label, value, icon: Icon, warning }) => (
+              <article className={`dashboard-panel dashboard-stat ${warning ? 'is-warning' : ''}`} key={label}>
+                <span className="dashboard-stat-icon"><Icon size={17} /></span>
+                <span className="dashboard-stat-label">{label}</span>
+                <strong>{value}</strong>
+              </article>
+            ))}
+          </section>
+
+          <section className="dashboard-panel dashboard-topic-panel">
+            <div className="dashboard-panel-heading">
+              <div>
+                <span className="dashboard-eyebrow">Phân tích lớp học</span>
+                <h2>Điểm theo chủ đề</h2>
+              </div>
+              <span className="dashboard-panel-note">Trung bình bài nộp</span>
+            </div>
+            {topicPerformance.length > 0 ? (
+              <div className="dashboard-topic-list">
+                {topicPerformance.map(topic => (
+                  <div className="dashboard-topic-row" key={topic.name}>
+                    <span title={topic.name}>{topic.name}</span>
+                    <span className="dashboard-progress"><i style={{ width: `${topic.average}%` }} /></span>
+                    <strong>{topic.average}%</strong>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="dashboard-chart-empty">Chưa có đủ bài nộp để tổng hợp điểm theo chủ đề.</p>
+            )}
+          </section>
+
+          <section className="dashboard-panel dashboard-activity-panel">
+            <div className="dashboard-panel-heading">
+              <div>
+                <span className="dashboard-eyebrow">Nhịp độ học tập</span>
+                <h2>Lượt làm bài mỗi ngày</h2>
+              </div>
+              <span className="dashboard-panel-note">7 ngày gần nhất</span>
+            </div>
+            <div className="dashboard-activity-chart" role="img" aria-label="Biểu đồ lượt nộp bài theo 7 ngày gần nhất">
+              {activityDays.map(day => (
+                <div className="dashboard-activity-day" key={day.key} title={`${day.label}: ${day.count} lượt`}>
+                  <strong>{day.count || ''}</strong>
+                  <span className="dashboard-activity-track">
+                    <i style={{ height: `${day.count ? Math.max(8, day.count / maxActivity * 100) : 3}%` }} />
+                  </span>
+                  <small>{day.label}</small>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section id="recent-submissions" className="dashboard-panel dashboard-submission-panel">
+            <div className="dashboard-panel-heading">
+              <div>
+                <span className="dashboard-eyebrow">Hoạt động gần đây</span>
+                <h2>Bài nộp gần nhất</h2>
+              </div>
+              <button type="button" className="dashboard-text-action" onClick={onOpenSubmissions}>
+                Xem bảng điểm <ArrowRight size={14} />
+              </button>
+            </div>
+            {recentSubmissions.length > 0 ? (
+              <div className="dashboard-table-wrap">
+                <table className="dashboard-table">
+                  <thead>
+                    <tr><th>Sinh viên</th><th>Đề thi</th><th>Điểm</th><th>Giám sát</th><th /></tr>
+                  </thead>
+                  <tbody>
+                    {recentSubmissions.map(submission => {
+                      const id = submission.id || submission._id
+                      const percentage = Math.min(100, Math.max(0, Number(submission.percentage) || 0))
+                      const violations = Number(submission.tabSwitchCount) || 0
+                      return (
+                        <tr key={id}>
+                          <td>
+                            <span className="dashboard-student-cell">
+                              <span className="dashboard-student-avatar">{(submission.student?.name || 'T').charAt(0).toUpperCase()}</span>
+                              <strong>{submission.student?.name || 'Thí sinh'}</strong>
+                            </span>
+                          </td>
+                          <td className="dashboard-table-quiz">{submission.quiz?.title || 'Đề thi trắc nghiệm'}</td>
+                          <td>
+                            <span className="dashboard-score-cell">
+                              <span className="dashboard-progress"><i style={{ width: `${percentage}%` }} /></span>
+                              <strong>{percentage}%</strong>
+                            </span>
+                          </td>
+                          <td>
+                            {violations > 0
+                              ? <span className="dashboard-warning-badge">Rời tab {violations} lần</span>
+                              : <span className="dashboard-success-badge">Hoàn thành</span>}
+                          </td>
+                          <td><Link className="dashboard-row-action" to={`/quiz/results/${id}`} aria-label={`Xem bài của ${submission.student?.name || 'thí sinh'}`}><ArrowRight size={16} /></Link></td>
+                        </tr>
+                      )
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p className="dashboard-chart-empty">Chưa có bài nộp nào. Kết quả sẽ xuất hiện tại đây sau khi sinh viên hoàn thành bài thi.</p>
+            )}
+          </section>
+        </div>
+      )}
+    </>
+  )
+}
+
 // Nội dung khám phá kiến thức liên quan.
 const INTRIGUING_BRANCHES_DATA = [
   {
@@ -146,6 +478,7 @@ export default function Dashboard() {
   const [selectedCategory, setSelectedCategory] = useState('')
   const [selectedQuizType, setSelectedQuizType] = useState('all') // 'all' | 'exam' | 'practice'
   const searchInputRef = useRef(null)
+  const dashboardPromptRef = useRef(null)
   const [isCnpmExpanded, setIsCnpmExpanded] = useState(false)
   const [isQldaExpanded, setIsQldaExpanded] = useState(false)
   const [bannerSubjectTab, setBannerSubjectTab] = useState('qlda') // 'qlda' | 'cnpm'
@@ -624,8 +957,80 @@ export default function Dashboard() {
     return Math.round((cleanCount / submissions.length) * 100)
   }, [submissions])
 
+  const activityDays = useMemo(() => {
+    const today = new Date()
+    return Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - (6 - index))
+      const count = submissions.reduce((total, submission) => {
+        const submittedAt = submission.completedAt || submission.createdAt
+        if (!submittedAt) return total
+        const submittedDate = new Date(submittedAt)
+        return submittedDate.toDateString() === date.toDateString() ? total + 1 : total
+      }, 0)
+      return {
+        key: `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`,
+        label: date.toLocaleDateString('vi-VN', { weekday: 'short' }),
+        count
+      }
+    })
+  }, [submissions])
+
+  const topicPerformance = useMemo(() => {
+    const grouped = new Map()
+    submissions.forEach(submission => {
+      const category = submission.quiz?.category || submission.quiz?.subject?.name
+      const percentage = Number(submission.percentage)
+      if (!category || !Number.isFinite(percentage)) return
+      const current = grouped.get(category) || { total: 0, count: 0 }
+      current.total += percentage
+      current.count += 1
+      grouped.set(category, current)
+    })
+
+    return Array.from(grouped, ([name, values]) => ({
+      name,
+      average: Math.round(values.total / values.count),
+      count: values.count
+    }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5)
+  }, [submissions])
+
+  const handleOverviewCreate = (event) => {
+    event.preventDefault()
+    const formData = new FormData(event.currentTarget)
+    const topic = String(formData.get('topic') || '').trim()
+    if (!topic) {
+      dashboardPromptRef.current?.focus()
+      return
+    }
+
+    navigate('/quiz/create', {
+      state: {
+        dashboardAiDraft: {
+          topic,
+          count: Number(formData.get('count')) || 10,
+          difficulty: String(formData.get('difficulty') || 'medium')
+        }
+      }
+    })
+  }
+
+  const applyOverviewPrompt = (prompt) => {
+    if (!dashboardPromptRef.current) return
+    dashboardPromptRef.current.value = prompt
+    dashboardPromptRef.current.focus()
+  }
+
+  const scrollToDashboardSection = (tab, sectionId) => {
+    setActiveTab(tab)
+    window.setTimeout(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }, 0)
+  }
+
   return (
-    <div className="mx-auto max-w-[1160px] px-4 py-6 sm:px-6 sm:py-8 animate-fade-in">
+    <div className="dashboard-page mx-auto max-w-[1440px] px-4 py-6 sm:px-6 sm:py-8 animate-fade-in">
 
       {/* BANNER CẢNH BÁO GIÁM SÁT THỜI GIAN THỰC (REAL-TIME PROCTORING ALERT) */}
       {latestViolation && (
@@ -672,6 +1077,45 @@ export default function Dashboard() {
         </div>
       )}
 
+      <div className={`dashboard-workspace ${canManage ? 'has-sidebar' : ''}`}>
+        {canManage && (
+          <DashboardSidebar
+            user={user}
+            activeTab={activeTab}
+            totalViolationsCount={totalViolationsCount}
+            onTabChange={setActiveTab}
+            onScrollTo={sectionId => scrollToDashboardSection('main', sectionId)}
+          />
+        )}
+
+        <main className="dashboard-main">
+          {canManage && (
+            <DashboardOverview
+              user={user}
+              activeTab={activeTab}
+              searchTerm={searchTerm}
+              onSearchChange={setSearchTerm}
+              searchInputRef={searchInputRef}
+              promptRef={dashboardPromptRef}
+              onCreateFromPrompt={handleOverviewCreate}
+              onApplyPrompt={applyOverviewPrompt}
+              onOpenSubmissions={() => {
+                setActiveTab('submissions')
+                setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all')
+              }}
+              categories={categories}
+              quizzes={quizzes}
+              submissions={submissions}
+              liveAlerts={liveAlerts}
+              totalAttempts={totalAttempts}
+              avgSystemScore={avgSystemScore}
+              totalViolationsCount={totalViolationsCount}
+              activityDays={activityDays}
+              topicPerformance={topicPerformance}
+            />
+          )}
+
+      {!canManage && (
       <section className="mb-6 overflow-hidden rounded-[24px] border border-brand-200 bg-brand-50 dark:border-brand-800 dark:bg-[var(--color-primary-soft)]">
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[1.4fr_0.8fr] lg:items-center lg:p-8">
           <div>
@@ -745,9 +1189,10 @@ export default function Dashboard() {
           </div>
         )}
       </section>
+      )}
 
       {/* Bốn chỉ số quan trọng trên dashboard */}
-      {canManage && (
+      {!canManage && (
         <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-0 sm:divide-x sm:divide-slate-200 sm:rounded-2xl sm:border sm:border-slate-200 sm:bg-white sm:shadow-sm dark:sm:divide-slate-700 dark:sm:border-slate-700 dark:sm:bg-[var(--card-bg)]">
           <button type="button" onClick={() => setActiveTab('main')} className="dashboard-metric">
             <span className="dashboard-metric-value">{quizzes.length}</span>
@@ -768,7 +1213,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {activeTab !== 'submissions' && categories.length > 0 && (
+      {activeTab !== 'submissions' && (categories.length > 0 || canManage) && (
         <section id="quiz-library" className="mb-8 scroll-mt-24">
           <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -1192,7 +1637,7 @@ export default function Dashboard() {
       {activeTab !== 'submissions' && (
         <>
           {/* LIVE RECENT SUBMISSIONS FEED BANNER (TÂM LÝ NGƯỜI DÙNG: CẬP NHẬT TỨC THÌ TRÊN TRANG CHỦ) */}
-          {canManage && activeTab !== 'submissions' && (
+          {canManage && activeTab === 'browse' && (
             <section id="recent-submissions" className="mb-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-[var(--card-bg)] sm:p-5">
               <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
@@ -1634,7 +2079,7 @@ export default function Dashboard() {
                 <div className="relative min-w-48 flex-1 max-w-xs">
                   <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40" />
                   <input
-                    ref={searchInputRef}
+                    ref={!canManage ? searchInputRef : undefined}
                     type="text"
                     className="input text-xs py-2 pl-9 pr-16"
                     placeholder="Tìm kiếm theo tiêu đề, danh mục…"
@@ -2954,6 +3399,9 @@ export default function Dashboard() {
           </div>
         </>
       )}
+
+        </main>
+      </div>
 
       {/* KIẾN TRÚC THÔNG TIN: INTRIGUING BRANCH READER MODAL (Jenifer Tidwell Chapter 2) */}
       {selectedBranch && (
