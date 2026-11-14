@@ -1,0 +1,913 @@
+[
+  {
+    "order": 1,
+    "topic": "Introduction to .NET",
+    "question": "CLR (Common Language Runtime) is the .NET equivalent of _________?",
+    "options": [
+      "A. Java Virtual Machine (JVM)",
+      "B. Common Language Runtime",
+      "C. Common Type System (CTS)",
+      "D. Common Language Specification (CLS)"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Trong kiến trúc hệ thống, CLR đóng vai trò là máy ảo thực thi của .NET Framework, tương đương trực tiếp với Java Virtual Machine (JVM) của Java. Cả hai đảm nhiệm việc nạp mã trung gian (MSIL/Bytecode), quản lý bộ nhớ, bảo mật và biên dịch JIT."
+  },
+  {
+    "order": 2,
+    "topic": "Introduction to .NET",
+    "question": "Which of the following is the root of the .NET type hierarchy?",
+    "options": [
+      "A. System.Object",
+      "B. System.Base",
+      "C. System.Root",
+      "D. System.Parent"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Trong .NET, toàn bộ hệ thống phân cấp kiểu dữ liệu (kể cả kiểu giá trị struct/int/bool và kiểu tham chiếu class/string) đều bắt nguồn từ lớp cơ sở cao nhất là `System.Object`."
+  },
+  {
+    "order": 3,
+    "topic": "Introduction to .NET",
+    "question": "Which of the following statements is correct about Managed Code in .NET?",
+    "options": [
+      "A. Managed code is the code that runs on top of Windows directly without runtime",
+      "B. Managed code is the code that is written to target the services of the CLR",
+      "C. Managed code is the code where resources are never Garbage Collected",
+      "D. Managed code is compiled directly to native machine code"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Mã được quản lý (Managed Code) là mã nguồn được biên dịch thành mã trung gian IL/MSIL và được thực thi dưới sự giám sát toàn diện của CLR (cung cấp Garbage Collection, kiểm tra an toàn kiểu, cấp phát bộ nhớ)."
+  },
+  {
+    "order": 4,
+    "topic": "Introduction to .NET",
+    "question": "How does assembly versioning in .NET prevent \"DLL Hell\"?",
+    "options": [
+      "A. The runtime checks to see that only one version of an assembly is on the machine at any one time",
+      "B. The compiler offers compile time checking for backward compatibility",
+      "C. .NET allows assemblies to specify the name AND the version (Major.Minor.Build.Revision) of any assemblies they need to run",
+      "D. It does not provide any mechanism"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Assembly trong .NET khắc phục lỗi trùng lặp phiên bản DLL bằng Assembly Manifest mang định danh mạnh gồm: Tên, Phiên bản 4 số (Major.Minor.Build.Revision), Public Key và Culture, cho phép các phiên bản khác nhau chạy song song mà không ghi đè."
+  },
+  {
+    "order": 5,
+    "topic": "Introduction to .NET",
+    "question": "Which tool is used to view Microsoft Intermediate Language (MSIL / CIL) code from a compiled .NET PE file?",
+    "options": [
+      "A. ILDASM.EXE",
+      "B. IL.EXE",
+      "C. GACUtil.exe",
+      "D. Util.exe"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "`ILDASM.EXE` (Intermediate Language Disassembler) là công cụ đi kèm .NET SDK, cho phép dịch ngược mã nhị phân .exe/.dll để xem mã lệnh MSIL và cấu trúc metadata."
+  },
+  {
+    "order": 6,
+    "topic": "Introduction to .NET",
+    "question": "GAC stands for _________ and is used to store shared assemblies.",
+    "options": [
+      "A. Global Assembly Cache",
+      "B. Garbage Assemble Cache",
+      "C. Global Advanced Cache",
+      "D. Global Assembly Store"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "GAC viết tắt của Global Assembly Cache (thư mục hệ thống `%windir%\\assembly` hoặc `%windir%\\Microsoft.NET\\assembly`), nơi lưu trữ các Strong-Named Assembly dùng chung cho toàn bộ các ứng dụng trên máy tính."
+  },
+  {
+    "order": 7,
+    "topic": "Introduction to .NET",
+    "question": "Which command line tool is used to install or remove assemblies from the Global Assembly Cache (GAC)?",
+    "options": [
+      "A. RegSvr.exe",
+      "B. GacSvr32.exe",
+      "C. GacUtil.exe",
+      "D. GacMgr.exe"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "`GacUtil.exe` (Global Assembly Cache Tool) cho phép cài đặt (`gacutil -i`), gỡ bỏ (`gacutil -u`) hoặc kiểm tra danh sách assembly trong GAC."
+  },
+  {
+    "order": 8,
+    "topic": "Introduction to .NET",
+    "question": "Garbage collection in .NET CLR includes how many generations?",
+    "options": [
+      "A. Two",
+      "B. One",
+      "C. Five",
+      "D. Three"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "CLR Garbage Collector chia vùng nhớ Managed Heap làm 3 thế hệ (3 generations): Gen 0 (đối tượng mới sinh), Gen 1 (vùng đệm chuyển tiếp), Gen 2 (đối tượng tồn tại lâu hoặc mảng đối tượng lớn LOH)."
+  },
+  {
+    "order": 9,
+    "topic": "Introduction to .NET",
+    "question": "Which of the following jobs are NOT performed by the Garbage Collector (GC)?\n1. Freeing memory on the stack\n2. Avoiding memory leaks on the heap\n3. Freeing memory occupied by unreferenced objects\n4. Closing unclosed database connections\n5. Closing unclosed files",
+    "options": [
+      "A. 1, 2, 3",
+      "B. 1, 4, 5",
+      "C. 3, 5",
+      "D. 3, 4"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "GC chỉ thu hồi bộ nhớ Managed Heap cho đối tượng không còn tham chiếu. Vùng nhớ Stack tự động giải phóng khi thoát hàm (1), và các tài nguyên unmanaged như kết nối Database (4) hay File handle (5) do lập trình viên quản lý qua `Dispose()` hoặc `using`."
+  },
+  {
+    "order": 10,
+    "topic": "Introduction to .NET",
+    "question": "Operator used to free memory when memory is allocated in standard C#?",
+    "options": [
+      "A. new",
+      "B. delete",
+      "C. None of the mentioned (Automatic Garbage Collection)",
+      "D. free"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "ĐÍNH CHÍNH: Ngôn ngữ C# KHÔNG CÓ toán tử `delete` hoặc `free` như C++. Bộ nhớ trên Managed Heap được CLR thu hồi hoàn toàn tự động thông qua Garbage Collector. (Nếu đề thi cũ Sanfoundry đánh dấu B theo nguồn gốc C++, khi vấn đáp sinh viên khẳng định C# do GC tự động quản lý)."
+  },
+  {
+    "order": 11,
+    "topic": "Introduction to .NET",
+    "question": "IL in .NET stands for _____?",
+    "options": [
+      "A. Intermediate Local",
+      "B. International Language",
+      "C. Intermediate Language",
+      "D. Interoperate Language"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "IL viết tắt của Intermediate Language (hoặc MSIL: Microsoft Intermediate Language / CIL: Common Intermediate Language), là tập lệnh mã trung gian chuẩn mà mã C# được biên dịch ra trước khi JIT compiler dịch ra mã máy."
+  },
+  {
+    "order": 12,
+    "topic": "Introduction to .NET",
+    "question": "Which of the following components constitutes the .NET Framework?\n1. ASP.NET Applications\n2. CLR\n3. Framework Class Library (FCL)\n4. WinForm Applications\n5. Windows Services",
+    "options": [
+      "A. 2, 5",
+      "B. 2, 1",
+      "C. 2, 3",
+      "D. 3, 4"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Hai thành phần cốt lõi tạo nên nền tảng .NET Framework là: CLR (Common Language Runtime - môi trường thực thi) và FCL (Framework Class Library - thư viện các lớp dùng chung). Các ứng dụng như ASP.NET, WinForms chỉ là tầng ứng dụng chạy phía trên."
+  },
+  {
+    "order": 13,
+    "topic": "Introduction to .NET",
+    "question": "The technique that allows code to make function calls to .NET applications on other processes and on other machines is called:",
+    "options": [
+      "A. .NET RMT",
+      "B. .NET Threading",
+      "C. .NET Remoting",
+      "D. None of the above"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": ".NET Remoting là kiến trúc cho phép các đối tượng .NET giao tiếp và gọi phương thức xuyên qua ranh giới Process (AppDomain) hoặc giữa các máy tính khác nhau qua mạng."
+  },
+  {
+    "order": 14,
+    "topic": "C# Fundamental",
+    "question": "Boxing in C# converts a value type on the stack to an _______ on the heap.",
+    "options": [
+      "A. Bool type",
+      "B. Instance type",
+      "C. Class type",
+      "D. Object type"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "Boxing là quá trình bao bọc kiểu giá trị (Value Type) từ stack vào một đối tượng kiểu tham chiếu `System.Object` được cấp phát trên heap."
+  },
+  {
+    "order": 15,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint i = 123;\nobject o = i;\ni = 456;\nConsole.WriteLine(\"The value-type value = {0}\", i);\nConsole.WriteLine(\"The object-type value = {0}\", o);\n```",
+    "options": [
+      "A. 123, 123",
+      "B. 456, 123",
+      "C. 456, 456",
+      "D. 123, 456"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Phép gán `object o = i;` thực hiện Boxing sao chép giá trị 123 lên heap. Khi sửa `i = 456;`, chỉ biến `i` trên stack đổi, đối tượng `o` trên heap vẫn mang giá trị 123. Kết quả in: 456, 123."
+  },
+  {
+    "order": 16,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint i = 546;\nobject o = i;\nint n = (int)o;\no = 70;\nConsole.WriteLine(\"The value-type value = {0}\", n);\nConsole.WriteLine(\"The object-type value = {0}\", o);\n```",
+    "options": [
+      "A. 546, 546",
+      "B. 70, 546",
+      "C. 546, 0",
+      "D. 546, 70"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "`n = (int)o;` Unboxing giá trị 546 từ heap vào biến nguyên thủy `n`. Sau đó `o = 70;` gán một đối tượng boxed mới cho `o`. `n` giữ nguyên 546, `o` in ra 70. Kết quả in: 546, 70."
+  },
+  {
+    "order": 17,
+    "topic": "C# Fundamental",
+    "question": "You evaluate the following assignments:\n```csharp\ndouble p = 4.5;\nobject o1 = p;\nobject o2 = p;\n```\nWhich of the following expressions returns a value of false?",
+    "options": [
+      "A. o1.Equals(o2)",
+      "B. o1 == o2",
+      "C. (double)o1 == (double)o2",
+      "D. (int)(double)o1 == (int)(double)o2"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Vì `p` là double (kiểu giá trị), hai phép gán boxing tạo ra HAI vùng nhớ riêng biệt trên Heap. Toán tử `o1 == o2` so sánh địa chỉ tham chiếu của kiểu `object` nên trả về `false`. `o1.Equals(o2)` so sánh giá trị bên trong nên trả về `true`."
+  },
+  {
+    "order": 18,
+    "topic": "C# Fundamental",
+    "question": "The character pair `?:` in C# is a _________ operator.",
+    "options": [
+      "A. Unary operator",
+      "B. Ternary operator",
+      "C. Decision operator",
+      "D. Functional operator"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Toán tử điều kiện `condition ? true_val : false_val` nhận 3 toán hạng nên được gọi là toán tử 3 ngôi (Ternary Operator)."
+  },
+  {
+    "order": 19,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint x = 8;\nint b = 16;\nint c = 64;\nx /= c /= b;\nConsole.WriteLine(x + \" \" + b + \" \" + c);\n```",
+    "options": [
+      "A. 2 16 4",
+      "B. 4 8 16",
+      "C. 2 4 8",
+      "D. 8 16 64"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Toán tử gán kết hợp (`/=`) có tính kết hợp từ phải qua trái: 1) `c /= b` $\\rightarrow c = 64 / 16 = 4$. 2) `x /= c` $\\rightarrow x = 8 / 4 = 2$. `b` giữ nguyên = 16. In ra: `2 16 4`."
+  },
+  {
+    "order": 20,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint m = 5, y;\ny = m++;\nConsole.WriteLine(\"y = {0}, m = {1}\", y, m);\ny = ++m;\nConsole.WriteLine(\"y = {0}, m = {1}\", y, m);\n```",
+    "options": [
+      "A. y = 5, m = 6 \\n y = 5, m = 5",
+      "B. y = 5, m = 6 \\n y = 7, m = 8",
+      "C. y = 5, m = 6 \\n y = 7, m = 7",
+      "D. y = 6, m = 6 \\n y = 7, m = 6"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "`y = m++` gán giá trị cũ `5` cho `y`, sau đó `m` tăng lên `6`. `y = ++m` tăng `m` lên `7` trước, sau đó gán `7` cho `y`. In ra dòng 1: `y = 5, m = 6`, dòng 2: `y = 7, m = 7`."
+  },
+  {
+    "order": 21,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nstring s1 = \"I love You\";\nstring s2 = s1;\nConsole.WriteLine((s1 == s2) + \" \" + s1.Equals(s2));\n```",
+    "options": [
+      "A. true true",
+      "B. true false",
+      "C. false true",
+      "D. false false"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "`s2 = s1` sao chép địa chỉ tham chiếu trỏ cùng tới một đối tượng string. Cả toán tử `==` và phương thức `.Equals()` đều trả về `true true`."
+  },
+  {
+    "order": 22,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nstring s1 = \"olleH\";\nstring s2 = \"olleh\";\nif (s1 == s2) Console.WriteLine(\"Equal\");\nelse Console.WriteLine(\"Unequal\");\nif (s1.Equals(s2)) Console.WriteLine(\"Equal\");\nelse Console.WriteLine(\"Unequal\");\n```",
+    "options": [
+      "A. Equal \\n Unequal",
+      "B. Equal \\n Equal",
+      "C. Unequal \\n Equal",
+      "D. Unequal \\n Unequal"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "So sánh chuỗi trong C# phân biệt chữ hoa chữ thường. Ký tự `H` (ASCII 72) khác `h` (ASCII 104). Do đó cả `==` và `.Equals()` đều trả về `false`, in ra `Unequal` cho cả hai lần."
+  },
+  {
+    "order": 23,
+    "topic": "C# Fundamental",
+    "question": "What is the difference between keywords `var` and `dynamic` in C#?",
+    "options": [
+      "A. For var Error is caught at compile time and for Dynamic Error is caught at runtime",
+      "B. Var is statically typed (inferred at compile time), Dynamic is dynamically typed",
+      "C. Var was introduced in C# 3.0 and Dynamic was introduced in C# 4.0",
+      "D. All of the mentioned"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "Tất cả các khẳng định trên đều đúng. `var` xác định kiểu tĩnh lúc biên dịch (C# 3.0); `dynamic` bỏ qua kiểm tra kiểu tĩnh và phân giải lúc runtime qua DLR (C# 4.0)."
+  },
+  {
+    "order": 24,
+    "topic": "C# Fundamental",
+    "question": "The expression used in a `switch` statement in classic C# CANNOT be one of the following types?",
+    "options": [
+      "A. byte",
+      "B. class (arbitrary class object)",
+      "C. long",
+      "D. short"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "ĐÍNH CHÍNH: Lệnh `switch` trong C# cổ điển chỉ chấp nhận các kiểu nguyên số (`byte`, `short`, `int`, `long`, `char`), `string` và `enum`. Một đối tượng lớp (`class`) thông thường KHÔNG THỂ đặt làm biểu thức switch. Lựa chọn chọn `long` là sai vì `long` hoàn toàn hợp lệ."
+  },
+  {
+    "order": 25,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint i = 30;\nint j = 25 % 25;\nif (Convert.ToBoolean(Convert.ToInt32(i = j)))\n    Console.WriteLine(\"In if\");\nelse\n    Console.WriteLine(\"In else\");\nConsole.WriteLine(\"In main\");\n```",
+    "options": [
+      "A. In if",
+      "B. In else \\n In main",
+      "C. In else",
+      "D. In if \\n In main"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`j = 25 % 25 = 0`. Gán `i = 0`, `Convert.ToInt32(0) = 0`, `Convert.ToBoolean(0) = false`. Khối `else` được chạy in ra `In else`, sau đó in tiếp `In main`."
+  },
+  {
+    "order": 26,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code snippet?\n```csharp\nint var_x = 6;\ndo {\n    if (var_x == 3) break;\n    Console.WriteLine(\"The value of i = {0}\", var_x);\n    var_x++;\n} while (var_x <= 5);\n```\nHow many times will the control enter the loop body?",
+    "options": [
+      "A. 0",
+      "B. 1",
+      "C. 3",
+      "D. 2"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Vòng `do-while` chạy thân vòng lặp trước khi kiểm tra điều kiện. Lần 1: in `The value of i = 6`, `var_x++` tăng lên 7. Kiểm tra `while (7 <= 5)` là `false` nên dừng. Thân vòng lặp chỉ chạy đúng 1 lần."
+  },
+  {
+    "order": 27,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint var_x = 0;\nwhile (var_x++ < 5)\n    Console.Write(var_x);\nvar_x = 0;\nwhile (++var_x < 5)\n    Console.Write(var_x);\n```",
+    "options": [
+      "A. 1234512345",
+      "B. 1231234",
+      "C. 123451234",
+      "D. 123412345"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Vòng 1 (`var_x++ < 5`): so sánh 0<5 (in 1) đến 4<5 (in 5) $\\rightarrow$ in `12345`. Vòng 2 (`++var_x < 5`): tăng trước thành 1<5 (in 1) đến 4<5 (in 4) $\\rightarrow$ in `1234`. Ghép lại: `123451234`."
+  },
+  {
+    "order": 28,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code snippet?\n```csharp\nstatic void Func(int var_a, int var_b, ref int var_c)\n{\n    var_b = var_a + var_a * var_a;\n    var_c = var_a * var_a + var_b;\n    return 0;\n}\nstatic void Main(string[] args)\n{\n    int var_a = 5;\n    int var_b = 0, var_c = 0;\n    Func(var_a, ref var_b, ref var_c);\n    Console.Write(\"{0}, {1}\", var_b, var_c);\n}\n```",
+    "options": [
+      "A. 30, 55",
+      "B. 55, 30",
+      "C. Compile Error",
+      "D. 0, 0"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Tham số thứ 2 `int var_b` khai báo không có `ref`, nhưng lời gọi lại truyền `ref var_b`. C# bắt buộc từ khóa `ref` phải khớp hoàn toàn giữa khai báo và lời gọi. Báo lỗi biên dịch Compile Error."
+  },
+  {
+    "order": 29,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nint[] arr = { 1, 2, 3, 4, 5 };\nFunc(ref arr);\nstatic void Func(ref int[] arr) {\n    for (int i = 0; i < arr.Length; i++) {\n        arr[i] = arr[i] + 5;\n        Console.Write(arr[i]);\n    }\n}\n```",
+    "options": [
+      "A. 151782920",
+      "B. 15178820",
+      "C. Syntax error",
+      "D. 678910"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "Mỗi phần tử được cộng thêm 5: 1+5=6, 2+5=7, 3+5=8, 4+5=9, 5+5=10. Khi in liên tiếp không khoảng trắng: `678910`."
+  },
+  {
+    "order": 30,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following code with integer division?\n```csharp\npublic double Func(int var_n, params int[] arr) {\n    int var_s = 1;\n    for (int i = 0; i < var_n; i++) var_s *= arr[i];\n    return var_s / var_n;\n}\n// Call:\nConsole.WriteLine(obj.Func(4, 1, 3, 2, 3));\n```",
+    "options": [
+      "A. 3.5",
+      "B. 4.5",
+      "C. 5",
+      "D. Another Answer",
+      "E. 4"
+    ],
+    "correct_index": 4,
+    "correct_letter": "E",
+    "explanation": "`var_n = 4`, `arr = {1, 3, 2, 3}`. `var_s = 1 * 1 * 3 * 2 * 3 = 18`. Biểu thức `var_s / var_n` là phép chia giữa hai số nguyên `int`: `18 / 4 = 4` (phần nguyên), sau đó mới ép kiểu ngầm định trả về `4.0`. In ra màn hình: `4`."
+  },
+  {
+    "order": 31,
+    "topic": "C# Fundamental",
+    "question": "Which of the following integral types in .NET can hold an integer value of arbitrarily large size?",
+    "options": [
+      "A. Int32",
+      "B. Double",
+      "C. BigInteger",
+      "D. Long"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "`System.Numerics.BigInteger` là kiểu số nguyên có độ lớn không giới hạn về mặt lý thuyết, chỉ bị giới hạn bởi dung lượng bộ nhớ khả dụng của hệ thống."
+  },
+  {
+    "order": 32,
+    "topic": "C# Fundamental",
+    "question": "What will be the output of the following C# code?\n```csharp\nstring[] chars = { \"z\", \"x\", \"y\", \"z\", \"y\" };\nfor (int i = 0; i < chars.Length; ++i)\n    for (int j = i + 1; j < chars.Length; ++j)\n        if (chars[i].CompareTo(chars[j]) == 0)\n            Console.WriteLine(chars[j]);\n```",
+    "options": [
+      "A. xy",
+      "B. zy",
+      "C. zx",
+      "D. yz"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Thuật toán tìm các phần tử trùng lặp xuất hiện phía sau: Khi `i = 0` (\"z\"), tìm thấy `j = 3` (\"z\") trùng $\\rightarrow$ in `z`. Khi `i = 2` (\"y\"), tìm thấy `j = 4` (\"y\") trùng $\\rightarrow$ in `y`. Kết quả in: `z` rồi đến `y` (zy)."
+  },
+  {
+    "order": 33,
+    "topic": "OOP C#",
+    "question": "In C#, what keyword is used to create or instantiate an object?",
+    "options": [
+      "A. create",
+      "B. news",
+      "C. new",
+      "D. object"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "ĐÍNH CHÍNH: `new` là toán tử khởi tạo đối tượng trong C# (ví dụ: `new MyClass()`). `object` là tên kiểu dữ liệu cơ sở `System.Object`, không phải từ khóa để tạo đối tượng."
+  },
+  {
+    "order": 34,
+    "topic": "OOP C#",
+    "question": "Which keyword is used in a derived class constructor to invoke the constructor of its base class?",
+    "options": [
+      "A. this",
+      "B. static",
+      "C. base",
+      "D. extend"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Từ khóa `base` được dùng để gọi constructor của lớp cha thông qua initializer: `public Derived(int x) : base(x) { }`."
+  },
+  {
+    "order": 35,
+    "topic": "OOP C#",
+    "question": "What will be the output of the following C# code?\n```csharp\npublic class BaseClass {\n    public BaseClass() { Console.WriteLine(\"I am a base class\"); }\n}\npublic class ChildClass : BaseClass {\n    public ChildClass() { Console.WriteLine(\"I am a child class\"); }\n    static void Main() {\n        ChildClass CC = new ChildClass();\n    }\n}\n```",
+    "options": [
+      "A. I am a child class \\n I am a base class",
+      "B. None of the mentioned",
+      "C. I am a base class \\n I am a child class",
+      "D. Compile Error"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Khi khởi tạo lớp con, constructor của lớp cha (`BaseClass`) luôn được gọi thực thi trước, sau đó mới thực thi constructor của lớp con (`ChildClass`)."
+  },
+  {
+    "order": 36,
+    "topic": "OOP C#",
+    "question": "What will be the output of the following C# code?\n```csharp\nclass box {\n    public int volume;\n    int width, height, length;\n    public box(int w, int h, int l) { width = w; height = h; length = l; }\n    public ~box() { volume = width * length * height; }\n}\n```",
+    "options": [
+      "A. 0",
+      "B. Compile Error",
+      "C. None of the mentioned",
+      "D. 180"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Hàm hủy (Destructor) trong C# có cú pháp `~ClassName()` và KHÔNG ĐƯỢC PHÉP chứa bất kỳ bổ từ truy cập nào (`public`, `private`). Khai báo `public ~box()` sẽ báo lỗi biên dịch nghiêm trọng."
+  },
+  {
+    "order": 37,
+    "topic": "OOP C#",
+    "question": "Which keyword is used to declare a base class method so that it can be overridden in a derived class?",
+    "options": [
+      "A. virtual",
+      "B. this",
+      "C. extend",
+      "D. override"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Ở lớp cơ sở, phương thức phải được khai báo với từ khóa `virtual` (hoặc `abstract`) để cho phép lớp dẫn xuất ghi đè lại bằng từ khóa `override`."
+  },
+  {
+    "order": 38,
+    "topic": "OOP C#",
+    "question": "Which keyword is applied to a class to prevent it from being used as a base class for inheritance?",
+    "options": [
+      "A. sealed",
+      "B. internal",
+      "C. private",
+      "D. abstract"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Từ khóa `sealed` niêm phong lớp, ngăn cấm mọi lớp khác kế thừa từ nó (tương tự `final` trong Java)."
+  },
+  {
+    "order": 39,
+    "topic": "OOP C#",
+    "question": "Which concept implies that derived classes share common functionality with base classes but can define their own unique behaviors?",
+    "options": [
+      "A. Polymorphism (Đa hình)",
+      "B. Encapsulation (Đóng gói)",
+      "C. Abstraction (Trừu tượng)",
+      "D. Information Hiding"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Tính Đa hình (Polymorphism) cho phép các lớp con dùng chung một giao diện/chữ ký từ lớp cha nhưng có thể định nghĩa lại hành vi độc nhất (unique behavior) thông qua ghi đè phương thức."
+  },
+  {
+    "order": 40,
+    "topic": "OOP C#",
+    "question": "What will be the output of the following C# code?\n```csharp\nabstract class A {\n    public int i;\n    public abstract void display();\n}\nclass B : A {\n    public int j;\n    public int sum;\n    public override void display() {\n        sum = i + j;\n        Console.WriteLine(\"{0}, {1}\", i, j);\n        Console.WriteLine(sum);\n    }\n}\nclass Program {\n    static void Main(string[] args) {\n        A obj = new B();\n        obj.i = 2;\n        B obj1 = new B();\n        obj1.j = 10;\n        obj.display();\n    }\n}\n```",
+    "options": [
+      "A. 2, 10 \\n 12",
+      "B. 0, 0 \\n 0",
+      "C. 0, 10 \\n 10",
+      "D. 2, 0 \\n 2"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "`obj` và `obj1` là 2 đối tượng riêng biệt. `obj` có `i = 2`, `j` chưa gán nên mặc định là 0. `obj1` có `j = 10` không ảnh hưởng tới `obj`. Khi gọi `obj.display()`, tính `sum = 2 + 0 = 2`, in ra `2, 0` và dòng dưới là `2`."
+  },
+  {
+    "order": 41,
+    "topic": "OOP C#",
+    "question": "Choose the WRONG statement about structures (`struct`) in C#.NET:",
+    "options": [
+      "A. A structure is a value type stored on the stack",
+      "B. Structures can implement an interface but cannot inherit from another structure",
+      "C. Structure members cannot be declared with the protected access modifier",
+      "D. Structures can be declared within a method/procedure"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "Cấu trúc `struct` chỉ được khai báo ở phạm vi namespace hoặc lồng bên trong một class/struct khác, không thể khai báo một struct bên trong thân của một hàm/thủ tục (procedure)."
+  },
+  {
+    "order": 42,
+    "topic": "OOP C#",
+    "question": "What will happen during the execution of statement `p = q;` where `p` and `q` are instances of a `struct employee`?",
+    "options": [
+      "A. Once assignment is over, q will go out of scope",
+      "B. Address of first element of q will get copied into p",
+      "C. All field values of q will be copied into corresponding fields of p (memberwise value copy)",
+      "D. Address stored in q will get copied into p"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Vì `struct` là Kiểu Giá Trị (Value Type), phép gán `p = q` sẽ sao chép toàn bộ giá trị các trường dữ liệu (memberwise copy) từ `q` sang `p`."
+  },
+  {
+    "order": 43,
+    "topic": "OOP C#",
+    "question": "Consider a class `Maths` with a property `Sum`. Variable `b` is an instance of `Maths`. We want the assignment `b.Sum = 10;` to fail at compile-time. What is the correct solution?",
+    "options": [
+      "A. Declare Sum property with get, set and normal accessors",
+      "B. Declare Sum property with only get accessor (read-only property)",
+      "C. Declare Sum property with only set accessor",
+      "D. None of the mentioned"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Một thuộc tính chỉ có khối `get` mà không có `set` là thuộc tính chỉ đọc (Read-Only). Phép gán giá trị sẽ bị compiler báo lỗi."
+  },
+  {
+    "order": 44,
+    "topic": "OOP C#",
+    "question": "The correct way to implement an Indexer in a class is:",
+    "options": [
+      "A. public int this[int index] { get { ... } set { ... } }",
+      "B. public int indexer(int index) { ... }",
+      "C. public int default[int index] { ... }",
+      "D. int index[this] { ... }"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Chỉ mục (Indexer) cho phép truy xuất đối tượng theo chỉ số `obj[i]`, bắt buộc khai báo với cú pháp: `access_modifier return_type this[parameters] { get; set; }`."
+  },
+  {
+    "order": 45,
+    "topic": "OOP C#",
+    "question": "What will be the output of the following C# code?\n```csharp\nclass number {\n    int length = 50;\n    public int number1 {\n        get { return length; }\n        set { length = value; }\n    }\n}\n// Call:\nnumber p = new number();\np.number1 = p.number1 + 40;\nint k = p.number1 * 3 / 9;\nConsole.WriteLine(k);\n```",
+    "options": [
+      "A. 180",
+      "B. 30",
+      "C. 0",
+      "D. Compile Error"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`p.number1 = 50 + 40 = 90`. Tiếp theo `k = 90 * 3 / 9 = 270 / 9 = 30`. In ra: `30`."
+  },
+  {
+    "order": 46,
+    "topic": "Exception",
+    "question": "Which of the following statements is correct about the way exception handling works in the .NET Framework?",
+    "options": [
+      "A. A try block must have at least one catch block or one finally block associated with it",
+      "B. A try block must have at least a catch block associated with it",
+      "C. A try block must have at least a finally block associated with it",
+      "D. A try block must always have both catch and finally blocks"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Khối `try` bắt buộc phải đi kèm ít nhất một khối `catch` hoặc một khối `finally`. Không thể viết `try` đứng một mình."
+  },
+  {
+    "order": 47,
+    "topic": "Exception",
+    "question": "Which of the following is the WRONG statement about exception handling in C#.NET?",
+    "options": [
+      "A. finally clause is used to perform cleanup operations of closing network and database connections",
+      "B. The statements in finally will execute whether an exception occurs or not",
+      "C. A try-catch structure can contain multiple finally clauses",
+      "D. Handled exceptions prevent the application from abrupt termination"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Một cấu trúc `try` chỉ được phép chứa TỐI ĐA MỘT khối `finally`. Chứa từ 2 khối finally trở lên là vi phạm cú pháp."
+  },
+  {
+    "order": 48,
+    "topic": "Exception",
+    "question": "Which among the following is NOT an exception class in .NET?",
+    "options": [
+      "A. StackOverflowException",
+      "B. DivideByZeroException",
+      "C. OverflowException",
+      "D. Incorrect Arithmetic Expression"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "`Incorrect Arithmetic Expression` là lỗi cú pháp biên dịch, hoàn toàn không phải một lớp ngoại lệ trong .NET BCL."
+  },
+  {
+    "order": 49,
+    "topic": "Exception",
+    "question": "All user-defined exception classes in C# should inherit from which base class?",
+    "options": [
+      "A. System.Exception",
+      "B. System.Error",
+      "C. System.Throwable",
+      "D. System.Fault"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Mọi lớp ngoại lệ tùy chỉnh trong .NET đều phải kế thừa trực tiếp hoặc gián tiếp từ `System.Exception`."
+  },
+  {
+    "order": 50,
+    "topic": "Generic Programming / Delegates & Events",
+    "question": "Choose the INCORRECT statement about delegates in C#:",
+    "options": [
+      "A. Delegates are used to invoke methods that have the same signatures",
+      "B. Delegates are type safe",
+      "C. Delegates are of reference types",
+      "D. Delegates cannot be used with events"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "Khẳng định D sai vì Event trong C# được xây dựng trực tiếp trên nền tảng của Delegate."
+  },
+  {
+    "order": 51,
+    "topic": "Generic Programming / Delegates & Events",
+    "question": "Which method is used to invoke each method maintained by a delegate type in a synchronous manner?",
+    "options": [
+      "A. Invoke()",
+      "B. EndInvoke()",
+      "C. SynInvoke()",
+      "D. BeginInvoke()"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "`Invoke()` thực thi đồng bộ danh sách hàm mà delegate trỏ tới trên luồng hiện tại."
+  },
+  {
+    "order": 52,
+    "topic": "Generic Programming / Delegates & Events",
+    "question": "You need to pass custom data when an event is raised in a C# application. What should you do?",
+    "options": [
+      "A. Create a custom class derived from the EventArgs class and use an instance of it",
+      "B. Use the EventHandler delegate to hold the event data directly",
+      "C. Use an object of the Exception class",
+      "D. Use the delegate keyword to store custom data"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "Theo chuẩn Microsoft .NET, muốn gửi dữ liệu tùy chỉnh kèm sự kiện, ta tạo một lớp kế thừa từ `System.EventArgs`."
+  },
+  {
+    "order": 53,
+    "topic": "Interface",
+    "question": "What will be the correct statement about the following C# code?\n```csharp\ninterface abc {\n    string FirstName { get; set; }\n    string LastName { get; set; }\n    void print();\n    void stock();\n    int fun();\n}\n```",
+    "options": [
+      "A. Properties cannot be declared inside an interface",
+      "B. Methods cannot be declared inside an interface",
+      "C. It is workable and completely valid code",
+      "D. Interface cannot contain more than one method"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Trong C#, interface được phép khai báo đầy đủ cả phương thức và thuộc tính. Đoạn mã trên hoàn toàn hợp lệ."
+  },
+  {
+    "order": 54,
+    "topic": "Interface",
+    "question": "What is the default accessibility scope for members of an interface in classic C#?",
+    "options": [
+      "A. private",
+      "B. public",
+      "C. protected",
+      "D. internal"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Các thành viên trong interface mặc định đều là `public`."
+  },
+  {
+    "order": 55,
+    "topic": "Interface",
+    "question": "Which technique in C# allows a class to implement two interfaces that have a method with the identical name and signature without ambiguity?",
+    "options": [
+      "A. Method Overloading",
+      "B. Implicit Interface Implementation",
+      "C. Explicit Interface Implementation",
+      "D. Multiple Inheritance"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Explicit Interface Implementation (cú pháp: `void IInterface.Method() { }`) giúp phân biệt rõ ràng khi hai interface có trùng tên phương thức."
+  },
+  {
+    "order": 56,
+    "topic": "ADO.NET",
+    "question": "Which ADO.NET class provides an in-memory, disconnected representation of relational data?",
+    "options": [
+      "A. SqlDataReader",
+      "B. DataSet",
+      "C. SqlCommand",
+      "D. SqlConnection"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`DataSet` là thành phần trung tâm của kiến trúc ngắt kết nối (Disconnected) trong ADO.NET, lưu trữ dữ liệu dạng bảng trên RAM độc lập với DB."
+  },
+  {
+    "order": 57,
+    "topic": "ADO.NET",
+    "question": "What will be the result of executing the following C# ADO.NET code?\n```csharp\nstring query = \"select * from Student\";\nSqlCommand cmd = new SqlCommand(query, cnn);\nSqlDataReader reader;\ncnn.Open();\nreader = cmd.ExecuteNonQuery();\n```",
+    "options": [
+      "A. The code has a compile error",
+      "B. The code will throw an exception when executed",
+      "C. The code executes successfully and returns rows",
+      "D. None of the mentioned"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A",
+    "explanation": "`ExecuteNonQuery()` trả về `int` (số dòng bị tác động), không thể gán cho đối tượng kiểu `SqlDataReader`. Báo lỗi biên dịch lúc compile."
+  },
+  {
+    "order": 58,
+    "topic": "ADO.NET",
+    "question": "Which method of SqlCommand is best suited when executing a query that returns a single aggregate value (e.g. `SELECT COUNT(*) FROM Students`)?",
+    "options": [
+      "A. ExecuteReader",
+      "B. ExecuteNonQuery",
+      "C. ExecuteScalar",
+      "D. ExecuteXmlReader"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "`ExecuteScalar()` tối ưu để lấy một giá trị đơn lẻ ở ô đầu tiên của dòng đầu tiên."
+  },
+  {
+    "order": 59,
+    "topic": "ADO.NET",
+    "question": "Which method is invoked on a SqlDataAdapter to populate a DataSet or DataTable with data from the database?",
+    "options": [
+      "A. Load()",
+      "B. Fill()",
+      "C. Read()",
+      "D. DataBind()"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`SqlDataAdapter.Fill()` mở kết nối, thực thi `SelectCommand`, nạp dữ liệu vào DataSet và tự động đóng kết nối."
+  },
+  {
+    "order": 60,
+    "topic": "ADO.NET",
+    "question": "In a SQL Server connection string, which parameter specifies the name of the database?",
+    "options": [
+      "A. Data Source",
+      "B. Initial Catalog",
+      "C. Provider",
+      "D. Server"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Trong chuỗi kết nối SQL Server, `Initial Catalog` (hoặc `Database`) xác định tên cơ sở dữ liệu."
+  },
+  {
+    "order": 61,
+    "topic": "ADO.NET",
+    "question": "What is the difference between `DataSet.Clone()` and `DataSet.Copy()`?",
+    "options": [
+      "A. Clone copies both structure and data; Copy copies structure only",
+      "B. Clone copies structure (schemas, relations, constraints) only without data; Copy copies both structure and all data",
+      "C. They are identical",
+      "D. None of the mentioned"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`Clone()` chỉ sao chép cấu trúc (schema, khóa, ràng buộc) mà không chép dữ liệu. `Copy()` sao chép cả cấu trúc lẫn toàn bộ dữ liệu."
+  },
+  {
+    "order": 62,
+    "topic": "ADO.NET",
+    "question": "Which ADO.NET object provides forward-only, read-only stream access to rows from a database?",
+    "options": [
+      "A. SqlDataAdapter",
+      "B. DataSet",
+      "C. SqlDataReader",
+      "D. DataView"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "`SqlDataReader` là luồng đọc dữ liệu tiến một chiều (forward-only) và chỉ đọc (read-only), hoạt động theo mô hình Connected tốc độ cao."
+  },
+  {
+    "order": 63,
+    "topic": "ADO.NET",
+    "question": "Which property of a DataView is used to filter rows in a DataTable?",
+    "options": [
+      "A. Filter",
+      "B. RowFilter",
+      "C. SetFilter",
+      "D. TableFilter"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`DataView.RowFilter` nhận vào một biểu thức lọc dạng chuỗi (ví dụ: `\"Age > 18 AND City = 'Danang'\"`) để lọc các hàng trong `DataTable`."
+  },
+  {
+    "order": 64,
+    "topic": "3 Layers",
+    "question": "In 3-tier (3 Layers) architecture, what is the primary role of the Data Access Layer (DAL)?",
+    "options": [
+      "A. Handling UI rendering and user interactions",
+      "B. Performing business logic validation and business rules",
+      "C. Interacting directly with the database (performing CRUD operations via ADO.NET or ORM) and returning data/entities to BLL",
+      "D. Managing web server routing"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "DAL chịu trách nhiệm độc quyền về việc kết nối và thao tác với cơ sở dữ liệu (CRUD qua ADO.NET hoặc ORM), trừu tượng hóa việc lưu trữ dữ liệu để BLL không phụ thuộc vào chi tiết CSDL."
+  },
+  {
+    "order": 65,
+    "topic": "3 Layers",
+    "question": "In 3-tier architecture, why should the Presentation Layer (GUI) NEVER call the Data Access Layer (DAL) directly?",
+    "options": [
+      "A. Because C# does not allow references between projects",
+      "B. To ensure separation of concerns, enforce business rules validation in BLL, and prevent tight coupling between UI and Database",
+      "C. Because DAL cannot run in WinForms",
+      "D. For performance reasons only"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "GUI chỉ được giao tiếp với BLL để đảm bảo mọi quy tắc nghiệp vụ và kiểm tra tính hợp lệ dữ liệu đều được thực hiện đầy đủ trước khi chạm vào dữ liệu, giảm sự phụ thuộc cứng giữa giao diện và database."
+  }
+]

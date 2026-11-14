@@ -1,0 +1,140 @@
+[
+  {
+    "order": 1,
+    "topic": "Entity Framework",
+    "question": "Which of the following class provides information about an existing entity in a context in Entity Framework?",
+    "options": [
+      "A. DbSet",
+      "B. DbContext",
+      "C. DbEntityEntry",
+      "D. DbInfo"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Trong Entity Framework, `DbEntityEntry` (được trả về qua phương thức `context.Entry(entity)`) cung cấp quyền truy cập vào thông tin trạng thái (`State`), các giá trị hiện tại (`CurrentValues`), giá trị gốc (`OriginalValues`) và các quan hệ điều hướng của một thực thể cụ thể."
+  },
+  {
+    "order": 2,
+    "topic": "Entity Framework",
+    "question": "Which of the following is NOT TRUE about the Entity Framework?",
+    "options": [
+      "A. It automatically generates the classes from the model and updates these classes dynamically when the model is changed",
+      "B. It takes care of database connectivity",
+      "C. It does not provide any mechanism to track changes to the model’s objects",
+      "D. It provides query syntax for querying the model"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "Khẳng định C là SAI vì Entity Framework có cơ chế Change Tracker rất mạnh mẽ (`ChangeTracker`), theo dõi mọi sự thay đổi (Add, Modify, Delete) của các entity trong DbContext để chuẩn bị đồng bộ xuống database khi gọi `SaveChanges()`."
+  },
+  {
+    "order": 3,
+    "topic": "Entity Framework",
+    "question": "Which of the following statement is TRUE about Entity Framework?",
+    "options": [
+      "A. EF cannot execute raw sql queries to the database",
+      "B. EF can track multiple entities with the same key value",
+      "C. EF builds and executes INSERT, UPDATE or DELETE commands based on the entity state of an entity",
+      "D. Database views, table-valued functions cannot be used with EF 6"
+    ],
+    "correct_index": 2,
+    "correct_letter": "C",
+    "explanation": "EF dựa vào `EntityState` của thực thể (`Added`, `Modified`, `Deleted`, `Unchanged`) để tự động sinh và thực thi câu lệnh SQL tương ứng (`INSERT`, `UPDATE`, `DELETE`) khi thực hiện `SaveChanges()`. A sai vì EF hỗ trợ `SqlQuery()`, B sai vì khoá chính là duy nhất trong DbContext, D sai vì EF6 hỗ trợ view và TVF."
+  },
+  {
+    "order": 4,
+    "topic": "Entity Framework",
+    "question": "Given the following Code-First configuration:\n```csharp\nmodelBuilder.Entity<Student>()\n    .HasRequired<Standard>(s => s.Standard)\n    .WithMany(s => s.Students)\n    .HasForeignKey(s => s.StdId);\n```\nThe above code configures _____ relationship between Student and Standard.",
+    "options": [
+      "A. One-to-One",
+      "B. One-to-Many",
+      "C. One-to-Zero or One",
+      "D. Many-to-Many"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "`HasRequired<Standard>` chỉ ra mỗi `Student` bắt buộc thuộc về 1 `Standard`, kết hợp với `.WithMany(s => s.Students)` chỉ ra một `Standard` có nhiều `Students`. Do đó đây là mối quan hệ Một - Nhiều (One-to-Many)."
+  },
+  {
+    "order": 5,
+    "topic": "Entity Framework",
+    "question": "Is it possible to create an entity model without a pre-existing database in Entity Framework?",
+    "options": [
+      "A. No",
+      "B. Yes"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Hoàn toàn CÓ (Yes). Cách tiếp cận Code-First (hoặc Model-First) cho phép lập trình viên định nghĩa các Entity Class bằng C# trước, sau đó Entity Framework sẽ tự động tạo Schema và Cơ sở dữ liệu tương ứng."
+  },
+  {
+    "order": 6,
+    "topic": "Entity Framework",
+    "question": "How many types of db migrations are supported by EF 6 Code-First approach?",
+    "options": [
+      "A. Code based",
+      "B. Automated",
+      "C. Another Answer",
+      "D. Configuration based"
+    ],
+    "correct_index": 0,
+    "correct_letter": "A, B",
+    "explanation": "EF 6 Code-First hỗ trợ 2 loại migration chính: 1) Automated Migrations (tự động cập nhật schema ngầm khi ứng dụng chạy) và 2) Code-based Migrations (sinh file C# migration chi tiết với phương thức `Up()` và `Down()` thông qua lệnh `Add-Migration`)."
+  },
+  {
+    "order": 7,
+    "topic": "Entity Framework",
+    "question": "Query alternative to the following LINQ code in SQL is:\n```csharp\nFROM p IN db.Purchases\nWHERE p.Customer.Address.State == \"WA\" || p.Customer == NULL\nWHERE p.PurchaseItems.Sum(pi => pi.SaleAmount) > 1000\nSELECT p\n```",
+    "options": [
+      "A. SELECT p.* FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.ID WHERE (a.State = WA || p.CustomerID IS NULL) AND p.ID IN (SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID WHERE SUM(SaleAmount) > 1000)",
+      "B. None of the mentioned",
+      "C. SELECT p.* FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.ID WHERE (a.State = WA || p.CustomerID IS NULL) AND p.ID IN (SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID HAVING SUM(SaleAmount) < 1000)",
+      "D. SELECT p.* FROM Purchase p LEFT OUTER JOIN Customer c INNER JOIN Address a ON c.AddressID = a.ID ON p.CustomerID = c.ID WHERE (a.State = WA || p.CustomerID IS NULL) AND p.ID IN (SELECT PurchaseID FROM PurchaseItem GROUP BY PurchaseID HAVING SUM(SaleAmount) > 1000)"
+    ],
+    "correct_index": 3,
+    "correct_letter": "D",
+    "explanation": "Trong SQL chuẩn, điều kiện lọc trên hàm tổng hợp (`SUM(SaleAmount) > 1000`) sau mệnh đề `GROUP BY` bắt buộc phải dùng `HAVING`, không thể dùng `WHERE` (loại A). Đồng thời điều kiện là `> 1000` (loại C). Do đó D là câu trả lời chính xác."
+  },
+  {
+    "order": 8,
+    "topic": "Entity Framework",
+    "question": "Which method in Entity Framework is used for Eager Loading of related entities in a query?",
+    "options": [
+      "A. Load()",
+      "B. Include()",
+      "C. Attach()",
+      "D. Reference()"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Phương thức `.Include()` (ví dụ: `context.Students.Include(s => s.Standard)`) được dùng để nạp sớm (Eager Loading) các bảng quan hệ ngay trong một câu lệnh SQL JOIN duy nhất, tránh vấn đề N+1 query."
+  },
+  {
+    "order": 9,
+    "topic": "Entity Framework",
+    "question": "What is the default Database Initialization Strategy in Entity Framework 6 Code-First?",
+    "options": [
+      "A. DropCreateDatabaseAlways",
+      "B. CreateDatabaseIfNotExists",
+      "C. DropCreateDatabaseIfModelChanges",
+      "D. MigrateDatabaseToLatestVersion"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Mặc định, EF Code-First sử dụng chiến lược `CreateDatabaseIfNotExists`. Nếu cơ sở dữ liệu chưa tồn tại, EF sẽ tạo mới; nếu DB đã tồn tại, EF giữ nguyên và không thay đổi cấu trúc bảng."
+  },
+  {
+    "order": 10,
+    "topic": "Entity Framework",
+    "question": "In Entity Framework, which method of DbContext is called to persist all changes made in context to the underlying database?",
+    "options": [
+      "A. Commit()",
+      "B. SaveChanges()",
+      "C. Update()",
+      "D. Flush()"
+    ],
+    "correct_index": 1,
+    "correct_letter": "B",
+    "explanation": "Phương thức `DbContext.SaveChanges()` (hoặc `SaveChangesAsync()`) đọc trạng thái các thực thể từ `ChangeTracker`, mở transaction và gửi các lệnh SQL `INSERT`, `UPDATE`, `DELETE` xuống cơ sở dữ liệu."
+  }
+]
