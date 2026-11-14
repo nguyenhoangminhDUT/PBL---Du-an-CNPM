@@ -44,7 +44,9 @@ import {
   Layers,
   FolderOpen,
   Target,
-  TrendingUp
+  TrendingUp,
+  Code2,
+  CheckCircle2
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
 
@@ -796,7 +798,25 @@ export default function Dashboard() {
   const dashboardPromptRef = useRef(null)
   const [isCnpmExpanded, setIsCnpmExpanded] = useState(false)
   const [isQldaExpanded, setIsQldaExpanded] = useState(false)
-  const [bannerSubjectTab, setBannerSubjectTab] = useState('qlda') // 'qlda' | 'cnpm'
+  const [isDotnetExpanded, setIsDotnetExpanded] = useState(true)
+  const [bannerSubjectTab, setBannerSubjectTab] = useState('dotnet') // 'dotnet' | 'qlda' | 'cnpm'
+
+  // Tự động đồng bộ banner và mở rộng đề khi thí sinh lọc theo chủ đề
+  useEffect(() => {
+    if (selectedCategory) {
+      const cat = selectedCategory.toLowerCase()
+      if (cat.includes('.net') || cat.includes('c#') || cat.includes('csharp')) {
+        setBannerSubjectTab('dotnet')
+        setIsDotnetExpanded(true)
+      } else if (cat.includes('quản lý dự án') || cat.includes('qldacntt')) {
+        setBannerSubjectTab('qlda')
+        setIsQldaExpanded(true)
+      } else if (cat.includes('công nghệ phần mềm')) {
+        setBannerSubjectTab('cnpm')
+        setIsCnpmExpanded(true)
+      }
+    }
+  }, [selectedCategory])
 
   // Filters & Search for Submissions Gradebook
   const [submissionSearch, setSubmissionSearch] = useState('')
@@ -1101,20 +1121,61 @@ export default function Dashboard() {
     return 10
   }
 
+  // Phân loại và gộp các đề thi thuộc Môn Học: Lập trình .NET & C#
+  const isDotnetQuiz = (quiz) => {
+    const title = (quiz?.title || '').toLowerCase()
+    const cat = (quiz?.category || '').toLowerCase()
+    const sub = (quiz?.subject?.name || quiz?.subjectName || '').toLowerCase()
+    return (
+      cat.includes('.net') ||
+      cat.includes('c#') ||
+      cat.includes('csharp') ||
+      title.includes('.net') ||
+      title.includes('c#') ||
+      title.includes('csharp') ||
+      title.includes('entity framework') ||
+      title.includes('ado.net') ||
+      sub.includes('.net') ||
+      sub.includes('c#')
+    )
+  }
+
+  const getDotnetOrder = (title) => {
+    const t = (title || '').toLowerCase()
+    if (t.includes('đề 1') || t.includes('tổng hợp') || t.includes('fundamental')) return 1
+    if (t.includes('đề 2') || t.includes('entity framework') || t.includes('linq')) return 2
+    return 3
+  }
+
+  // Danh sách đề .NET toàn cục từ displayedList (để Banner và Tabs luôn có dữ liệu đầy đủ)
+  const globalDotnetQuizzes = useMemo(() => {
+    return displayedList.filter(isDotnetQuiz).sort((a, b) => getDotnetOrder(a.title) - getDotnetOrder(b.title))
+  }, [displayedList])
+  const globalDotnetQuiz1 = globalDotnetQuizzes.find(q => q.title.includes('Đề 1') || q.title.includes('Tổng hợp') || q.title.includes('Fundamental')) || globalDotnetQuizzes[0]
+  const globalDotnetQuiz2 = globalDotnetQuizzes.find(q => q.title.includes('Đề 2') || q.title.includes('Entity Framework') || q.title.includes('LINQ')) || globalDotnetQuizzes[1]
+  const globalDotnetTotalCount = globalDotnetQuizzes.reduce((acc, q) => acc + (q.questions?.length || q.questionCount || 0), 0) || 75
+
   const {
     cnpmQuizzes,
     qldaQuizzes,
+    dotnetQuizzes,
     otherQuizzes,
     finalExamQuiz,
     midtermQuiz,
     qldaMidtermMaster,
-    qldaMidtermTest
+    qldaMidtermTest,
+    dotnetQuiz1,
+    dotnetQuiz2,
+    dotnetTotalQuestions
   } = useMemo(() => {
     const cnpm = []
     const qlda = []
+    const dotnet = []
     const others = []
     filteredQuizzes.forEach(q => {
-      if (isQldaQuiz(q)) {
+      if (isDotnetQuiz(q)) {
+        dotnet.push(q)
+      } else if (isQldaQuiz(q)) {
         qlda.push(q)
       } else if (isCnpmQuiz(q)) {
         cnpm.push(q)
@@ -1122,6 +1183,7 @@ export default function Dashboard() {
         others.push(q)
       }
     })
+    dotnet.sort((a, b) => getDotnetOrder(a.title) - getDotnetOrder(b.title))
     cnpm.sort((a, b) => getCnpmOrder(a.title) - getCnpmOrder(b.title))
     qlda.sort((a, b) => getQldaOrder(a.title) - getQldaOrder(b.title))
 
@@ -1137,14 +1199,22 @@ export default function Dashboard() {
     const qldaMidMaster = qlda.find(q => q.title.includes('Tổng Hợp Toàn Diện Ôn Thi Giữa Kỳ')) || qlda[0]
     const qldaMidTest = qlda.find(q => q.title.includes('Đề Ôn Thi Giữa Kỳ Trọng Tâm') && q.title.includes('Đề 1')) || qlda[1] || qlda[0]
 
+    const dQuiz1 = dotnet.find(q => q.title.includes('Đề 1') || q.title.includes('Tổng hợp') || q.title.includes('Fundamental')) || dotnet[0]
+    const dQuiz2 = dotnet.find(q => q.title.includes('Đề 2') || q.title.includes('Entity Framework') || q.title.includes('LINQ')) || dotnet[1]
+    const dTotalQuestions = dotnet.reduce((acc, q) => acc + (q.questions?.length || q.questionCount || 0), 0)
+
     return {
       cnpmQuizzes: cnpm,
       qldaQuizzes: qlda,
+      dotnetQuizzes: dotnet,
       otherQuizzes: others,
       finalExamQuiz: finalExam,
       midtermQuiz: midterm,
       qldaMidtermMaster: qldaMidMaster,
-      qldaMidtermTest: qldaMidTest
+      qldaMidtermTest: qldaMidTest,
+      dotnetQuiz1: dQuiz1,
+      dotnetQuiz2: dQuiz2,
+      dotnetTotalQuestions: dTotalQuestions
     }
   }, [filteredQuizzes])
 
@@ -1570,12 +1640,48 @@ export default function Dashboard() {
                 <button
                   type="button"
                   key={category}
-                  onClick={() => setSelectedCategory(selectedCategory === category ? '' : category)}
+                  onClick={() => {
+                    const isDotnet = category.toLowerCase().includes('.net') || category.toLowerCase().includes('c#')
+                    const isQlda = category.toLowerCase().includes('quản lý dự án') || category.toLowerCase().includes('qldacntt')
+                    const isCnpm = category.toLowerCase().includes('công nghệ phần mềm')
+
+                    if (selectedCategory === category) {
+                      setSelectedCategory('')
+                    } else {
+                      setSelectedCategory(category)
+                      if (isDotnet) {
+                        setBannerSubjectTab('dotnet')
+                        setIsDotnetExpanded(true)
+                      } else if (isQlda) {
+                        setBannerSubjectTab('qlda')
+                        setIsQldaExpanded(true)
+                      } else if (isCnpm) {
+                        setBannerSubjectTab('cnpm')
+                        setIsCnpmExpanded(true)
+                      }
+                      setTimeout(() => {
+                        const target = document.getElementById('featured-exam-section') || document.getElementById('main-quizzes-hub')
+                        if (target) {
+                          target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                        }
+                      }, 80)
+                    }
+                  }}
                   aria-pressed={selectedCategory === category}
                   className={`topic-card ${selectedCategory === category ? 'is-selected' : ''}`}
                 >
                   <span className="flex items-start justify-between gap-2">
-                    <span className="topic-icon">{index === 0 ? <BookOpen size={19} /> : index === 1 ? <Layers size={19} /> : <GraduationCap size={19} />}</span>
+                    <span className="topic-icon">
+                      {category.toLowerCase().includes('.net') || category.toLowerCase().includes('c#') ? (
+                        <Code2 size={19} />
+                      ) : index === 0 ? (
+                        <BookOpen size={19} />
+                      ) : index === 1 ? (
+                        <Layers size={19} />
+                      ) : (
+                        <GraduationCap size={19} />
+                      )}
+                    </span>
                     {isPopularCategory && <span className="topic-hot">Hot</span>}
                   </span>
                   <span className="mt-4 block line-clamp-2 text-sm font-semibold text-slate-900 dark:text-white">{category}</span>
@@ -2044,12 +2150,25 @@ export default function Dashboard() {
             </section>
           )}
 
-          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI TRỌNG TÂM CÁC MÔN HỌC (QUẢN LÝ DỰ ÁN CNTT & CÔNG NGHỆ PHẦN MỀM) */}
-          <div className="featured-exam mb-6">
+          {/* BANNER NỔI BẬT: KHU VỰC ÔN THI TRỌNG TÂM CÁC MÔN HỌC (.NET, QLDA CNTT & CÔNG NGHỆ PHẦN MỀM) */}
+          <div id="featured-exam-section" className="featured-exam mb-6 scroll-mt-24">
 
             {/* Subject Switcher Tabs */}
             <div className="featured-exam__tabs">
               <div className="featured-exam__tab-list">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setBannerSubjectTab('dotnet')
+                    setIsDotnetExpanded(true)
+                  }}
+                  className={`featured-exam__tab ${bannerSubjectTab === 'dotnet' ? 'is-active' : ''}`}
+                >
+                  <Code2 size={13} />
+                  <span>Lập trình .NET · Ôn tập</span>
+                  <span className="featured-exam__tab-count">{globalDotnetTotalCount} câu</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => setBannerSubjectTab('qlda')}
@@ -2075,6 +2194,88 @@ export default function Dashboard() {
                 <span>Có đáp án và giải thích chi tiết cho từng câu</span>
               </div>
             </div>
+
+            {/* Tab: LẬP TRÌNH .NET & C# (CHẾ ĐỘ ÔN TẬP TỔNG HỢP & CHUYÊN ĐỀ) */}
+            {bannerSubjectTab === 'dotnet' && (
+              <div className="featured-exam__body animate-fade-in">
+                <div className="featured-exam__copy">
+                  <div className="featured-exam__meta">
+                    <span className="featured-exam__pill featured-exam__pill--school">
+                      <GraduationCap size={13} /> Ôn Tập Bách Khoa (DUT)
+                    </span>
+                    <span className="featured-exam__pill">
+                      C# Fundamental • OOP • Exception • Generic • Interface • ADO.NET • Entity Framework
+                    </span>
+                    <span className="featured-exam__pill featured-exam__pill--count">
+                      {globalDotnetTotalCount} câu ôn tập · {globalDotnetQuizzes.length} bộ đề
+                    </span>
+                  </div>
+                  <h2 className="featured-exam__title">
+                    Ngân hàng câu hỏi ôn tập: Lập trình .NET & C#
+                  </h2>
+                  <p className="featured-exam__description">
+                    <strong>Chế độ ôn tập ({globalDotnetTotalCount} câu):</strong>
+                    <span> Tự luyện không giới hạn thời gian, xem ngay đáp án Đúng/Sai và giải thích chi tiết sau mỗi câu. Đề 1 tổng hợp toàn diện C# & ADO.NET ({globalDotnetQuiz1?.questions?.length || 65} câu), Đề 2 chuyên sâu Entity Framework & LINQ ({globalDotnetQuiz2?.questions?.length || 10} câu).</span>
+                  </p>
+
+                  {/* Chuyên đề tags .NET */}
+                  <div className="featured-exam__topics">
+                    {globalDotnetQuiz1 && (
+                      <Link
+                        to={`/quiz/play/${globalDotnetQuiz1._id || globalDotnetQuiz1.id}?mode=practice`}
+                        className="featured-exam__topic"
+                      >
+                        <span>Đề 1: C# & ADO.NET ({globalDotnetQuiz1.questions?.length || 65} câu)</span>
+                      </Link>
+                    )}
+                    {globalDotnetQuiz2 && (
+                      <Link
+                        to={`/quiz/play/${globalDotnetQuiz2._id || globalDotnetQuiz2.id}?mode=practice`}
+                        className="featured-exam__topic"
+                      >
+                        <span>Đề 2: Entity Framework ({globalDotnetQuiz2.questions?.length || 10} câu)</span>
+                      </Link>
+                    )}
+                    <span className="featured-exam__topic"><span>OOP & Interface</span></span>
+                    <span className="featured-exam__topic"><span>Exception & Generics</span></span>
+                    <span className="featured-exam__topic"><span>3-Layers Architecture</span></span>
+                  </div>
+                </div>
+
+                <aside className="featured-exam__spotlight">
+                  <div className="featured-exam__stat">
+                    <span className="featured-exam__stat-label">Ngân hàng câu hỏi</span>
+                    <div className="featured-exam__stat-value">
+                      <strong>{globalDotnetTotalCount}</strong>
+                      <span>câu</span>
+                    </div>
+                    <span className="featured-exam__stat-detail">
+                      {globalDotnetQuizzes.length} bộ đề ôn tập có đáp án & lời giải
+                    </span>
+                  </div>
+                  <div className="featured-exam__actions">
+                    {globalDotnetQuiz1 && (
+                      <Link
+                        to={`/quiz/play/${globalDotnetQuiz1._id || globalDotnetQuiz1.id}?mode=practice`}
+                        className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold bg-emerald-600 hover:bg-emerald-500 border-emerald-600"
+                      >
+                        <Lightbulb size={16} />
+                        <span>Vào ôn tập Đề 1 ({globalDotnetQuiz1.questions?.length || 65} câu)</span>
+                      </Link>
+                    )}
+                    {globalDotnetQuiz2 && (
+                      <Link
+                        to={`/quiz/play/${globalDotnetQuiz2._id || globalDotnetQuiz2.id}?mode=practice`}
+                        className="btn-secondary flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold"
+                      >
+                        <BookOpen size={13} />
+                        <span>Vào ôn tập Đề 2 - Entity Framework ({globalDotnetQuiz2.questions?.length || 10} câu)</span>
+                      </Link>
+                    )}
+                  </div>
+                </aside>
+              </div>
+            )}
 
             {/* Tab 1: QUẢN LÝ DỰ ÁN CNTT (ÔN THI GIỮA KỲ) */}
             {bannerSubjectTab === 'qlda' && (
@@ -2548,6 +2749,205 @@ export default function Dashboard() {
                 {/* VIEW MODE 1: CARD GRID VIEW */}
                 {viewMode === 'grid' && (
                   <div>
+                    {/* MASTER SUBJECT HUB: LẬP TRÌNH .NET & C# (GỘP TOÀN BỘ 2 BỘ ĐỀ ÔN TẬP CHUẨN DUT) */}
+                    {dotnetQuizzes.length > 0 && (
+                      <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)] dark:hover:border-brand-500">
+                        {/* Subject Header */}
+                        <div className="p-5 sm:p-6">
+                          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                            <div className="flex items-start gap-4">
+                              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-purple-50 text-purple-600 dark:bg-purple-500/15 dark:text-purple-300 sm:h-14 sm:w-14">
+                                <Code2 size={28} />
+                              </div>
+                              <div>
+                                <div className="flex flex-wrap items-center gap-2 mb-1.5">
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 flex items-center gap-1">
+                                    <Sparkles size={11} /> Môn Học Trọng Tâm
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+                                    Chế độ ôn tập
+                                  </span>
+                                  <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
+                                    {dotnetTotalQuestions || 75} Câu Độc Bản • {dotnetQuizzes.length} Bộ Đề
+                                  </span>
+                                </div>
+                                <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-lg sm:text-xl leading-tight">
+                                  Môn Học: Lập Trình .NET & C#
+                                </h3>
+                                <p className="text-slate-600 dark:text-white/70 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
+                                  Tổng hợp ngân hàng trắc nghiệm ôn tập chuẩn hóa Đại học Bách Khoa (DUT): C# Fundamental, OOP, Exception, Generic Programming, Interface, ADO.NET, 3-Layers và Chuyên đề Entity Framework. Kèm đáp án chuẩn và lời giải thích chi tiết tức thì cho từng câu.
+                                </p>
+                              </div>
+                            </div>
+
+                            {/* Quick Actions */}
+                            <div className="flex flex-wrap items-center gap-2 sm:self-start lg:self-center shrink-0">
+                              {dotnetQuiz1 && (
+                                <Link
+                                  to={`/quiz/play/${dotnetQuiz1._id || dotnetQuiz1.id}?mode=practice`}
+                                  className="btn-primary flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold sm:text-sm bg-emerald-600 hover:bg-emerald-500 border-emerald-600"
+                                  title="Vào luyện Đề 1 tổng hợp 65 câu ở chế độ ôn tập"
+                                >
+                                  <Lightbulb size={15} />
+                                  <span>Vào Ôn Đề 1 ({dotnetQuiz1.questions?.length || 65} Câu)</span>
+                                </Link>
+                              )}
+                              {dotnetQuiz2 && (
+                                <Link
+                                  to={`/quiz/play/${dotnetQuiz2._id || dotnetQuiz2.id}?mode=practice`}
+                                  className="px-3.5 py-2.5 rounded-xl border border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-950/30 hover:bg-purple-100 text-purple-700 dark:text-purple-300 font-semibold text-xs flex items-center gap-1.5 transition-colors"
+                                  title="Vào luyện Đề 2 chuyên đề Entity Framework 10 câu ở chế độ ôn tập"
+                                >
+                                  <BookOpen size={13} />
+                                  <span>Ôn Đề 2 - EF ({dotnetQuiz2.questions?.length || 10} Câu)</span>
+                                </Link>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => setIsDotnetExpanded(!isDotnetExpanded)}
+                                className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-white dark:bg-white/5 hover:bg-slate-50 dark:hover:bg-white/10 text-slate-700 dark:text-white/80 font-medium text-xs flex items-center gap-1.5 transition-colors shadow-xs"
+                              >
+                                <FolderOpen size={13} className="text-purple-500" />
+                                <span>{isDotnetExpanded ? `Thu gọn ${dotnetQuizzes.length} đề ôn tập` : `Xem ${dotnetQuizzes.length} đề ôn tập`}</span>
+                                {isDotnetExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Topics Summary Chips */}
+                          <div className="mt-4 pt-3.5 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-600 dark:text-white/60">
+                              <span className="font-semibold text-slate-800 dark:text-white/80 mr-1">Chủ đề ôn tập:</span>
+                              <span className="px-2 py-0.5 rounded-md bg-purple-500/10 text-purple-700 dark:text-purple-300 font-semibold">C# Fundamental</span>
+                              <span className="px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 font-semibold">OOP C# & Interface</span>
+                              <span className="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold">Exception Handling</span>
+                              <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 font-semibold">Generic Programming</span>
+                              <span className="px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold">ADO.NET & 3-Layers</span>
+                              <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">Entity Framework & LINQ (Đề 2)</span>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setIsDotnetExpanded(!isDotnetExpanded)}
+                              className="text-xs text-purple-600 dark:text-purple-400 hover:underline font-semibold flex items-center gap-1"
+                            >
+                              <span>{isDotnetExpanded ? 'Thu gọn danh sách đề' : `Mở rộng ${dotnetQuizzes.length} đề để chọn`}</span>
+                              {isDotnetExpanded ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Sub-Quizzes Nested List (when expanded or when searching) */}
+                        {(isDotnetExpanded || searchTerm.trim().length > 0) && (
+                          <div className="p-4 sm:p-5 bg-slate-50/80 dark:bg-black/25 border-t border-slate-200/80 dark:border-white/10 animate-fade-in">
+                            <div className="flex items-center justify-between mb-3.5">
+                              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-white/60 flex items-center gap-1.5">
+                                <Layers size={14} className="text-purple-500" /> Các bộ đề ôn tập Lập Trình .NET ({dotnetQuizzes.length})
+                              </h4>
+                              <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">Chế độ ôn tập: hiện đáp án và giải thích ngay</span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-4">
+                              {dotnetQuizzes.map(quiz => {
+                                const qId = quiz._id || quiz.id
+                                const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                                const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                                const canEdit = isAdmin || isOwner
+
+                                return (
+                                  <div
+                                    key={qId}
+                                    tabIndex={0}
+                                    role="button"
+                                    aria-label={`Xem chi tiết đề ôn tập ${quiz.title}`}
+                                    onClick={() => setInspectQuiz(quiz)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault()
+                                        setInspectQuiz(quiz)
+                                      }
+                                    }}
+                                    className={`card p-4 flex flex-col justify-between group focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 cursor-pointer transition-all ${
+                                      inspectQuiz && (inspectQuiz._id === qId || inspectQuiz.id === qId)
+                                        ? 'ring-2 ring-purple-500/80 bg-purple-50/40 dark:bg-purple-500/[0.08] shadow-md shadow-purple-500/10'
+                                        : 'border-purple-500/30 bg-white/95 dark:bg-white/[0.04] shadow-sm hover:shadow-md hover:border-purple-500/60'
+                                    }`}
+                                  >
+                                    <div>
+                                      <div className="flex items-start justify-between gap-2 mb-2">
+                                        <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm leading-snug line-clamp-2 group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+                                          {quiz.title}
+                                        </h4>
+                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 whitespace-nowrap">
+                                          Ôn tập
+                                        </span>
+                                      </div>
+
+                                      {quiz.description && (
+                                        <p className="text-slate-600 dark:text-white/60 text-xs mb-3 line-clamp-3 leading-relaxed">
+                                          {quiz.description}
+                                        </p>
+                                      )}
+
+                                      <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/50 mb-3 pt-2 border-t border-slate-100 dark:border-white/5">
+                                        <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-white/80">
+                                          <BookOpen size={12} className="text-purple-500" /> {quiz.questions?.length || quiz.questionCount || 0} câu
+                                        </span>
+                                        <span>•</span>
+                                        <span className="flex items-center gap-1">
+                                          <CheckCircle2 size={12} className="text-emerald-500" /> Lời giải chi tiết
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    <div className="flex items-center justify-between text-xs pt-3 border-t border-slate-100 dark:border-white/5 mt-auto">
+                                      <span className="text-slate-500 dark:text-white/50 text-[11px]">Bởi: {creatorName}</span>
+
+                                      <div className="flex items-center gap-2" onClick={e => e.stopPropagation()}>
+                                        {canEdit && (
+                                          <div className="flex items-center gap-0.5 sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-200 bg-slate-100/90 dark:bg-white/10 px-1 py-0.5 rounded-lg mr-1 border border-slate-200 dark:border-white/10">
+                                            <Link
+                                              to={`/quiz/edit/${qId}`}
+                                              className="p-1 rounded text-slate-500 hover:text-brand-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool] Chỉnh sửa đề thi"
+                                            >
+                                              <Edit2 size={12} />
+                                            </Link>
+                                            <button
+                                              onClick={() => handleDuplicateQuiz(quiz)}
+                                              className="p-1 rounded text-slate-500 hover:text-brand-600 dark:hover:text-white hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool / Macro] Nhân bản đề thi 1-Click"
+                                            >
+                                              <Copy size={12} />
+                                            </button>
+                                            <button
+                                              onClick={() => deleteQuiz(qId, quiz.title)}
+                                              disabled={deletingId === qId}
+                                              className="p-1 rounded text-slate-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-white dark:hover:bg-white/20 transition-colors"
+                                              title="[Hover Tool] Xóa đề thi"
+                                            >
+                                              {deletingId === qId ? <Loader2 size={12} className="animate-spin" /> : <Trash2 size={12} />}
+                                            </button>
+                                          </div>
+                                        )}
+                                        <Link
+                                          to={`/quiz/play/${qId}?mode=practice`}
+                                          className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center gap-1.5 shadow-sm transition-all"
+                                          title="Góc Ôn tập: Hiện đáp án và giải thích ngay sau mỗi câu"
+                                        >
+                                          <Lightbulb size={13} />
+                                          <span>Ôn tập</span>
+                                        </Link>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )
+                              })}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* MASTER SUBJECT HUB: QUẢN LÝ DỰ ÁN CNTT (GỘP TOÀN BỘ 27 ĐỀ THI & CHUYÊN ĐỀ VÀO 1 MỤC DUY NHẤT) */}
                     {qldaQuizzes.length > 0 && (
                       <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)] dark:hover:border-brand-500">
@@ -3096,6 +3496,128 @@ export default function Dashboard() {
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-slate-200 dark:divide-white/5">
+                          {/* Master Subject Row for Lập Trình .NET */}
+                          {dotnetQuizzes.length > 0 && (
+                            <tr className="bg-purple-500/[0.08] dark:bg-purple-500/[0.06] border-y-2 border-purple-500/25">
+                              <td className="py-3.5 px-4" colSpan={2}>
+                                <div className="flex items-center gap-2.5">
+                                  <div className="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
+                                    <Code2 size={16} />
+                                  </div>
+                                  <div>
+                                    <div className="flex items-center gap-2">
+                                      <p className="font-bold text-slate-900 dark:text-white text-xs">
+                                        Môn Học: Lập Trình .NET & C# (Trọn Bộ 2 Đề Ôn Tập DUT)
+                                      </p>
+                                      <span className="badge bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold">
+                                        Ôn tập
+                                      </span>
+                                    </div>
+                                    <p className="text-slate-500 dark:text-white/50 text-[11px]">
+                                      C# Fundamental • OOP • Exception • Generic • Interface • ADO.NET • Entity Framework
+                                    </p>
+                                  </div>
+                                </div>
+                              </td>
+                              <td className="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">
+                                {dotnetTotalQuestions || 75} câu
+                              </td>
+                              <td className="py-3.5 px-4 font-mono">
+                                {dotnetQuizzes.reduce((acc, q) => acc + (q.totalAttempts || 0), 0)}
+                              </td>
+                              <td className="py-3.5 px-4 text-slate-500 font-medium">
+                                {dotnetQuizzes.length} bộ đề
+                              </td>
+                              <td className="py-3.5 px-4 text-right">
+                                <div className="flex items-center justify-end gap-1.5">
+                                  {dotnetQuiz1 && (
+                                    <Link
+                                      to={`/quiz/play/${dotnetQuiz1._id || dotnetQuiz1.id}?mode=practice`}
+                                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
+                                    >
+                                      Ôn Đề 1
+                                    </Link>
+                                  )}
+                                  <button
+                                    type="button"
+                                    onClick={() => setIsDotnetExpanded(!isDotnetExpanded)}
+                                    className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-white/20 bg-white dark:bg-white/10 text-slate-700 dark:text-white/80 font-semibold text-xs flex items-center gap-1 transition-colors"
+                                  >
+                                    <span>{isDotnetExpanded ? 'Thu gọn' : `Xem ${dotnetQuizzes.length} đề`}</span>
+                                    {isDotnetExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          )}
+
+                          {/* Sub-rows for .NET when expanded */}
+                          {(isDotnetExpanded || searchTerm.trim().length > 0) && dotnetQuizzes.map(quiz => {
+                            const qId = quiz._id || quiz.id
+                            const creatorName = quiz.createdBy?.name || quiz.creatorName || 'Giảng viên'
+                            const isOwner = user && (String(quiz.createdBy?.id || quiz.createdBy) === String(user.id))
+                            const canEdit = isAdmin || isOwner
+
+                            return (
+                              <tr
+                                key={qId}
+                                tabIndex={0}
+                                role="button"
+                                aria-label={`Xem chi tiết đề thi: ${quiz.title}`}
+                                onClick={() => setInspectQuiz(quiz)}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault()
+                                    setInspectQuiz(quiz)
+                                  }
+                                }}
+                                className="cursor-pointer transition-colors focus:outline-none hover:bg-purple-50/30 dark:hover:bg-purple-950/20"
+                              >
+                                <td className="py-3 px-4 pl-8">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-purple-500 font-bold">↳</span>
+                                    <div>
+                                      <p className="font-semibold text-slate-900 dark:text-white text-xs">{quiz.title}</p>
+                                      <p className="text-slate-500 dark:text-white/40 text-[10px] truncate max-w-xs">{quiz.description}</p>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td className="py-3 px-4">
+                                  <DifficultyBadge level={quiz.difficulty} />
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.questions?.length || quiz.questionCount || 0}
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/70 font-mono font-medium">
+                                  {quiz.totalAttempts || 0}
+                                </td>
+                                <td className="py-3 px-4 text-slate-700 dark:text-white/60 font-medium">
+                                  {creatorName}
+                                </td>
+                                <td className="py-3 px-4 text-right" onClick={(e) => e.stopPropagation()}>
+                                  <div className="flex items-center justify-end gap-1.5">
+                                    {canEdit && (
+                                      <Link
+                                        to={`/quiz/edit/${qId}`}
+                                        className="p-1 rounded text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10"
+                                        title="Chỉnh sửa"
+                                      >
+                                        <Edit2 size={12} />
+                                      </Link>
+                                    )}
+                                    <Link
+                                      to={`/quiz/play/${qId}?mode=practice`}
+                                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-xs"
+                                      title="Góc Ôn tập: xem đáp án và giải thích ngay"
+                                    >
+                                      Ôn tập
+                                    </Link>
+                                  </div>
+                                </td>
+                              </tr>
+                            )
+                          })}
+
                           {/* Master Subject Row for QLDA CNTT */}
                           {qldaQuizzes.length > 0 && (
                             <tr className="bg-sky-500/[0.08] dark:bg-sky-500/[0.06] border-y-2 border-sky-500/25">
@@ -3564,7 +4086,8 @@ export default function Dashboard() {
                     <button
                       type="button"
                       onClick={() => {
-                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}`
+                        const practiceParam = inspectQuiz.quizType === 'practice' ? '?mode=practice' : ''
+                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}${practiceParam}`
                         navigator.clipboard?.writeText(url)
                         setShareSuccess(true)
                         setTimeout(() => setShareSuccess(false), 2500)
@@ -3720,7 +4243,8 @@ export default function Dashboard() {
                     <button
                       type="button"
                       onClick={() => {
-                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}`
+                        const practiceParam = inspectQuiz.quizType === 'practice' ? '?mode=practice' : ''
+                        const url = `${window.location.origin}/quiz/play/${inspectQuiz._id || inspectQuiz.id}${practiceParam}`
                         navigator.clipboard?.writeText(url)
                         setShareSuccess(true)
                         setTimeout(() => setShareSuccess(false), 2500)

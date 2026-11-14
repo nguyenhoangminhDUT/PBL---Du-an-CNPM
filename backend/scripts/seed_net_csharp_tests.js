@@ -68,9 +68,9 @@ async function seed() {
       }
     }
 
-    // 5. Tạo TEST 1: Đề kiểm tra 1 (Tất cả chủ đề trừ Entity Framework)
-    const test1Title = "Đề thi .NET 1: Tổng hợp C# Fundamental, OOP, Exception, Interface & ADO.NET (DUT)";
-    let qz1Res = await client.query("SELECT id FROM quizzes WHERE title = $1", [test1Title]);
+    // 5. Tạo TEST 1: Đề ôn tập 1 (Tất cả chủ đề trừ Entity Framework)
+    const test1Title = "Đề ôn tập .NET 1: Tổng hợp C# Fundamental, OOP, Exception, Interface & ADO.NET (DUT)";
+    let qz1Res = await client.query("SELECT id FROM quizzes WHERE title ILIKE $1", ['%Đề% .NET 1%']);
     let qz1Id;
     if (qz1Res.rows.length === 0) {
       const insQz1 = await client.query(
@@ -78,21 +78,21 @@ async function seed() {
          VALUES ($1, $2, $3, $4, $5, true, $6, $7, $8) RETURNING id`,
         [
           test1Title,
-          "Đề thi trắc nghiệm toàn diện môn Lập trình .NET & C# bao gồm: Kiến trúc .NET, Cú pháp cơ bản, Hướng đối tượng OOP, Xử lý ngoại lệ, Interface, Delegate & Event, ADO.NET và Kiến trúc 3 lớp.",
+          "Đề ôn tập trắc nghiệm toàn diện môn Lập trình .NET & C# bao gồm: Kiến trúc .NET, Cú pháp cơ bản, Hướng đối tượng OOP, Xử lý ngoại lệ, Interface, Delegate & Event, ADO.NET và Kiến trúc 3 lớp. Có đáp án và giải thích chi tiết ngay sau mỗi câu.",
           "Lập trình .NET",
           "medium",
           60,
           subjectId,
           creatorId,
-          "exam"
+          "practice"
         ]
       );
       qz1Id = insQz1.rows[0].id;
     } else {
       qz1Id = qz1Res.rows[0].id;
       await client.query(
-        `UPDATE quizzes SET is_published = true, category = 'Lập trình .NET', time_limit_minutes = 60 WHERE id = $1`,
-        [qz1Id]
+        `UPDATE quizzes SET is_published = true, category = 'Lập trình .NET', time_limit_minutes = 60, quiz_type = 'practice', title = $1 WHERE id = $2`,
+        [test1Title, qz1Id]
       );
     }
 
@@ -124,9 +124,9 @@ async function seed() {
     }
     console.log(`Đã nạp ${test1Questions.length} câu hỏi vào Test 1.`);
 
-    // 6. Tạo TEST 2: Đề kiểm tra 2 (Chuyên đề độc quyền Entity Framework)
-    const test2Title = "Đề thi .NET 2: Chuyên đề Entity Framework & LINQ to Entities (DUT)";
-    let qz2Res = await client.query("SELECT id FROM quizzes WHERE title = $1", [test2Title]);
+    // 6. Tạo TEST 2: Đề ôn tập 2 (Chuyên đề độc quyền Entity Framework)
+    const test2Title = "Đề ôn tập .NET 2: Chuyên đề Entity Framework & LINQ to Entities (DUT)";
+    let qz2Res = await client.query("SELECT id FROM quizzes WHERE title ILIKE $1", ['%Đề% .NET 2%']);
     let qz2Id;
     if (qz2Res.rows.length === 0) {
       const insQz2 = await client.query(
@@ -134,21 +134,21 @@ async function seed() {
          VALUES ($1, $2, $3, $4, $5, true, $6, $7, $8) RETURNING id`,
         [
           test2Title,
-          "Đề thi trắc nghiệm chuyên sâu về Entity Framework (EF6 / EF Core): Kiến trúc DbContext, ChangeTracker, Code-First, Migrations, Fluent API cấu hình quan hệ và LINQ to Entities.",
+          "Đề ôn tập trắc nghiệm chuyên sâu về Entity Framework (EF6 / EF Core): Kiến trúc DbContext, ChangeTracker, Code-First, Migrations, Fluent API cấu hình quan hệ và LINQ to Entities. Có đáp án và giải thích chi tiết ngay sau mỗi câu.",
           "Lập trình .NET",
           "hard",
           30,
           subjectId,
           creatorId,
-          "exam"
+          "practice"
         ]
       );
       qz2Id = insQz2.rows[0].id;
     } else {
       qz2Id = qz2Res.rows[0].id;
       await client.query(
-        `UPDATE quizzes SET is_published = true, category = 'Lập trình .NET', time_limit_minutes = 30 WHERE id = $1`,
-        [qz2Id]
+        `UPDATE quizzes SET is_published = true, category = 'Lập trình .NET', time_limit_minutes = 30, quiz_type = 'practice', title = $1 WHERE id = $2`,
+        [test2Title, qz2Id]
       );
     }
 
