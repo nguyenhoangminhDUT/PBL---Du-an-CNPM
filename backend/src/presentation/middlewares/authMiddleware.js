@@ -45,6 +45,9 @@ function createAuthMiddleware({ userRepository, tokenService }) {
    * vì chỉ ở đó mới có tài nguyên (Quiz) cụ thể.
    */
   const requirePermission = (action) => (req, res, next) => {
+    if (!req.user) {
+      return next(new UnauthorizedError('Bạn cần đăng nhập để thực hiện thao tác này.'));
+    }
     if (!AccessPolicy.hasPermission(req.user, action)) {
       return next(new ForbiddenError(`Bạn không có quyền thực hiện thao tác "${action}"`));
     }
@@ -53,8 +56,15 @@ function createAuthMiddleware({ userRepository, tokenService }) {
 
   /** Giữ lại để tương thích ngược — nên dùng requirePermission. */
   const requireRole = (...roles) => (req, res, next) => {
-    const allowedRoles = roles.flat();
-    if (!req.user || !allowedRoles.includes(req.user.role)) {
+    if (!req.user) {
+      return next(new UnauthorizedError('Bạn cần đăng nhập để thực hiện thao tác này.'));
+    }
+    if (req.user.status && req.user.status !== 'active') {
+      return next(new ForbiddenError('Tài khoản đã bị khóa hoặc chưa kích hoạt.'));
+    }
+    const allowedRoles = roles.flat(Infinity).map(r => String(r).toLowerCase());
+    const userRole = String(req.user.role || '').toLowerCase();
+    if (!allowedRoles.includes(userRole)) {
       return next(new ForbiddenError(`Access denied. Required role: ${allowedRoles.join(' or ')}`));
     }
     next();

@@ -7,6 +7,20 @@ class AdminController {
     this.getAuditLogs = this.getAuditLogs.bind(this);
     this.getSettings = this.getSettings.bind(this);
     this.updateCheatThreshold = this.updateCheatThreshold.bind(this);
+    this.getStats = this.getStats.bind(this);
+  }
+
+  /**
+   * GET /api/admin/stats
+   * Lấy số liệu thống kê tổng hợp toàn hệ thống (chỉ Admin)
+   */
+  async getStats(req, res, next) {
+    try {
+      const result = await this.manageSystemSettingsUseCase.getSystemStats(req.user);
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
   }
 
   /**

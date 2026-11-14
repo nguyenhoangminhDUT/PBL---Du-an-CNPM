@@ -189,5 +189,27 @@ describe('Admin Permissions & Controls Use Cases', () => {
         currentUser: admin
       })).rejects.toThrow(ValidationError);
     });
+
+    it('chặn sinh viên hoặc giảng viên xem thống kê toàn hệ thống', async () => {
+      const useCase = new ManageSystemSettingsUseCase();
+      const student = { id: 's-1', role: 'student' };
+      const teacher = { id: 't-1', role: 'teacher' };
+
+      await expect(useCase.getSystemStats(student)).rejects.toThrow(ForbiddenError);
+      await expect(useCase.getSystemStats(teacher)).rejects.toThrow(ForbiddenError);
+    });
+
+    it('cho phép Quản trị viên lấy thống kê tổng hợp toàn hệ thống', async () => {
+      const useCase = new ManageSystemSettingsUseCase();
+      const admin = { id: 'admin-1', role: 'admin' };
+
+      const res = await useCase.getSystemStats(admin);
+      expect(res.success).toBe(true);
+      expect(res.stats).toHaveProperty('users');
+      expect(res.stats).toHaveProperty('quizzes');
+      expect(res.stats).toHaveProperty('submissions');
+      expect(res.stats).toHaveProperty('classrooms');
+      expect(res.stats).toHaveProperty('auditLogs');
+    });
   });
 });

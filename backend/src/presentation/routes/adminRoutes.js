@@ -7,6 +7,9 @@ function createAdminRoutes({ adminController, authMiddleware }) {
   // Tất cả các route quản trị đều yêu cầu đăng nhập và có vai trò admin
   router.use(protect, requireRole('admin'));
 
+  // Lấy thống kê tổng hợp toàn hệ thống
+  router.get('/stats', adminController.getStats);
+
   // Xem audit log toàn hệ thống
   router.get('/audit-logs', adminController.getAuditLogs);
 
