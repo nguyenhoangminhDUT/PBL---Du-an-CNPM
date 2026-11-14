@@ -10,6 +10,72 @@ const pool = new Pool({
   ssl: isRemote ? { rejectUnauthorized: false } : false
 });
 
+async function batchInsertQuestionsAndOptions(client, quizId, questions, topicMap) {
+  const BATCH_SIZE = 40;
+  for (let b = 0; b < questions.length; b += BATCH_SIZE) {
+    const chunk = questions.slice(b, b + BATCH_SIZE);
+    
+    // 1. Build multi-row insert for questions
+    const qValues = [];
+    const qParams = [];
+    let pIdx = 1;
+
+    for (let i = 0; i < chunk.length; i++) {
+      const q = chunk[i];
+      const topicId = topicMap[q.topic] || null;
+      const order = b + i + 1;
+      
+      qParams.push(
+        `($${pIdx}, $${pIdx+1}, $${pIdx+2}, 'single_choice', $${pIdx+3}, $${pIdx+4}, 45, 'medium', $${pIdx+5}, 'APPROVED')`
+      );
+      qValues.push(quizId, topicId, q.question, q.correct_index, q.explanation, order);
+      pIdx += 6;
+    }
+
+    const qQuery = `
+      INSERT INTO questions (quiz_id, topic_id, question_text, question_type, correct_answer_index, explanation, time_limit_seconds, difficulty, question_order, status)
+      VALUES ${qParams.join(', ')}
+      RETURNING id, question_order;
+    `;
+
+    const qRes = await client.query(qQuery, qValues);
+    
+    // Map order to questionId
+    const orderToId = {};
+    for (const row of qRes.rows) {
+      orderToId[row.question_order] = row.id;
+    }
+
+    // 2. Build multi-row insert for options
+    const optValues = [];
+    const optParams = [];
+    let oIdx = 1;
+
+    for (let i = 0; i < chunk.length; i++) {
+      const q = chunk[i];
+      const order = b + i + 1;
+      const questionId = orderToId[order];
+
+      for (let oi = 0; oi < q.options.length; oi++) {
+        const optText = q.options[oi];
+        const isCorrect = oi === q.correct_index;
+
+        optParams.push(`($${oIdx}, $${oIdx+1}, $${oIdx+2}, $${oIdx+3})`);
+        optValues.push(questionId, oi, optText, isCorrect);
+        oIdx += 4;
+      }
+    }
+
+    if (optParams.length > 0) {
+      const optQuery = `
+        INSERT INTO question_options (question_id, option_index, option_text, is_correct)
+        VALUES ${optParams.join(', ')};
+      `;
+      await client.query(optQuery, optValues);
+    }
+  }
+}
+
 async function seed() {
   console.log("=== BẮT ĐẦU SEED BỘ ĐỀ THI .NET / C# CHUẨN ĐH BÁCH KHOA DUT ===");
   const client = await pool.connect();
@@ -47,8 +113,10 @@ async function seed() {
       'C# Fundamental',
       'OOP C#',
       'Exception',
-      'Generic Programming / Delegates & Events',
+      'Generic Programming',
       'Interface',
+      'Delegate & Event',
+      'Interface & Collection',
       'ADO.NET',
       '3 Layers',
       'Entity Framework'
@@ -68,7 +136,7 @@ async function seed() {
       }
     }
 
-    // 5. Tạo TEST 1: Đề ôn tập 1 (Tất cả chủ đề trừ Entity Framework)
+    // 5. Tạo TEST 1: Đề ôn tập 1 (277 câu)
     const test1Title = "Đề ôn tập .NET 1: Tổng hợp C# Fundamental, OOP, Exception, Interface & ADO.NET (DUT)";
     let qz1Res = await client.query("SELECT id FROM quizzes WHERE title ILIKE $1", ['%Đề% .NET 1%']);
     let qz1Id;
@@ -96,35 +164,15 @@ async function seed() {
       );
     }
 
-    // Xóa câu hỏi cũ của quiz 1 nếu có để cập nhật chuẩn xác
+    // Xóa câu hỏi cũ của quiz 1
     await client.query("DELETE FROM questions WHERE quiz_id = $1", [qz1Id]);
 
-    // Insert questions for TEST 1
-    for (let i = 0; i < test1Questions.length; i++) {
-      const q = test1Questions[i];
-      const topicId = topicMap[q.topic] || null;
+    // Batch insert 277 câu hỏi và options cho TEST 1
+    console.log(`Đang nạp nhanh ${test1Questions.length} câu hỏi vào Test 1...`);
+    await batchInsertQuestionsAndOptions(client, qz1Id, test1Questions, topicMap);
+    console.log(` Đã nạp thành công ${test1Questions.length} câu hỏi vào Test 1.`);
 
-      const qIns = await client.query(
-        `INSERT INTO questions (quiz_id, topic_id, question_text, question_type, correct_answer_index, explanation, time_limit_seconds, difficulty, question_order, status)
-         VALUES ($1, $2, $3, 'single_choice', $4, $5, 45, 'medium', $6, 'APPROVED') RETURNING id`,
-        [qz1Id, topicId, q.question, q.correct_index, q.explanation, i + 1]
-      );
-      const questionId = qIns.rows[0].id;
-
-      // Insert 4 options
-      for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
-        const optText = q.options[oIdx];
-        const isCorrect = oIdx === q.correct_index;
-        await client.query(
-          `INSERT INTO question_options (question_id, option_index, option_text, is_correct)
-           VALUES ($1, $2, $3, $4)`,
-          [questionId, oIdx, optText, isCorrect]
-        );
-      }
-    }
-    console.log(`Đã nạp ${test1Questions.length} câu hỏi vào Test 1.`);
-
-    // 6. Tạo TEST 2: Đề ôn tập 2 (Chuyên đề độc quyền Entity Framework)
+    // 6. Tạo TEST 2: Đề ôn tập 2 (Entity Framework)
     const test2Title = "Đề ôn tập .NET 2: Chuyên đề Entity Framework & LINQ to Entities (DUT)";
     let qz2Res = await client.query("SELECT id FROM quizzes WHERE title ILIKE $1", ['%Đề% .NET 2%']);
     let qz2Id;
@@ -152,35 +200,16 @@ async function seed() {
       );
     }
 
-    // Xóa câu hỏi cũ của quiz 2 nếu có
+    // Xóa câu hỏi cũ của quiz 2
     await client.query("DELETE FROM questions WHERE quiz_id = $1", [qz2Id]);
 
-    // Insert questions for TEST 2
-    for (let i = 0; i < test2Questions.length; i++) {
-      const q = test2Questions[i];
-      const topicId = topicMap["Entity Framework"] || null;
-
-      const qIns = await client.query(
-        `INSERT INTO questions (quiz_id, topic_id, question_text, question_type, correct_answer_index, explanation, time_limit_seconds, difficulty, question_order, status)
-         VALUES ($1, $2, $3, 'single_choice', $4, $5, 60, 'hard', $6, 'APPROVED') RETURNING id`,
-        [qz2Id, topicId, q.question, q.correct_index, q.explanation, i + 1]
-      );
-      const questionId = qIns.rows[0].id;
-
-      for (let oIdx = 0; oIdx < q.options.length; oIdx++) {
-        const optText = q.options[oIdx];
-        const isCorrect = oIdx === q.correct_index;
-        await client.query(
-          `INSERT INTO question_options (question_id, option_index, option_text, is_correct)
-           VALUES ($1, $2, $3, $4)`,
-          [questionId, oIdx, optText, isCorrect]
-        );
-      }
-    }
-    console.log(`Đã nạp ${test2Questions.length} câu hỏi vào Test 2.`);
+    // Batch insert câu hỏi và options cho TEST 2
+    console.log(`Đang nạp ${test2Questions.length} câu hỏi vào Test 2...`);
+    await batchInsertQuestionsAndOptions(client, qz2Id, test2Questions, topicMap);
+    console.log(` Đã nạp thành công ${test2Questions.length} câu hỏi vào Test 2.`);
 
     await client.query("COMMIT");
-    console.log("=== HOÀN TẤT SEED CẢ 2 BỘ ĐỀ VÀO DATABASE THÀNH CÔNG ===");
+    console.log("=== HOÀN TẤT SEED TOÀN BỘ 2 BỘ ĐỀ VÀO DATABASE THÀNH CÔNG ===");
   } catch (err) {
     await client.query("ROLLBACK");
     console.error("Lỗi khi seed:", err);
