@@ -119,6 +119,7 @@ async function seed() {
       'Interface & Collection',
       'ADO.NET',
       '3 Layers',
+      'Entity Framework & LINQ',
       'Entity Framework'
     ];
 
@@ -136,8 +137,8 @@ async function seed() {
       }
     }
 
-    // 5. Tạo TEST 1: Đề ôn tập 1 (277 câu)
-    const test1Title = "Đề ôn tập .NET 1: Tổng hợp C# Fundamental, OOP, Exception, Interface & ADO.NET (DUT)";
+    // 5. Tạo TEST 1: Đề ôn tập 1 (Đầy đủ C#, ADO.NET, EF & LINQ)
+    const test1Title = "Đề ôn tập .NET 1: Tổng hợp C# Fundamental, OOP, Exception, Interface, ADO.NET & Entity Framework (DUT)";
     let qz1Res = await client.query("SELECT id FROM quizzes WHERE title ILIKE $1", ['%Đề% .NET 1%']);
     let qz1Id;
     if (qz1Res.rows.length === 0) {
@@ -146,7 +147,7 @@ async function seed() {
          VALUES ($1, $2, $3, $4, $5, true, $6, $7, $8) RETURNING id`,
         [
           test1Title,
-          "Đề ôn tập trắc nghiệm toàn diện môn Lập trình .NET & C# bao gồm: Kiến trúc .NET, Cú pháp cơ bản, Hướng đối tượng OOP, Xử lý ngoại lệ, Interface, Delegate & Event, ADO.NET và Kiến trúc 3 lớp. Có đáp án và giải thích chi tiết ngay sau mỗi câu.",
+          "Đề ôn tập trắc nghiệm toàn diện môn Lập trình .NET & C# bao gồm: Kiến trúc .NET, Cú pháp cơ bản, Hướng đối tượng OOP, Xử lý ngoại lệ, Interface, Delegate & Event, ADO.NET, Kiến trúc 3 lớp, Entity Framework & LINQ. Có đáp án và giải thích chi tiết ngay sau mỗi câu.",
           "Lập trình .NET",
           "medium",
           60,
@@ -159,8 +160,12 @@ async function seed() {
     } else {
       qz1Id = qz1Res.rows[0].id;
       await client.query(
-        `UPDATE quizzes SET is_published = true, category = 'Lập trình .NET', time_limit_minutes = 60, quiz_type = 'practice', title = $1 WHERE id = $2`,
-        [test1Title, qz1Id]
+        `UPDATE quizzes SET is_published = true, category = 'Lập trình .NET', time_limit_minutes = 60, quiz_type = 'practice', title = $1, description = $2 WHERE id = $3`,
+        [
+          test1Title,
+          "Đề ôn tập trắc nghiệm toàn diện môn Lập trình .NET & C# bao gồm: Kiến trúc .NET, Cú pháp cơ bản, Hướng đối tượng OOP, Xử lý ngoại lệ, Interface, Delegate & Event, ADO.NET, Kiến trúc 3 lớp, Entity Framework & LINQ. Có đáp án và giải thích chi tiết ngay sau mỗi câu.",
+          qz1Id
+        ]
       );
     }
 

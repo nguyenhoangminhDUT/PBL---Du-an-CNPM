@@ -1153,7 +1153,7 @@ export default function Dashboard() {
   }, [displayedList])
   const globalDotnetQuiz1 = globalDotnetQuizzes.find(q => q.title.includes('Đề 1') || q.title.includes('Tổng hợp') || q.title.includes('Fundamental')) || globalDotnetQuizzes[0]
   const globalDotnetQuiz2 = globalDotnetQuizzes.find(q => q.title.includes('Đề 2') || q.title.includes('Entity Framework') || q.title.includes('LINQ')) || globalDotnetQuizzes[1]
-  const globalDotnetTotalCount = globalDotnetQuizzes.reduce((acc, q) => acc + (q.questions?.length || q.questionCount || 0), 0) || 287
+  const globalDotnetTotalCount = globalDotnetQuizzes.reduce((acc, q) => acc + (q.questions?.length || q.questionCount || 0), 0) || 313
 
   const {
     cnpmQuizzes,
@@ -2215,7 +2215,7 @@ export default function Dashboard() {
                   </h2>
                   <p className="featured-exam__description">
                     <strong>Chế độ ôn tập ({globalDotnetTotalCount} câu):</strong>
-                    <span> Tự luyện không giới hạn thời gian, xem ngay đáp án Đúng/Sai và giải thích chi tiết sau mỗi câu. Đề 1 tổng hợp toàn diện C# & ADO.NET ({globalDotnetQuiz1?.questions?.length || 277} câu), Đề 2 chuyên sâu Entity Framework & LINQ ({globalDotnetQuiz2?.questions?.length || 10} câu).</span>
+                    <span> Tự luyện không giới hạn thời gian, xem ngay đáp án Đúng/Sai và giải thích chi tiết sau mỗi câu. Đề 1 tổng hợp toàn diện C#, ADO.NET, Entity Framework & LINQ ({globalDotnetQuiz1?.questions?.length || 303} câu), Đề 2 chuyên sâu Entity Framework & LINQ ({globalDotnetQuiz2?.questions?.length || 10} câu).</span>
                   </p>
 
                   {/* Chuyên đề tags .NET */}
@@ -2225,7 +2225,7 @@ export default function Dashboard() {
                         to={`/quiz/play/${globalDotnetQuiz1._id || globalDotnetQuiz1.id}?mode=practice`}
                         className="featured-exam__topic"
                       >
-                        <span>Đề 1: C# & ADO.NET ({globalDotnetQuiz1.questions?.length || 277} câu)</span>
+                        <span>Đề 1: C#, ADO.NET & EF ({globalDotnetQuiz1.questions?.length || 303} câu)</span>
                       </Link>
                     )}
                     {globalDotnetQuiz2 && (
@@ -2260,7 +2260,7 @@ export default function Dashboard() {
                         className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold bg-emerald-600 hover:bg-emerald-500 border-emerald-600"
                       >
                         <Lightbulb size={16} />
-                        <span>Vào ôn tập Đề 1 ({globalDotnetQuiz1.questions?.length || 277} câu)</span>
+                        <span>Vào ôn tập Đề 1 ({globalDotnetQuiz1.questions?.length || 303} câu)</span>
                       </Link>
                     )}
                     {globalDotnetQuiz2 && (
