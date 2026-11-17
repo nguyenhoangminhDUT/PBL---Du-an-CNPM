@@ -18,6 +18,7 @@ const GeminiAIService = require('./infrastructure/services/GeminiAIService');
 // 2. Application Use Cases
 const RegisterUserUseCase = require('./application/use_cases/auth/RegisterUserUseCase');
 const LoginUserUseCase = require('./application/use_cases/auth/LoginUserUseCase');
+const LoginWithMicrosoftUseCase = require('./application/use_cases/auth/LoginWithMicrosoftUseCase');
 const GetCurrentUserUseCase = require('./application/use_cases/auth/GetCurrentUserUseCase');
 const ChangePasswordUseCase = require('./application/use_cases/auth/ChangePasswordUseCase');
 
@@ -84,6 +85,7 @@ function createContainer() {
   // --- Application Layer (Use Cases) ---
   const registerUserUseCase = new RegisterUserUseCase({ userRepository, passwordHasher, tokenService });
   const loginUserUseCase = new LoginUserUseCase({ userRepository, passwordHasher, tokenService });
+  const loginWithMicrosoftUseCase = new LoginWithMicrosoftUseCase({ userRepository, passwordHasher, tokenService });
   const getCurrentUserUseCase = new GetCurrentUserUseCase({ userRepository });
   const changePasswordUseCase = new ChangePasswordUseCase({ userRepository, passwordHasher });
 
@@ -129,6 +131,7 @@ function createContainer() {
   const authController = new AuthController({
     registerUserUseCase,
     loginUserUseCase,
+    loginWithMicrosoftUseCase,
     getCurrentUserUseCase,
     changePasswordUseCase
   });

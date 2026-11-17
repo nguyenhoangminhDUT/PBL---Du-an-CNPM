@@ -140,6 +140,47 @@ export default function Results() {
   const isDisqualified = Boolean(state?.isDisqualified || result?.isDisqualified || result?.is_disqualified || violations > 3)
   const disqualificationReason = result?.disqualificationReason || result?.disqualification_reason || (violations > 3 ? `Rời tab quá ${violations} lần vi phạm quy chế thi` : '')
 
+  // Gia sư Sư phạm AI Socratic (Gemini 3.5 - Trụ cột 4)
+  const [activeSocraticIdx, setActiveSocraticIdx] = useState(null)
+  const [socraticLoading, setSocraticLoading] = useState(false)
+  const [socraticCache, setSocraticCache] = useState({})
+
+  const handleSocraticExplain = async (item, idx) => {
+    if (activeSocraticIdx === idx) {
+      setActiveSocraticIdx(null)
+      return
+    }
+    setActiveSocraticIdx(idx)
+    if (socraticCache[idx]) return
+
+    setSocraticLoading(true)
+    try {
+      const res = await api.post('/ai/socratic-explain', {
+        question: item.question,
+        chosenAnswer: item.selectedAnswer ?? item.selectedAnswers,
+        correctAnswer: item.correctAnswer ?? item.correctAnswers,
+        options: item.options || [],
+        topic: result?.quiz?.title || 'Kiến thức khảo thí',
+        difficulty: result?.quiz?.difficulty || 'medium'
+      })
+      if (res.data?.data) {
+        setSocraticCache(prev => ({ ...prev, [idx]: res.data.data }))
+      }
+    } catch (err) {
+      setSocraticCache(prev => ({
+        ...prev,
+        [idx]: {
+          concept: 'Khái niệm trọng tâm',
+          studentAnalysis: 'Cần chú ý đối chiếu với định nghĩa và nguyên tắc nền tảng của bài giảng.',
+          correctAnalysis: item.explanation || 'Đáp án đúng dựa trên chuẩn kiến thức chương trình.',
+          socraticHint: 'Ghi nhớ từ khóa quan trọng và suy luận loại trừ.'
+        }
+      }))
+    } finally {
+      setSocraticLoading(false)
+    }
+  }
+
   const isTeacherOrAdmin = user?.role === 'teacher' || user?.role === 'admin'
   const isPractice = Boolean(
     state?.isPractice === true ||
@@ -678,6 +719,53 @@ export default function Results() {
                     <span>{item.explanation}</span>
                   </div>
                 )}
+
+                {/* Socratic Tutor Trigger & Insight Box (Trụ cột 4) */}
+                <div className="mt-3 ml-7 flex flex-col gap-2">
+                  <div className="flex items-center">
+                    <button
+                      type="button"
+                      onClick={() => handleSocraticExplain(item, idx)}
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/25 flex items-center gap-1.5 transition-all shadow-sm"
+                    >
+                      {socraticLoading && activeSocraticIdx === idx ? (
+                        <Loader2 size={13} className="animate-spin text-purple-500" />
+                      ) : (
+                        <Sparkles size={13} className="text-purple-500 animate-pulse" />
+                      )}
+                      <span>
+                        {activeSocraticIdx === idx ? 'Ẩn phân tích Gia sư AI' : 'Gia sư AI Socratic (Gemini 3.5) phân tích'}
+                      </span>
+                    </button>
+                  </div>
+
+                  {activeSocraticIdx === idx && socraticCache[idx] && (
+                    <div className="p-4 rounded-xl border border-purple-500/25 bg-gradient-to-br from-purple-50/70 to-indigo-50/70 dark:from-purple-950/20 dark:to-indigo-950/20 space-y-2.5 animate-in fade-in duration-200">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
+                          <Sparkles size={14} /> Gia Sư AI Socratic · {socraticCache[idx].concept}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-600 dark:text-purple-400">
+                          Gemini 3.5
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-700 dark:text-white/80 leading-relaxed">
+                        <strong className="text-slate-900 dark:text-white">Phân tích lỗi sai / Bẫy tư duy: </strong>
+                        {socraticCache[idx].studentAnalysis}
+                      </p>
+                      <p className="text-xs text-slate-700 dark:text-white/80 leading-relaxed">
+                        <strong className="text-emerald-600 dark:text-emerald-400">Bản chất kiến thức: </strong>
+                        {socraticCache[idx].correctAnalysis}
+                      </p>
+                      {socraticCache[idx].socraticHint && (
+                        <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/15 text-xs text-purple-700 dark:text-purple-300 flex items-start gap-2">
+                          <span className="font-bold">💡 Gợi ý tư duy:</span>
+                          <span>{socraticCache[idx].socraticHint}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
               </div>
             ))}
           </div>

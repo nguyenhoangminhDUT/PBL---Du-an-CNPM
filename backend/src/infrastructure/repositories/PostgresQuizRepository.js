@@ -3,6 +3,7 @@ const Quiz = require('../../domain/entities/Quiz');
 const Question = require('../../domain/entities/Question');
 const QuestionOption = require('../../domain/entities/QuestionOption');
 const { query, getClient } = require('../database/postgres');
+const cacheService = require('../services/CacheService');
 
 class PostgresQuizRepository extends IQuizRepository {
   async _loadQuestionsForQuiz(quizId, client = null) {
@@ -176,6 +177,11 @@ class PostgresQuizRepository extends IQuizRepository {
   }
 
   async findById(id) {
+    if (!id) return null;
+    const cacheKey = `quiz:detail:${id}`;
+    const cached = cacheService.get(cacheKey);
+    if (cached) return cached;
+
     const sql = `
       SELECT q.*, u.name as creator_name
       FROM quizzes q
@@ -186,7 +192,9 @@ class PostgresQuizRepository extends IQuizRepository {
     if (res.rows.length === 0) return null;
 
     const questions = await this._loadQuestionsForQuiz(id);
-    return this._mapRowToEntity(res.rows[0], questions);
+    const quizEntity = this._mapRowToEntity(res.rows[0], questions);
+    cacheService.set(cacheKey, quizEntity, 120); // Cache trong 2 phút
+    return quizEntity;
   }
 
   async create(quizEntity) {
@@ -300,6 +308,7 @@ class PostgresQuizRepository extends IQuizRepository {
       }
 
       await client.query('COMMIT');
+      cacheService.delPrefix('quizzes:');
       return this._mapRowToEntity(savedQuizRow, savedQuestions);
     } catch (error) {
       await client.query('ROLLBACK');
@@ -427,6 +436,8 @@ class PostgresQuizRepository extends IQuizRepository {
       }
 
       await client.query('COMMIT');
+      cacheService.del(`quiz:detail:${id}`);
+      cacheService.delPrefix('quizzes:');
       return await this.findById(id);
     } catch (error) {
       await client.query('ROLLBACK');
@@ -500,6 +511,8 @@ class PostgresQuizRepository extends IQuizRepository {
 
   async delete(id) {
     await query('DELETE FROM quizzes WHERE id = $1', [id]);
+    cacheService.del(`quiz:detail:${id}`);
+    cacheService.delPrefix('quizzes:');
     return true;
   }
 

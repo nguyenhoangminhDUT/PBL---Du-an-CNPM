@@ -30,12 +30,15 @@ const demoAccounts = {
 }
 
 export default function Login() {
-  const { login } = useAuth()
+  const { login, loginWithMicrosoft } = useAuth()
   const navigate = useNavigate()
   const [form, setForm] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [showMsModal, setShowMsModal] = useState(false)
+  const [msEmail, setMsEmail] = useState('')
+  const [msLoading, setMsLoading] = useState(false)
 
   const fillDemo = (roleKey) => {
     const acc = demoAccounts[roleKey]
@@ -57,6 +60,32 @@ export default function Login() {
       setError(err.message === 'Invalid credentials' ? 'Email hoặc mật khẩu không chính xác.' : err.message)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleMicrosoftLogin = async (customEmail = null) => {
+    setError('')
+    setMsLoading(true)
+    const targetEmail = (customEmail || msEmail || '').trim()
+    if (!targetEmail) {
+      setError('Vui lòng nhập Email hoặc MSSV trường cấp')
+      setMsLoading(false)
+      return
+    }
+
+    try {
+      // Tự động chuẩn hóa nếu người dùng chỉ nhập MSSV
+      let finalEmail = targetEmail
+      if (/^\d{9,10}$/.test(targetEmail)) {
+        finalEmail = `${targetEmail}@sv.dut.udn.vn`
+      }
+      await loginWithMicrosoft({ email: finalEmail })
+      setShowMsModal(false)
+      navigate('/dashboard')
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || 'Lỗi đăng nhập qua Microsoft trường cấp')
+    } finally {
+      setMsLoading(false)
     }
   }
 
@@ -130,6 +159,97 @@ export default function Login() {
                 {loading ? <><Loader2 size={18} className="login-spinner" /> Đang xác thực...</> : <>Đăng nhập <ArrowRight size={18} /></>}
               </button>
             </form>
+
+            <div className="relative my-5 text-center">
+              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200 dark:border-white/10"></div></div>
+              <span className="relative px-3 text-xs uppercase tracking-wider text-slate-500 dark:text-white/40 bg-white dark:bg-slate-900 font-semibold">hoặc</span>
+            </div>
+
+            {/* Microsoft School SSO Button (Trụ cột 5) */}
+            <button
+              type="button"
+              onClick={() => setShowMsModal(true)}
+              className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-slate-50 hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 text-slate-800 dark:text-white font-medium text-sm transition-all shadow-sm group"
+            >
+              <svg width="20" height="20" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+              </svg>
+              <span>Đăng nhập với Microsoft Trường cấp (@sv.dut.udn.vn / MST)</span>
+            </button>
+
+            {/* Microsoft SSO Modal */}
+            {showMsModal && (
+              <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10">
+                    <div className="flex items-center gap-2.5">
+                      <svg width="22" height="22" viewBox="0 0 21 21" fill="none">
+                        <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
+                        <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
+                        <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
+                        <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
+                      </svg>
+                      <h3 className="font-bold text-slate-900 dark:text-white text-base">Cổng Đăng Nhập Microsoft DUT</h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setShowMsModal(false)}
+                      className="text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg font-bold"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  <p className="text-xs text-slate-600 dark:text-white/70 leading-relaxed">
+                    Hệ thống tự động liên kết với tài khoản Office 365 / MS Teams của Trường ĐH Bách Khoa. Nhập MSSV hoặc Email trường của bạn:
+                  </p>
+
+                  <div className="space-y-2">
+                    <label className="text-xs font-semibold text-slate-700 dark:text-white/80">MSSV hoặc Email Trường:</label>
+                    <input
+                      type="text"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                      placeholder="Ví dụ: 102230089 hoặc 102230089@sv.dut.udn.vn"
+                      value={msEmail}
+                      onChange={e => setMsEmail(e.target.value)}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    disabled={msLoading}
+                    onClick={() => handleMicrosoftLogin()}
+                    className="w-full py-2.5 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-sm flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+                  >
+                    {msLoading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
+                    Xác thực & Vào hệ thống
+                  </button>
+
+                  <div className="pt-2 border-t border-slate-100 dark:border-white/10 space-y-1.5">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-white/50 block">Thử nhanh tài khoản Microsoft mẫu:</span>
+                    <div className="flex flex-col gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => handleMicrosoftLogin('102230089@sv.dut.udn.vn')}
+                        className="text-left px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs text-brand-600 dark:text-brand-400 font-medium transition-colors"
+                      >
+                        🎓 Sinh viên: 102230089@sv.dut.udn.vn (Nhóm 23.89)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleMicrosoftLogin('nguyenvanan@dut.udn.vn')}
+                        className="text-left px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-white/5 dark:hover:bg-white/10 text-xs text-brand-600 dark:text-brand-400 font-medium transition-colors"
+                      >
+                        👨‍🏫 Giảng viên: nguyenvanan@dut.udn.vn (Khoa CNTT)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="login-demo-group">
               <span className="login-demo-label">Đăng nhập nhanh với tài khoản mẫu (MK: 123456):</span>

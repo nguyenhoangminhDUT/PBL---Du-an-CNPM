@@ -50,6 +50,14 @@ function createAIRoutes({ aiController, authMiddleware }) {
     aiController.getJobStatus
   );
 
+  // 5. Gia sư AI Socratic (Gemini 3.5) phân tích sâu sắc câu hỏi và giải thích lỗi sai
+  router.post(
+    '/socratic-explain',
+    protect,
+    aiLimiter,
+    aiController.socraticExplain
+  );
+
   return router;
 }
 

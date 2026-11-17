@@ -8,6 +8,7 @@ class AIController {
     this.generateFromDocument = this.generateFromDocument.bind(this);
     this.generateAsync = this.generateAsync.bind(this);
     this.getJobStatus = this.getJobStatus.bind(this);
+    this.socraticExplain = this.socraticExplain.bind(this);
 
     // Đăng ký executor cho hàng đợi nền
     backgroundJobQueue.setExecutor(async (job) => {
@@ -148,6 +149,28 @@ class AIController {
           error: job.error,
           updatedAt: job.updatedAt
         }
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async socraticExplain(req, res, next) {
+    try {
+      const { question, chosenAnswer, correctAnswer, options, topic, difficulty, geminiApiKey } = req.body;
+      const apiKey = geminiApiKey || req.headers['x-gemini-api-key'] || null;
+      const result = await this.generateQuestionsUseCase.explainSocratic({
+        question,
+        chosenAnswer,
+        correctAnswer,
+        options,
+        topic,
+        difficulty,
+        apiKey
+      });
+      res.json({
+        success: true,
+        data: result
       });
     } catch (error) {
       next(error);

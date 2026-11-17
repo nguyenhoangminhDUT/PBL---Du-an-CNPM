@@ -44,6 +44,17 @@ export function AuthProvider({ children }) {
     return user
   }
 
+  const loginWithMicrosoft = async ({ email, name, microsoftId = null, avatar = '' }) => {
+    const res = await api.post('/auth/microsoft', { email, name, microsoftId, avatar })
+    const { token, user } = res.data
+    if (token) {
+      localStorage.setItem('wg_token', token)
+      api.defaults.headers.common['Authorization'] = `Bearer ${token}`
+    }
+    setUser(user)
+    return res.data
+  }
+
   const logout = () => {
     api.post('/auth/logout').catch(() => {})
     localStorage.removeItem('wg_token')
@@ -52,7 +63,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, loginWithMicrosoft, register, logout }}>
       {children}
     </AuthContext.Provider>
   )

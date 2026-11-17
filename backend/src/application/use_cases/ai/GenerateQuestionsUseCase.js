@@ -104,6 +104,21 @@ class GenerateQuestionsUseCase {
       message: rawQuestions.warning || `Đã sinh thành công ${validated.length} câu hỏi bám sát tài liệu bài giảng`
     };
   }
+
+  async explainSocratic({ question, chosenAnswer, correctAnswer, options = [], topic = '', difficulty = 'medium', apiKey = null }) {
+    if (!question) {
+      throw new ValidationError('Nội dung câu hỏi là bắt buộc để gia sư AI giải thích');
+    }
+    return await this.aiService.explainWithSocraticAI({
+      question,
+      chosenAnswer,
+      correctAnswer,
+      options,
+      topic,
+      difficulty,
+      apiKey
+    });
+  }
 }
 
 module.exports = GenerateQuestionsUseCase;

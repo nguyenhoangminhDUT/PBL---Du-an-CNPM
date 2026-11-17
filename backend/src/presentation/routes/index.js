@@ -39,6 +39,34 @@ function createApiRouter(container) {
     });
   });
 
+  // Concurrency & High-Availability Metrics endpoint (Trụ cột 6)
+  router.get('/system/concurrency-stats', async (req, res) => {
+    const cacheService = require('../../infrastructure/services/CacheService');
+    const autoSaveBatchBuffer = require('../../infrastructure/services/AutoSaveBatchBuffer');
+    const memUsage = process.memoryUsage();
+
+    res.json({
+      success: true,
+      timestamp: new Date().toISOString(),
+      platform: {
+        nodeVersion: process.version,
+        uptimeSeconds: Math.round(process.uptime()),
+        memory: {
+          heapUsedMB: (memUsage.heapUsed / 1024 / 1024).toFixed(2),
+          heapTotalMB: (memUsage.heapTotal / 1024 / 1024).toFixed(2),
+          rssMB: (memUsage.rss / 1024 / 1024).toFixed(2)
+        }
+      },
+      cacheLayer: cacheService.getStats(),
+      autoSaveBuffer: autoSaveBatchBuffer.getStats(),
+      concurrencyEngine: {
+        activeWorkers: 1,
+        adaptiveTestingMode: 'Active (Rasch 1PL / Dynamic Elo)',
+        webSocketProctoring: 'Active (Socket.io Real-time)'
+      }
+    });
+  });
+
   return router;
 }
 

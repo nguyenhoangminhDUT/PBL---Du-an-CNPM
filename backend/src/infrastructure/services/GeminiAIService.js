@@ -660,6 +660,80 @@ Chỉ trả về DUY NHẤT một mảng JSON hợp lệ (không kèm markdown \
     }
     return result;
   }
+
+  /**
+   * Gia sư AI Socratic (Gemini 3.5) giải thích bản chất câu hỏi, phân tích lỗi sai và gợi mở tư duy
+   */
+  async explainWithSocraticAI({ question, chosenAnswer, correctAnswer, options = [], topic = '', difficulty = 'medium', apiKey = null }) {
+    const activeKey = this._sanitizeApiKey(apiKey) || this.apiKey;
+    const prompt = `Bạn là Gia sư Sư phạm AI Đại học Bách Khoa Đà Nẵng (Gemini 3.5 Socratic Tutor).
+Nhiệm vụ của bạn là phân tích sâu sắc câu hỏi trắc nghiệm dưới đây theo phương pháp gợi mở Socratic.
+
+NỘI DUNG CÂU HỎI:
+"${question}"
+
+CÁC LỰA CHỌN:
+${options.map((opt, i) => `${String.fromCharCode(65 + i)}. ${opt}`).join('\n')}
+
+LỰA CHỌN CỦA THÍ SINH:
+${chosenAnswer !== undefined && chosenAnswer !== null ? (typeof chosenAnswer === 'number' ? `${String.fromCharCode(65 + chosenAnswer)}. ${options[chosenAnswer] || ''}` : chosenAnswer) : 'Chưa chọn / Bỏ trống'}
+
+ĐÁP ÁN ĐÚNG THEO NGÂN HÀNG:
+${typeof correctAnswer === 'number' ? `${String.fromCharCode(65 + correctAnswer)}. ${options[correctAnswer] || ''}` : correctAnswer}
+
+${topic ? `Chủ đề kiến thức: ${topic}` : ''}
+${difficulty ? `Độ khó: ${difficulty}` : ''}
+
+YÊU CẦU:
+Trả về DUY NHẤT một đối tượng JSON hợp lệ (không kèm markdown \`\`\`json, không có bất kỳ văn bản nào ngoài JSON) với cấu trúc sau:
+{
+  "concept": "Tên khái niệm hoặc nguyên tắc cốt lõi của câu hỏi",
+  "isCorrect": true,
+  "studentAnalysis": "Phân tích vì sao lựa chọn của thí sinh lại đúng (hoặc sai do bẫy tư duy nào)",
+  "correctAnalysis": "Bản chất chuyên môn vì sao đáp án đúng là chính xác nhất",
+  "distractorBreakdown": [
+    { "option": "A", "status": "Sai/Đúng", "reason": "Lý do ngắn gọn" }
+  ],
+  "socraticHint": "Lời khuyên gợi mở hoặc mẹo tư duy giúp thí sinh không bao giờ bị nhầm lẫn nữa",
+  "source": "gemini_3.5_socratic"
+}`;
+
+    if (activeKey) {
+      try {
+        const client = (activeKey === this.apiKey && this.genAI) ? this.genAI : new GoogleGenerativeAI(activeKey);
+        const text = await this._callGeminiWithModelFallback(client, prompt);
+        let cleaned = text.replace(/```json\n?/gi, '').replace(/```\n?/g, '').trim();
+        const start = cleaned.indexOf('{');
+        const end = cleaned.lastIndexOf('}');
+        if (start !== -1 && end !== -1 && end > start) {
+          cleaned = cleaned.slice(start, end + 1);
+        }
+        const parsed = JSON.parse(cleaned);
+        parsed.source = 'gemini_3.5_socratic';
+        return parsed;
+      } catch (err) {
+        console.warn('⚠️ Gemini Socratic Tutor Error:', err.message);
+      }
+    }
+
+    // Fallback nếu không có key hoặc lỗi mạng
+    const isCorrect = String(chosenAnswer) === String(correctAnswer);
+    return {
+      concept: topic || 'Kiến thức chuyên môn trọng tâm',
+      isCorrect,
+      studentAnalysis: isCorrect
+        ? 'Bạn đã lựa chọn chính xác phương án tối ưu dựa trên nguyên lý nền tảng.'
+        : 'Bạn đã chọn nhầm sang một phương án bẫy thường gặp do nhầm lẫn giữa định nghĩa hoặc phạm vi áp dụng.',
+      correctAnalysis: `Đáp án đúng phản ánh chính xác chuẩn kiến thức: ${options[correctAnswer] || correctAnswer || 'Đáp án theo ngân hàng câu hỏi'}.`,
+      distractorBreakdown: options.map((opt, i) => ({
+        option: String.fromCharCode(65 + i),
+        status: i === Number(correctAnswer) ? 'Chính xác' : 'Phương án nhiễu',
+        reason: i === Number(correctAnswer) ? 'Đúng theo nguyên lý chuyên môn' : 'Không thỏa mãn điều kiện câu hỏi'
+      })),
+      socraticHint: 'Hãy chú ý từ khóa trong câu hỏi và liên hệ trực tiếp với bài giảng để suy luận loại trừ các đáp án gây nhiễu.',
+      source: 'local_socratic_fallback'
+    };
+  }
 }
 
 module.exports = GeminiAIService;

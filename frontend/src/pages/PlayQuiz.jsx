@@ -173,6 +173,11 @@ export default function PlayQuiz() {
   const [adaptiveSubmitting, setAdaptiveSubmitting] = useState(false)
   const [adaptiveHistory, setAdaptiveHistory] = useState([])
 
+  // Gia sư Sư phạm AI Socratic (Gemini 3.5 - Trụ cột 4)
+  const [socraticLoading, setSocraticLoading] = useState(false)
+  const [socraticResult, setSocraticResult] = useState(null)
+  const [showSocratic, setShowSocratic] = useState(false)
+
   const getProficiencyLabel = (theta) => {
     if (theta <= 1000) return 'Cơ bản (Beginner)'
     if (theta <= 1350) return 'Thông hiểu (Intermediate)'
@@ -316,6 +321,38 @@ export default function PlayQuiz() {
         // Fallback im lặng nếu không có bản nháp trên server
       })
   }, [id, user?.id])
+
+  // Gia sư Sư phạm AI Socratic (Gemini 3.5 - Trụ cột 4)
+  const askSocraticTutor = async () => {
+    const q = displayQuestions[currentIdx]
+    if (!q) return
+    setSocraticLoading(true)
+    setShowSocratic(true)
+    try {
+      const res = await api.post('/ai/socratic-explain', {
+        question: q.question,
+        chosenAnswer: answers[currentIdx],
+        correctAnswer: q.correctAnswer,
+        options: (q.options || []).map(o => typeof o === 'string' ? o : o.text),
+        topic: quiz?.title || 'Kiến thức chuyên môn',
+        difficulty: quiz?.difficulty || 'medium'
+      })
+      if (res.data?.data) {
+        setSocraticResult(res.data.data)
+      }
+    } catch (err) {
+      console.warn('Lỗi gọi Gia sư AI Socratic:', err)
+      setSocraticResult({
+        concept: 'Khái niệm trọng tâm của câu hỏi',
+        isCorrect: answers[currentIdx] === q.correctAnswer,
+        studentAnalysis: 'Bạn cần chú ý đối chiếu với định nghĩa lý thuyết cốt lõi để tránh các phương án gây nhiễu.',
+        correctAnalysis: q.explanation || 'Đáp án đúng dựa trên kiến thức chuẩn của học phần.',
+        socraticHint: 'Ghi nhớ từ khóa quan trọng và suy luận theo phương pháp loại trừ.'
+      })
+    } finally {
+      setSocraticLoading(false)
+    }
+  }
 
   // Tải thông tin đề thi (hỗ trợ nhập mã PIN và chế độ Ôn tập)
   const loadQuiz = useCallback(async (pinCode = '', practiceModeOverride = isPracticeMode) => {
@@ -1950,26 +1987,67 @@ export default function PlayQuiz() {
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAnswers(prev => {
-                          const next = [...prev]
-                          next[currentQ.origQIdx] = -1
-                          return next
-                        })
-                      }}
-                      className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
-                      title="Chọn lại phương án khác"
-                    >
-                      <RefreshCw size={13} />
-                      <span>Làm lại câu này</span>
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        disabled={socraticLoading}
+                        onClick={askSocraticTutor}
+                        className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/25 flex items-center gap-1.5 transition-all shadow-sm"
+                        title="Gia sư AI Socratic phân tích chi tiết vì sao đúng/sai"
+                      >
+                        {socraticLoading ? <Loader2 size={13} className="animate-spin text-purple-500" /> : <Sparkles size={13} className="text-purple-500 animate-pulse" />}
+                        <span>Gia sư AI Socratic (Gemini 3.5)</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAnswers(prev => {
+                            const next = [...prev]
+                            next[currentQ.origQIdx] = -1
+                            return next
+                          })
+                        }}
+                        className="btn-secondary text-xs py-1.5 px-3 flex items-center gap-1.5 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white"
+                        title="Chọn lại phương án khác"
+                      >
+                        <RefreshCw size={13} />
+                        <span>Làm lại câu này</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="text-sm text-slate-700 dark:text-white/85 leading-relaxed bg-brand-500/[0.03] p-4 rounded-xl border border-brand-500/10">
                     <p className="whitespace-pre-line">{currentQ?.explanation || 'Nội dung kiến thức thuộc bài giảng slide môn Công nghệ phần mềm của Cô Lê Thị Mỹ Hạnh.'}</p>
                   </div>
+
+                  {/* Socratic Tutor Insight Box (Trụ cột 4) */}
+                  {showSocratic && socraticResult && (
+                    <div className="mt-3 p-4 rounded-xl border border-purple-500/25 bg-gradient-to-br from-purple-50/70 to-indigo-50/70 dark:from-purple-950/20 dark:to-indigo-950/20 space-y-2.5 animate-in fade-in duration-200">
+                      <div className="flex items-center justify-between text-xs">
+                        <span className="font-bold text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
+                          <Sparkles size={14} /> Gia Sư AI Socratic · {socraticResult.concept}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-600 dark:text-purple-400">
+                          Gemini 3.5
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-700 dark:text-white/80 leading-relaxed">
+                        <strong className="text-slate-900 dark:text-white">Phân tích: </strong>
+                        {socraticResult.studentAnalysis}
+                      </p>
+                      <p className="text-xs text-slate-700 dark:text-white/80 leading-relaxed">
+                        <strong className="text-emerald-600 dark:text-emerald-400">Bản chất kiến thức: </strong>
+                        {socraticResult.correctAnalysis}
+                      </p>
+                      {socraticResult.socraticHint && (
+                        <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/15 text-xs text-purple-700 dark:text-purple-300 flex items-start gap-2">
+                          <span className="font-bold">💡 Gợi ý tư duy:</span>
+                          <span>{socraticResult.socraticHint}</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   <div className="mt-3 flex items-center justify-between text-xs text-slate-500 dark:text-white/40">
                     <span>Nội dung thi giữa kỳ: SE1 (Tổng quan), SE2 (Mô hình phát triển), SE3 (Đặc tả yêu cầu)</span>

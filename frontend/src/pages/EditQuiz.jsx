@@ -11,7 +11,8 @@ import {
   Sliders,
   ArrowLeft,
   Save,
-  Layers
+  Layers,
+  Sparkles
 } from 'lucide-react'
 
 const createEmptyQuestion = (order = 1) => ({
@@ -32,7 +33,10 @@ export default function EditQuiz() {
     description: '',
     category: '',
     difficulty: 'medium',
-    timeLimitMinutes: 15
+    timeLimitMinutes: 15,
+    isAdaptive: false,
+    minQuestions: 8,
+    maxQuestions: 15
   })
   const [questions, setQuestions] = useState([])
   const [activeQIndex, setActiveQIndex] = useState(0) // Two-Panel Selector
@@ -52,7 +56,10 @@ export default function EditQuiz() {
           description: qData.description || '',
           category: qData.category || '',
           difficulty: qData.difficulty || 'medium',
-          timeLimitMinutes: qData.timeLimitMinutes || 15
+          timeLimitMinutes: qData.timeLimitMinutes || 15,
+          isAdaptive: Boolean(qData.isAdaptive),
+          minQuestions: Number(qData.minQuestions) || 8,
+          maxQuestions: Number(qData.maxQuestions) || 15
         })
 
         const mappedQuestions = (qData.questions || []).map(q => ({
@@ -241,6 +248,59 @@ export default function EditQuiz() {
               onChange={e => setMet('description', e.target.value)}
             />
           </div>
+        </div>
+
+        {/* Chế độ Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing) */}
+        <div className="p-4 rounded-xl border border-brand-500/30 bg-brand-50/60 dark:bg-brand-950/20 transition-all mt-3">
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={meta.isAdaptive}
+              onChange={e => setMet('isAdaptive', e.target.checked)}
+              className="mt-0.5 rounded text-brand-600 focus:ring-brand-500 w-4 h-4"
+            />
+            <div className="flex-1">
+              <div className="flex items-center gap-2 flex-wrap">
+                <Sparkles size={14} className="text-brand-500 animate-pulse" />
+                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                  Chế độ Trắc nghiệm Thích ứng (Computerized Adaptive Testing - CAT)
+                </span>
+                <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">
+                  Rasch 1PL & Elo
+                </span>
+              </div>
+              <p className="text-[11px] text-slate-600 dark:text-white/60 mt-1 leading-relaxed">
+                Tự động điều chỉnh độ khó theo năng lực thí sinh trong thời gian thực.
+              </p>
+
+              {meta.isAdaptive && (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-brand-500/20">
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối thiểu</label>
+                    <input
+                      type="number"
+                      min={3}
+                      max={30}
+                      value={meta.minQuestions}
+                      onChange={e => setMet('minQuestions', Number(e.target.value) || 8)}
+                      className="input text-xs mt-1 w-full"
+                    />
+                  </div>
+                  <div>
+                    <label className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối đa</label>
+                    <input
+                      type="number"
+                      min={5}
+                      max={50}
+                      value={meta.maxQuestions}
+                      onChange={e => setMet('maxQuestions', Number(e.target.value) || 15)}
+                      className="input text-xs mt-1 w-full"
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+          </label>
         </div>
       </div>
 
