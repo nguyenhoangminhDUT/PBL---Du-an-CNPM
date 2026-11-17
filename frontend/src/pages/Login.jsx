@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import api from '../api'
 import {
   ArrowLeft,
   ArrowRight,
@@ -65,17 +66,33 @@ export default function Login() {
   const startMicrosoftOAuth = async () => {
     setError('')
     setMsLoading(true)
+    const redirectUri = `${window.location.origin}/auth/microsoft/callback`
+
     try {
-      const redirectUri = `${window.location.origin}/auth/microsoft/callback`
+      // 1. Thử lấy URL từ Backend API
       const res = await api.get(`/auth/microsoft/url?redirectUri=${encodeURIComponent(redirectUri)}`)
       if (res.data?.url) {
         window.location.href = res.data.url
-      } else {
-        throw new Error('Không thể khởi tạo URL đăng nhập từ Microsoft Identity Platform')
+        return
       }
+    } catch (apiErr) {
+      console.warn('Backend chưa phản hồi URL, kích hoạt direct Microsoft Identity URL:', apiErr.message)
+    }
+
+    // 2. Resilient Direct OAuth URL: Đảm bảo người dùng luôn chuyển hướng sang Microsoft thành công
+    try {
+      const clientId = import.meta.env.VITE_MICROSOFT_CLIENT_ID || '90de713b-e8f0-4c66-ab17-7d840db98e2d'
+      const params = new URLSearchParams({
+        client_id: clientId,
+        response_type: 'code',
+        redirect_uri: redirectUri,
+        response_mode: 'query',
+        scope: 'openid profile email User.Read',
+        prompt: 'select_account'
+      })
+      window.location.href = `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?${params.toString()}`
     } catch (err) {
-      const msg = err.response?.data?.message || err.message || 'Chưa thể kết nối tới Microsoft Identity Platform'
-      setError(msg)
+      setError('Chưa thể kết nối tới Microsoft Identity Platform. Vui lòng thử lại.')
       setMsLoading(false)
     }
   }
