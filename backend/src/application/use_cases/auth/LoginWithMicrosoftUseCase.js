@@ -1,27 +1,53 @@
 const { ValidationError } = require('../../../domain/errors/DomainError');
 const User = require('../../../domain/entities/User');
 const crypto = require('crypto');
+const microsoftAuthService = require('../../../infrastructure/services/MicrosoftAuthService');
 
 /**
  * PBL3: Microsoft School Account SSO Authentication Use Case
- * Hỗ trợ đăng nhập bằng tài khoản Microsoft Office 365 / MS Teams do Trường ĐH Bách Khoa cấp (@sv.dut.udn.vn / @mst.dut.udn.vn / @dut.udn.vn)
- * Tự động trích xuất MSSV, định danh phân quyền Sinh viên/Giảng viên và đồng bộ tài khoản.
+ * Hỗ trợ đăng nhập trực tiếp qua Microsoft Identity Platform (login.microsoftonline.com)
+ * Tự động đổi Authorization Code qua Microsoft Graph, trích xuất MSSV và phân quyền Sinh viên/Giảng viên.
  */
 class LoginWithMicrosoftUseCase {
-  constructor({ userRepository, passwordHasher, tokenService }) {
+  constructor({ userRepository, passwordHasher, tokenService, authService = microsoftAuthService }) {
     this.userRepository = userRepository;
     this.passwordHasher = passwordHasher;
     this.tokenService = tokenService;
+    this.authService = authService;
   }
 
-  async execute({ email, name, microsoftId = null, avatar = '' }) {
-    if (!email || typeof email !== 'string') {
-      throw new ValidationError('Email tài khoản Microsoft là bắt buộc');
+  /**
+   * Lấy URL chuyển hướng đến trang đăng nhập chính chủ của Microsoft
+   */
+  getLoginUrl({ redirectUri, state }) {
+    return this.authService.getLoginUrl({ redirectUri, state });
+  }
+
+  /**
+   * Tiếp nhận callback hoặc thông tin xác thực từ Microsoft
+   */
+  async execute({ code = null, redirectUri = null, email = null, name = null, microsoftId = null, avatar = '' }) {
+    let userProfile = null;
+
+    // 1. Nếu có authorization code từ Microsoft, gọi Microsoft Graph để lấy hồ sơ chính chủ
+    if (code && redirectUri) {
+      userProfile = await this.authService.exchangeCodeForUser({ code, redirectUri });
+    } else if (email) {
+      userProfile = {
+        email: email.trim().toLowerCase(),
+        name: name || '',
+        microsoftId: microsoftId || null
+      };
+    } else {
+      throw new ValidationError('Yêu cầu cung cấp mã Authorization Code từ Microsoft hoặc thông tin xác thực hợp lệ');
     }
 
-    const cleanEmail = email.trim().toLowerCase();
-    
-    // 1. Phân tích định dạng tài khoản Trường ĐH Bách Khoa - ĐH Đà Nẵng (DUT)
+    const cleanEmail = (userProfile.email || '').trim().toLowerCase();
+    if (!cleanEmail) {
+      throw new ValidationError('Tài khoản Microsoft không trả về địa chỉ email hợp lệ');
+    }
+
+    // 2. Phân tích định dạng tài khoản Trường ĐH Bách Khoa - ĐH Đà Nẵng (DUT)
     // Ví dụ: 102230089@sv.dut.udn.vn, 102230089@mst.dut.udn.vn
     const mssvMatch = cleanEmail.match(/^(\d{9,10})@/);
     const isStudentDUT = Boolean(mssvMatch) || cleanEmail.includes('@sv.dut.udn.vn') || cleanEmail.includes('@mst.dut.udn.vn');
@@ -37,7 +63,7 @@ class LoginWithMicrosoftUseCase {
       role = User.ROLES.TEACHER;
     }
 
-    let displayName = (name && name.trim()) || '';
+    let displayName = (userProfile.name && userProfile.name.trim()) || '';
     if (!displayName) {
       if (extractedStudentId) {
         displayName = `Sinh viên DUT (${extractedStudentId})`;
@@ -46,12 +72,12 @@ class LoginWithMicrosoftUseCase {
       }
     }
 
-    // 2. Tra cứu người dùng trong hệ thống
+    // 3. Tra cứu người dùng trong hệ thống
     let user = await this.userRepository.findByEmail(cleanEmail);
     let isNewUser = false;
 
     if (!user) {
-      // 3. Tự động khởi tạo tài khoản nếu chưa tồn tại (JIT - Just-In-Time Provisioning)
+      // Tự động khởi tạo tài khoản nếu chưa tồn tại (JIT - Just-In-Time Provisioning)
       const randomPassword = crypto.randomBytes(16).toString('hex') + '!Aa1';
       const passwordHash = await this.passwordHasher.hash(randomPassword);
 
@@ -68,7 +94,7 @@ class LoginWithMicrosoftUseCase {
       isNewUser = true;
     }
 
-    // 4. Cấp phát JWT token bảo mật
+    // 4. Cấp phát JWT token bảo mật của hệ thống DUTQuiz
     const token = this.tokenService.generateToken({
       id: user.id,
       email: user.email,
@@ -80,7 +106,7 @@ class LoginWithMicrosoftUseCase {
       user: typeof user.toSafeObject === 'function' ? user.toSafeObject() : user,
       isNewUser,
       studentId: extractedStudentId,
-      provider: 'microsoft_school'
+      provider: 'microsoft_azure_ad'
     };
   }
 }

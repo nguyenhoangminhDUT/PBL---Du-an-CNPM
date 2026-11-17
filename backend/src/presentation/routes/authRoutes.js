@@ -18,6 +18,8 @@ function createAuthRoutes({ authController, authMiddleware }) {
 
   router.post('/register', registerLimiter, authController.register);
   router.post('/login', loginLimiter, authController.login);
+  router.get('/microsoft/url', authController.getMicrosoftLoginUrl);
+  router.post('/microsoft/callback', authController.microsoftCallback);
   router.post('/microsoft', loginLimiter, authController.microsoftLogin);
   router.post('/logout', authController.logout);
   router.get('/me', authMiddleware.protect, authController.me);
