@@ -82,15 +82,17 @@ export default function Login() {
     // 2. Resilient Direct OAuth URL: Đảm bảo người dùng luôn chuyển hướng sang Microsoft thành công
     try {
       const clientId = import.meta.env.VITE_MICROSOFT_CLIENT_ID || '90de713b-e8f0-4c66-ab17-7d840db98e2d'
+      const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36)
       const params = new URLSearchParams({
         client_id: clientId,
-        response_type: 'code',
+        response_type: 'code id_token',
         redirect_uri: redirectUri,
-        response_mode: 'query',
+        response_mode: 'fragment',
         scope: 'openid profile email User.Read',
+        nonce: nonce,
         prompt: 'select_account'
       })
-      window.location.href = `https://login.microsoftonline.com/common/oauth2/v2.0/authorize?${params.toString()}`
+      window.location.href = `https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?${params.toString()}`
     } catch (err) {
       setError('Chưa thể kết nối tới Microsoft Identity Platform. Vui lòng thử lại.')
       setMsLoading(false)

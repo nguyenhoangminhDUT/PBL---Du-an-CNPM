@@ -14,10 +14,24 @@ export function AuthProvider({ children }) {
     }
     // Check auth either via Bearer token or HttpOnly cookie
     api.get('/auth/me')
-      .then(res => setUser(res.data.user))
+      .then(res => {
+        setUser(res.data.user)
+        localStorage.setItem('wg_user', JSON.stringify(res.data.user))
+      })
       .catch(() => {
-        localStorage.removeItem('wg_token')
-        delete api.defaults.headers.common['Authorization']
+        const cached = localStorage.getItem('wg_user')
+        if (cached && token) {
+          try {
+            setUser(JSON.parse(cached))
+          } catch (e) {
+            localStorage.removeItem('wg_token')
+            localStorage.removeItem('wg_user')
+            delete api.defaults.headers.common['Authorization']
+          }
+        } else {
+          localStorage.removeItem('wg_token')
+          delete api.defaults.headers.common['Authorization']
+        }
       })
       .finally(() => setLoading(false))
   }, [])

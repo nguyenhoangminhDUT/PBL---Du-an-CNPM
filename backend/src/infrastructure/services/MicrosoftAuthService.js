@@ -8,7 +8,7 @@ class MicrosoftAuthService {
   constructor() {
     this.clientId = process.env.MICROSOFT_CLIENT_ID || '';
     this.clientSecret = process.env.MICROSOFT_CLIENT_SECRET || '';
-    this.tenantId = process.env.MICROSOFT_TENANT_ID || 'common'; // 'common' hỗ trợ cả tài khoản trường học và tài khoản Microsoft
+    this.tenantId = process.env.MICROSOFT_TENANT_ID || 'organizations'; // 'organizations' tối ưu cho tài khoản trường học DUT
     this.authority = `https://login.microsoftonline.com/${this.tenantId}`;
     this.graphEndpoint = 'https://graph.microsoft.com/v1.0/me';
   }
@@ -25,13 +25,15 @@ class MicrosoftAuthService {
       throw new Error('Chưa cấu hình MICROSOFT_CLIENT_ID trong backend/.env. Vui lòng đăng ký ứng dụng trên Azure Portal (portal.azure.com) để lấy Client ID.');
     }
 
+    const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
     const params = new URLSearchParams({
       client_id: this.clientId,
-      response_type: 'code',
+      response_type: 'code id_token',
       redirect_uri: redirectUri,
-      response_mode: 'query',
+      response_mode: 'fragment',
       scope: 'openid profile email User.Read',
       state: state,
+      nonce: nonce,
       prompt: 'select_account' // Cho phép chọn tài khoản Teams / Trường cấp nếu đang đăng nhập nhiều tài khoản
     });
 
