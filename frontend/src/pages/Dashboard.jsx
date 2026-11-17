@@ -213,11 +213,16 @@ function DashboardOverview({
               : 'Giảng viên quản lý đề thi, lớp học, điểm và nhật ký gian lận thuộc phạm vi mình phụ trách; không quản lý tài khoản hay cấu hình hệ thống.'}
           </p>
         </div>
-        {isAdmin && (
-          <Link to="/admin/users" className="btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold">
-            <Users size={16} /> Mở trung tâm quản trị
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Link to="/classrooms" className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold">
+            <GraduationCap size={16} /> Quản lý Lớp học phần
           </Link>
-        )}
+          {isAdmin && (
+            <Link to="/admin/users" className="btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold">
+              <Users size={16} /> Trung tâm quản trị
+            </Link>
+          )}
+        </div>
       </section>
 
       {isAdmin && activeTab === 'main' && (

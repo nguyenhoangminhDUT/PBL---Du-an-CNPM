@@ -36,7 +36,6 @@ export default function Login() {
   const [form, setForm] = useState({ email: '', password: '' })
   const [showPassword, setShowPassword] = useState(false)
   const [loading, setLoading] = useState(false)
-  const [msLoading, setMsLoading] = useState(false)
   const [error, setError] = useState('')
 
   const fillDemo = (roleKey) => {
@@ -59,43 +58,6 @@ export default function Login() {
       setError(err.message === 'Invalid credentials' ? 'Email hoặc mật khẩu không chính xác.' : err.message)
     } finally {
       setLoading(false)
-    }
-  }
-
-  // Chuyển hướng trực tiếp đến trang đăng nhập chính thức của Microsoft (login.microsoftonline.com)
-  const startMicrosoftOAuth = async () => {
-    setError('')
-    setMsLoading(true)
-    const redirectUri = `${window.location.origin}/auth/microsoft/callback`
-
-    try {
-      // 1. Thử lấy URL từ Backend API
-      const res = await api.get(`/auth/microsoft/url?redirectUri=${encodeURIComponent(redirectUri)}`)
-      if (res.data?.url) {
-        window.location.href = res.data.url
-        return
-      }
-    } catch (apiErr) {
-      console.warn('Backend chưa phản hồi URL, kích hoạt direct Microsoft Identity URL:', apiErr.message)
-    }
-
-    // 2. Resilient Direct OAuth URL: Đảm bảo người dùng luôn chuyển hướng sang Microsoft thành công
-    try {
-      const clientId = import.meta.env.VITE_MICROSOFT_CLIENT_ID || '90de713b-e8f0-4c66-ab17-7d840db98e2d'
-      const nonce = Math.random().toString(36).slice(2) + Date.now().toString(36)
-      const params = new URLSearchParams({
-        client_id: clientId,
-        response_type: 'code id_token',
-        redirect_uri: redirectUri,
-        response_mode: 'fragment',
-        scope: 'openid profile email User.Read',
-        nonce: nonce,
-        prompt: 'select_account'
-      })
-      window.location.href = `https://login.microsoftonline.com/organizations/oauth2/v2.0/authorize?${params.toString()}`
-    } catch (err) {
-      setError('Chưa thể kết nối tới Microsoft Identity Platform. Vui lòng thử lại.')
-      setMsLoading(false)
     }
   }
 
@@ -169,34 +131,6 @@ export default function Login() {
                 {loading ? <><Loader2 size={18} className="login-spinner" /> Đang xác thực...</> : <>Đăng nhập <ArrowRight size={18} /></>}
               </button>
             </form>
-
-            <div className="relative my-5 text-center">
-              <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200 dark:border-white/10"></div></div>
-              <span className="relative px-3 text-xs uppercase tracking-wider text-slate-500 dark:text-white/40 bg-white dark:bg-slate-900 font-semibold">hoặc</span>
-            </div>
-
-            {/* Microsoft School Account OAuth2 SSO (Trụ cột 5 - login.microsoftonline.com) */}
-            <button
-              type="button"
-              disabled={msLoading}
-              onClick={startMicrosoftOAuth}
-              className="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-xl border border-slate-200 dark:border-white/10 hover:border-slate-300 dark:hover:border-white/20 bg-slate-50 hover:bg-slate-100 dark:bg-white/5 dark:hover:bg-white/10 text-slate-800 dark:text-white font-medium text-sm transition-all shadow-sm group disabled:opacity-50"
-              title="Chuyển hướng đến cổng xác thực tài khoản của Microsoft"
-            >
-              {msLoading ? (
-                <Loader2 size={18} className="animate-spin text-brand-500" />
-              ) : (
-                <svg width="20" height="20" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="1" y="1" width="9" height="9" fill="#F25022"/>
-                  <rect x="11" y="1" width="9" height="9" fill="#7FBA00"/>
-                  <rect x="1" y="11" width="9" height="9" fill="#00A4EF"/>
-                  <rect x="11" y="11" width="9" height="9" fill="#FFB900"/>
-                </svg>
-              )}
-              <span>
-                {msLoading ? 'Đang chuyển hướng sang Microsoft...' : 'Đăng nhập bằng tài khoản Microsoft (Teams / Office 365 / MST)'}
-              </span>
-            </button>
 
             <div className="login-demo-group">
               <span className="login-demo-label">Đăng nhập nhanh với tài khoản mẫu (MK: 123456):</span>

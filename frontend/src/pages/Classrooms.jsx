@@ -1,0 +1,1291 @@
+import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
+import api from '../api'
+import {
+  Users,
+  BookOpen,
+  Plus,
+  Search,
+  Calendar,
+  MapPin,
+  Clock,
+  GraduationCap,
+  Trash2,
+  Edit,
+  Download,
+  FileSpreadsheet,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  ArrowLeft,
+  ChevronRight,
+  UserPlus,
+  ClipboardList,
+  Sparkles,
+  BarChart2,
+  Award
+} from 'lucide-react'
+
+export default function Classrooms() {
+  const { user } = useAuth()
+  const canManage = user?.role === 'teacher' || user?.role === 'admin'
+
+  const [classrooms, setClassrooms] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const [searchQuery, setSearchQuery] = useState('')
+
+  // Detailed selected classroom
+  const [selectedClassId, setSelectedClassId] = useState(null)
+  const [classDetail, setClassDetail] = useState(null)
+  const [detailLoading, setDetailLoading] = useState(false)
+  const [activeTab, setActiveTab] = useState('students') // 'students' | 'quizzes' | 'gradebook'
+
+  // Modals state
+  const [showCreateModal, setShowCreateModal] = useState(false)
+  const [showAddStudentModal, setShowAddStudentModal] = useState(false)
+  const [showBatchModal, setShowBatchModal] = useState(false)
+  const [showAssignQuizModal, setShowAssignQuizModal] = useState(false)
+
+  // Form states
+  const [classForm, setClassForm] = useState({
+    name: '',
+    code: '',
+    semester: 'HK1 (2026-2027)',
+    academicYear: '2026-2027',
+    room: 'F302',
+    schedule: 'Thứ 3 (Tiết 1-3)',
+    description: '',
+    subjectId: ''
+  })
+  const [subjects, setSubjects] = useState([])
+  const [availableQuizzes, setAvailableQuizzes] = useState([])
+
+  const [studentForm, setStudentForm] = useState({
+    studentCode: '',
+    studentName: '',
+    studentEmail: '',
+    studentClass: '22T_DT1'
+  })
+
+  const [batchText, setBatchText] = useState('')
+  const [batchPreview, setBatchPreview] = useState([])
+  const [batchLoading, setBatchLoading] = useState(false)
+
+  const [selectedQuizId, setSelectedQuizId] = useState('')
+  const [quizDueDate, setQuizDueDate] = useState('')
+
+  const [gradebookData, setGradebookData] = useState(null)
+  const [actionLoading, setActionLoading] = useState(false)
+
+  // 1. Tải danh sách lớp học phần
+  const fetchClassrooms = async () => {
+    try {
+      setLoading(true)
+      const res = await api.get('/classrooms')
+      setClassrooms(res.data?.data || [])
+    } catch (err) {
+      setError(err.message || 'Không thể tải danh sách lớp học phần')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // 2. Tải chi tiết 1 lớp học phần
+  const fetchClassDetail = async (id) => {
+    try {
+      setDetailLoading(true)
+      const res = await api.get(`/classrooms/${id}`)
+      setClassDetail(res.data?.data || null)
+      setSelectedClassId(id)
+    } catch (err) {
+      alert('Lỗi tải chi tiết lớp: ' + err.message)
+    } finally {
+      setDetailLoading(false)
+    }
+  }
+
+  // 3. Tải sổ điểm (gradebook)
+  const fetchGradebook = async (id) => {
+    try {
+      const res = await api.get(`/classrooms/${id}/gradebook`)
+      setGradebookData(res.data?.data || null)
+    } catch (err) {
+      console.warn('Lỗi tải bảng điểm:', err.message)
+    }
+  }
+
+  useEffect(() => {
+    fetchClassrooms()
+    // Tải danh sách môn học
+    api.get('/subjects').then(res => setSubjects(res.data?.data || [])).catch(() => {})
+    // Tải danh sách đề thi để gán
+    api.get('/quizzes').then(res => setAvailableQuizzes(res.data?.data || res.data?.quizzes || [])).catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    if (selectedClassId && activeTab === 'gradebook') {
+      fetchGradebook(selectedClassId)
+    }
+  }, [selectedClassId, activeTab])
+
+  // Xử lý tạo mới lớp học phần
+  const handleCreateClassroom = async (e) => {
+    e.preventDefault()
+    if (!classForm.name || !classForm.code) {
+      alert('Vui lòng nhập tên và mã lớp học phần')
+      return
+    }
+    setActionLoading(true)
+    try {
+      await api.post('/classrooms', classForm)
+      setShowCreateModal(false)
+      setClassForm({
+        name: '',
+        code: '',
+        semester: 'HK1 (2026-2027)',
+        academicYear: '2026-2027',
+        room: 'F302',
+        schedule: 'Thứ 3 (Tiết 1-3)',
+        description: '',
+        subjectId: ''
+      })
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi tạo lớp học phần: ' + err.message)
+    } finally {
+      setActionLoading(false)
+    }
+  }
+
+  // Xử lý xóa lớp học phần
+  const handleDeleteClassroom = async (id, name, e) => {
+    e.stopPropagation()
+    if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp học phần "${name}"? Toàn bộ danh sách sinh viên trong lớp sẽ bị gỡ.`)) return
+    try {
+      await api.delete(`/classrooms/${id}`)
+      if (selectedClassId === id) {
+        setSelectedClassId(null)
+        setClassDetail(null)
+      }
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi xóa lớp: ' + err.message)
+    }
+  }
+
+  // Xử lý thêm 1 sinh viên
+  const handleAddStudent = async (e) => {
+    e.preventDefault()
+    if (!studentForm.studentCode && !studentForm.studentEmail) {
+      alert('Vui lòng nhập MSSV hoặc Email sinh viên')
+      return
+    }
+    setActionLoading(true)
+    try {
+      await api.post(`/classrooms/${selectedClassId}/students`, studentForm)
+      setShowAddStudentModal(false)
+      setStudentForm({
+        studentCode: '',
+        studentName: '',
+        studentEmail: '',
+        studentClass: '22T_DT1'
+      })
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi thêm sinh viên: ' + err.message)
+    } finally {
+      setActionLoading(false)
+    }
+  }
+
+  // Xử lý phân tích text hàng loạt (Batch Paste)
+  const parseBatchText = (text) => {
+    const lines = text.split('\n').map(l => l.trim()).filter(Boolean)
+    const list = []
+
+    for (const line of lines) {
+      // Tách theo dấu phẩy, tab hoặc chấm phẩy
+      const parts = line.split(/[,;\t]+/).map(p => p.trim())
+      if (parts.length >= 2) {
+        // Định dạng: MSSV, Họ tên, [Email], [Lớp]
+        const code = parts[0]
+        const name = parts[1]
+        const email = parts[2] || (code.match(/^\d+$/) ? `${code}@sv1.dut.udn.vn` : '')
+        const sClass = parts[3] || '22T_DT1'
+        list.push({ studentCode: code, name, email, studentClass: sClass })
+      } else {
+        // Chỉ có 1 trường: MSSV hoặc Email
+        const val = parts[0]
+        if (val.includes('@')) {
+          const match = val.match(/^(\d+)/)
+          list.push({
+            studentCode: match ? match[1] : '',
+            name: `Sinh viên ${match ? match[1] : val.split('@')[0]}`,
+            email: val,
+            studentClass: '22T_DT1'
+          })
+        } else {
+          list.push({
+            studentCode: val,
+            name: `Sinh viên DUT (${val})`,
+            email: `${val}@sv1.dut.udn.vn`,
+            studentClass: '22T_DT1'
+          })
+        }
+      }
+    }
+    return list
+  }
+
+  const handleBatchTextChange = (e) => {
+    const txt = e.target.value
+    setBatchText(txt)
+    setBatchPreview(parseBatchText(txt))
+  }
+
+  // Thực hiện import hàng loạt
+  const handleBatchSubmit = async () => {
+    if (batchPreview.length === 0) {
+      alert('Chưa có danh sách sinh viên hợp lệ để nhập')
+      return
+    }
+    setBatchLoading(true)
+    try {
+      const res = await api.post(`/classrooms/${selectedClassId}/students/batch`, {
+        students: batchPreview
+      })
+      alert(res.data?.message || `Đã nhập ${res.data?.addedCount} sinh viên thành công!`)
+      setShowBatchModal(false)
+      setBatchText('')
+      setBatchPreview([])
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi nhập danh sách: ' + err.message)
+    } finally {
+      setBatchLoading(false)
+    }
+  }
+
+  // Xóa sinh viên khỏi lớp
+  const handleRemoveStudent = async (studentId, studentName) => {
+    if (!window.confirm(`Bạn có chắc muốn xóa sinh viên "${studentName}" khỏi lớp học phần này?`)) return
+    try {
+      await api.delete(`/classrooms/${selectedClassId}/students/${studentId}`)
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi xóa sinh viên: ' + err.message)
+    }
+  }
+
+  // Gán đề thi vào lớp
+  const handleAssignQuiz = async (e) => {
+    e.preventDefault()
+    if (!selectedQuizId) {
+      alert('Vui lòng chọn đề thi để gán')
+      return
+    }
+    setActionLoading(true)
+    try {
+      await api.post(`/classrooms/${selectedClassId}/quizzes`, {
+        quizId: selectedQuizId,
+        dueDate: quizDueDate || null
+      })
+      setShowAssignQuizModal(false)
+      setSelectedQuizId('')
+      setQuizDueDate('')
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi gán đề thi: ' + err.message)
+    } finally {
+      setActionLoading(false)
+    }
+  }
+
+  // Gỡ đề thi khỏi lớp
+  const handleRemoveQuiz = async (quizId, quizTitle) => {
+    if (!window.confirm(`Hủy gán đề thi "${quizTitle}" khỏi lớp học phần?`)) return
+    try {
+      await api.delete(`/classrooms/${selectedClassId}/quizzes/${quizId}`)
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi hủy gán đề thi: ' + err.message)
+    }
+  }
+
+  // Xuất file CSV danh sách sinh viên
+  const exportStudentsCSV = () => {
+    if (!classDetail?.students?.length) return
+    const headers = ['STT', 'MSSV', 'Họ và tên', 'Email', 'Lớp sinh hoạt', 'Số bài đã làm', 'Điểm trung bình', 'Trạng thái']
+    const rows = classDetail.students.map((st, idx) => [
+      idx + 1,
+      `"${st.student_code || ''}"`,
+      `"${st.name || ''}"`,
+      `"${st.email || ''}"`,
+      `"${st.student_class || ''}"`,
+      st.quizzes_taken || 0,
+      st.average_score != null ? st.average_score : 'Chưa có',
+      st.status === 'enrolled' ? 'Đang học' : 'Nghỉ'
+    ])
+
+    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.setAttribute('download', `DSSV_${classDetail.classroom.code}_${Date.now()}.csv`)
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
+  // Filter classrooms by search
+  const filteredClassrooms = classrooms.filter(c => {
+    const q = searchQuery.toLowerCase()
+    return (
+      (c.name || '').toLowerCase().includes(q) ||
+      (c.code || '').toLowerCase().includes(q) ||
+      (c.subject_name || '').toLowerCase().includes(q) ||
+      (c.teacher_name || '').toLowerCase().includes(q)
+    )
+  })
+
+  // Filter students in selected class
+  const filteredStudents = classDetail?.students?.filter(st => {
+    const q = searchQuery.toLowerCase()
+    return (
+      (st.name || '').toLowerCase().includes(q) ||
+      (st.student_code || '').toLowerCase().includes(q) ||
+      (st.email || '').toLowerCase().includes(q) ||
+      (st.student_class || '').toLowerCase().includes(q)
+    )
+  }) || []
+
+  return (
+    <div className="min-h-screen pb-16 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        {/* Header Breadcrumb & Title */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-white/10">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-semibold text-brand-600 dark:text-brand-400 uppercase tracking-wider mb-1">
+              <GraduationCap size={16} />
+              <span>Hệ thống Đào tạo Đại học Bách Khoa — ĐHĐN (DUT)</span>
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              {selectedClassId && classDetail ? (
+                <div className="flex items-center gap-3">
+                  <button
+                    onClick={() => { setSelectedClassId(null); setClassDetail(null); setSearchQuery(''); }}
+                    className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors text-slate-600 dark:text-white"
+                    title="Quay lại danh sách lớp học phần"
+                  >
+                    <ArrowLeft size={22} />
+                  </button>
+                  <span>{classDetail.classroom.name}</span>
+                  <span className="text-sm font-bold px-2.5 py-0.5 rounded-full bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 border border-brand-300 dark:border-brand-500/30">
+                    {classDetail.classroom.code}
+                  </span>
+                </div>
+              ) : (
+                'Quản lý Lớp học phần & Danh sách Sinh viên'
+              )}
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-white/60 mt-1">
+              {selectedClassId && classDetail
+                ? `Học kỳ: ${classDetail.classroom.semester || 'HK1'} | Phòng: ${classDetail.classroom.room || 'F302'} | Lịch: ${classDetail.classroom.schedule || 'Thứ 3 Tiết 1-3'}`
+                : 'Theo dõi tiến độ học tập, sĩ số lớp, gán đề thi trắc nghiệm & adaptive CAT và xuất bảng điểm chuẩn trường.'}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            {!selectedClassId && canManage && (
+              <button
+                onClick={() => setShowCreateModal(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all"
+              >
+                <Plus size={16} />
+                <span>Tạo Lớp Học Phần Mới</span>
+              </button>
+            )}
+
+            {selectedClassId && canManage && activeTab === 'students' && (
+              <>
+                <button
+                  onClick={() => setShowAddStudentModal(true)}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs sm:text-sm shadow-sm transition-all"
+                >
+                  <UserPlus size={16} />
+                  <span>+ Thêm Sinh Viên</span>
+                </button>
+                <button
+                  onClick={() => setShowBatchModal(true)}
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm shadow-sm transition-all"
+                >
+                  <FileSpreadsheet size={16} />
+                  <span>📥 Nhập Hàng Loạt (Paste / Excel)</span>
+                </button>
+                <button
+                  onClick={exportStudentsCSV}
+                  className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-white font-medium text-xs sm:text-sm transition-all"
+                  title="Xuất file danh sách sinh viên (.CSV)"
+                >
+                  <Download size={16} />
+                  <span className="hidden sm:inline">Xuất CSV</span>
+                </button>
+              </>
+            )}
+
+            {selectedClassId && canManage && activeTab === 'quizzes' && (
+              <button
+                onClick={() => setShowAssignQuizModal(true)}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all"
+              >
+                <ClipboardList size={16} />
+                <span>+ Gán Đề Thi Vào Lớp</span>
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* VIEW 1: DANH SÁCH LỚP HỌC PHẦN */}
+        {!selectedClassId && (
+          <div className="space-y-6">
+            {/* Search and Filters */}
+            <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+              <div className="relative w-full sm:w-96">
+                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="text"
+                  placeholder="Tìm theo mã lớp (ví dụ: 22.11) hoặc tên học phần..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                />
+              </div>
+              <div className="text-xs text-slate-500 dark:text-white/50">
+                Hiển thị <strong>{filteredClassrooms.length}</strong> lớp học phần
+              </div>
+            </div>
+
+            {loading ? (
+              <div className="py-20 text-center">
+                <Loader2 size={36} className="animate-spin text-brand-500 mx-auto mb-3" />
+                <p className="text-sm text-slate-500">Đang tải danh sách lớp học phần...</p>
+              </div>
+            ) : filteredClassrooms.length === 0 ? (
+              <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/15 rounded-3xl p-12 text-center space-y-4">
+                <GraduationCap size={48} className="mx-auto text-slate-400" />
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  Chưa có lớp học phần nào
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
+                  {canManage
+                    ? 'Bạn có thể tạo lớp học phần mới ngay để quản lý danh sách sinh viên, gán đề thi và lập sổ điểm quá trình.'
+                    : 'Hiện tại bạn chưa được thêm vào lớp học phần nào. Vui lòng liên hệ giảng viên phụ trách.'}
+                </p>
+                {canManage && (
+                  <button
+                    onClick={() => setShowCreateModal(true)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition-all"
+                  >
+                    <Plus size={16} /> Tạo Lớp Học Phần Đầu Tiên
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {filteredClassrooms.map((cls) => (
+                  <div
+                    key={cls.id}
+                    onClick={() => fetchClassDetail(cls.id)}
+                    className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 hover:border-brand-500/50 dark:hover:border-brand-500/50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="flex items-start justify-between gap-3 mb-3">
+                        <span className="font-mono text-xs font-bold px-2.5 py-1 rounded-lg bg-brand-50 dark:bg-brand-500/10 text-brand-600 dark:text-brand-400 border border-brand-200 dark:border-brand-500/20">
+                          {cls.code}
+                        </span>
+                        {canManage && (
+                          <button
+                            onClick={(e) => handleDeleteClassroom(cls.id, cls.name, e)}
+                            className="p-1 rounded-md text-slate-400 hover:text-rose-500 transition-colors"
+                            title="Xóa lớp học phần"
+                          >
+                            <Trash2 size={16} />
+                          </button>
+                        )}
+                      </div>
+
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors line-clamp-1">
+                        {cls.name}
+                      </h3>
+
+                      {cls.subject_name && (
+                        <p className="text-xs text-brand-600 dark:text-brand-300 font-medium mt-0.5">
+                          {cls.subject_name}
+                        </p>
+                      )}
+
+                      <div className="mt-4 space-y-1.5 text-xs text-slate-600 dark:text-white/60">
+                        <div className="flex items-center gap-2">
+                          <Calendar size={13} className="text-slate-400" />
+                          <span>{cls.semester || 'Học kỳ 1 (2026-2027)'}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Clock size={13} className="text-slate-400" />
+                          <span>{cls.schedule || 'Thứ 3 (Tiết 1-3)'}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <MapPin size={13} className="text-slate-400" />
+                          <span>Phòng: {cls.room || 'F302'}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-slate-100 dark:border-white/5 flex items-center justify-between text-xs">
+                      <div className="flex items-center gap-3">
+                        <span className="font-semibold text-slate-800 dark:text-white flex items-center gap-1.5">
+                          <Users size={14} className="text-brand-500" />
+                          {cls.student_count || 0} sinh viên
+                        </span>
+                        <span className="text-slate-500 dark:text-white/50 flex items-center gap-1.5">
+                          <BookOpen size={14} className="text-amber-500" />
+                          {cls.quiz_count || 0} đề thi
+                        </span>
+                      </div>
+                      <span className="text-brand-600 dark:text-brand-400 font-semibold group-hover:translate-x-1 transition-transform inline-flex items-center gap-0.5">
+                        Chi tiết <ChevronRight size={14} />
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* VIEW 2: CHI TIẾT LỚP HỌC PHẦN */}
+        {selectedClassId && classDetail && (
+          <div className="space-y-6">
+            {/* Navigation Tabs */}
+            <div className="flex border-b border-slate-200 dark:border-white/10 gap-2">
+              <button
+                onClick={() => setActiveTab('students')}
+                className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+                  activeTab === 'students'
+                    ? 'border-brand-600 text-brand-600 dark:text-brand-400'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <Users size={16} />
+                <span>Danh sách Sinh viên ({classDetail.students?.length || 0})</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('quizzes')}
+                className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+                  activeTab === 'quizzes'
+                    ? 'border-brand-600 text-brand-600 dark:text-brand-400'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <ClipboardList size={16} />
+                <span>Đề thi của Lớp ({classDetail.quizzes?.length || 0})</span>
+              </button>
+
+              <button
+                onClick={() => setActiveTab('gradebook')}
+                className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
+                  activeTab === 'gradebook'
+                    ? 'border-brand-600 text-brand-600 dark:text-brand-400'
+                    : 'border-transparent text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                }`}
+              >
+                <BarChart2 size={16} />
+                <span>Bảng điểm Quá trình (Gradebook)</span>
+              </button>
+            </div>
+
+            {/* TAB 1: DANH SÁCH SINH VIÊN */}
+            {activeTab === 'students' && (
+              <div className="space-y-4">
+                <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm">
+                  <div className="relative w-full sm:w-80">
+                    <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      type="text"
+                      placeholder="Tìm kiếm MSSV, họ tên, email..."
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    />
+                  </div>
+                  <div className="text-xs text-slate-500">
+                    Sĩ số hiện tại: <strong>{classDetail.students?.length || 0}</strong> sinh viên
+                  </div>
+                </div>
+
+                {filteredStudents.length === 0 ? (
+                  <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/10 rounded-2xl p-12 text-center space-y-3">
+                    <Users size={40} className="mx-auto text-slate-400" />
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                      Chưa có sinh viên nào trong lớp học phần này
+                    </p>
+                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                      Nhấn nút "+ Thêm Sinh Viên" hoặc "📥 Nhập Hàng Loạt" để bổ sung danh sách sinh viên từ portal của trường.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm overflow-hidden">
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                          <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-white/70 text-xs uppercase tracking-wider font-semibold">
+                            <th className="py-3 px-4 w-12 text-center">STT</th>
+                            <th className="py-3 px-4">Mã SV (MSSV)</th>
+                            <th className="py-3 px-4">Họ và tên</th>
+                            <th className="py-3 px-4">Email trường cấp</th>
+                            <th className="py-3 px-4">Lớp sinh hoạt</th>
+                            <th className="py-3 px-4 text-center">Bài đã nộp</th>
+                            <th className="py-3 px-4 text-center">ĐTB (%)</th>
+                            <th className="py-3 px-4 text-center">Trạng thái</th>
+                            {canManage && <th className="py-3 px-4 text-center w-16">Thao tác</th>}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-white/5 font-medium">
+                          {filteredStudents.map((st, idx) => (
+                            <tr key={st.student_id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
+                              <td className="py-3 px-4 text-center text-slate-400 font-mono text-xs">{idx + 1}</td>
+                              <td className="py-3 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">
+                                {st.student_code || '123230197'}
+                              </td>
+                              <td className="py-3 px-4">
+                                <div className="flex items-center gap-2.5">
+                                  <img
+                                    src={st.avatar || `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(st.email)}`}
+                                    alt=""
+                                    className="w-7 h-7 rounded-full bg-slate-100 dark:bg-white/10 shrink-0"
+                                  />
+                                  <span className="font-semibold text-slate-900 dark:text-white">{st.name}</span>
+                                </div>
+                              </td>
+                              <td className="py-3 px-4 text-slate-600 dark:text-white/60 font-mono text-xs">{st.email}</td>
+                              <td className="py-3 px-4 text-slate-700 dark:text-white/80 font-medium">{st.student_class || '22T_DT1'}</td>
+                              <td className="py-3 px-4 text-center font-bold text-slate-700 dark:text-white">
+                                {st.quizzes_taken || 0}
+                              </td>
+                              <td className="py-3 px-4 text-center">
+                                {st.average_score != null ? (
+                                  <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold ${
+                                    st.average_score >= 80
+                                      ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400'
+                                      : st.average_score >= 50
+                                      ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400'
+                                      : 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-400'
+                                  }`}>
+                                    {st.average_score}%
+                                  </span>
+                                ) : (
+                                  <span className="text-slate-400 text-xs">Chưa thi</span>
+                                )}
+                              </td>
+                              <td className="py-3 px-4 text-center">
+                                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md border border-emerald-200 dark:border-emerald-500/20">
+                                  <CheckCircle2 size={12} /> Đang học
+                                </span>
+                              </td>
+                              {canManage && (
+                                <td className="py-3 px-4 text-center">
+                                  <button
+                                    onClick={() => handleRemoveStudent(st.student_id, st.name)}
+                                    className="p-1 rounded text-slate-400 hover:text-rose-500 transition-colors"
+                                    title="Xóa sinh viên khỏi lớp"
+                                  >
+                                    <Trash2 size={15} />
+                                  </button>
+                                </td>
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TAB 2: ĐỀ THI CỦA LỚP */}
+            {activeTab === 'quizzes' && (
+              <div className="space-y-4">
+                {classDetail.quizzes?.length === 0 ? (
+                  <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/10 rounded-2xl p-12 text-center space-y-3">
+                    <ClipboardList size={40} className="mx-auto text-slate-400" />
+                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                      Chưa có đề thi nào được gán cho lớp học phần này
+                    </p>
+                    <p className="text-xs text-slate-500 max-w-sm mx-auto">
+                      Gán các bài kiểm tra trắc nghiệm hoặc bài thi thích ứng (CAT) để sinh viên trong lớp có thể làm bài.
+                    </p>
+                    {canManage && (
+                      <button
+                        onClick={() => setShowAssignQuizModal(true)}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs sm:text-sm"
+                      >
+                        <Plus size={16} /> Gán Đề Thi Ngay
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {classDetail.quizzes.map((qz) => (
+                      <div
+                        key={qz.quiz_id}
+                        className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-2xl p-5 shadow-sm space-y-3 flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md uppercase tracking-wider ${
+                                qz.difficulty === 'hard'
+                                  ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400'
+                                  : qz.difficulty === 'easy'
+                                  ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                                  : 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
+                              }`}>
+                                {qz.difficulty || 'medium'}
+                              </span>
+                              {qz.is_adaptive && (
+                                <span className="inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-md bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 border border-purple-300 dark:border-purple-500/30">
+                                  <Sparkles size={11} /> Thích ứng CAT (Elo)
+                                </span>
+                              )}
+                            </div>
+                            {canManage && (
+                              <button
+                                onClick={() => handleRemoveQuiz(qz.quiz_id, qz.title)}
+                                className="text-slate-400 hover:text-rose-500 transition-colors p-1"
+                                title="Hủy gán đề thi này khỏi lớp"
+                              >
+                                <Trash2 size={16} />
+                              </button>
+                            )}
+                          </div>
+
+                          <h4 className="text-base font-bold text-slate-900 dark:text-white mt-2">
+                            {qz.title}
+                          </h4>
+
+                          <div className="mt-3 flex items-center gap-4 text-xs text-slate-500 dark:text-white/60">
+                            <span className="flex items-center gap-1">
+                              <Clock size={13} /> {qz.time_limit_minutes > 0 ? `${qz.time_limit_minutes} phút` : 'Tự do'}
+                            </span>
+                            <span className="flex items-center gap-1">
+                              <CheckCircle2 size={13} className="text-emerald-500" />
+                              {qz.submission_count || 0}/{classDetail.students?.length || 0} bài nộp
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-slate-100 dark:border-white/5 flex items-center justify-between">
+                          <span className="text-xs text-slate-500">
+                            Điểm TB: <strong className="text-slate-800 dark:text-white">{qz.average_score != null ? `${qz.average_score}%` : 'Chưa có'}</strong>
+                          </span>
+                          <Link
+                            to={`/quiz/play/${qz.quiz_id}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 font-semibold text-xs transition-colors"
+                          >
+                            <span>Làm bài</span> <ChevronRight size={13} />
+                          </Link>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* TAB 3: BẢNG ĐIỂM QUÁ TRÌNH (GRADEBOOK) */}
+            {activeTab === 'gradebook' && (
+              <div className="space-y-4">
+                {!gradebookData ? (
+                  <div className="py-12 text-center">
+                    <Loader2 size={32} className="animate-spin text-brand-500 mx-auto mb-2" />
+                    <p className="text-xs text-slate-500">Đang tổng hợp bảng điểm quá trình...</p>
+                  </div>
+                ) : (
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-white/10 shadow-sm overflow-hidden">
+                    <div className="p-4 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+                      <div>
+                        <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                          Bảng Điểm Tổng Hợp Quá Trình — {classDetail.classroom.name}
+                        </h3>
+                        <p className="text-xs text-slate-500">
+                          Ghi nhận điểm số của tất cả đề thi đã gán cho lớp học phần.
+                        </p>
+                      </div>
+                      <button
+                        onClick={exportStudentsCSV}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition-all shadow-sm"
+                      >
+                        <Download size={14} /> Xuất Sổ Điểm Excel
+                      </button>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-white/70 font-semibold">
+                            <th className="py-3 px-3 w-10 text-center">STT</th>
+                            <th className="py-3 px-3">MSSV</th>
+                            <th className="py-3 px-3">Họ và tên</th>
+                            <th className="py-3 px-3">Lớp</th>
+                            {gradebookData.quizzes?.map((qz) => (
+                              <th key={qz.id} className="py-3 px-3 text-center min-w-[100px]">
+                                <div className="truncate max-w-[120px] font-bold" title={qz.title}>
+                                  {qz.title}
+                                </div>
+                                <span className="text-[10px] text-slate-400 font-normal">
+                                  {qz.is_adaptive ? 'CAT' : 'Chuẩn'}
+                                </span>
+                              </th>
+                            ))}
+                            <th className="py-3 px-3 text-center bg-brand-50/50 dark:bg-brand-500/10 font-bold text-brand-700 dark:text-brand-300">
+                              ĐTB Quá Trình
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-white/5 font-medium">
+                          {gradebookData.gradeMatrix?.map((row, idx) => (
+                            <tr key={row.student_id} className="hover:bg-slate-50/60 dark:hover:bg-white/[0.02]">
+                              <td className="py-2.5 px-3 text-center text-slate-400 font-mono">{idx + 1}</td>
+                              <td className="py-2.5 px-3 font-mono font-bold text-brand-600 dark:text-brand-400">
+                                {row.student_code}
+                              </td>
+                              <td className="py-2.5 px-3 font-semibold text-slate-900 dark:text-white">
+                                {row.name}
+                              </td>
+                              <td className="py-2.5 px-3 text-slate-600 dark:text-white/70">
+                                {row.student_class}
+                              </td>
+                              {gradebookData.quizzes?.map((qz) => {
+                                const scoreInfo = row.scores[qz.id]
+                                return (
+                                  <td key={qz.id} className="py-2.5 px-3 text-center">
+                                    {scoreInfo ? (
+                                      <span className={`inline-block px-2 py-0.5 rounded font-bold ${
+                                        scoreInfo.percentage >= 80
+                                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
+                                          : scoreInfo.percentage >= 50
+                                          ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
+                                          : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400'
+                                      }`}>
+                                        {scoreInfo.percentage}%
+                                      </span>
+                                    ) : (
+                                      <span className="text-slate-300 dark:text-slate-600 font-mono">-</span>
+                                    )}
+                                  </td>
+                                )
+                              })}
+                              <td className="py-2.5 px-3 text-center bg-brand-50/30 dark:bg-brand-500/5 font-extrabold text-sm text-brand-700 dark:text-brand-300">
+                                {row.averageScore > 0 ? `${row.averageScore}%` : '-'}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        {/* MODAL 1: TẠO LỚP HỌC PHẦN MỚI */}
+        {showCreateModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-4">
+                <div className="flex items-center gap-2.5">
+                  <GraduationCap size={22} className="text-brand-600" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    Tạo Lớp Học Phần Mới (DUT)
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setShowCreateModal(false)}
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <form onSubmit={handleCreateClassroom} className="space-y-4 text-xs sm:text-sm">
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Tên Lớp Học Phần <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ví dụ: Công nghệ phần mềm (Nhóm 1)"
+                    value={classForm.name}
+                    onChange={(e) => setClassForm({ ...classForm, name: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                      Mã Lớp Học Phần <span className="text-rose-500">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      placeholder="Ví dụ: 22.11 hoặc CNPM01"
+                      value={classForm.code}
+                      onChange={(e) => setClassForm({ ...classForm, code: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono uppercase"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                      Môn học liên kết
+                    </label>
+                    <select
+                      value={classForm.subjectId}
+                      onChange={(e) => setClassForm({ ...classForm, subjectId: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    >
+                      <option value="">-- Chọn môn học --</option>
+                      {subjects.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.code} - {s.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                      Học kỳ
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="HK1 (2026-2027)"
+                      value={classForm.semester}
+                      onChange={(e) => setClassForm({ ...classForm, semester: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                      Phòng học
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="F302 hoặc Lab 4"
+                      value={classForm.room}
+                      onChange={(e) => setClassForm({ ...classForm, room: e.target.value })}
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Lịch học
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Thứ 3 (Tiết 1-3)"
+                    value={classForm.schedule}
+                    onChange={(e) => setClassForm({ ...classForm, schedule: e.target.value })}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-white/5">
+                  <button
+                    type="button"
+                    onClick={() => setShowCreateModal(false)}
+                    className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 font-semibold text-xs transition-colors"
+                  >
+                    Hủy bỏ
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={actionLoading}
+                    className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-2"
+                  >
+                    {actionLoading && <Loader2 size={14} className="animate-spin" />}
+                    <span>Lưu Lớp Học Phần</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL 2: THÊM LẺ 1 SINH VIÊN */}
+        {showAddStudentModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3">
+                <div className="flex items-center gap-2">
+                  <UserPlus size={20} className="text-brand-600" />
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    Thêm Sinh Viên Vào Lớp
+                  </h3>
+                </div>
+                <button onClick={() => setShowAddStudentModal(false)} className="text-slate-400">✕</button>
+              </div>
+
+              <form onSubmit={handleAddStudent} className="space-y-3.5 text-xs sm:text-sm">
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Mã số sinh viên (MSSV) <span className="text-rose-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Ví dụ: 123230197"
+                    value={studentForm.studentCode}
+                    onChange={(e) => setStudentForm({ ...studentForm, studentCode: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Họ và tên sinh viên
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ví dụ: Nguyễn Hoàng Minh"
+                    value={studentForm.studentName}
+                    onChange={(e) => setStudentForm({ ...studentForm, studentName: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Email trường cấp (@sv1.dut.udn.vn)
+                  </label>
+                  <input
+                    type="email"
+                    placeholder="123230197@sv1.dut.udn.vn (để trống sẽ tự sinh)"
+                    value={studentForm.studentEmail}
+                    onChange={(e) => setStudentForm({ ...studentForm, studentEmail: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Lớp sinh hoạt
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="Ví dụ: 22T_DT1 hoặc 22T_CLC2"
+                    value={studentForm.studentClass}
+                    onChange={(e) => setStudentForm({ ...studentForm, studentClass: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddStudentModal(false)}
+                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={actionLoading}
+                    className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center gap-1.5"
+                  >
+                    {actionLoading && <Loader2 size={13} className="animate-spin" />}
+                    <span>Thêm Sinh Viên</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL 3: NHẬP HÀNG LOẠT (BATCH PASTE / EXCEL) */}
+        {showBatchModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3">
+                <div className="flex items-center gap-2">
+                  <FileSpreadsheet size={22} className="text-emerald-600" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    Nhập Danh Sách Sinh Viên Hàng Loạt
+                  </h3>
+                </div>
+                <button onClick={() => setShowBatchModal(false)} className="text-slate-400">✕</button>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-sm">
+                <p className="text-xs text-slate-500">
+                  Dán (Paste) danh sách sinh viên trực tiếp từ Excel của trường. Định dạng hỗ trợ:
+                  <br />
+                  <code className="text-brand-600 dark:text-brand-400 font-mono">MSSV, Họ tên, [Email], [Lớp sinh hoạt]</code> hoặc chỉ cần danh sách MSSV/Email trên từng dòng.
+                </p>
+
+                <textarea
+                  rows={6}
+                  placeholder={`Ví dụ:
+123230197, Nguyễn Hoàng Minh, 123230197@sv1.dut.udn.vn, 22T_DT1
+123230198, Lê Thị Quỳnh Thy, 123230198@sv1.dut.udn.vn, 22T_DT1
+123230199, Nguyễn Anh Khoa, 123230199@sv1.dut.udn.vn, 22T_CLC2`}
+                  value={batchText}
+                  onChange={handleBatchTextChange}
+                  className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                />
+
+                {batchPreview.length > 0 && (
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      ✓ Đã nhận diện <strong>{batchPreview.length}</strong> sinh viên:
+                    </div>
+                    <div className="max-h-48 overflow-y-auto border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
+                      <table className="w-full text-left text-xs">
+                        <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white/70">
+                          <tr>
+                            <th className="p-2">MSSV</th>
+                            <th className="p-2">Họ tên</th>
+                            <th className="p-2">Email</th>
+                            <th className="p-2">Lớp</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                          {batchPreview.slice(0, 8).map((st, i) => (
+                            <tr key={i}>
+                              <td className="p-2 font-mono font-bold text-brand-600">{st.studentCode}</td>
+                              <td className="p-2">{st.name}</td>
+                              <td className="p-2 text-slate-500 font-mono text-[11px]">{st.email}</td>
+                              <td className="p-2">{st.studentClass}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                      {batchPreview.length > 8 && (
+                        <div className="p-2 text-center text-xs text-slate-400 bg-slate-50 dark:bg-slate-800/50">
+                          và {batchPreview.length - 8} sinh viên khác...
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
+                  <button
+                    type="button"
+                    onClick={() => setShowBatchModal(false)}
+                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleBatchSubmit}
+                    disabled={batchLoading || batchPreview.length === 0}
+                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
+                  >
+                    {batchLoading && <Loader2 size={13} className="animate-spin" />}
+                    <span>Xác Nhận Nhập {batchPreview.length} Sinh Viên</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* MODAL 4: GÁN ĐỀ THI VÀO LỚP HỌC PHẦN */}
+        {showAssignQuizModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5">
+              <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3">
+                <div className="flex items-center gap-2">
+                  <ClipboardList size={20} className="text-brand-600" />
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                    Gán Đề Thi Vào Lớp Học Phần
+                  </h3>
+                </div>
+                <button onClick={() => setShowAssignQuizModal(false)} className="text-slate-400">✕</button>
+              </div>
+
+              <form onSubmit={handleAssignQuiz} className="space-y-4 text-xs sm:text-sm">
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Chọn đề thi trắc nghiệm / CAT <span className="text-rose-500">*</span>
+                  </label>
+                  <select
+                    required
+                    value={selectedQuizId}
+                    onChange={(e) => setSelectedQuizId(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500"
+                  >
+                    <option value="">-- Chọn đề thi --</option>
+                    {availableQuizzes.map((qz) => (
+                      <option key={qz.id} value={qz.id}>
+                        {qz.title} ({qz.is_adaptive ? 'Thích ứng CAT' : 'Chuẩn'} - {qz.difficulty})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                    Hạn chót làm bài (Tùy chọn)
+                  </label>
+                  <input
+                    type="datetime-local"
+                    value={quizDueDate}
+                    onChange={(e) => setQuizDueDate(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
+                  <button
+                    type="button"
+                    onClick={() => setShowAssignQuizModal(false)}
+                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
+                  >
+                    Hủy
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={actionLoading}
+                    className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center gap-1.5"
+                  >
+                    {actionLoading && <Loader2 size={13} className="animate-spin" />}
+                    <span>Xác Nhận Gán Đề</span>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}

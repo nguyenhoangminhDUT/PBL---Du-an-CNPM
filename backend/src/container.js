@@ -18,7 +18,6 @@ const GeminiAIService = require('./infrastructure/services/GeminiAIService');
 // 2. Application Use Cases
 const RegisterUserUseCase = require('./application/use_cases/auth/RegisterUserUseCase');
 const LoginUserUseCase = require('./application/use_cases/auth/LoginUserUseCase');
-const LoginWithMicrosoftUseCase = require('./application/use_cases/auth/LoginWithMicrosoftUseCase');
 const GetCurrentUserUseCase = require('./application/use_cases/auth/GetCurrentUserUseCase');
 const ChangePasswordUseCase = require('./application/use_cases/auth/ChangePasswordUseCase');
 
@@ -49,9 +48,17 @@ const InvalidateResultUseCase = require('./application/use_cases/result/Invalida
 
 const ManageSystemSettingsUseCase = require('./application/use_cases/admin/ManageSystemSettingsUseCase');
 const {
+  GetClassroomsUseCase,
+  GetClassroomDetailUseCase,
   CreateClassroomUseCase,
+  UpdateClassroomUseCase,
+  DeleteClassroomUseCase,
   AddStudentToClassroomUseCase,
-  GetClassroomsUseCase
+  BatchAddStudentsUseCase,
+  RemoveStudentFromClassroomUseCase,
+  AssignQuizToClassroomUseCase,
+  RemoveQuizFromClassroomUseCase,
+  GetClassroomGradebookUseCase
 } = require('./application/use_cases/classroom/ClassroomUseCases');
 
 const GenerateQuestionsUseCase = require('./application/use_cases/ai/GenerateQuestionsUseCase');
@@ -85,7 +92,6 @@ function createContainer() {
   // --- Application Layer (Use Cases) ---
   const registerUserUseCase = new RegisterUserUseCase({ userRepository, passwordHasher, tokenService });
   const loginUserUseCase = new LoginUserUseCase({ userRepository, passwordHasher, tokenService });
-  const loginWithMicrosoftUseCase = new LoginWithMicrosoftUseCase({ userRepository, passwordHasher, tokenService });
   const getCurrentUserUseCase = new GetCurrentUserUseCase({ userRepository });
   const changePasswordUseCase = new ChangePasswordUseCase({ userRepository, passwordHasher });
 
@@ -111,9 +117,17 @@ function createContainer() {
   const invalidateResultUseCase = new InvalidateResultUseCase({ resultRepository, quizRepository });
 
   const manageSystemSettingsUseCase = new ManageSystemSettingsUseCase();
-  const createClassroomUseCase = new CreateClassroomUseCase();
-  const addStudentToClassroomUseCase = new AddStudentToClassroomUseCase();
   const getClassroomsUseCase = new GetClassroomsUseCase();
+  const getClassroomDetailUseCase = new GetClassroomDetailUseCase();
+  const createClassroomUseCase = new CreateClassroomUseCase();
+  const updateClassroomUseCase = new UpdateClassroomUseCase();
+  const deleteClassroomUseCase = new DeleteClassroomUseCase();
+  const addStudentToClassroomUseCase = new AddStudentToClassroomUseCase();
+  const batchAddStudentsUseCase = new BatchAddStudentsUseCase();
+  const removeStudentFromClassroomUseCase = new RemoveStudentFromClassroomUseCase();
+  const assignQuizToClassroomUseCase = new AssignQuizToClassroomUseCase();
+  const removeQuizFromClassroomUseCase = new RemoveQuizFromClassroomUseCase();
+  const getClassroomGradebookUseCase = new GetClassroomGradebookUseCase();
 
   // Adaptive Testing Use Cases
   const startAdaptiveSessionUseCase = new StartAdaptiveSessionUseCase({ quizRepository, adaptiveRepository });
@@ -131,7 +145,6 @@ function createContainer() {
   const authController = new AuthController({
     registerUserUseCase,
     loginUserUseCase,
-    loginWithMicrosoftUseCase,
     getCurrentUserUseCase,
     changePasswordUseCase
   });
@@ -185,9 +198,17 @@ function createContainer() {
   });
 
   const classroomController = new ClassroomController({
+    getClassroomsUseCase,
+    getClassroomDetailUseCase,
     createClassroomUseCase,
+    updateClassroomUseCase,
+    deleteClassroomUseCase,
     addStudentToClassroomUseCase,
-    getClassroomsUseCase
+    batchAddStudentsUseCase,
+    removeStudentFromClassroomUseCase,
+    assignQuizToClassroomUseCase,
+    removeQuizFromClassroomUseCase,
+    getClassroomGradebookUseCase
   });
 
   return {

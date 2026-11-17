@@ -1,12 +1,40 @@
 class ClassroomController {
-  constructor({ createClassroomUseCase, addStudentToClassroomUseCase, getClassroomsUseCase }) {
-    this.createClassroomUseCase = createClassroomUseCase;
-    this.addStudentToClassroomUseCase = addStudentToClassroomUseCase;
+  constructor({
+    getClassroomsUseCase,
+    getClassroomDetailUseCase,
+    createClassroomUseCase,
+    updateClassroomUseCase,
+    deleteClassroomUseCase,
+    addStudentToClassroomUseCase,
+    batchAddStudentsUseCase,
+    removeStudentFromClassroomUseCase,
+    assignQuizToClassroomUseCase,
+    removeQuizFromClassroomUseCase,
+    getClassroomGradebookUseCase
+  }) {
     this.getClassroomsUseCase = getClassroomsUseCase;
+    this.getClassroomDetailUseCase = getClassroomDetailUseCase;
+    this.createClassroomUseCase = createClassroomUseCase;
+    this.updateClassroomUseCase = updateClassroomUseCase;
+    this.deleteClassroomUseCase = deleteClassroomUseCase;
+    this.addStudentToClassroomUseCase = addStudentToClassroomUseCase;
+    this.batchAddStudentsUseCase = batchAddStudentsUseCase;
+    this.removeStudentFromClassroomUseCase = removeStudentFromClassroomUseCase;
+    this.assignQuizToClassroomUseCase = assignQuizToClassroomUseCase;
+    this.removeQuizFromClassroomUseCase = removeQuizFromClassroomUseCase;
+    this.getClassroomGradebookUseCase = getClassroomGradebookUseCase;
 
-    this.create = this.create.bind(this);
-    this.addStudent = this.addStudent.bind(this);
     this.getAll = this.getAll.bind(this);
+    this.getById = this.getById.bind(this);
+    this.create = this.create.bind(this);
+    this.update = this.update.bind(this);
+    this.delete = this.delete.bind(this);
+    this.addStudent = this.addStudent.bind(this);
+    this.batchAddStudents = this.batchAddStudents.bind(this);
+    this.removeStudent = this.removeStudent.bind(this);
+    this.assignQuiz = this.assignQuiz.bind(this);
+    this.removeQuiz = this.removeQuiz.bind(this);
+    this.getGradebook = this.getGradebook.bind(this);
   }
 
   async getAll(req, res, next) {
@@ -23,18 +51,38 @@ class ClassroomController {
     }
   }
 
+  async getById(req, res, next) {
+    try {
+      const data = await this.getClassroomDetailUseCase.execute({
+        classroomId: req.params.id,
+        currentUser: req.user
+      });
+      res.json({
+        success: true,
+        data
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
   async create(req, res, next) {
     try {
-      const { name, code, description } = req.body;
+      const { name, code, description, semester, academicYear, subjectId, room, schedule } = req.body;
       const classroom = await this.createClassroomUseCase.execute({
         name,
         code,
         description,
+        semester,
+        academicYear,
+        subjectId,
+        room,
+        schedule,
         currentUser: req.user
       });
       res.status(201).json({
         success: true,
-        message: 'Tạo lớp học thành công',
+        message: 'Tạo lớp học phần thành công',
         data: classroom
       });
     } catch (error) {
@@ -42,16 +90,125 @@ class ClassroomController {
     }
   }
 
-  async addStudent(req, res, next) {
+  async update(req, res, next) {
     try {
-      const { studentEmail, studentId } = req.body;
-      const result = await this.addStudentToClassroomUseCase.execute({
+      const { name, code, description, semester, academicYear, subjectId, room, schedule } = req.body;
+      const updated = await this.updateClassroomUseCase.execute({
         classroomId: req.params.id,
-        studentEmail,
-        studentId,
+        name,
+        code,
+        description,
+        semester,
+        academicYear,
+        subjectId,
+        room,
+        schedule,
+        currentUser: req.user
+      });
+      res.json({
+        success: true,
+        message: 'Cập nhật lớp học phần thành công',
+        data: updated
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async delete(req, res, next) {
+    try {
+      const result = await this.deleteClassroomUseCase.execute({
+        classroomId: req.params.id,
         currentUser: req.user
       });
       res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async addStudent(req, res, next) {
+    try {
+      const { studentEmail, studentCode, studentName, studentClass } = req.body;
+      const result = await this.addStudentToClassroomUseCase.execute({
+        classroomId: req.params.id,
+        studentEmail,
+        studentCode,
+        studentName,
+        studentClass,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async batchAddStudents(req, res, next) {
+    try {
+      const { students } = req.body;
+      const result = await this.batchAddStudentsUseCase.execute({
+        classroomId: req.params.id,
+        studentsList: students,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async removeStudent(req, res, next) {
+    try {
+      const result = await this.removeStudentFromClassroomUseCase.execute({
+        classroomId: req.params.id,
+        studentId: req.params.studentId,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async assignQuiz(req, res, next) {
+    try {
+      const { quizId, dueDate } = req.body;
+      const result = await this.assignQuizToClassroomUseCase.execute({
+        classroomId: req.params.id,
+        quizId,
+        dueDate,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async removeQuiz(req, res, next) {
+    try {
+      const result = await this.removeQuizFromClassroomUseCase.execute({
+        classroomId: req.params.id,
+        quizId: req.params.quizId,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async getGradebook(req, res, next) {
+    try {
+      const gradebook = await this.getClassroomGradebookUseCase.execute({
+        classroomId: req.params.id,
+        currentUser: req.user
+      });
+      res.json({
+        success: true,
+        data: gradebook
+      });
     } catch (error) {
       next(error);
     }

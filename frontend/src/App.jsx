@@ -12,7 +12,7 @@ import PlayQuiz from './pages/PlayQuiz'
 import Results from './pages/Results'
 import MyResults from './pages/MyResults'
 import AdminUsers from './pages/AdminUsers'
-import MicrosoftCallback from './pages/MicrosoftCallback'
+import Classrooms from './pages/Classrooms'
 
 function PrivateRoute({ children, allowedRoles, role }) {
   const { user, loading } = useAuth()
@@ -42,7 +42,7 @@ export default function App() {
         <Route path="/" element={user ? <Navigate to="/dashboard" /> : <Landing />} />
         <Route path="/login" element={user ? <Navigate to="/dashboard" /> : <Login />} />
         <Route path="/register" element={user ? <Navigate to="/dashboard" /> : <Register />} />
-        <Route path="/auth/microsoft/callback" element={<MicrosoftCallback />} />
+        <Route path="/classrooms" element={<PrivateRoute><Classrooms /></PrivateRoute>} />
         <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
         <Route path="/admin/users" element={<PrivateRoute allowedRoles={['admin']}><AdminUsers /></PrivateRoute>} />
         <Route path="/quiz/create" element={<PrivateRoute allowedRoles={['teacher', 'admin']}><CreateQuiz /></PrivateRoute>} />

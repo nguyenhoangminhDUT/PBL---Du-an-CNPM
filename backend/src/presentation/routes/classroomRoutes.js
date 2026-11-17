@@ -7,14 +7,32 @@ function createClassroomRoutes({ classroomController, authMiddleware }) {
   // Yêu cầu đăng nhập
   router.use(protect);
 
-  // Lấy danh sách lớp học (SV: lớp của mình, GV: lớp do mình tạo, Admin: tất cả các lớp)
+  // Lấy danh sách lớp học phần (GV: các lớp mình phụ trách, SV: các lớp mình tham gia, Admin: toàn bộ)
   router.get('/', classroomController.getAll);
 
-  // Tạo lớp học mới (GV hoặc Admin)
+  // Tạo lớp học phần mới (GV hoặc Admin)
   router.post('/', requireRole(['teacher', 'admin']), classroomController.create);
 
-  // Thêm sinh viên vào lớp (GV: lớp mình, Admin: mọi lớp)
+  // Xem chi tiết lớp học phần
+  router.get('/:id', classroomController.getById);
+
+  // Cập nhật lớp học phần
+  router.put('/:id', requireRole(['teacher', 'admin']), classroomController.update);
+
+  // Xóa lớp học phần
+  router.delete('/:id', requireRole(['teacher', 'admin']), classroomController.delete);
+
+  // Quản lý sinh viên trong lớp học phần
   router.post('/:id/students', requireRole(['teacher', 'admin']), classroomController.addStudent);
+  router.post('/:id/students/batch', requireRole(['teacher', 'admin']), classroomController.batchAddStudents);
+  router.delete('/:id/students/:studentId', requireRole(['teacher', 'admin']), classroomController.removeStudent);
+
+  // Quản lý đề thi của lớp học phần
+  router.post('/:id/quizzes', requireRole(['teacher', 'admin']), classroomController.assignQuiz);
+  router.delete('/:id/quizzes/:quizId', requireRole(['teacher', 'admin']), classroomController.removeQuiz);
+
+  // Bảng điểm tổng hợp của lớp học phần
+  router.get('/:id/gradebook', classroomController.getGradebook);
 
   return router;
 }

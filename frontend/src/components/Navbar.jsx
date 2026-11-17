@@ -8,6 +8,7 @@ import {
   BarChart2,
   BookOpen,
   Coffee,
+  GraduationCap,
   Keyboard,
   KeyRound,
   LayoutDashboard,
@@ -60,6 +61,9 @@ export default function Navbar() {
     <>
       <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
         <LayoutDashboard size={16} /> Trang chủ
+      </Link>
+      <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+        <GraduationCap size={16} /> Lớp học phần
       </Link>
       <a href="/dashboard#quiz-library" className="nav-item">
         <BookOpen size={16} /> Kho đề thi
