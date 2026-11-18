@@ -9,21 +9,31 @@ import {
   Keyboard,
   ExternalLink,
   Activity,
-  Layers
+  Layers,
+  ShieldAlert,
+  UserCheck
 } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
 
 /**
- * Sitemap Footer Component (Tidwell - Designing Interfaces 2nd Edition, tr. 110)
+ * Sitemap Footer Component (Tidwell - Designing Interfaces 2nd Edition, tr. 85, 110)
  * Chân trang dạng sơ đồ website đa cột (Sitemap Footer) phân loại rõ ràng các phân hệ
  * giúp người dùng ở cuối trang có thể tiếp tục tìm đường (wayfinding) mà không phải cuộn ngược lên đầu.
+ * Đã áp dụng phân quyền vai trò (Role-based links) để bảo đảm sinh viên không bấm nhầm vào trang quản trị.
  */
 export default function Footer() {
   const { pathname } = useLocation()
+  const { user } = useAuth()
   const isAuthPage = ['/login', '/register'].includes(pathname)
   const isExamPage = pathname.startsWith('/quiz/play')
 
-  // Không hiển thị footer phức tạp trong màn hình phòng thi đang làm bài
+  // Tình huống biên 1: Không hiển thị footer trong màn hình phòng thi đang làm bài (PlayQuiz)
+  // để tránh việc thí sinh bấm nhầm rời phòng thi kích hoạt gian lận/hủy bài làm
   if (isExamPage) return null
+
+  const role = user?.role
+  const isTeacherOrAdmin = role === 'teacher' || role === 'admin'
+  const isAdmin = role === 'admin'
 
   return (
     <footer className={`site-footer mt-16 border-t border-slate-200 dark:border-white/10 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md text-slate-600 dark:text-white/70 ${isAuthPage ? 'auth-footer' : ''}`}>
@@ -60,7 +70,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* CỘT 3: KHẢO THÍ & ĐỀ THI */}
+          {/* CỘT 3: KHẢO THÍ & ĐỀ THI (Phân quyền: AI Gen chỉ cho Giảng viên/Admin) */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
               <BookOpen size={14} className="text-brand-600 dark:text-brand-400" />
@@ -78,12 +88,14 @@ export default function Footer() {
                   <span className="text-[10px] px-1.5 py-0.2 rounded bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 font-bold">Elo</span>
                 </Link>
               </li>
-              <li>
-                <Link to="/quiz/create" className="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-1">
-                  <span>Soạn đề bằng AI</span>
-                  <Sparkles size={11} className="text-amber-500" />
-                </Link>
-              </li>
+              {isTeacherOrAdmin && (
+                <li>
+                  <Link to="/quiz/create" className="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-1 font-medium text-amber-600 dark:text-amber-400">
+                    <span>Soạn đề bằng AI</span>
+                    <Sparkles size={11} className="text-amber-500" />
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/dashboard#quick-review" className="hover:text-brand-600 dark:hover:text-white transition-colors">
                   Ôn tập nhanh thông minh
@@ -97,37 +109,59 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* CỘT 4: QUẢN LÝ LỚP HỌC PHẦN */}
+          {/* CỘT 4: QUẢN LÝ LỚP HỌC PHẦN (Hiển thị phù hợp theo vai trò Giảng viên/Sinh viên) */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
               <Users size={14} className="text-emerald-600 dark:text-emerald-400" />
               <span>Lớp học phần (DUT)</span>
             </h4>
             <ul className="space-y-2 text-xs">
-              <li>
-                <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors font-medium text-brand-600 dark:text-brand-400">
-                  Quản lý Lớp học phần
-                </Link>
-              </li>
-              <li>
-                <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors">
-                  Danh sách sinh viên (DSSV)
-                </Link>
-              </li>
-              <li>
-                <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors">
-                  Sổ điểm quá trình (Gradebook)
-                </Link>
-              </li>
-              <li>
-                <Link to="/dashboard#recent-submissions" className="hover:text-brand-600 dark:hover:text-white transition-colors">
-                  Giám sát bài nộp trực tuyến
-                </Link>
-              </li>
+              {isTeacherOrAdmin ? (
+                <>
+                  <li>
+                    <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors font-medium text-brand-600 dark:text-brand-400">
+                      Quản lý Lớp học phần
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors">
+                      Danh sách sinh viên (DSSV)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors">
+                      Sổ điểm quá trình (Gradebook)
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/dashboard#recent-submissions" className="hover:text-brand-600 dark:hover:text-white transition-colors">
+                      Giám sát bài nộp trực tuyến
+                    </Link>
+                  </li>
+                </>
+              ) : (
+                <>
+                  <li>
+                    <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors font-medium text-brand-600 dark:text-brand-400">
+                      Lớp học phần của tôi
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/classrooms" className="hover:text-brand-600 dark:hover:text-white transition-colors">
+                      Đề thi lớp được phân công
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/my-results" className="hover:text-brand-600 dark:hover:text-white transition-colors">
+                      Điểm quá trình & Tiến độ
+                    </Link>
+                  </li>
+                </>
+              )}
             </ul>
           </div>
 
-          {/* CỘT 5: HỖ TRỢ & HỆ THỐNG */}
+          {/* CỘT 5: HỖ TRỢ & HỆ THỐNG (Phân quyền: Trang Admin chỉ mở cho Quản trị viên) */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-1.5">
               <ShieldCheck size={14} className="text-amber-600 dark:text-amber-400" />
@@ -147,11 +181,16 @@ export default function Footer() {
                   <span>Phím tắt bàn phím (Bấm ?)</span>
                 </button>
               </li>
-              <li>
-                <Link to="/admin/users" className="hover:text-brand-600 dark:hover:text-white transition-colors">
-                  Trung tâm quản trị Admin
-                </Link>
-              </li>
+
+              {isAdmin && (
+                <li>
+                  <Link to="/admin/users" className="hover:text-brand-600 dark:hover:text-white transition-colors font-medium text-purple-600 dark:text-purple-400 flex items-center gap-1">
+                    <UserCheck size={13} />
+                    <span>Trung tâm quản trị Admin</span>
+                  </Link>
+                </li>
+              )}
+
               <li className="pt-2">
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                   <Activity size={12} className="animate-pulse" />
@@ -167,7 +206,7 @@ export default function Footer() {
         <div className="mt-10 pt-6 border-t border-slate-200/80 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-white/40">
           <p>© 2026 DUTQuiz — Đồ án PBL3: Công nghệ phần mềm & Tương tác Người - Máy (HCI).</p>
           <div className="flex items-center gap-4">
-            <span>Thiết kế theo chuẩn <strong>Livro Designing Interfaces 2nd Ed</strong></span>
+            <span>Thiết kế theo chuẩn <strong>Livro Designing Interfaces 2nd Ed (Tidwell tr. 85, 110)</strong></span>
           </div>
         </div>
       </div>

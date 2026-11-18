@@ -34,7 +34,7 @@ function PrivateRoute({ children, allowedRoles, role }) {
 export default function App() {
   const { user } = useAuth()
   const { pathname } = useLocation()
-  const hasCustomLayout = pathname === '/' || pathname === '/login'
+  const hasCustomLayout = pathname === '/' || pathname === '/login' || pathname.startsWith('/quiz/play')
   return (
     <div className={hasCustomLayout ? 'min-h-screen' : 'min-h-screen grid-bg'}>
       {!hasCustomLayout && <Navbar />}

@@ -2,27 +2,29 @@ import { useState, useEffect } from 'react'
 import { CheckCircle2, XCircle, ChevronUp, ChevronDown, Filter } from 'lucide-react'
 
 /**
- * Annotated Scrollbar Component (Tidwell - Designing Interfaces 2nd Edition, tr. 124 / Slide 23-25)
+ * Annotated Scrollbar Component (Tidwell - Designing Interfaces 2nd Edition, tr. 124 / Slide 24-25)
  * Cung cấp một thanh chỉ báo có chú thích màu sắc chạy dọc theo không gian cuộn lớn của bài thi.
  * Cho phép thí sinh và giảng viên nhận diện nhanh vị trí các câu đúng (xanh) và sai (đỏ),
  * click để nhảy thẳng (jump scroll) đến vị trí câu hỏi mong muốn mà không phải cuộn mò mẫm.
  *
- * @param {Array<{ isCorrect: boolean, question?: string, questionType?: string }>} items - Danh sách các câu hỏi đã nộp
+ * @param {Array<{ isCorrect: boolean, originalIndex?: number, question?: string, questionType?: string }>} items - Danh sách các câu hỏi đang hiển thị
  * @param {string} prefixId - Tiền tố id phần tử DOM của câu hỏi (mặc định: 'review-question-')
  * @param {Function} onFilterWrong - Hàm lọc chỉ xem câu sai (tùy chọn)
  * @param {boolean} onlyWrongFilter - Trạng thái lọc chỉ câu sai
+ * @param {number} totalCount - Tổng số câu hỏi của đề thi (để thống kê đầy đủ)
  */
 export default function AnnotatedScrollbar({
   items = [],
   prefixId = 'review-question-',
   onFilterWrong,
-  onlyWrongFilter = false
+  onlyWrongFilter = false,
+  totalCount
 }) {
   const [activeIdx, setActiveIdx] = useState(0)
   const [hoveredIdx, setHoveredIdx] = useState(null)
 
   const correctCount = items.filter(x => x.isCorrect).length
-  const wrongCount = items.length - correctCount
+  const wrongCount = items.filter(x => !x.isCorrect).length
 
   // Theo dõi vị trí cuộn để làm sáng câu hỏi đang nằm trong viewport
   useEffect(() => {
@@ -33,8 +35,9 @@ export default function AnnotatedScrollbar({
       let closestIdx = 0
       let minDistance = Infinity
 
-      items.forEach((_, idx) => {
-        const el = document.getElementById(`${prefixId}${idx}`)
+      items.forEach((item, idx) => {
+        const targetId = item.originalIndex !== undefined ? item.originalIndex : idx
+        const el = document.getElementById(`${prefixId}${targetId}`)
         if (el) {
           const top = el.offsetTop
           const dist = Math.abs(top - scrollPos)
@@ -52,9 +55,9 @@ export default function AnnotatedScrollbar({
     return () => window.removeEventListener('scroll', handleScroll)
   }, [items, prefixId])
 
-  // Cuộn mượt tới câu hỏi tương ứng và hiệu ứng viền chớp
-  const scrollToQuestion = (idx) => {
-    const el = document.getElementById(`${prefixId}${idx}`)
+  // Cuộn mượt tới câu hỏi tương ứng và tạo hiệu ứng viền chớp sáng
+  const scrollToQuestion = (targetId) => {
+    const el = document.getElementById(`${prefixId}${targetId}`)
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'center' })
       el.classList.add('ring-4', 'ring-brand-500', 'transition-all', 'duration-500')
@@ -72,12 +75,12 @@ export default function AnnotatedScrollbar({
     window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })
   }
 
-  if (!items || items.length < 3) return null
+  if (!items || items.length === 0) return null
 
   return (
     <aside
       aria-label="Annotated Scrollbar Navigation Minimap"
-      className="fixed right-3 top-28 z-40 hidden xl:flex flex-col items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-2 rounded-2xl border border-slate-200 dark:border-white/10 shadow-xl select-none w-14"
+      className="fixed right-3 top-28 z-40 hidden md:flex flex-col items-center bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-2 rounded-2xl border border-slate-200 dark:border-white/10 shadow-xl select-none w-14 transition-all"
     >
       {/* Nút cuộn lên đỉnh */}
       <button
@@ -98,13 +101,13 @@ export default function AnnotatedScrollbar({
         </span>
       </div>
 
-      {/* Nút lọc nhanh chỉ xem câu sai nếu có hàm onFilterWrong */}
+      {/* Nút lọc nhanh chỉ xem câu sai */}
       {onFilterWrong && (
         <button
           onClick={onFilterWrong}
           className={`p-1 rounded-lg my-1 transition-all text-[11px] flex items-center justify-center ${
             onlyWrongFilter
-              ? 'bg-rose-500 text-white shadow-sm'
+              ? 'bg-rose-500 text-white shadow-sm ring-2 ring-rose-400/30'
               : 'text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'
           }`}
           title={onlyWrongFilter ? 'Đang lọc câu sai (Nhấn để xem tất cả)' : 'Lọc chỉ xem các câu sai'}
@@ -120,16 +123,18 @@ export default function AnnotatedScrollbar({
       <div className="flex flex-col items-center gap-1.5 py-1 max-h-[55vh] overflow-y-auto no-scrollbar relative">
         {items.map((item, idx) => {
           const isCorrect = item.isCorrect
+          const targetId = item.originalIndex !== undefined ? item.originalIndex : idx
+          const displayNum = targetId + 1
           const isActive = activeIdx === idx
           const isHovered = hoveredIdx === idx
 
           return (
             <div
-              key={idx}
+              key={targetId}
               className="relative group flex items-center justify-center cursor-pointer py-0.5"
               onMouseEnter={() => setHoveredIdx(idx)}
               onMouseLeave={() => setHoveredIdx(null)}
-              onClick={() => scrollToQuestion(idx)}
+              onClick={() => scrollToQuestion(targetId)}
             >
               {/* Vạch màu chỉ thị trạng thái câu */}
               <div
@@ -147,7 +152,7 @@ export default function AnnotatedScrollbar({
               {/* Tooltip chú thích hiện khi rê chuột */}
               {isHovered && (
                 <div className="absolute right-10 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold whitespace-nowrap shadow-xl z-50 pointer-events-none flex items-center gap-1.5 animate-fade-in">
-                  <span>Câu {idx + 1}:</span>
+                  <span>Câu {displayNum}:</span>
                   <span className={isCorrect ? 'text-emerald-400 dark:text-emerald-600 font-bold' : 'text-rose-400 dark:text-rose-600 font-bold'}>
                     {isCorrect ? 'Đúng ✓' : 'Sai ✕'}
                   </span>

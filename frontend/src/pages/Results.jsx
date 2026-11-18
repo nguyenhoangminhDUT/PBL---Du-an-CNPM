@@ -75,12 +75,14 @@ export default function Results() {
   const [expandAllExplanations, setExpandAllExplanations] = useState(true)
 
   // Lọc danh sách câu hỏi xem lại (QUY TẮC HOOKS: Phải gọi vô điều kiện ở đầu component trước mọi return)
+  // Gán kèm originalIndex để AnnotatedScrollbar và bộ lọc luôn ánh xạ chính xác tới chỉ số câu hỏi gốc
   const filteredReview = useMemo(() => {
     const rev = result?.review
     if (!Array.isArray(rev)) return []
-    if (filterMode === 'wrong') return rev.filter(item => !item.isCorrect)
-    if (filterMode === 'correct') return rev.filter(item => item.isCorrect)
-    return rev
+    const mapped = rev.map((item, originalIndex) => ({ ...item, originalIndex }))
+    if (filterMode === 'wrong' || filterMode === 'incorrect') return mapped.filter(item => !item.isCorrect)
+    if (filterMode === 'correct') return mapped.filter(item => item.isCorrect)
+    return mapped
   }, [result?.review, filterMode])
 
   useEffect(() => {
@@ -262,10 +264,11 @@ export default function Results() {
     <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
       <Breadcrumbs />
       <AnnotatedScrollbar
-        items={review || []}
+        items={filteredReview}
         prefixId="review-question-"
-        onFilterWrong={() => setFilterMode(prev => prev === 'incorrect' ? 'all' : 'incorrect')}
-        onlyWrongFilter={filterMode === 'incorrect'}
+        onFilterWrong={() => setFilterMode(prev => (prev === 'wrong' || prev === 'incorrect') ? 'all' : 'wrong')}
+        onlyWrongFilter={filterMode === 'wrong' || filterMode === 'incorrect'}
+        totalCount={review.length}
       />
 
       {/* Top Banner & Header */}
@@ -575,10 +578,13 @@ export default function Results() {
 
           {/* Question List */}
           <div className="space-y-3 pt-2">
-            {filteredReview.map((item, idx) => (
+            {filteredReview.map((item, idx) => {
+              const originalIndex = item.originalIndex !== undefined ? item.originalIndex : idx
+              const questionNum = originalIndex + 1
+              return (
               <div
-                key={idx}
-                id={`review-question-${idx}`}
+                key={originalIndex}
+                id={`review-question-${originalIndex}`}
                 className={`card border p-4 sm:p-5 transition-all ${
                   item.isCorrect
                     ? 'border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/[0.03]'
@@ -593,7 +599,7 @@ export default function Results() {
                   )}
                   <div className="flex-1">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="font-bold text-slate-900 dark:text-white text-sm">Câu {idx + 1}:</span>
+                      <span className="font-bold text-slate-900 dark:text-white text-sm">Câu {questionNum}:</span>
                       {item.questionType === 'multiple_choice' && (
                         <span className="badge text-[10px] bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/25">
                           Nhiều đáp án
@@ -735,25 +741,25 @@ export default function Results() {
                   <div className="flex items-center">
                     <button
                       type="button"
-                      onClick={() => handleSocraticExplain(item, idx)}
+                      onClick={() => handleSocraticExplain(item, originalIndex)}
                       className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-500/25 flex items-center gap-1.5 transition-all shadow-sm"
                     >
-                      {socraticLoading && activeSocraticIdx === idx ? (
+                      {socraticLoading && activeSocraticIdx === originalIndex ? (
                         <Loader2 size={13} className="animate-spin text-purple-500" />
                       ) : (
                         <Sparkles size={13} className="text-purple-500 animate-pulse" />
                       )}
                       <span>
-                        {activeSocraticIdx === idx ? 'Ẩn phân tích Gia sư AI' : 'Gia sư AI Socratic (Gemini 3.5) phân tích'}
+                        {activeSocraticIdx === originalIndex ? 'Ẩn phân tích Gia sư AI' : 'Gia sư AI Socratic (Gemini 3.5) phân tích'}
                       </span>
                     </button>
                   </div>
 
-                  {activeSocraticIdx === idx && socraticCache[idx] && (
+                  {activeSocraticIdx === originalIndex && socraticCache[originalIndex] && (
                     <div className="p-4 rounded-xl border border-purple-500/25 bg-gradient-to-br from-purple-50/70 to-indigo-50/70 dark:from-purple-950/20 dark:to-indigo-950/20 space-y-2.5 animate-in fade-in duration-200">
                       <div className="flex items-center justify-between text-xs">
                         <span className="font-bold text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
-                          <Sparkles size={14} /> Gia Sư AI Socratic · {socraticCache[idx].concept}
+                          <Sparkles size={14} /> Gia Sư AI Socratic · {socraticCache[originalIndex].concept}
                         </span>
                         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/15 text-purple-600 dark:text-purple-400">
                           Gemini 3.5
@@ -761,23 +767,23 @@ export default function Results() {
                       </div>
                       <p className="text-xs text-slate-700 dark:text-white/80 leading-relaxed">
                         <strong className="text-slate-900 dark:text-white">Phân tích lỗi sai / Bẫy tư duy: </strong>
-                        {socraticCache[idx].studentAnalysis}
+                        {socraticCache[originalIndex].studentAnalysis}
                       </p>
                       <p className="text-xs text-slate-700 dark:text-white/80 leading-relaxed">
                         <strong className="text-emerald-600 dark:text-emerald-400">Bản chất kiến thức: </strong>
-                        {socraticCache[idx].correctAnalysis}
+                        {socraticCache[originalIndex].correctAnalysis}
                       </p>
-                      {socraticCache[idx].socraticHint && (
+                      {socraticCache[originalIndex].socraticHint && (
                         <div className="p-2.5 rounded-lg bg-purple-500/10 border border-purple-500/15 text-xs text-purple-700 dark:text-purple-300 flex items-start gap-2">
                           <span className="font-bold">💡 Gợi ý tư duy:</span>
-                          <span>{socraticCache[idx].socraticHint}</span>
+                          <span>{socraticCache[originalIndex].socraticHint}</span>
                         </div>
                       )}
                     </div>
                   )}
                 </div>
               </div>
-            ))}
+            )})}
           </div>
         </div>
       ) : null}
