@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import api from '../api'
+import Breadcrumbs from '../components/Breadcrumbs'
 import {
   Plus,
   Trash2,
@@ -165,6 +166,14 @@ export default function EditQuiz() {
 
   return (
     <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Trang chủ', to: '/dashboard' },
+          { label: 'Kho đề thi', to: '/dashboard#quiz-library' },
+          { label: meta.title ? `Sửa: ${meta.title}` : 'Chỉnh sửa đề thi', current: true }
+        ]}
+      />
+
       <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/8">
         <div>
           <button

@@ -2,6 +2,8 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useState, useEffect, useMemo } from 'react'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
+import Breadcrumbs from '../components/Breadcrumbs'
+import AnnotatedScrollbar from '../components/AnnotatedScrollbar'
 import {
   CheckCircle2,
   XCircle,
@@ -258,6 +260,13 @@ export default function Results() {
 
   return (
     <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
+      <Breadcrumbs />
+      <AnnotatedScrollbar
+        items={review || []}
+        prefixId="review-question-"
+        onFilterWrong={() => setFilterMode(prev => prev === 'incorrect' ? 'all' : 'incorrect')}
+        onlyWrongFilter={filterMode === 'incorrect'}
+      />
 
       {/* Top Banner & Header */}
       <div className="text-center mb-6">
@@ -569,6 +578,7 @@ export default function Results() {
             {filteredReview.map((item, idx) => (
               <div
                 key={idx}
+                id={`review-question-${idx}`}
                 className={`card border p-4 sm:p-5 transition-all ${
                   item.isCorrect
                     ? 'border-emerald-200 dark:border-emerald-500/25 bg-emerald-50/40 dark:bg-emerald-500/[0.03]'

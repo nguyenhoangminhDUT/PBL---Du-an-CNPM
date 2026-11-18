@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import api from '../api'
+import Breadcrumbs from '../components/Breadcrumbs'
 import { Tabs } from '../components/ui'
 import {
   Plus,
@@ -755,6 +756,13 @@ export default function CreateQuiz() {
 
   return (
     <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Trang chủ', to: '/dashboard' },
+          { label: 'Kho đề thi', to: '/dashboard#quiz-library' },
+          { label: 'Tạo đề thi mới', current: true }
+        ]}
+      />
 
       {/* WIZARD HEADER (Kiến trúc thông tin Wizard) */}
       <div className="mb-8">

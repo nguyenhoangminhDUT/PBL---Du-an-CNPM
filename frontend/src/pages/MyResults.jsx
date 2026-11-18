@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../api'
+import Breadcrumbs from '../components/Breadcrumbs'
 import { Trophy, BookOpen, Clock, Loader2, AlertCircle, TrendingUp, ChevronRight } from 'lucide-react'
 
 export default function MyResults() {
@@ -19,7 +20,13 @@ export default function MyResults() {
   const best = results.length ? Math.max(...results.map(r => r.percentage)) : 0
 
   return (
-    <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Trang chủ', to: '/dashboard' },
+          { label: 'Kết quả của tôi', current: true }
+        ]}
+      />
       <div className="mb-8">
         <h1 className="text-3xl font-bold sm:text-4xl">Kết quả của tôi</h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Lịch sử làm bài và thống kê kết quả thi trực tuyến.</p>

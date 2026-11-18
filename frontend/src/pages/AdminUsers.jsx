@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
+import Breadcrumbs from '../components/Breadcrumbs'
 import {
   Users,
   Shield,
@@ -344,6 +345,12 @@ export default function AdminUsers() {
 
   return (
     <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
+      <Breadcrumbs
+        items={[
+          { label: 'Trang chủ', to: '/dashboard' },
+          { label: 'Trung tâm quản trị Admin', current: true }
+        ]}
+      />
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">

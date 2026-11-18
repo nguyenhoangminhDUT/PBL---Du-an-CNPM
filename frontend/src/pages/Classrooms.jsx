@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
+import Breadcrumbs from '../components/Breadcrumbs'
 import {
   Users,
   BookOpen,
@@ -369,7 +370,19 @@ export default function Classrooms() {
 
   return (
     <div className="min-h-screen pb-16 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        {/* Breadcrumbs - Mẫu Định hướng phân cấp (Tidwell tr. 121) */}
+        <Breadcrumbs
+          items={selectedClassId && classDetail ? [
+            { label: 'Trang chủ', to: '/dashboard' },
+            { label: 'Lớp học phần', to: '/classrooms' },
+            { label: `${classDetail.classroom.name} (${classDetail.classroom.code})`, current: true }
+          ] : [
+            { label: 'Trang chủ', to: '/dashboard' },
+            { label: 'Lớp học phần & DSSV', current: true }
+          ]}
+        />
+
         {/* Header Breadcrumb & Title */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-6 border-b border-slate-200 dark:border-white/10">
           <div>
