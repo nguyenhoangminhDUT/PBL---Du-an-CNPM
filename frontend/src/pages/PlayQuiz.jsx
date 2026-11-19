@@ -24,6 +24,7 @@ import {
   KeyRound,
   AlertTriangle,
   ShieldAlert,
+  ShieldCheck,
   SkipForward,
   PauseCircle,
   Move,

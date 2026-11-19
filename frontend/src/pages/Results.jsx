@@ -74,6 +74,12 @@ export default function Results() {
   const [filterMode, setFilterMode] = useState('all') // 'all' | 'wrong' | 'correct'
   const [expandAllExplanations, setExpandAllExplanations] = useState(true)
 
+  // Gia sư Sư phạm AI Socratic (Gemini 3.5 - Trụ cột 4)
+  const [activeSocraticIdx, setActiveSocraticIdx] = useState(null)
+  const [socraticLoading, setSocraticLoading] = useState(false)
+  const [socraticCache, setSocraticCache] = useState({})
+
+
   // Lọc danh sách câu hỏi xem lại (QUY TẮC HOOKS: Phải gọi vô điều kiện ở đầu component trước mọi return)
   // Gán kèm originalIndex để AnnotatedScrollbar và bộ lọc luôn ánh xạ chính xác tới chỉ số câu hỏi gốc
   const filteredReview = useMemo(() => {
@@ -144,10 +150,6 @@ export default function Results() {
   const isDisqualified = Boolean(state?.isDisqualified || result?.isDisqualified || result?.is_disqualified || violations > 3)
   const disqualificationReason = result?.disqualificationReason || result?.disqualification_reason || (violations > 3 ? `Rời tab quá ${violations} lần vi phạm quy chế thi` : '')
 
-  // Gia sư Sư phạm AI Socratic (Gemini 3.5 - Trụ cột 4)
-  const [activeSocraticIdx, setActiveSocraticIdx] = useState(null)
-  const [socraticLoading, setSocraticLoading] = useState(false)
-  const [socraticCache, setSocraticCache] = useState({})
 
   const handleSocraticExplain = async (item, idx) => {
     if (activeSocraticIdx === idx) {
