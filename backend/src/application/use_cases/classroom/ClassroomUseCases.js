@@ -2,6 +2,7 @@ const bcrypt = require('bcryptjs');
 const { ForbiddenError, ValidationError, NotFoundError, ConflictError } = require('../../../domain/errors/DomainError');
 const { query } = require('../../../infrastructure/database/postgres');
 const AuditService = require('../../../infrastructure/services/AuditService');
+const ScheduleConflictService = require('../../../domain/services/ScheduleConflictService');
 
 class GetClassroomsUseCase {
   async execute({ currentUser }) {
@@ -134,6 +135,31 @@ class CreateClassroomUseCase {
       throw new ConflictError(`Mã lớp học phần "${cleanCode}" đã tồn tại trên hệ thống`);
     }
 
+    const cleanRoom = (room || 'F302').trim();
+    const cleanSchedule = (schedule || 'Thứ 3 (Tiết 1-3)').trim();
+    const cleanSemester = (semester || 'HK1 (2026-2027)').trim();
+    const cleanYear = (academicYear || '2026-2027').trim();
+
+    // KIỂM TRA XUNG ĐỘT LỊCH HỌC & LỊCH GIẢNG DẠY
+    const existingClassesRes = await query(`
+      SELECT c.*, u.name as teacher_name 
+      FROM classrooms c 
+      JOIN users u ON c.teacher_id = u.id
+    `);
+
+    const conflictCheck = ScheduleConflictService.detectClassroomConflicts({
+      teacherId: currentUser.id,
+      room: cleanRoom,
+      schedule: cleanSchedule,
+      semester: cleanSemester,
+      academicYear: cleanYear,
+      existingClassrooms: existingClassesRes.rows
+    });
+
+    if (conflictCheck.hasConflict) {
+      throw new ConflictError(conflictCheck.errors.join(' | '));
+    }
+
     const sql = `
       INSERT INTO classrooms (name, code, description, semester, academic_year, subject_id, room, schedule, teacher_id)
       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
@@ -143,11 +169,11 @@ class CreateClassroomUseCase {
       name.trim(), 
       cleanCode, 
       description || '', 
-      semester || 'HK1 (2026-2027)',
-      academicYear || '2026-2027',
+      cleanSemester,
+      cleanYear,
       subjectId || null,
-      room || 'F302',
-      schedule || 'Thứ 3 (Tiết 1-3)',
+      cleanRoom,
+      cleanSchedule,
       currentUser.id
     ]);
     const classroom = res.rows[0];
@@ -157,7 +183,7 @@ class CreateClassroomUseCase {
       action: 'CREATE_CLASSROOM',
       targetType: 'classroom',
       targetId: classroom.id,
-      details: { name: classroom.name, code: cleanCode }
+      details: { name: classroom.name, code: cleanCode, room: cleanRoom, schedule: cleanSchedule }
     });
 
     return classroom;
@@ -179,6 +205,35 @@ class UpdateClassroomUseCase {
     }
 
     const cleanCode = code ? code.toUpperCase().trim() : existing.code;
+    const cleanRoom = room !== undefined ? (room || '').trim() : existing.room;
+    const cleanSchedule = schedule !== undefined ? (schedule || '').trim() : existing.schedule;
+    const cleanSemester = semester !== undefined ? (semester || '').trim() : existing.semester;
+    const cleanYear = academicYear !== undefined ? (academicYear || '').trim() : existing.academic_year;
+
+    // KIỂM TRA XUNG ĐỘT KHI CẬP NHẬT LỊCH / PHÒNG / HỌC KỲ
+    if (cleanSchedule) {
+      const existingClassesRes = await query(`
+        SELECT c.*, u.name as teacher_name 
+        FROM classrooms c 
+        JOIN users u ON c.teacher_id = u.id
+        WHERE c.id != $1
+      `, [classroomId]);
+
+      const conflictCheck = ScheduleConflictService.detectClassroomConflicts({
+        teacherId: existing.teacher_id,
+        room: cleanRoom,
+        schedule: cleanSchedule,
+        semester: cleanSemester,
+        academicYear: cleanYear,
+        existingClassrooms: existingClassesRes.rows,
+        excludeClassId: classroomId
+      });
+
+      if (conflictCheck.hasConflict) {
+        throw new ConflictError(conflictCheck.errors.join(' | '));
+      }
+    }
+
     const sql = `
       UPDATE classrooms
       SET name = COALESCE($1, name),
@@ -197,15 +252,38 @@ class UpdateClassroomUseCase {
       name ? name.trim() : existing.name,
       cleanCode,
       description !== undefined ? description : existing.description,
-      semester !== undefined ? semester : existing.semester,
-      academicYear !== undefined ? academicYear : existing.academic_year,
+      cleanSemester,
+      cleanYear,
       subjectId !== undefined ? subjectId : existing.subject_id,
-      room !== undefined ? room : existing.room,
-      schedule !== undefined ? schedule : existing.schedule,
+      cleanRoom,
+      cleanSchedule,
       classroomId
     ]);
 
     return res.rows[0];
+  }
+}
+
+class CheckScheduleConflictUseCase {
+  async execute({ room, schedule, semester, academicYear, teacherId, excludeClassId, currentUser }) {
+    if (!currentUser) throw new ForbiddenError('Yêu cầu đăng nhập');
+
+    const targetTeacherId = teacherId || currentUser.id;
+    const existingClassesRes = await query(`
+      SELECT c.*, u.name as teacher_name 
+      FROM classrooms c 
+      JOIN users u ON c.teacher_id = u.id
+    `);
+
+    return ScheduleConflictService.detectClassroomConflicts({
+      teacherId: targetTeacherId,
+      room: (room || '').trim(),
+      schedule: (schedule || '').trim(),
+      semester: (semester || 'HK1 (2026-2027)').trim(),
+      academicYear: (academicYear || '2026-2027').trim(),
+      existingClassrooms: existingClassesRes.rows,
+      excludeClassId
+    });
   }
 }
 
@@ -270,6 +348,30 @@ class AddStudentToClassroomUseCase {
         RETURNING *
       `, [defaultName, targetEmail, passwordHash, avatarUrl]);
       student = insertRes.rows[0];
+    }
+
+    // Kiểm tra trùng lịch học của sinh viên
+    if (classroom.schedule) {
+      const enrolledRes = await query(`
+        SELECT c.id, c.name, c.code, c.schedule, c.room, c.semester, c.academic_year
+        FROM classrooms c
+        JOIN classroom_students cs ON c.id = cs.classroom_id
+        WHERE cs.student_id = $1 AND c.id != $2
+      `, [student.id, classroomId]);
+
+      const studentConflict = ScheduleConflictService.detectStudentConflict({
+        studentId: student.id,
+        studentName: student.name,
+        newSchedule: classroom.schedule,
+        semester: classroom.semester,
+        academicYear: classroom.academic_year,
+        enrolledClasses: enrolledRes.rows,
+        excludeClassId: classroomId
+      });
+
+      if (studentConflict.hasConflict) {
+        throw new ConflictError(studentConflict.error);
+      }
     }
 
     // Thêm sinh viên vào lớp học phần
@@ -352,6 +454,31 @@ class BatchAddStudentsUseCase {
             RETURNING *
           `, [name, email, defaultPasswordHash, avatarUrl]);
           student = insertRes.rows[0];
+        }
+
+        // Kiểm tra trùng lịch học của sinh viên
+        if (classroom.schedule) {
+          const enrolledRes = await query(`
+            SELECT c.id, c.name, c.code, c.schedule, c.room, c.semester, c.academic_year
+            FROM classrooms c
+            JOIN classroom_students cs ON c.id = cs.classroom_id
+            WHERE cs.student_id = $1 AND c.id != $2
+          `, [student.id, classroomId]);
+
+          const studentConflict = ScheduleConflictService.detectStudentConflict({
+            studentId: student.id,
+            studentName: student.name,
+            newSchedule: classroom.schedule,
+            semester: classroom.semester,
+            academicYear: classroom.academic_year,
+            enrolledClasses: enrolledRes.rows,
+            excludeClassId: classroomId
+          });
+
+          if (studentConflict.hasConflict) {
+            errors.push(`Dòng ${i + 1} (${student.name} - ${code}): ${studentConflict.error}`);
+            continue;
+          }
         }
 
         // Thêm vào lớp
@@ -543,6 +670,7 @@ module.exports = {
   CreateClassroomUseCase,
   UpdateClassroomUseCase,
   DeleteClassroomUseCase,
+  CheckScheduleConflictUseCase,
   AddStudentToClassroomUseCase,
   BatchAddStudentsUseCase,
   RemoveStudentFromClassroomUseCase,

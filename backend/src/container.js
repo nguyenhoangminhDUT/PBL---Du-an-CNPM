@@ -53,6 +53,7 @@ const {
   CreateClassroomUseCase,
   UpdateClassroomUseCase,
   DeleteClassroomUseCase,
+  CheckScheduleConflictUseCase,
   AddStudentToClassroomUseCase,
   BatchAddStudentsUseCase,
   RemoveStudentFromClassroomUseCase,
@@ -122,6 +123,7 @@ function createContainer() {
   const createClassroomUseCase = new CreateClassroomUseCase();
   const updateClassroomUseCase = new UpdateClassroomUseCase();
   const deleteClassroomUseCase = new DeleteClassroomUseCase();
+  const checkScheduleConflictUseCase = new CheckScheduleConflictUseCase();
   const addStudentToClassroomUseCase = new AddStudentToClassroomUseCase();
   const batchAddStudentsUseCase = new BatchAddStudentsUseCase();
   const removeStudentFromClassroomUseCase = new RemoveStudentFromClassroomUseCase();
@@ -203,6 +205,7 @@ function createContainer() {
     createClassroomUseCase,
     updateClassroomUseCase,
     deleteClassroomUseCase,
+    checkScheduleConflictUseCase,
     addStudentToClassroomUseCase,
     batchAddStudentsUseCase,
     removeStudentFromClassroomUseCase,

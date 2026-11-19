@@ -13,6 +13,10 @@ function createClassroomRoutes({ classroomController, authMiddleware }) {
   // Tạo lớp học phần mới (GV hoặc Admin)
   router.post('/', requireRole(['teacher', 'admin']), classroomController.create);
 
+  // Kiểm tra xung đột lịch học, lịch giảng dạy (Realtime pre-check)
+  router.get('/check-conflict', classroomController.checkConflict);
+  router.post('/check-conflict', classroomController.checkConflict);
+
   // Xem chi tiết lớp học phần
   router.get('/:id', classroomController.getById);
 

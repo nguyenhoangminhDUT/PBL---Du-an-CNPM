@@ -5,6 +5,7 @@ class ClassroomController {
     createClassroomUseCase,
     updateClassroomUseCase,
     deleteClassroomUseCase,
+    checkScheduleConflictUseCase,
     addStudentToClassroomUseCase,
     batchAddStudentsUseCase,
     removeStudentFromClassroomUseCase,
@@ -17,6 +18,7 @@ class ClassroomController {
     this.createClassroomUseCase = createClassroomUseCase;
     this.updateClassroomUseCase = updateClassroomUseCase;
     this.deleteClassroomUseCase = deleteClassroomUseCase;
+    this.checkScheduleConflictUseCase = checkScheduleConflictUseCase;
     this.addStudentToClassroomUseCase = addStudentToClassroomUseCase;
     this.batchAddStudentsUseCase = batchAddStudentsUseCase;
     this.removeStudentFromClassroomUseCase = removeStudentFromClassroomUseCase;
@@ -29,6 +31,7 @@ class ClassroomController {
     this.create = this.create.bind(this);
     this.update = this.update.bind(this);
     this.delete = this.delete.bind(this);
+    this.checkConflict = this.checkConflict.bind(this);
     this.addStudent = this.addStudent.bind(this);
     this.batchAddStudents = this.batchAddStudents.bind(this);
     this.removeStudent = this.removeStudent.bind(this);
@@ -122,6 +125,34 @@ class ClassroomController {
         currentUser: req.user
       });
       res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async checkConflict(req, res, next) {
+    try {
+      const room = req.method === 'GET' ? req.query.room : req.body.room;
+      const schedule = req.method === 'GET' ? req.query.schedule : req.body.schedule;
+      const semester = req.method === 'GET' ? req.query.semester : req.body.semester;
+      const academicYear = req.method === 'GET' ? req.query.academicYear : req.body.academicYear;
+      const teacherId = req.method === 'GET' ? req.query.teacherId : req.body.teacherId;
+      const excludeClassId = req.method === 'GET' ? req.query.excludeClassId : req.body.excludeClassId;
+
+      const result = await this.checkScheduleConflictUseCase.execute({
+        room,
+        schedule,
+        semester,
+        academicYear,
+        teacherId,
+        excludeClassId,
+        currentUser: req.user
+      });
+
+      res.json({
+        success: true,
+        data: result
+      });
     } catch (error) {
       next(error);
     }

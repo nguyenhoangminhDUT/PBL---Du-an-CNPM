@@ -18,6 +18,8 @@ import {
   FileSpreadsheet,
   CheckCircle2,
   AlertCircle,
+  AlertTriangle,
+  CalendarX,
   Loader2,
   ArrowLeft,
   ChevronRight,
@@ -56,12 +58,58 @@ export default function Classrooms() {
     semester: 'HK1 (2026-2027)',
     academicYear: '2026-2027',
     room: 'F302',
-    schedule: 'Thứ 3 (Tiết 1-3)',
+    schedule: 'Thứ 2 (Tiết 1-3)',
     description: '',
     subjectId: ''
   })
   const [subjects, setSubjects] = useState([])
   const [availableQuizzes, setAvailableQuizzes] = useState([])
+
+  // Quản lý trạng thái xung đột lịch học / lịch giảng dạy realtime
+  const [conflictState, setConflictState] = useState({
+    checking: false,
+    hasConflict: false,
+    errors: [],
+    teacherConflict: null,
+    roomConflict: null
+  })
+
+  // Debounced check xung đột lịch học & lịch giảng dạy khi nhập form
+  useEffect(() => {
+    if (!showCreateModal) {
+      setConflictState({ checking: false, hasConflict: false, errors: [], teacherConflict: null, roomConflict: null })
+      return
+    }
+
+    if (!classForm.schedule || !classForm.schedule.trim()) {
+      setConflictState({ checking: false, hasConflict: false, errors: [], teacherConflict: null, roomConflict: null })
+      return
+    }
+
+    const timer = setTimeout(async () => {
+      try {
+        setConflictState(prev => ({ ...prev, checking: true }))
+        const res = await api.post('/classrooms/check-conflict', {
+          schedule: classForm.schedule,
+          room: classForm.room,
+          semester: classForm.semester,
+          academicYear: classForm.academicYear
+        })
+        const data = res.data?.data || {}
+        setConflictState({
+          checking: false,
+          hasConflict: !!data.hasConflict,
+          errors: data.errors || [],
+          teacherConflict: data.teacherConflict || null,
+          roomConflict: data.roomConflict || null
+        })
+      } catch (err) {
+        setConflictState(prev => ({ ...prev, checking: false }))
+      }
+    }, 350)
+
+    return () => clearTimeout(timer)
+  }, [showCreateModal, classForm.schedule, classForm.room, classForm.semester, classForm.academicYear])
 
   const [studentForm, setStudentForm] = useState({
     studentCode: '',
@@ -138,6 +186,12 @@ export default function Classrooms() {
       alert('Vui lòng nhập tên và mã lớp học phần')
       return
     }
+
+    if (conflictState.hasConflict) {
+      alert('Không thể lưu: Phát hiện trùng lịch học hoặc trùng lịch giảng dạy!\n' + conflictState.errors.join('\n'))
+      return
+    }
+
     setActionLoading(true)
     try {
       await api.post('/classrooms', classForm)
@@ -148,13 +202,14 @@ export default function Classrooms() {
         semester: 'HK1 (2026-2027)',
         academicYear: '2026-2027',
         room: 'F302',
-        schedule: 'Thứ 3 (Tiết 1-3)',
+        schedule: 'Thứ 2 (Tiết 1-3)',
         description: '',
         subjectId: ''
       })
       await fetchClassrooms()
     } catch (err) {
-      alert('Lỗi tạo lớp học phần: ' + err.message)
+      const msg = err.response?.data?.message || err.message || 'Lỗi tạo lớp học phần'
+      alert('Lỗi: ' + msg)
     } finally {
       setActionLoading(false)
     }
@@ -1017,16 +1072,83 @@ export default function Classrooms() {
                 </div>
 
                 <div>
-                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                    Lịch học
-                  </label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block font-semibold text-slate-700 dark:text-white/80">
+                      Lịch học & Lịch giảng dạy <span className="text-rose-500">*</span>
+                    </label>
+                    {conflictState.checking && (
+                      <span className="text-[11px] text-brand-600 dark:text-brand-400 flex items-center gap-1 font-medium">
+                        <Loader2 size={12} className="animate-spin" /> Đang kiểm tra trùng lịch...
+                      </span>
+                    )}
+                  </div>
+
                   <input
                     type="text"
-                    placeholder="Thứ 3 (Tiết 1-3)"
+                    required
+                    placeholder="Ví dụ: Thứ 2 (Tiết 1-3) hoặc Thứ 4 (Tiết 7-9)"
                     value={classForm.schedule}
                     onChange={(e) => setClassForm({ ...classForm, schedule: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 font-medium transition-colors ${
+                      conflictState.hasConflict
+                        ? 'border-rose-400 dark:border-rose-500/50 focus:ring-rose-500'
+                        : 'border-slate-200 dark:border-white/10 focus:ring-brand-500'
+                    }`}
                   />
+
+                  {/* Gợi ý chọn nhanh buổi học chuẩn DUT */}
+                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                    <span className="text-[11px] text-slate-400 font-medium">Chọn nhanh:</span>
+                    {[
+                      'Thứ 2 (Tiết 1-3)',
+                      'Thứ 3 (Tiết 7-9)',
+                      'Thứ 4 (Tiết 1-3)',
+                      'Thứ 5 (Tiết 7-9)',
+                      'Thứ 6 (Tiết 1-3)',
+                      'Thứ 7 (Tiết 7-9)'
+                    ].map((slot) => (
+                      <button
+                        key={slot}
+                        type="button"
+                        onClick={() => setClassForm({ ...classForm, schedule: slot })}
+                        className={`text-[11px] px-2 py-0.5 rounded-lg border transition-all ${
+                          classForm.schedule === slot
+                            ? 'bg-brand-50 dark:bg-brand-500/20 border-brand-300 dark:border-brand-500/40 text-brand-700 dark:text-brand-300 font-semibold'
+                            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-white/5 text-slate-600 dark:text-slate-400 hover:border-slate-300'
+                        }`}
+                      >
+                        {slot}
+                      </button>
+                    ))}
+                  </div>
+
+                  {/* Hộp cảnh báo xung đột lịch học & lịch giảng dạy realtime */}
+                  {conflictState.hasConflict && (
+                    <div className="mt-3 p-3.5 rounded-2xl bg-rose-50/90 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-xs space-y-2 animate-in fade-in duration-200">
+                      <div className="flex items-center gap-2 font-bold text-rose-800 dark:text-rose-300">
+                        <AlertTriangle size={16} className="text-rose-600 shrink-0" />
+                        <span>Phát hiện trùng lịch thời khóa biểu:</span>
+                      </div>
+                      <ul className="space-y-1.5 pl-1">
+                        {conflictState.errors.map((msg, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5 text-slate-800 dark:text-white/90 leading-relaxed font-medium">
+                            <span className="text-rose-500 shrink-0">•</span>
+                            <span>{msg}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="text-[11px] text-rose-700 dark:text-rose-400 italic">
+                        * Gợi ý: Giảng viên vui lòng đổi sang Thứ khác, Tiết khác hoặc chọn phòng học trống để tránh xung đột lịch.
+                      </p>
+                    </div>
+                  )}
+
+                  {!conflictState.hasConflict && !conflictState.checking && classForm.schedule && (
+                    <div className="mt-2.5 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
+                      <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
+                      <span>Thời khóa biểu hợp lệ — Không bị trùng lịch giảng dạy và phòng học.</span>
+                    </div>
+                  )}
                 </div>
 
                 <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-white/5">
@@ -1039,8 +1161,12 @@ export default function Classrooms() {
                   </button>
                   <button
                     type="submit"
-                    disabled={actionLoading}
-                    className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-2"
+                    disabled={actionLoading || conflictState.hasConflict}
+                    className={`px-5 py-2.5 rounded-xl text-white font-semibold text-xs shadow-md transition-all flex items-center gap-2 ${
+                      conflictState.hasConflict
+                        ? 'bg-slate-400 cursor-not-allowed opacity-70'
+                        : 'bg-brand-600 hover:bg-brand-700'
+                    }`}
                   >
                     {actionLoading && <Loader2 size={14} className="animate-spin" />}
                     <span>Lưu Lớp Học Phần</span>
