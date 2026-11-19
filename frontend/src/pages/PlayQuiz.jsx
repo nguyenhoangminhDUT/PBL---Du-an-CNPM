@@ -102,8 +102,9 @@ export default function PlayQuiz() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
 
-  // Chế độ Ôn tập (Practice Mode) vs Chế độ Thi thử (Exam Mode)
+  // Chế độ Ôn tập (Practice Mode) vs Chế độ Thi thử (Exam Mode) vs Chế độ Thích ứng (Adaptive Mode)
   const initialIsPractice = searchParams.get('mode') === 'practice' || searchParams.get('practice') === 'true'
+  const initialIsAdaptive = searchParams.get('mode') === 'adaptive' || searchParams.get('adaptive') === 'true'
   const [isPracticeMode, setIsPracticeMode] = useState(initialIsPractice)
   const [practiceDifficulty, setPracticeDifficulty] = useState('all') // 'all' | 'easy' | 'medium' | 'hard'
   const [practiceTopic, setPracticeTopic] = useState('all') // 'all' | 'SE1' | 'SE2' | 'SE3'
@@ -392,7 +393,9 @@ export default function PlayQuiz() {
         return
       }
 
-      if (qData.isAdaptive) {
+      const isAdaptiveQuiz = Boolean(qData.isAdaptive || initialIsAdaptive)
+
+      if (isAdaptiveQuiz) {
         setIsAdaptive(true)
         setQuizLocked(false)
         setScheduledMessage('')
@@ -460,9 +463,9 @@ export default function PlayQuiz() {
       setAdaptiveDelta(delta)
 
       if (data.isCorrect) {
-        showSecurityNotice(`Chính xác! Độ khó và năng lực tăng (+${delta} điểm).`)
+        showSecurityNotice(`🎯 Trả lời ĐÚNG (+${delta} Elo) ➔ Năng lực θ = ${data.currentTheta}. Thuật toán CAT tự động chọn câu hỏi tiếp theo có độ khó cao hơn (${data.nextQuestion?.difficultyRating || 1350}) để tiếp tục thử thách bạn!`)
       } else {
-        showSecurityNotice(`Chưa chính xác (${delta} điểm). Thuật toán đang hạ độ khó để định vị năng lực.`)
+        showSecurityNotice(`📉 Chưa chính xác (${delta} Elo) ➔ Năng lực θ = ${data.currentTheta}. Thuật toán CAT tự động hạ độ khó câu hỏi tiếp theo (${data.nextQuestion?.difficultyRating || 1100}) cho vừa sức với bạn.`)
       }
 
       if (data.completed) {
@@ -1187,10 +1190,18 @@ export default function PlayQuiz() {
         }
       } else if (e.key === 'ArrowRight' || key === 'k' || key === 'n') {
         e.preventDefault()
-        goNext()
+        if (isAdaptive) {
+          submitAdaptiveStep()
+        } else {
+          goNext()
+        }
       } else if (e.key === 'ArrowLeft' || key === 'j' || key === 'p') {
         e.preventDefault()
-        goPrev()
+        if (!isAdaptive) {
+          goPrev()
+        } else {
+          showSecurityNotice('⚠️ Khảo thí Thích ứng (CAT): Không được phép quay lại sửa câu trước đó vì câu hỏi tiếp theo được chọn động từ năng lực câu hiện tại.')
+        }
       } else if (key === 's') {
         e.preventDefault()
         skipQuestion()

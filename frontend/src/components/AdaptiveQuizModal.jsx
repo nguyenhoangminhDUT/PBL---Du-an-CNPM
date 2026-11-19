@@ -58,7 +58,7 @@ export default function AdaptiveQuizModal({ isOpen, onClose }) {
 
   const handleStartAdaptive = (quizId) => {
     onClose()
-    navigate(`/quiz/play/${quizId}`)
+    navigate(`/quiz/play/${quizId}?adaptive=true`)
   }
 
   if (!isOpen) return null
