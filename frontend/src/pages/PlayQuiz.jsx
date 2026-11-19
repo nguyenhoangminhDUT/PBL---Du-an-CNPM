@@ -101,6 +101,7 @@ export default function PlayQuiz() {
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
+  const isTeacherOrAdmin = user?.role === 'teacher' || user?.role === 'admin'
 
   // Chế độ Ôn tập (Practice Mode) vs Chế độ Thi thử (Exam Mode) vs Chế độ Thích ứng (Adaptive Mode)
   const initialIsPractice = searchParams.get('mode') === 'practice' || searchParams.get('practice') === 'true'
@@ -1338,7 +1339,7 @@ export default function PlayQuiz() {
   }
 
   // Khóa nếu đề thi rỗng chưa có câu hỏi
-  if (!loading && quiz && displayQuestions.length === 0 && !isAdaptive) {
+  if (!loading && quiz && displayQuestions.length === 0) {
     return (
       <div className="max-w-xl mx-auto px-4 py-16 text-center">
         <div className="card p-8 border border-slate-200 dark:border-white/10 shadow-lg">
@@ -1346,10 +1347,12 @@ export default function PlayQuiz() {
             <BookOpen size={32} />
           </div>
           <h2 className="font-display font-bold text-xl text-slate-900 dark:text-white">
-            Đề thi chưa có câu hỏi
+            {isAdaptive ? 'Đang tải câu hỏi thích ứng...' : 'Đề thi chưa có câu hỏi'}
           </h2>
           <p className="text-slate-500 dark:text-white/50 text-xs mt-2 max-w-sm mx-auto leading-relaxed">
-            Đề thi <strong>"{quiz.title}"</strong> hiện chưa được nạp câu hỏi trắc nghiệm vào ngân hàng đề. Vui lòng quay lại sau!
+            {isAdaptive
+              ? 'Hệ thống đang điều phối câu hỏi phù hợp với năng lực xuất phát của bạn từ ngân hàng đề thi CAT.'
+              : `Đề thi "${quiz.title}" hiện chưa được nạp câu hỏi trắc nghiệm vào ngân hàng đề. Vui lòng quay lại sau!`}
           </p>
           <button
             onClick={() => navigate('/dashboard')}

@@ -39,8 +39,8 @@ export default function AdaptiveQuizModal({ isOpen, onClose }) {
       .then(res => {
         if (isMounted) {
           const list = res.data.quizzes || []
-          // Lọc ra các đề có is_adaptive = true trước, nếu chưa có nhiều thì lấy thêm đề thi môn học tiêu biểu
-          const adaptives = list.filter(q => q.is_adaptive)
+          // Lọc ra các đề có isAdaptive = true trước, nếu chưa có nhiều thì lấy thêm đề thi môn học tiêu biểu
+          const adaptives = list.filter(q => q.isAdaptive || q.is_adaptive)
           if (adaptives.length > 0) {
             setAdaptiveQuizzes(adaptives)
           } else {
