@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
 import Breadcrumbs from '../components/Breadcrumbs'
@@ -32,6 +32,7 @@ import {
 
 export default function Classrooms() {
   const { user } = useAuth()
+  const [searchParams] = useSearchParams()
   const canManage = user?.role === 'teacher' || user?.role === 'admin'
 
   const [classrooms, setClassrooms] = useState([])
@@ -133,7 +134,19 @@ export default function Classrooms() {
     try {
       setLoading(true)
       const res = await api.get('/classrooms')
-      setClassrooms(res.data?.data || [])
+      const data = res.data?.data || []
+      setClassrooms(data)
+
+      // Nếu có query params tab hoặc classId thì tự động mở ngay lớp & tab tương ứng
+      const tabParam = searchParams.get('tab')
+      const classIdParam = searchParams.get('classId')
+      if (tabParam && data.length > 0 && !selectedClassId) {
+        const targetId = classIdParam || data[0].id
+        fetchClassDetail(targetId)
+        if (tabParam === 'gradebook') {
+          fetchGradebook(targetId)
+        }
+      }
     } catch (err) {
       setError(err.message || 'Không thể tải danh sách lớp học phần')
     } finally {
@@ -172,6 +185,28 @@ export default function Classrooms() {
     // Tải danh sách đề thi để gán
     api.get('/quizzes').then(res => setAvailableQuizzes(res.data?.data || res.data?.quizzes || [])).catch(() => {})
   }, [])
+
+  // Lắng nghe query parameters (tab=students | tab=gradebook | tab=quizzes | action=create)
+  useEffect(() => {
+    const tabParam = searchParams.get('tab')
+    const classIdParam = searchParams.get('classId')
+    const actionParam = searchParams.get('action')
+
+    if (actionParam === 'create') {
+      setShowCreateModal(true)
+    }
+
+    if (tabParam && ['students', 'gradebook', 'quizzes'].includes(tabParam)) {
+      setActiveTab(tabParam)
+      if (classrooms.length > 0 && !selectedClassId) {
+        const targetId = classIdParam || classrooms[0].id
+        fetchClassDetail(targetId)
+        if (tabParam === 'gradebook') {
+          fetchGradebook(targetId)
+        }
+      }
+    }
+  }, [searchParams, classrooms])
 
   useEffect(() => {
     if (selectedClassId && activeTab === 'gradebook') {

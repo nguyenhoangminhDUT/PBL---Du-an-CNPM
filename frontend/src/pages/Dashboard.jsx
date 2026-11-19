@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
 import QuizSubmissionsModal from '../components/QuizSubmissionsModal'
@@ -758,6 +758,7 @@ const INTRIGUING_BRANCHES_DATA = [
 export default function Dashboard() {
   const { user } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
 
   const isAdmin = user?.role === 'admin'
   const isTeacher = user?.role === 'teacher'
@@ -765,6 +766,45 @@ export default function Dashboard() {
 
   // Tab switch: 'main' (quizzes) | 'submissions' (gradebook & proctoring) | 'browse' (catalog)
   const [activeTab, setActiveTab] = useState('main')
+
+  // Lắng nghe hash (#quiz-library, #quick-review, #recent-submissions) và query params từ Footer / Navbar
+  useEffect(() => {
+    if (location.hash) {
+      const hashId = location.hash.replace('#', '')
+      if (hashId === 'recent-submissions') {
+        setActiveTab('submissions')
+      } else if (hashId === 'quiz-library') {
+        setActiveTab('browse')
+      } else if (hashId === 'quick-review') {
+        setActiveTab('main')
+      }
+
+      const timer = setTimeout(() => {
+        const el = document.getElementById(hashId)
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          el.classList.add('ring-4', 'ring-brand-500', 'transition-all', 'duration-700')
+          setTimeout(() => el.classList.remove('ring-4', 'ring-brand-500'), 1500)
+        }
+      }, 150)
+      return () => clearTimeout(timer)
+    }
+
+    const params = new URLSearchParams(location.search)
+    const filter = params.get('filter')
+    if (filter === 'adaptive' || filter === 'cat') {
+      setActiveTab('browse')
+      const timer = setTimeout(() => {
+        const el = document.getElementById('quiz-library')
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          el.classList.add('ring-4', 'ring-purple-500', 'transition-all', 'duration-700')
+          setTimeout(() => el.classList.remove('ring-4', 'ring-purple-500'), 1500)
+        }
+      }, 150)
+      return () => clearTimeout(timer)
+    }
+  }, [location.hash, location.search, location.pathname])
 
   // Alternative Views: Grid View vs Table List View (for quizzes)
   const [viewMode, setViewMode] = useState('grid')
