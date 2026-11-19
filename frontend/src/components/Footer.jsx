@@ -17,6 +17,9 @@ import {
 import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from './KeyboardHelpModal'
 import SystemStatusModal from './SystemStatusModal'
+import QuizBankModal from './QuizBankModal'
+import AdaptiveQuizModal from './AdaptiveQuizModal'
+import QuickReviewModal from './QuickReviewModal'
 
 /**
  * Sitemap Footer Component (Tidwell - Designing Interfaces 2nd Edition, tr. 85, 110)
@@ -35,6 +38,9 @@ export default function Footer() {
   // Trạng thái hiển thị modal chức năng từ chân trang
   const [showKeyboardHelp, setShowKeyboardHelp] = useState(false)
   const [showSystemStatus, setShowSystemStatus] = useState(false)
+  const [showQuizBank, setShowQuizBank] = useState(false)
+  const [showAdaptiveModal, setShowAdaptiveModal] = useState(false)
+  const [showQuickReview, setShowQuickReview] = useState(false)
 
   // Tình huống biên 1: Không hiển thị footer trong màn hình phòng thi đang làm bài (PlayQuiz)
   // để tránh việc thí sinh bấm nhầm rời phòng thi kích hoạt gian lận/hủy bài làm
@@ -103,23 +109,23 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2 text-xs">
                 <li>
-                  <Link
-                    to="/dashboard#quiz-library"
-                    onClick={(e) => handleDashboardHashClick(e, 'quiz-library')}
-                    className="hover:text-brand-600 dark:hover:text-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => setShowQuizBank(true)}
+                    className="hover:text-brand-600 dark:hover:text-white transition-colors text-left"
                   >
                     Kho đề thi trắc nghiệm
-                  </Link>
+                  </button>
                 </li>
                 <li>
-                  <Link
-                    to="/dashboard?filter=adaptive#quiz-library"
-                    onClick={(e) => handleDashboardHashClick(e, 'quiz-library')}
-                    className="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-1"
+                  <button
+                    type="button"
+                    onClick={() => setShowAdaptiveModal(true)}
+                    className="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-1 text-left"
                   >
                     <span>Khảo thí thích ứng (CAT)</span>
                     <span className="text-[10px] px-1.5 py-0.2 rounded bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 font-bold">Elo</span>
-                  </Link>
+                  </button>
                 </li>
                 {isTeacherOrAdmin && (
                   <li>
@@ -130,13 +136,13 @@ export default function Footer() {
                   </li>
                 )}
                 <li>
-                  <Link
-                    to="/dashboard#quick-review"
-                    onClick={(e) => handleDashboardHashClick(e, 'quick-review')}
-                    className="hover:text-brand-600 dark:hover:text-white transition-colors"
+                  <button
+                    type="button"
+                    onClick={() => setShowQuickReview(true)}
+                    className="hover:text-brand-600 dark:hover:text-white transition-colors text-left"
                   >
                     Ôn tập nhanh thông minh
-                  </Link>
+                  </button>
                 </li>
                 <li>
                   <Link to="/my-results" className="hover:text-brand-600 dark:hover:text-white transition-colors">
@@ -265,6 +271,24 @@ export default function Footer() {
       <SystemStatusModal
         isOpen={showSystemStatus}
         onClose={() => setShowSystemStatus(false)}
+      />
+
+      {/* Modal Kho Ngân Hàng Đề Thi Trắc Nghiệm */}
+      <QuizBankModal
+        isOpen={showQuizBank}
+        onClose={() => setShowQuizBank(false)}
+      />
+
+      {/* Modal Khảo Thí Thích Ứng (CAT - Elo/IRT) */}
+      <AdaptiveQuizModal
+        isOpen={showAdaptiveModal}
+        onClose={() => setShowAdaptiveModal(false)}
+      />
+
+      {/* Modal Ôn Tập Nhanh Thông Minh (5 Phút Micro-learning) */}
+      <QuickReviewModal
+        isOpen={showQuickReview}
+        onClose={() => setShowQuickReview(false)}
       />
     </>
   )

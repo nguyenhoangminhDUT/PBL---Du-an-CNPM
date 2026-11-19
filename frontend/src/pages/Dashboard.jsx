@@ -773,14 +773,15 @@ export default function Dashboard() {
       const hashId = location.hash.replace('#', '')
       if (hashId === 'recent-submissions') {
         setActiveTab('submissions')
-      } else if (hashId === 'quiz-library') {
-        setActiveTab('browse')
+      } else if (hashId === 'quiz-library' || hashId === 'quiz-library-hub' || hashId === 'main-quizzes-hub') {
+        setActiveTab('main')
       } else if (hashId === 'quick-review') {
         setActiveTab('main')
       }
 
       const timer = setTimeout(() => {
-        const el = document.getElementById(hashId)
+        const targetId = (hashId === 'quiz-library' || hashId === 'quiz-library-hub') ? 'main-quizzes-hub' : hashId
+        const el = document.getElementById(targetId) || document.getElementById(hashId)
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' })
           el.classList.add('ring-4', 'ring-brand-500', 'transition-all', 'duration-700')
@@ -793,9 +794,9 @@ export default function Dashboard() {
     const params = new URLSearchParams(location.search)
     const filter = params.get('filter')
     if (filter === 'adaptive' || filter === 'cat') {
-      setActiveTab('browse')
+      setActiveTab('main')
       const timer = setTimeout(() => {
-        const el = document.getElementById('quiz-library')
+        const el = document.getElementById('main-quizzes-hub') || document.getElementById('quiz-library')
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'start' })
           el.classList.add('ring-4', 'ring-purple-500', 'transition-all', 'duration-700')
@@ -2503,7 +2504,7 @@ export default function Dashboard() {
           </div>
 
           {/* Khu vực ôn nhanh 5 phút. */}
-          {!isAdmin && <section id="quick-review" className="quick-review-panel mb-6">
+          <section id="quick-review" className="quick-review-panel mb-6 scroll-mt-24">
             <div className="quick-review-mark">
                 <span>05</span>
                 <small>phút</small>
@@ -2530,7 +2531,7 @@ export default function Dashboard() {
                 Chọn đề ôn tập <ArrowRight size={15} />
               </button>
             )}
-          </section>}
+          </section>
 
           {/* Đề được làm nhiều */}
           {popularQuizzes.length > 0 && (
@@ -2655,7 +2656,7 @@ export default function Dashboard() {
           </section>}
 
           {/* TITLED SECTION: ALL QUIZZES WITH FILTERS & ALTERNATIVE VIEWS */}
-          <div>
+          <div id="main-quizzes-hub" className="scroll-mt-24">
             {/* Ribbon: Filter Controls + Search + Grid/Table Toggle */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 p-4 rounded-2xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/8">
               <div className="flex items-center gap-3 flex-1 flex-wrap">
