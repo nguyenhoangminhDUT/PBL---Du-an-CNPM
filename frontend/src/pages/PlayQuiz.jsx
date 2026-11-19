@@ -105,7 +105,7 @@ export default function PlayQuiz() {
   // Chế độ Ôn tập (Practice Mode) vs Chế độ Thi thử (Exam Mode) vs Chế độ Thích ứng (Adaptive Mode)
   const initialIsPractice = searchParams.get('mode') === 'practice' || searchParams.get('practice') === 'true'
   const initialIsAdaptive = searchParams.get('mode') === 'adaptive' || searchParams.get('adaptive') === 'true'
-  const [isPracticeMode, setIsPracticeMode] = useState(initialIsPractice)
+  const [isPracticeMode, setIsPracticeMode] = useState(initialIsAdaptive ? false : initialIsPractice)
   const [practiceDifficulty, setPracticeDifficulty] = useState('all') // 'all' | 'easy' | 'medium' | 'hard'
   const [practiceTopic, setPracticeTopic] = useState('all') // 'all' | 'SE1' | 'SE2' | 'SE3'
 
@@ -397,6 +397,7 @@ export default function PlayQuiz() {
 
       if (isAdaptiveQuiz) {
         setIsAdaptive(true)
+        setIsPracticeMode(false) // Đang thi thích ứng (CAT): Tuyệt đối không bật chế độ ôn tập để bảo mật phòng thi
         setQuizLocked(false)
         setScheduledMessage('')
         try {
@@ -1422,11 +1423,19 @@ export default function PlayQuiz() {
 
           {/* Quick Action Buttons */}
           <div className="flex items-center gap-3">
-            {/* Huy hiệu định danh loại đề: Ôn tập vs Thi chính thức (Tuyệt đối không cho phép đổi chế độ để chống lộ đề) */}
-            {isPracticeMode ? (
+            {/* Huy hiệu định danh loại đề: Thích ứng vs Ôn tập vs Thi chính thức */}
+            {isAdaptive ? (
+              <div
+                className="flex items-center gap-2 rounded-xl bg-purple-600 px-3 py-1.5 text-xs font-bold text-white shadow-sm"
+                title="Khảo thí thích ứng (CAT): Tự động điều phối câu hỏi phù hợp với năng lực"
+              >
+                <Sparkles size={15} />
+                <span>Khảo thí thích ứng (CAT)</span>
+              </div>
+            ) : isPracticeMode ? (
               <div
                 className="flex items-center gap-2 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white"
-                title="Góc Ôn Tập & Tự Luyện: Xem đúng/sai và lời giải thích chi tiết tức thì"
+                title="Góc Ôn Tập & Tự Luyện: Rèn luyện kiến thức tự do"
               >
                 <Lightbulb size={15} />
                 <span>Góc ôn tập và tự luyện</span>
@@ -1543,96 +1552,6 @@ export default function PlayQuiz() {
           </div>
         </div>
 
-        {/* Practice Mode Toolbar: Lọc theo Độ khó & Lọc theo Chương SE1, SE2, SE3 & Thống kê trực tiếp */}
-        {isPracticeMode && (
-          <div className="mb-6 rounded-2xl border border-brand-200 bg-brand-50/60 p-4 shadow-sm dark:border-brand-500/20 dark:bg-brand-500/5">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-              {/* Left: Filters */}
-              <div className="flex flex-wrap items-center gap-4">
-                {/* Topic / Chapter Filter */}
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="font-semibold text-slate-700 dark:text-white/80 flex items-center gap-1">
-                    <BookOpen size={14} className="text-emerald-600 dark:text-emerald-400" />
-                    Chuyên đề ôn tập:
-                  </span>
-                  <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-white/10 p-1 border border-slate-300 dark:border-white/10 flex-wrap">
-                    {[
-                      { key: 'all', label: `Tất cả (${displayQuestions.length} câu)` },
-                      { key: 'midterm', label: 'Giữa kỳ (SE1–3)' },
-                      { key: 'SE1', label: 'SE1: Tổng quan' },
-                      { key: 'SE2', label: 'SE2: Mô hình PM' },
-                      { key: 'SE3', label: 'SE3: Yêu cầu SRS' },
-                      { key: 'SE4', label: 'SE4: Thiết kế' },
-                      { key: 'SE5', label: 'SE5: Kiểm thử' }
-                    ].map(t => (
-                      <button
-                        key={t.key}
-                        type="button"
-                        onClick={() => { setPracticeTopic(t.key); setCurrentIdx(0); }}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
-                          practiceTopic === t.key
-                            ? 'bg-brand-600 text-white font-bold shadow-sm'
-                            : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {t.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Difficulty Filter */}
-                <div className="flex items-center gap-2 text-xs">
-                  <span className="font-semibold text-slate-700 dark:text-white/80">Độ khó:</span>
-                  <div className="inline-flex rounded-xl bg-slate-200/80 dark:bg-white/10 p-1 border border-slate-300 dark:border-white/10">
-                    {[
-                      { key: 'all', label: 'Tất cả' },
-                      { key: 'easy', label: 'Dễ' },
-                      { key: 'medium', label: 'Trung bình' },
-                      { key: 'hard', label: 'Khó' }
-                    ].map(d => (
-                      <button
-                        key={d.key}
-                        type="button"
-                        onClick={() => { setPracticeDifficulty(d.key); setCurrentIdx(0); }}
-                        className={`px-2.5 py-1 rounded-lg text-xs font-medium transition-all ${
-                          practiceDifficulty === d.key
-                            ? 'bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 font-bold shadow-sm'
-                            : 'text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white'
-                        }`}
-                      >
-                        {d.label}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              {/* Right: Live Practice Stats */}
-              <div className="flex items-center gap-2.5 text-xs flex-wrap">
-                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/80 dark:bg-white/5 border border-slate-200 dark:border-white/10">
-                  <span className="text-slate-500 dark:text-white/50">Đã làm:</span>
-                  <strong className="font-mono text-slate-900 dark:text-white">{practiceStats.answered}/{practiceStats.total} câu</strong>
-                </div>
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-300 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-                  <span>Đúng: <strong>{practiceStats.correct}</strong></span>
-                </div>
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-500/30 text-red-700 dark:text-red-300 font-semibold">
-                  <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                  <span>Sai: <strong>{practiceStats.wrong}</strong></span>
-                </div>
-                {practiceStats.answered > 0 && (
-                  <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-brand-50 dark:bg-brand-950/40 border border-brand-300 dark:border-brand-500/30 text-brand-700 dark:text-brand-300 font-bold">
-                    <Award size={14} />
-                    <span>{practiceStats.accuracy}%</span>
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
-
         {/* Global Progress Bar hoặc Adaptive HUD */}
         <div className="mb-6">
           {isAdaptive ? (
@@ -1657,23 +1576,17 @@ export default function PlayQuiz() {
                   </div>
                 </div>
 
-                {/* Theta Gauge / Rating Badge */}
-                <div className="flex items-center gap-3">
-                  <div className="text-right">
-                    <div className="text-[10px] font-bold uppercase text-slate-500 dark:text-white/50 tracking-wider">
-                      Năng lực ước lượng (θ)
+                {/* Bảo mật phòng thi: Ẩn theta và biến thiên điểm số sau mỗi câu, chỉ công bố khi nộp bài */}
+                <div className="flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-white/90 dark:bg-white/10 border border-slate-200 dark:border-white/10 shadow-sm">
+                  <ShieldCheck size={18} className="text-emerald-500 shrink-0" />
+                  <div className="text-left sm:text-right">
+                    <div className="text-[11px] font-bold text-slate-900 dark:text-white">
+                      Bảo mật phòng thi
                     </div>
-                    <div className="flex items-center gap-1.5 justify-end">
-                      <span className="font-mono font-black text-lg text-brand-600 dark:text-brand-400">
-                        {adaptiveTheta}
-                      </span>
-                      <span className="text-xs font-semibold px-2 py-0.5 rounded-md bg-white dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-800 dark:text-white">
-                        {getProficiencyLabel(adaptiveTheta)}
-                      </span>
+                    <div className="text-[10px] text-slate-500 dark:text-white/60">
+                      Điểm số & Năng lực tổng kết sẽ công bố khi nộp bài
                     </div>
                   </div>
-
-                  {/* Bảo mật phòng thi: Ẩn biến thiên điểm số sau mỗi câu, chỉ công bố khi nộp bài */}
                 </div>
               </div>
             </div>
@@ -1701,7 +1614,7 @@ export default function PlayQuiz() {
                     </span>
                     {currentQ?.difficulty && (
                       <span className="ml-2 text-[11px] text-slate-400 dark:text-white/30 capitalize">
-                        · {currentQ.difficulty} {isAdaptive && currentQ.difficultyRating ? `(${currentQ.difficultyRating} Elo)` : ''}
+                        · {currentQ.difficulty}
                       </span>
                     )}
                     {currentQ?.questionType === 'multiple_choice' && (
@@ -2014,15 +1927,21 @@ export default function PlayQuiz() {
                     </div>
                   </div>
 
-                  <div className="p-3 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-4">
-                    <div className="flex justify-between items-center mb-1">
-                      <span className="text-slate-600 dark:text-white/60">Năng lực hiện tại (θ):</span>
-                      <span className="font-mono font-bold text-slate-900 dark:text-white">{adaptiveTheta}</span>
+                  <div className="p-3 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-4 space-y-1.5">
+                    <div className="flex justify-between items-center">
+                      <span className="text-slate-600 dark:text-white/70 font-medium">Trạng thái thích ứng:</span>
+                      <span className="font-semibold text-brand-600 dark:text-brand-400 flex items-center gap-1">
+                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Đang diễn ra
+                      </span>
                     </div>
-                    <div className="flex justify-between items-center text-[11px]">
-                      <span className="text-slate-500 dark:text-white/50">Phân loại:</span>
-                      <span className="font-semibold text-brand-600 dark:text-brand-400">{getProficiencyLabel(adaptiveTheta)}</span>
+                    <div className="flex justify-between items-center text-[11px] text-slate-500 dark:text-white/60">
+                      <span>Mô hình đo lường:</span>
+                      <span className="font-mono font-medium">Elo-IRT Cân bằng</span>
                     </div>
+                    <p className="text-[10px] text-slate-500 dark:text-white/50 pt-1 border-t border-brand-500/10 leading-relaxed">
+                      Điểm năng lực và kết quả từng câu được bảo mật tuyệt đối cho đến khi nộp bài.
+                    </p>
                   </div>
 
                   <h4 className="text-xs font-bold text-slate-700 dark:text-white/70 uppercase tracking-wider mb-2">
@@ -2186,15 +2105,14 @@ export default function PlayQuiz() {
           <div className="p-3.5 max-h-[70vh] overflow-y-auto">
             {isAdaptive ? (
               <div>
-                <div className="p-2.5 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-3">
-                  <div className="flex justify-between items-center mb-1">
-                    <span className="text-slate-600 dark:text-white/60">Năng lực θ:</span>
-                    <span className="font-mono font-bold text-slate-900 dark:text-white">{adaptiveTheta}</span>
+                <div className="p-2.5 rounded-xl bg-brand-50/50 dark:bg-brand-950/20 border border-brand-500/20 text-xs mb-3 space-y-1">
+                  <div className="flex justify-between items-center">
+                    <span className="text-slate-600 dark:text-white/70 font-medium">Trạng thái:</span>
+                    <span className="font-semibold text-brand-600 dark:text-brand-400 text-[11px]">Đang thích ứng</span>
                   </div>
-                  <div className="flex justify-between items-center text-[11px]">
-                    <span className="text-slate-500 dark:text-white/50">Phân loại:</span>
-                    <span className="font-semibold text-brand-600 dark:text-brand-400">{getProficiencyLabel(adaptiveTheta)}</span>
-                  </div>
+                  <p className="text-[10px] text-slate-500 dark:text-white/50 leading-relaxed">
+                    Năng lực (θ) và kết quả được bảo mật đến khi nộp bài.
+                  </p>
                 </div>
 
                 <h4 className="text-[11px] font-bold text-slate-700 dark:text-white/70 uppercase tracking-wider mb-2">
@@ -2339,8 +2257,9 @@ export default function PlayQuiz() {
                   Bối cảnh và khái niệm
                 </h4>
                 <p className="text-slate-600 dark:text-white/70">
-                  {currentQ?.explanation ||
-                    'Trong kỹ thuật phần mềm và kiến trúc hệ thống, việc nắm vững nguyên lý hoạt động cốt lõi giúp các kỹ sư thiết kế phần mềm linh hoạt, có tính mở rộng cao và hạn chế nợ kỹ thuật phát sinh theo thời gian.'}
+                  {isTeacherOrAdmin
+                    ? (currentQ?.explanation || 'Trong kỹ thuật phần mềm và kiến trúc hệ thống, việc nắm vững nguyên lý hoạt động cốt lõi giúp các kỹ sư thiết kế phần mềm linh hoạt, có tính mở rộng cao.')
+                    : 'Bối cảnh học phần: Câu hỏi này đánh giá năng lực hiểu biết và vận dụng kiến thức chuyên ngành. Thí sinh lưu ý phân tích kỹ đề bài và vận dụng lý thuyết cốt lõi để đưa ra lựa chọn chính xác nhất.'}
                 </p>
               </div>
 
