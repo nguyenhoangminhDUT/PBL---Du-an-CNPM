@@ -39,3 +39,7 @@ CREATE TABLE IF NOT EXISTS activation_otps (
 );
 
 CREATE INDEX IF NOT EXISTS idx_activation_otps_user ON activation_otps(user_id, student_id);
+
+-- 5. Enforce unique student_code per classroom (Prevent duplicate MSSV within the same class)
+CREATE UNIQUE INDEX IF NOT EXISTS idx_classroom_students_unique_code
+ON classroom_students (classroom_id, student_code);

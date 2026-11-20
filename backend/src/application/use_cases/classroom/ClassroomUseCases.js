@@ -331,8 +331,29 @@ class AddStudentToClassroomUseCase {
       throw new ValidationError('Cần cung cấp Email hoặc Mã số sinh viên (MSSV)');
     }
 
-    // Kiểm tra xem sinh viên đã có tài khoản trong DB chưa
-    let userRes = await query('SELECT * FROM users WHERE email = $1', [targetEmail]);
+    // 1. Kiểm tra xem sinh viên đã có trong lớp học phần này chưa
+    const existingEnrollment = await query(`
+      SELECT * FROM classroom_students
+      WHERE classroom_id = $1 AND (student_code = $2 OR (student_id IN (
+        SELECT id FROM users WHERE student_id = $2 OR username = $2 OR LOWER(email) = LOWER($3)
+      )))
+      LIMIT 1
+    `, [classroomId, cleanCode, targetEmail]);
+
+    if (existingEnrollment.rows.length > 0) {
+      throw new ConflictError(`Sinh viên có MSSV "${cleanCode}" đã có sẵn trong lớp học phần này rồi.`);
+    }
+
+    // 2. Kiểm tra xem sinh viên đã có tài khoản trong DB chưa
+    let userRes = await query(`
+      SELECT * FROM users 
+      WHERE (student_id = $1 AND $1 != '') 
+         OR (username = $1 AND $1 != '') 
+         OR LOWER(email) = LOWER($2) 
+         OR LOWER(email) LIKE $3
+      ORDER BY (CASE WHEN student_id = $1 THEN 1 WHEN LOWER(email) = LOWER($2) THEN 2 ELSE 3 END)
+      LIMIT 1
+    `, [cleanCode, targetEmail, `${cleanCode}@%`]);
     let student = userRes.rows[0];
 
     // Nếu chưa có, tự động tạo tài khoản Sinh viên DUT
@@ -343,11 +364,24 @@ class AddStudentToClassroomUseCase {
       const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(targetEmail)}`;
 
       const insertRes = await query(`
-        INSERT INTO users (name, email, password_hash, role, avatar, status)
-        VALUES ($1, $2, $3, 'student', $4, 'active')
+        INSERT INTO users (name, email, username, student_id, password_hash, role, avatar, status, must_change_password)
+        VALUES ($1, $2, $3, $3, $4, 'student', $5, 'active', true)
         RETURNING *
-      `, [defaultName, targetEmail, passwordHash, avatarUrl]);
+      `, [defaultName, targetEmail, cleanCode || null, passwordHash, avatarUrl]);
       student = insertRes.rows[0];
+
+      if (cleanCode) {
+        await query(`
+          INSERT INTO students (user_id, student_id, full_name)
+          VALUES ($1, $2, $3)
+          ON CONFLICT (student_id) DO UPDATE SET full_name = COALESCE(EXCLUDED.full_name, students.full_name)
+        `, [student.id, cleanCode, defaultName]);
+      }
+    } else if (cleanCode && !student.student_id) {
+      await query(`
+        UPDATE users SET student_id = $1, username = COALESCE(username, $1) WHERE id = $2
+      `, [cleanCode, student.id]);
+      student.student_id = cleanCode;
     }
 
     // Kiểm tra trùng lịch học của sinh viên
@@ -374,13 +408,13 @@ class AddStudentToClassroomUseCase {
       }
     }
 
-    // Thêm sinh viên vào lớp học phần
+    // Thêm sinh viên vào lớp học phần (đảm bảo không bao giờ trùng lặp)
     await query(`
       INSERT INTO classroom_students (classroom_id, student_id, student_code, student_class, status)
       VALUES ($1, $2, $3, $4, 'enrolled')
-      ON CONFLICT (classroom_id, student_id) 
+      ON CONFLICT (classroom_id, student_code) 
       DO UPDATE SET 
-        student_code = EXCLUDED.student_code,
+        student_id = EXCLUDED.student_id,
         student_class = EXCLUDED.student_class,
         status = 'enrolled'
     `, [classroomId, student.id, cleanCode || targetEmail.split('@')[0], (studentClass || '22T_DT1').trim()]);
@@ -443,17 +477,48 @@ class BatchAddStudentsUseCase {
         if (!name) name = `Sinh viên ${code || email.split('@')[0]}`;
 
         // Kiểm tra hoặc tạo user
-        let userRes = await query('SELECT * FROM users WHERE email = $1', [email]);
+        let userRes = await query(`
+          SELECT * FROM users 
+          WHERE (student_id = $1 AND $1 != '') 
+             OR (username = $1 AND $1 != '') 
+             OR LOWER(email) = LOWER($2) 
+          LIMIT 1
+        `, [code, email]);
         let student = userRes.rows[0];
+
+        // Kiểm tra xem sinh viên đã có sẵn trong lớp học phần này chưa
+        const existingEnrollment = await query(`
+          SELECT * FROM classroom_students
+          WHERE classroom_id = $1 AND (student_code = $2 OR (student_id = $3 AND $3 IS NOT NULL))
+          LIMIT 1
+        `, [classroomId, code, student?.id]);
+
+        if (existingEnrollment.rows.length > 0) {
+          errors.push(`Dòng ${i + 1} (MSSV ${code}): Sinh viên đã có sẵn trong lớp học phần này`);
+          continue;
+        }
 
         if (!student) {
           const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(email)}`;
           const insertRes = await query(`
-            INSERT INTO users (name, email, password_hash, role, avatar, status)
-            VALUES ($1, $2, $3, 'student', $4, 'active')
+            INSERT INTO users (name, email, username, student_id, password_hash, role, avatar, status, must_change_password)
+            VALUES ($1, $2, $3, $3, $4, 'student', $5, 'active', true)
             RETURNING *
-          `, [name, email, defaultPasswordHash, avatarUrl]);
+          `, [name, email, code || null, defaultPasswordHash, avatarUrl]);
           student = insertRes.rows[0];
+
+          if (code) {
+            await query(`
+              INSERT INTO students (user_id, student_id, full_name)
+              VALUES ($1, $2, $3)
+              ON CONFLICT (student_id) DO UPDATE SET full_name = COALESCE(EXCLUDED.full_name, students.full_name)
+            `, [student.id, code, name]);
+          }
+        } else if (code && !student.student_id) {
+          await query(`
+            UPDATE users SET student_id = $1, username = COALESCE(username, $1) WHERE id = $2
+          `, [code, student.id]);
+          student.student_id = code;
         }
 
         // Kiểm tra trùng lịch học của sinh viên
@@ -481,13 +546,13 @@ class BatchAddStudentsUseCase {
           }
         }
 
-        // Thêm vào lớp
+        // Thêm vào lớp (đảm bảo không trùng lặp MSSV)
         await query(`
           INSERT INTO classroom_students (classroom_id, student_id, student_code, student_class, status)
           VALUES ($1, $2, $3, $4, 'enrolled')
-          ON CONFLICT (classroom_id, student_id)
+          ON CONFLICT (classroom_id, student_code)
           DO UPDATE SET 
-            student_code = EXCLUDED.student_code,
+            student_id = EXCLUDED.student_id,
             student_class = EXCLUDED.student_class,
             status = 'enrolled'
         `, [classroomId, student.id, code, sClass]);
