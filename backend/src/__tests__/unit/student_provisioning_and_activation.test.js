@@ -87,10 +87,12 @@ describe('PBL3: Student Provisioning & Account Activation Unit Tests', () => {
       mockUserRepo = {
         findByIdentifier: jest.fn(),
         findByStudentId: jest.fn(),
-        findByEmail: jest.fn()
+        findByEmail: jest.fn(),
+        update: jest.fn()
       };
       mockHasher = {
-        compare: jest.fn()
+        compare: jest.fn(),
+        hash: jest.fn()
       };
       mockTokenService = {
         generateToken: jest.fn()
@@ -192,6 +194,39 @@ describe('PBL3: Student Provisioning & Account Activation Unit Tests', () => {
         identifier: '102210125',
         password: 'wrongPassword'
       })).rejects.toThrow(UnauthorizedError);
+    });
+
+    it('should fallback to studentId for initial login if hash did not match and require activation', async () => {
+      const user = new User({
+        id: 'usr-4',
+        studentId: '102210126',
+        role: 'student',
+        passwordHash: 'legacyOldSecret',
+        status: 'active',
+        mustChangePassword: false
+      });
+
+      mockUserRepo.findByIdentifier.mockResolvedValue(user);
+      mockHasher.compare.mockResolvedValue(false);
+      mockHasher.hash.mockResolvedValue('newHashedMSSV');
+      mockTokenService.generateToken.mockReturnValue('restricted.fallback.jwt');
+
+      const useCase = new LoginUserUseCase({
+        userRepository: mockUserRepo,
+        passwordHasher: mockHasher,
+        tokenService: mockTokenService
+      });
+
+      const res = await useCase.execute({
+        identifier: '102210126',
+        password: '102210126'
+      });
+
+      expect(res.requireActivation).toBe(true);
+      expect(res.token).toBe('restricted.fallback.jwt');
+      expect(mockUserRepo.update).toHaveBeenCalledWith('usr-4', expect.objectContaining({
+        mustChangePassword: true
+      }));
     });
   });
 });

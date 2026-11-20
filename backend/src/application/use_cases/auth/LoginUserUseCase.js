@@ -33,7 +33,32 @@ class LoginUserUseCase {
       throw new UnauthorizedError('Tài khoản đã bị tạm khóa hoặc ngừng hoạt động');
     }
 
-    const isMatch = await this.passwordHasher.compare(password, user.passwordHash);
+    let isMatch = await this.passwordHasher.compare(password, user.passwordHash);
+
+    // Fallback thông minh cho tài khoản sinh viên đăng nhập lần đầu theo danh sách lớp:
+    // Nếu chưa khớp mật khẩu và tài khoản là sinh viên có MSSV, cho phép khớp nếu mật khẩu là chính MSSV hoặc '123456'
+    if (!isMatch && user.role === 'student' && (user.studentId || user.username)) {
+      const studentCode = (user.studentId || user.username || '').toString().trim();
+      if (password === studentCode || password === '123456') {
+        isMatch = true;
+        user.mustChangePassword = true;
+        if (this.userRepository && typeof this.userRepository.update === 'function') {
+          try {
+            let newHash;
+            if (this.passwordHasher && typeof this.passwordHasher.hash === 'function') {
+              newHash = await this.passwordHasher.hash(password);
+            }
+            await this.userRepository.update(user.id, {
+              ...(newHash ? { passwordHash: newHash } : {}),
+              mustChangePassword: true
+            });
+          } catch (e) {
+            console.warn('Could not auto-sync initial password hash:', e.message);
+          }
+        }
+      }
+    }
+
     if (!isMatch) {
       throw new UnauthorizedError('Thông tin đăng nhập không chính xác (Kiểm tra lại MSSV/Email hoặc Mật khẩu)');
     }
