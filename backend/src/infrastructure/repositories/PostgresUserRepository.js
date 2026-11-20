@@ -9,10 +9,13 @@ class PostgresUserRepository extends IUserRepository {
       id: row.id,
       name: row.name,
       email: row.email,
+      username: row.username,
+      studentId: row.student_id,
       passwordHash: row.password_hash,
       role: row.role,
       avatar: row.avatar,
       status: row.status,
+      mustChangePassword: row.must_change_password,
       createdAt: row.created_at,
       updatedAt: row.updated_at
     });
@@ -24,23 +27,47 @@ class PostgresUserRepository extends IUserRepository {
   }
 
   async findByEmail(email) {
+    if (!email) return null;
     const res = await query('SELECT * FROM users WHERE LOWER(email) = LOWER($1)', [email]);
+    return this._mapRowToEntity(res.rows[0]);
+  }
+
+  async findByStudentId(studentId) {
+    if (!studentId) return null;
+    const cleanId = String(studentId).trim();
+    const res = await query('SELECT * FROM users WHERE student_id = $1 OR username = $1', [cleanId]);
+    return this._mapRowToEntity(res.rows[0]);
+  }
+
+  async findByIdentifier(identifier) {
+    if (!identifier) return null;
+    const clean = String(identifier).trim();
+    if (clean.includes('@')) {
+      return this.findByEmail(clean);
+    }
+    const res = await query(`
+      SELECT * FROM users 
+      WHERE student_id = $1 OR username = $1 OR LOWER(email) = LOWER($1)
+    `, [clean]);
     return this._mapRowToEntity(res.rows[0]);
   }
 
   async create(userEntity) {
     const sql = `
-      INSERT INTO users (name, email, password_hash, role, avatar, status)
-      VALUES ($1, $2, $3, $4, $5, $6)
+      INSERT INTO users (name, email, username, student_id, password_hash, role, avatar, status, must_change_password)
+      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
       RETURNING *
     `;
     const values = [
       userEntity.name,
-      userEntity.email,
+      userEntity.email || null,
+      userEntity.username || userEntity.studentId || null,
+      userEntity.studentId || userEntity.username || null,
       userEntity.passwordHash,
-      userEntity.role,
+      userEntity.role || 'student',
       userEntity.avatar,
-      userEntity.status || 'active'
+      userEntity.status || 'active',
+      Boolean(userEntity.mustChangePassword)
     ];
     const res = await query(sql, values);
     return this._mapRowToEntity(res.rows[0]);
@@ -55,6 +82,22 @@ class PostgresUserRepository extends IUserRepository {
       fields.push(`name = $${idx++}`);
       values.push(updates.name);
     }
+    if (updates.email !== undefined) {
+      fields.push(`email = $${idx++}`);
+      values.push(updates.email ? updates.email.toLowerCase().trim() : null);
+    }
+    if (updates.username !== undefined) {
+      fields.push(`username = $${idx++}`);
+      values.push(updates.username);
+    }
+    if (updates.studentId !== undefined || updates.student_id !== undefined) {
+      fields.push(`student_id = $${idx++}`);
+      values.push(updates.studentId || updates.student_id);
+    }
+    if (updates.mustChangePassword !== undefined || updates.must_change_password !== undefined) {
+      fields.push(`must_change_password = $${idx++}`);
+      values.push(Boolean(updates.mustChangePassword ?? updates.must_change_password));
+    }
     if (updates.avatar !== undefined) {
       fields.push(`avatar = $${idx++}`);
       values.push(updates.avatar);
@@ -67,12 +110,14 @@ class PostgresUserRepository extends IUserRepository {
       fields.push(`role = $${idx++}`);
       values.push(updates.role);
     }
-    if (updates.passwordHash !== undefined) {
+    if (updates.passwordHash !== undefined || updates.password_hash !== undefined) {
       fields.push(`password_hash = $${idx++}`);
-      values.push(updates.passwordHash);
+      values.push(updates.passwordHash || updates.password_hash);
     }
 
-    if (fields.length === 0) return this.findById(id);
+    fields.push(`updated_at = CURRENT_TIMESTAMP`);
+
+    if (fields.length === 1) return this.findById(id);
 
     values.push(id);
     const sql = `UPDATE users SET ${fields.join(', ')} WHERE id = $${idx} RETURNING *`;
@@ -99,7 +144,7 @@ class PostgresUserRepository extends IUserRepository {
       values.push(status);
     }
     if (search && search.trim()) {
-      conditions.push(`(name ILIKE $${idx} OR email ILIKE $${idx})`);
+      conditions.push(`(name ILIKE $${idx} OR email ILIKE $${idx} OR student_id ILIKE $${idx} OR username ILIKE $${idx})`);
       values.push(`%${search.trim()}%`);
       idx++;
     }
@@ -131,7 +176,7 @@ class PostgresUserRepository extends IUserRepository {
       values.push(status);
     }
     if (search && search.trim()) {
-      conditions.push(`(name ILIKE $${idx} OR email ILIKE $${idx})`);
+      conditions.push(`(name ILIKE $${idx} OR email ILIKE $${idx} OR student_id ILIKE $${idx} OR username ILIKE $${idx})`);
       values.push(`%${search.trim()}%`);
       idx++;
     }

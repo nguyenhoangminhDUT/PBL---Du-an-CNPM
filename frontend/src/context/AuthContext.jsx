@@ -15,8 +15,9 @@ export function AuthProvider({ children }) {
     // Check auth either via Bearer token or HttpOnly cookie
     api.get('/auth/me')
       .then(res => {
-        setUser(res.data.user)
-        localStorage.setItem('wg_user', JSON.stringify(res.data.user))
+        const u = res.data.user
+        setUser(u)
+        localStorage.setItem('wg_user', JSON.stringify(u))
       })
       .catch(() => {
         const cached = localStorage.getItem('wg_user')
@@ -36,37 +37,67 @@ export function AuthProvider({ children }) {
       .finally(() => setLoading(false))
   }, [])
 
-  const login = async (email, password) => {
-    const res = await api.post('/auth/login', { email, password })
-    const { token, user } = res.data
+  const login = async (identifier, password) => {
+    const res = await api.post('/auth/login', {
+      identifier: identifier.trim(),
+      email: identifier.trim(),
+      studentId: identifier.trim(),
+      password
+    })
+    const { token, user, requireActivation } = res.data
     if (token) {
       localStorage.setItem('wg_token', token)
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`
     }
-    setUser(user)
-    return user
+    const finalUser = {
+      ...user,
+      requireActivation: Boolean(requireActivation || user?.mustChangePassword || user?.must_change_password)
+    }
+    setUser(finalUser)
+    localStorage.setItem('wg_user', JSON.stringify(finalUser))
+    return { user: finalUser, requireActivation: finalUser.requireActivation }
   }
 
-  const register = async (name, email, password, role) => {
-    const res = await api.post('/auth/register', { name, email, password, role })
+  const sendActivationOtp = async (email) => {
+    const res = await api.post('/auth/send-activation-otp', { email })
+    return res.data
+  }
+
+  const completeActivation = async ({ email, otpCode, newPassword, fullName }) => {
+    const res = await api.post('/auth/complete-activation', {
+      email,
+      otpCode,
+      newPassword,
+      fullName
+    })
     const { token, user } = res.data
     if (token) {
       localStorage.setItem('wg_token', token)
       api.defaults.headers.common['Authorization'] = `Bearer ${token}`
     }
-    setUser(user)
-    return user
+    const activeUser = { ...user, requireActivation: false, mustChangePassword: false }
+    setUser(activeUser)
+    localStorage.setItem('wg_user', JSON.stringify(activeUser))
+    return activeUser
   }
 
   const logout = () => {
     api.post('/auth/logout').catch(() => {})
     localStorage.removeItem('wg_token')
+    localStorage.removeItem('wg_user')
     delete api.defaults.headers.common['Authorization']
     setUser(null)
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+    <AuthContext.Provider value={{
+      user,
+      loading,
+      login,
+      sendActivationOtp,
+      completeActivation,
+      logout
+    }}>
       {children}
     </AuthContext.Provider>
   )

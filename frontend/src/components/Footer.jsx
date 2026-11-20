@@ -32,7 +32,7 @@ export default function Footer() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const { user } = useAuth()
-  const isAuthPage = ['/login', '/register'].includes(pathname)
+  const isAuthPage = ['/login', '/activate-account'].includes(pathname)
   const isExamPage = pathname.startsWith('/quiz/play')
 
   // Trạng thái hiển thị modal chức năng từ chân trang

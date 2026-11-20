@@ -14,7 +14,7 @@ api.interceptors.response.use(
       localStorage.removeItem('wg_token');
       delete api.defaults.headers.common['Authorization'];
       const path = window.location.pathname;
-      if (path !== '/login' && path !== '/register' && path !== '/') {
+      if (path !== '/login' && path !== '/activate-account' && path !== '/') {
         window.location.href = '/login?expired=1';
       }
     }

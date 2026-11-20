@@ -1,15 +1,26 @@
 class AuthController {
-  constructor({ registerUserUseCase, loginUserUseCase, getCurrentUserUseCase, changePasswordUseCase }) {
+  constructor({
+    registerUserUseCase,
+    loginUserUseCase,
+    getCurrentUserUseCase,
+    changePasswordUseCase,
+    sendActivationOtpUseCase,
+    completeAccountActivationUseCase
+  }) {
     this.registerUserUseCase = registerUserUseCase;
     this.loginUserUseCase = loginUserUseCase;
     this.getCurrentUserUseCase = getCurrentUserUseCase;
     this.changePasswordUseCase = changePasswordUseCase;
+    this.sendActivationOtpUseCase = sendActivationOtpUseCase;
+    this.completeAccountActivationUseCase = completeAccountActivationUseCase;
 
     this.register = this.register.bind(this);
     this.login = this.login.bind(this);
     this.logout = this.logout.bind(this);
     this.me = this.me.bind(this);
     this.changePassword = this.changePassword.bind(this);
+    this.sendActivationOtp = this.sendActivationOtp.bind(this);
+    this.completeActivation = this.completeActivation.bind(this);
   }
 
   setTokenCookie(res, token) {
@@ -23,13 +34,26 @@ class AuthController {
   }
 
   async register(req, res, next) {
+    // PUBLIC SELF-REGISTRATION IS REMOVED
+    return res.status(403).json({
+      success: false,
+      message: 'Tính năng tự do đăng ký tài khoản đã được đóng. Tài khoản sinh viên được cấp phát tự động theo danh sách lớp học phần.'
+    });
+  }
+
+  async login(req, res, next) {
     try {
-      const { name, email, password, role } = req.body;
-      const result = await this.registerUserUseCase.execute({ name, email, password, role });
+      const { email, password, studentId, identifier } = req.body;
+      const result = await this.loginUserUseCase.execute({
+        email,
+        password,
+        studentId,
+        identifier
+      });
       this.setTokenCookie(res, result.token);
-      res.status(201).json({
+      res.json({
         success: true,
-        message: 'Account created successfully',
+        message: result.requireActivation ? 'Tài khoản yêu cầu kích hoạt lần đầu' : 'Đăng nhập thành công',
         ...result
       });
     } catch (error) {
@@ -37,16 +61,31 @@ class AuthController {
     }
   }
 
-  async login(req, res, next) {
+  async sendActivationOtp(req, res, next) {
     try {
-      const { email, password } = req.body;
-      const result = await this.loginUserUseCase.execute({ email, password });
-      this.setTokenCookie(res, result.token);
-      res.json({
-        success: true,
-        message: 'Logged in successfully',
-        ...result
+      const { email } = req.body;
+      const result = await this.sendActivationOtpUseCase.execute({
+        currentUser: req.user,
+        email
       });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async completeActivation(req, res, next) {
+    try {
+      const { email, otpCode, newPassword, fullName } = req.body;
+      const result = await this.completeAccountActivationUseCase.execute({
+        currentUser: req.user,
+        email,
+        otpCode,
+        newPassword,
+        fullName
+      });
+      this.setTokenCookie(res, result.token);
+      res.json(result);
     } catch (error) {
       next(error);
     }

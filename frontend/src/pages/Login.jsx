@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
-import api from '../api'
 import {
   ArrowLeft,
   ArrowRight,
@@ -9,7 +8,9 @@ import {
   Eye,
   EyeOff,
   Loader2,
-  Sparkles
+  Sparkles,
+  ShieldCheck,
+  GraduationCap
 } from 'lucide-react'
 
 const demoAccounts = {
@@ -52,10 +53,15 @@ export default function Login() {
     setLoading(true)
 
     try {
-      await login(form.email.trim(), form.password)
-      navigate('/dashboard')
+      const res = await login(form.email.trim(), form.password)
+      if (res?.requireActivation) {
+        navigate('/activate-account', { replace: true })
+      } else {
+        navigate('/dashboard', { replace: true })
+      }
     } catch (err) {
-      setError(err.message === 'Invalid credentials' ? 'Email hoặc mật khẩu không chính xác.' : err.message)
+      const msg = err.response?.data?.message || err.message
+      setError(msg === 'Invalid credentials' ? 'MSSV/Email hoặc mật khẩu không chính xác.' : msg)
     } finally {
       setLoading(false)
     }
@@ -90,7 +96,7 @@ export default function Login() {
         <div className="login-box">
           <div className="login-step">
             <h1>Đăng nhập</h1>
-            <p className="login-subtitle">Nhập email và mật khẩu của bạn để vào DUTQuiz.</p>
+            <p className="login-subtitle">Nhập MSSV hoặc Email và mật khẩu của bạn để vào DUTQuiz.</p>
 
             {error && <div className="login-error" role="alert">{error}</div>}
 
@@ -98,14 +104,14 @@ export default function Login() {
               <div className="login-field">
                 <input
                   id="login-email"
-                  type="email"
+                  type="text"
                   placeholder=" "
-                  autoComplete="email"
+                  autoComplete="username"
                   required
                   value={form.email}
                   onChange={event => setForm(current => ({ ...current, email: event.target.value }))}
                 />
-                <label htmlFor="login-email">Địa chỉ email</label>
+                <label htmlFor="login-email">MSSV hoặc Địa chỉ Email</label>
               </div>
               <div className="login-field">
                 <input
@@ -147,7 +153,16 @@ export default function Login() {
               </div>
             </div>
 
-            <p className="login-register">Chưa có tài khoản? <Link to="/register">Đăng ký ngay</Link></p>
+            <div className="mt-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-slate-700 dark:text-amber-200 leading-relaxed space-y-1.5">
+              <div className="flex items-center gap-2 font-bold text-amber-600 dark:text-amber-400">
+                <GraduationCap size={16} />
+                <span>Quy chế Cấp phát Tài khoản Sinh viên:</span>
+              </div>
+              <p>
+                Tài khoản sinh viên được cấp phát tự động theo danh sách lớp học phần.
+                Mật khẩu lần đầu tiên bằng chính <strong>Mã số sinh viên (MSSV)</strong> của bạn.
+              </p>
+            </div>
           </div>
         </div>
       </section>

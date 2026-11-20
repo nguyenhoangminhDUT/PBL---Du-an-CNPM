@@ -1,3 +1,5 @@
+const SequentialStudentIdGenerator = require('../../domain/services/SequentialStudentIdGenerator');
+
 class ClassroomController {
   constructor({
     getClassroomsUseCase,
@@ -8,6 +10,7 @@ class ClassroomController {
     checkScheduleConflictUseCase,
     addStudentToClassroomUseCase,
     batchAddStudentsUseCase,
+    provisionStudentsToClassUseCase,
     removeStudentFromClassroomUseCase,
     assignQuizToClassroomUseCase,
     removeQuizFromClassroomUseCase,
@@ -21,6 +24,7 @@ class ClassroomController {
     this.checkScheduleConflictUseCase = checkScheduleConflictUseCase;
     this.addStudentToClassroomUseCase = addStudentToClassroomUseCase;
     this.batchAddStudentsUseCase = batchAddStudentsUseCase;
+    this.provisionStudentsToClassUseCase = provisionStudentsToClassUseCase;
     this.removeStudentFromClassroomUseCase = removeStudentFromClassroomUseCase;
     this.assignQuizToClassroomUseCase = assignQuizToClassroomUseCase;
     this.removeQuizFromClassroomUseCase = removeQuizFromClassroomUseCase;
@@ -34,6 +38,8 @@ class ClassroomController {
     this.checkConflict = this.checkConflict.bind(this);
     this.addStudent = this.addStudent.bind(this);
     this.batchAddStudents = this.batchAddStudents.bind(this);
+    this.provisionStudents = this.provisionStudents.bind(this);
+    this.generatePreview = this.generatePreview.bind(this);
     this.removeStudent = this.removeStudent.bind(this);
     this.assignQuiz = this.assignQuiz.bind(this);
     this.removeQuiz = this.removeQuiz.bind(this);
@@ -184,6 +190,47 @@ class ClassroomController {
         currentUser: req.user
       });
       res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async provisionStudents(req, res, next) {
+    try {
+      let { items, startStudentId, count, excludedIds, extraStudentIds } = req.body;
+      if ((!items || items.length === 0) && startStudentId && count) {
+        items = SequentialStudentIdGenerator.generate({
+          startStudentId,
+          count,
+          excludedIds,
+          extraStudentIds
+        });
+      }
+      const result = await this.provisionStudentsToClassUseCase.execute({
+        classroomId: req.params.id,
+        items,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  async generatePreview(req, res, next) {
+    try {
+      const { startStudentId, count, excludedIds, extraStudentIds } = req.body;
+      const items = SequentialStudentIdGenerator.generate({
+        startStudentId,
+        count,
+        excludedIds,
+        extraStudentIds
+      });
+      res.json({
+        success: true,
+        items,
+        count: items.length
+      });
     } catch (error) {
       next(error);
     }

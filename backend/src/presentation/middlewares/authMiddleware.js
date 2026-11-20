@@ -18,6 +18,22 @@ function createAuthMiddleware({ userRepository, tokenService }) {
 
       const decoded = tokenService.verifyToken(token);
 
+      // Chặn các token hạn chế chỉ phục vụ kích hoạt (scope: ACTIVATE_ONLY) truy cập vào route thông thường
+      if (decoded.scope === 'ACTIVATE_ONLY') {
+        const path = (req.originalUrl || req.path || '').split('?')[0];
+        const isActivationAllowed = path.endsWith('/send-activation-otp') ||
+                                    path.endsWith('/complete-activation') ||
+                                    path.endsWith('/me') ||
+                                    path.endsWith('/logout');
+        if (!isActivationAllowed) {
+          return res.status(403).json({
+            success: false,
+            code: 'ACCOUNT_ACTIVATION_REQUIRED',
+            message: 'Tài khoản yêu cầu kích hoạt và đổi mật khẩu lần đầu trước khi truy cập hệ thống'
+          });
+        }
+      }
+
       // Luôn đọc role/status từ DB thay vì tin vào payload JWT,
       // để việc đổi vai trò hoặc khóa tài khoản có hiệu lực ngay lập tức.
       const user = await userRepository.findById(decoded.id);

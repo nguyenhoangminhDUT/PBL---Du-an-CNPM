@@ -94,77 +94,20 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
     };
   });
 
-  describe('RegisterUserUseCase', () => {
-    it('should register a new user successfully and return token with safe user', async () => {
+  describe('RegisterUserUseCase & Public Registration Gate', () => {
+    it('should reject all public registration attempts with ForbiddenError as registration is closed', async () => {
       const useCase = new RegisterUserUseCase({
         userRepository: mockUserRepository,
         passwordHasher: mockPasswordHasher,
         tokenService: mockTokenService
       });
 
-      const result = await useCase.execute({
+      await expect(useCase.execute({
         name: 'Nguyen Van A',
         email: 'test@student.edu.vn',
         password: 'password123',
         role: 'student'
-      });
-
-      expect(result.token).toBe('mocked.jwt.token');
-      expect(result.user.name).toBe('Nguyen Van A');
-      expect(result.user.email).toBe('test@student.edu.vn');
-      expect(result.user.passwordHash).toBeUndefined(); // Sensitive data omitted
-      expect(mockPasswordHasher.hash).toHaveBeenCalledWith('password123');
-      expect(mockUserRepository.create).toHaveBeenCalled();
-    });
-
-    it('should throw ConflictError if email already exists', async () => {
-      mockUserRepository.findByEmail.mockResolvedValueOnce(new User({
-        id: 'existing-id',
-        email: 'duplicate@test.com',
-        name: 'Existing User'
-      }));
-
-      const useCase = new RegisterUserUseCase({
-        userRepository: mockUserRepository,
-        passwordHasher: mockPasswordHasher,
-        tokenService: mockTokenService
-      });
-
-      await expect(useCase.execute({
-        name: 'Nguyen Van B',
-        email: 'duplicate@test.com',
-        password: 'password123'
-      })).rejects.toThrow(ConflictError);
-    });
-
-    it('should throw ForbiddenError if attempting to self-register as admin', async () => {
-      const useCase = new RegisterUserUseCase({
-        userRepository: mockUserRepository,
-        passwordHasher: mockPasswordHasher,
-        tokenService: mockTokenService
-      });
-
-      await expect(useCase.execute({
-        name: 'Attacker Admin',
-        email: 'attacker@test.com',
-        password: 'password123',
-        role: 'admin'
       })).rejects.toThrow(ForbiddenError);
-    });
-
-    it('should throw ValidationError if role is invalid', async () => {
-      const useCase = new RegisterUserUseCase({
-        userRepository: mockUserRepository,
-        passwordHasher: mockPasswordHasher,
-        tokenService: mockTokenService
-      });
-
-      await expect(useCase.execute({
-        name: 'Invalid Role User',
-        email: 'invalid@test.com',
-        password: 'password123',
-        role: 'super_hacker'
-      })).rejects.toThrow(ValidationError);
     });
   });
 

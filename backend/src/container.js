@@ -20,6 +20,8 @@ const RegisterUserUseCase = require('./application/use_cases/auth/RegisterUserUs
 const LoginUserUseCase = require('./application/use_cases/auth/LoginUserUseCase');
 const GetCurrentUserUseCase = require('./application/use_cases/auth/GetCurrentUserUseCase');
 const ChangePasswordUseCase = require('./application/use_cases/auth/ChangePasswordUseCase');
+const SendActivationOtpUseCase = require('./application/use_cases/auth/SendActivationOtpUseCase');
+const CompleteAccountActivationUseCase = require('./application/use_cases/auth/CompleteAccountActivationUseCase');
 
 const GetUsersUseCase = require('./application/use_cases/user/GetUsersUseCase');
 const UpdateUserStatusUseCase = require('./application/use_cases/user/UpdateUserStatusUseCase');
@@ -61,6 +63,7 @@ const {
   RemoveQuizFromClassroomUseCase,
   GetClassroomGradebookUseCase
 } = require('./application/use_cases/classroom/ClassroomUseCases');
+const ProvisionStudentsToClassUseCase = require('./application/use_cases/classroom/ProvisionStudentsToClassUseCase');
 
 const GenerateQuestionsUseCase = require('./application/use_cases/ai/GenerateQuestionsUseCase');
 
@@ -95,6 +98,8 @@ function createContainer() {
   const loginUserUseCase = new LoginUserUseCase({ userRepository, passwordHasher, tokenService });
   const getCurrentUserUseCase = new GetCurrentUserUseCase({ userRepository });
   const changePasswordUseCase = new ChangePasswordUseCase({ userRepository, passwordHasher });
+  const sendActivationOtpUseCase = new SendActivationOtpUseCase({ userRepository });
+  const completeAccountActivationUseCase = new CompleteAccountActivationUseCase({ userRepository, tokenService });
 
   const getUsersUseCase = new GetUsersUseCase({ userRepository });
   const updateUserStatusUseCase = new UpdateUserStatusUseCase({ userRepository });
@@ -126,6 +131,7 @@ function createContainer() {
   const checkScheduleConflictUseCase = new CheckScheduleConflictUseCase();
   const addStudentToClassroomUseCase = new AddStudentToClassroomUseCase();
   const batchAddStudentsUseCase = new BatchAddStudentsUseCase();
+  const provisionStudentsToClassUseCase = new ProvisionStudentsToClassUseCase({ userRepository });
   const removeStudentFromClassroomUseCase = new RemoveStudentFromClassroomUseCase();
   const assignQuizToClassroomUseCase = new AssignQuizToClassroomUseCase();
   const removeQuizFromClassroomUseCase = new RemoveQuizFromClassroomUseCase();
@@ -148,7 +154,9 @@ function createContainer() {
     registerUserUseCase,
     loginUserUseCase,
     getCurrentUserUseCase,
-    changePasswordUseCase
+    changePasswordUseCase,
+    sendActivationOtpUseCase,
+    completeAccountActivationUseCase
   });
 
   const userController = new UserController({
@@ -208,6 +216,7 @@ function createContainer() {
     checkScheduleConflictUseCase,
     addStudentToClassroomUseCase,
     batchAddStudentsUseCase,
+    provisionStudentsToClassUseCase,
     removeStudentFromClassroomUseCase,
     assignQuizToClassroomUseCase,
     removeQuizFromClassroomUseCase,

@@ -79,8 +79,7 @@ export default function Landing() {
             <a href="#audiences">Giảng viên và sinh viên</a>
           </nav>
           <div className="landing-nav-actions">
-            <Link to="/login" className="landing-button landing-button-outline">Đăng nhập</Link>
-            <Link to="/register" className="landing-button landing-button-primary">Đăng ký ngay</Link>
+            <Link to="/login" className="landing-button landing-button-primary">Đăng nhập</Link>
           </div>
         </div>
       </header>
@@ -95,8 +94,8 @@ export default function Landing() {
               hệ thống tự điều chỉnh độ khó theo năng lực từng người.
             </p>
             <div className="landing-hero-actions">
-              <Link to="/register" className="landing-button landing-button-primary landing-button-large">
-                Bắt đầu miễn phí <ArrowRight size={19} />
+              <Link to="/login" className="landing-button landing-button-primary landing-button-large">
+                Đăng nhập tham gia <ArrowRight size={19} />
               </Link>
               <a href="#features" className="landing-button landing-button-outline landing-button-large">Xem tính năng</a>
             </div>
@@ -184,8 +183,8 @@ export default function Landing() {
               <h2>Sẵn sàng ra đề đầu tiên?</h2>
               <p>Đăng nhập để bắt đầu ôn luyện hoặc xây dựng bài thi.</p>
             </div>
-            <Link to="/register" className="landing-button landing-button-light landing-button-large">
-              Bắt đầu miễn phí <ArrowRight size={19} />
+            <Link to="/login" className="landing-button landing-button-light landing-button-large">
+              Đăng nhập ngay <ArrowRight size={19} />
             </Link>
           </div>
           <footer className="landing-footer">

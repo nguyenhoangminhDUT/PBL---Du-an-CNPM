@@ -52,6 +52,16 @@ export default function Classrooms() {
   const [showBatchModal, setShowBatchModal] = useState(false)
   const [showAssignQuizModal, setShowAssignQuizModal] = useState(false)
 
+  // Tab & range state for Student Provisioning
+  const [studentModalTab, setStudentModalTab] = useState('sequential') // 'sequential' | 'excel'
+  const [rangeForm, setRangeForm] = useState({
+    startStudentId: '102210101',
+    count: 40,
+    extraText: '',
+    studentClass: '22T_DT1'
+  })
+  const [excludedIds, setExcludedIds] = useState([])
+
   // Form states
   const [classForm, setClassForm] = useState({
     name: '',
@@ -266,7 +276,113 @@ export default function Classrooms() {
     }
   }
 
-  // Xử lý thêm 1 sinh viên
+  // Helper tính toán Live Preview cho Dải MSSV & SV học lại
+  const computeRangePreview = () => {
+    try {
+      const cleanStart = (rangeForm.startStudentId || '').trim()
+      if (!/^\d{8,12}$/.test(cleanStart)) return []
+      const count = Number(rangeForm.count)
+      if (!Number.isInteger(count) || count < 1 || count > 200) return []
+
+      const excludedSet = new Set(excludedIds)
+      const list = []
+      const seen = new Set()
+
+      const startBig = BigInt(cleanStart)
+      const len = cleanStart.length
+
+      for (let i = 0; i < count; i++) {
+        const id = String(startBig + BigInt(i)).padStart(len, '0')
+        if (!excludedSet.has(id) && !seen.has(id)) {
+          seen.add(id)
+          list.push({ studentId: id, source: 'sequential' })
+        }
+      }
+
+      if (rangeForm.extraText) {
+        const extraParts = rangeForm.extraText.split(/[,;\n\s]+/).map(s => s.trim()).filter(Boolean)
+        for (const extra of extraParts) {
+          if (/^\d{8,12}$/.test(extra) && !excludedSet.has(extra) && !seen.has(extra)) {
+            seen.add(extra)
+            list.push({ studentId: extra, source: 'extra' })
+          }
+        }
+      }
+
+      return list
+    } catch {
+      return []
+    }
+  }
+
+  const rangePreviewList = computeRangePreview()
+
+  const handleRemovePreviewId = (idToRemove) => {
+    setExcludedIds(prev => [...prev, idToRemove])
+  }
+
+  const handleRestoreExcluded = () => {
+    setExcludedIds([])
+  }
+
+  const handleProvisionSequential = async (e) => {
+    e.preventDefault()
+    if (rangePreviewList.length === 0) {
+      alert('Vui lòng kiểm tra lại MSSV bắt đầu và số lượng sinh viên hợp lệ')
+      return
+    }
+    setActionLoading(true)
+    try {
+      const payload = {
+        items: rangePreviewList.map(item => ({
+          studentId: item.studentId,
+          studentClass: rangeForm.studentClass || '22T_DT1'
+        }))
+      }
+      const res = await api.post(`/classrooms/${selectedClassId}/students/provision`, payload)
+      alert(res.data.message || 'Cấp phát và thêm sinh viên vào lớp thành công!')
+      setShowAddStudentModal(false)
+      setExcludedIds([])
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi cấp phát: ' + (err.response?.data?.message || err.message))
+    } finally {
+      setActionLoading(false)
+    }
+  }
+
+  const handleProvisionBatch = async () => {
+    if (batchPreview.length === 0) {
+      alert('Chưa có danh sách sinh viên hợp lệ để nhập')
+      return
+    }
+    setBatchLoading(true)
+    try {
+      const payload = {
+        items: batchPreview.map(item => ({
+          studentId: item.studentCode,
+          fullName: item.name,
+          email: item.email,
+          studentClass: item.studentClass
+        }))
+      }
+      const res = await api.post(`/classrooms/${selectedClassId}/students/provision`, payload)
+      alert(res.data.message || `Đã nhập và cấp phát ${res.data?.newProvisionedCount || res.data?.addedCount} sinh viên thành công!`)
+      setShowAddStudentModal(false)
+      setShowBatchModal(false)
+      setBatchText('')
+      setBatchPreview([])
+      await fetchClassDetail(selectedClassId)
+      await fetchClassrooms()
+    } catch (err) {
+      alert('Lỗi nhập danh sách: ' + (err.response?.data?.message || err.message))
+    } finally {
+      setBatchLoading(false)
+    }
+  }
+
+  // Xử lý thêm 1 sinh viên (fallback)
   const handleAddStudent = async (e) => {
     e.preventDefault()
     if (!studentForm.studentCode && !studentForm.studentEmail) {
@@ -520,18 +636,18 @@ export default function Classrooms() {
             {selectedClassId && canManage && activeTab === 'students' && (
               <>
                 <button
-                  onClick={() => setShowAddStudentModal(true)}
+                  onClick={() => { setShowAddStudentModal(true); setStudentModalTab('sequential'); }}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-xs sm:text-sm shadow-sm transition-all"
                 >
                   <UserPlus size={16} />
-                  <span>+ Thêm Sinh Viên</span>
+                  <span>+ Cấp Phát Sinh Viên (Dải MSSV)</span>
                 </button>
                 <button
-                  onClick={() => setShowBatchModal(true)}
+                  onClick={() => { setShowAddStudentModal(true); setStudentModalTab('excel'); }}
                   className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs sm:text-sm shadow-sm transition-all"
                 >
                   <FileSpreadsheet size={16} />
-                  <span>📥 Nhập Hàng Loạt (Paste / Excel)</span>
+                  <span>📥 Nhập Danh Sách (Excel / CSV)</span>
                 </button>
                 <button
                   onClick={exportStudentsCSV}
@@ -1212,92 +1328,250 @@ export default function Classrooms() {
           </div>
         )}
 
-        {/* MODAL 2: THÊM LẺ 1 SINH VIÊN */}
+        {/* MODAL 2: CẤP PHÁT & THÊM SINH VIÊN VÀO LỚP (2 TABS: DẢI MSSV & EXCEL) */}
         {showAddStudentModal && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-5">
+            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto">
               <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3">
                 <div className="flex items-center gap-2">
-                  <UserPlus size={20} className="text-brand-600" />
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    Thêm Sinh Viên Vào Lớp
+                  <UserPlus size={22} className="text-brand-600" />
+                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                    Cấp Phát & Thêm Sinh Viên Vào Lớp
                   </h3>
                 </div>
-                <button onClick={() => setShowAddStudentModal(false)} className="text-slate-400">✕</button>
+                <button onClick={() => setShowAddStudentModal(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-white">✕</button>
               </div>
 
-              <form onSubmit={handleAddStudent} className="space-y-3.5 text-xs sm:text-sm">
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                    Mã số sinh viên (MSSV) <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ví dụ: 123230197"
-                    value={studentForm.studentCode}
-                    onChange={(e) => setStudentForm({ ...studentForm, studentCode: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
-                  />
-                </div>
+              {/* 2 TABS */}
+              <div className="flex border-b border-slate-200 dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => setStudentModalTab('sequential')}
+                  className={`pb-2.5 px-4 font-semibold text-xs sm:text-sm transition-all border-b-2 flex items-center gap-2 ${
+                    studentModalTab === 'sequential'
+                      ? 'border-brand-600 text-brand-600 dark:text-brand-400 font-bold'
+                      : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <Sparkles size={16} />
+                  <span>⚡ Tạo theo dải MSSV & Học lại</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStudentModalTab('excel')}
+                  className={`pb-2.5 px-4 font-semibold text-xs sm:text-sm transition-all border-b-2 flex items-center gap-2 ${
+                    studentModalTab === 'excel'
+                      ? 'border-emerald-600 text-emerald-600 dark:text-emerald-400 font-bold'
+                      : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <FileSpreadsheet size={16} />
+                  <span>📄 Nhập từ Excel / CSV / Dán</span>
+                </button>
+              </div>
 
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                    Họ và tên sinh viên
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: Nguyễn Hoàng Minh"
-                    value={studentForm.studentName}
-                    onChange={(e) => setStudentForm({ ...studentForm, studentName: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white"
-                  />
-                </div>
+              {studentModalTab === 'sequential' ? (
+                /* TAB 1: TẠO THEO DẢI MSSV VÀ HỌC LẠI */
+                <form onSubmit={handleProvisionSequential} className="space-y-4 text-xs sm:text-sm">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                        MSSV bắt đầu <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="Ví dụ: 102210101"
+                        value={rangeForm.startStudentId}
+                        onChange={(e) => setRangeForm({ ...rangeForm, startStudentId: e.target.value })}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
+                      />
+                      <p className="text-[11px] text-slate-500 mt-1">Độ dài 8–12 chữ số theo chuẩn DUT</p>
+                    </div>
 
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                    Email trường cấp (@sv1.dut.udn.vn)
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="123230197@sv1.dut.udn.vn (để trống sẽ tự sinh)"
-                    value={studentForm.studentEmail}
-                    onChange={(e) => setStudentForm({ ...studentForm, studentEmail: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
-                  />
-                </div>
+                    <div>
+                      <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                        Số lượng sinh viên trong dải <span className="text-rose-500">*</span>
+                      </label>
+                      <input
+                        type="number"
+                        min="1"
+                        max="200"
+                        required
+                        value={rangeForm.count}
+                        onChange={(e) => setRangeForm({ ...rangeForm, count: e.target.value })}
+                        className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono"
+                      />
+                      <p className="text-[11px] text-slate-500 mt-1">Hỗ trợ từ 1 đến tối đa 200 sinh viên</p>
+                    </div>
+                  </div>
 
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                    Lớp sinh hoạt
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="Ví dụ: 22T_DT1 hoặc 22T_CLC2"
-                    value={studentForm.studentClass}
-                    onChange={(e) => setStudentForm({ ...studentForm, studentClass: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
-                  />
-                </div>
+                  <div>
+                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                      MSSV sinh viên học lại / ngoài dải (Tùy chọn)
+                    </label>
+                    <textarea
+                      rows={2}
+                      placeholder="Nhập các MSSV học lại cách nhau bằng dấu phẩy hoặc xuống dòng. Ví dụ: 102200055, 102190088"
+                      value={rangeForm.extraText}
+                      onChange={(e) => setRangeForm({ ...rangeForm, extraText: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs"
+                    />
+                  </div>
 
-                <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
-                  <button
-                    type="button"
-                    onClick={() => setShowAddStudentModal(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={actionLoading}
-                    className="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center gap-1.5"
-                  >
-                    {actionLoading && <Loader2 size={13} className="animate-spin" />}
-                    <span>Thêm Sinh Viên</span>
-                  </button>
+                  <div>
+                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
+                      Lớp sinh hoạt mặc định
+                    </label>
+                    <input
+                      type="text"
+                      placeholder="Ví dụ: 22T_DT1"
+                      value={rangeForm.studentClass}
+                      onChange={(e) => setRangeForm({ ...rangeForm, studentClass: e.target.value })}
+                      className="w-full px-3.5 py-2 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-medium"
+                    />
+                  </div>
+
+                  {/* KHU VỰC LIVE PREVIEW */}
+                  <div className="rounded-2xl border border-slate-200 dark:border-white/10 p-3.5 bg-slate-50/70 dark:bg-slate-800/40 space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-slate-700 dark:text-slate-200">
+                        🔍 Danh sách xem trước ({rangePreviewList.length} sinh viên sẽ được cấp phát & thêm vào lớp):
+                      </span>
+                      {excludedIds.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleRestoreExcluded}
+                          className="text-xs text-brand-600 dark:text-brand-400 hover:underline font-medium"
+                        >
+                          Khôi phục {excludedIds.length} MSSV đã loại
+                        </button>
+                      )}
+                    </div>
+
+                    {rangePreviewList.length === 0 ? (
+                      <p className="text-xs text-slate-400 italic py-2">
+                        Vui lòng nhập MSSV bắt đầu và số lượng hợp lệ để xem trước danh sách...
+                      </p>
+                    ) : (
+                      <div className="max-h-40 overflow-y-auto p-1 flex flex-wrap gap-1.5">
+                        {rangePreviewList.map((item) => (
+                          <span
+                            key={item.studentId}
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono border ${
+                              item.source === 'extra'
+                                ? 'bg-purple-50 dark:bg-purple-500/10 border-purple-200 dark:border-purple-500/20 text-purple-700 dark:text-purple-300'
+                                : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-white/10 text-slate-800 dark:text-slate-200'
+                            }`}
+                          >
+                            <span className="text-[10px] px-1 rounded font-sans uppercase font-bold bg-slate-100 dark:bg-white/10">
+                              {item.source === 'extra' ? 'Học lại' : 'Dải'}
+                            </span>
+                            <span>{item.studentId}</span>
+                            <button
+                              type="button"
+                              onClick={() => handleRemovePreviewId(item.studentId)}
+                              title="Loại bỏ MSSV này (bảo lưu/nghỉ học)"
+                              className="text-slate-400 hover:text-rose-500 p-0.5 rounded transition-colors"
+                            >
+                              ✕
+                            </button>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-white/5">
+                    <button
+                      type="button"
+                      onClick={() => setShowAddStudentModal(false)}
+                      className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
+                    >
+                      Hủy
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={actionLoading || rangePreviewList.length === 0}
+                      className="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs flex items-center gap-2 disabled:opacity-50 shadow-md shadow-brand-500/20"
+                    >
+                      {actionLoading ? <Loader2 size={14} className="animate-spin" /> : <Sparkles size={15} />}
+                      <span>Xác nhận Cấp phát & Thêm ({rangePreviewList.length} SV)</span>
+                    </button>
+                  </div>
+                </form>
+              ) : (
+                /* TAB 2: NHẬP TỪ EXCEL / CSV */
+                <div className="space-y-4 text-xs sm:text-sm">
+                  <p className="text-xs text-slate-500">
+                    Dán (Paste) danh sách sinh viên từ file Excel của trường. Định dạng nhận diện tự động:
+                    <br />
+                    <code className="text-emerald-600 dark:text-emerald-400 font-mono">MSSV, Họ tên, [Email], [Lớp sinh hoạt]</code> hoặc chỉ cần danh sách MSSV trên từng dòng.
+                  </p>
+
+                  <textarea
+                    rows={6}
+                    placeholder={`Ví dụ:
+123230197, Nguyễn Hoàng Minh, 123230197@sv1.dut.udn.vn, 22T_DT1
+123230198, Lê Thị Quỳnh Thy, 123230198@sv1.dut.udn.vn, 22T_DT1
+123230199, Nguyễn Anh Khoa, 123230199@sv1.dut.udn.vn, 22T_CLC2`}
+                    value={batchText}
+                    onChange={handleBatchTextChange}
+                    className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+                  />
+
+                  {batchPreview.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                        ✓ Đã nhận diện <strong>{batchPreview.length}</strong> sinh viên:
+                      </div>
+                      <div className="max-h-48 overflow-y-auto border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
+                        <table className="w-full text-left text-xs">
+                          <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white/70">
+                            <tr>
+                              <th className="p-2">#</th>
+                              <th className="p-2">MSSV</th>
+                              <th className="p-2">Họ và tên</th>
+                              <th className="p-2">Email</th>
+                              <th className="p-2">Lớp</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-100 dark:divide-white/5">
+                            {batchPreview.map((s, idx) => (
+                              <tr key={idx} className="hover:bg-slate-50 dark:hover:bg-white/5">
+                                <td className="p-2 text-slate-400">{idx + 1}</td>
+                                <td className="p-2 font-mono font-bold text-slate-800 dark:text-white">{s.studentCode}</td>
+                                <td className="p-2">{s.name}</td>
+                                <td className="p-2 font-mono text-slate-500">{s.email}</td>
+                                <td className="p-2">{s.studentClass}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex justify-end gap-2.5 pt-2 border-t border-slate-100 dark:border-white/5">
+                    <button
+                      type="button"
+                      onClick={() => setShowAddStudentModal(false)}
+                      className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
+                    >
+                      Hủy
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleProvisionBatch}
+                      disabled={batchLoading || batchPreview.length === 0}
+                      className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-2 disabled:opacity-50 shadow-md shadow-emerald-500/20"
+                    >
+                      {batchLoading ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={15} />}
+                      <span>Xác nhận Nhập Danh Sách ({batchPreview.length} SV)</span>
+                    </button>
+                  </div>
                 </div>
-              </form>
+              )}
             </div>
           </div>
         )}

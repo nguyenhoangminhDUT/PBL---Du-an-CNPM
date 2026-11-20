@@ -17,6 +17,9 @@ function createClassroomRoutes({ classroomController, authMiddleware }) {
   router.get('/check-conflict', classroomController.checkConflict);
   router.post('/check-conflict', classroomController.checkConflict);
 
+  // Xem trước dải MSSV & SV học lại
+  router.post('/generate-preview', requireRole(['teacher', 'admin']), classroomController.generatePreview);
+
   // Xem chi tiết lớp học phần
   router.get('/:id', classroomController.getById);
 
@@ -29,6 +32,8 @@ function createClassroomRoutes({ classroomController, authMiddleware }) {
   // Quản lý sinh viên trong lớp học phần
   router.post('/:id/students', requireRole(['teacher', 'admin']), classroomController.addStudent);
   router.post('/:id/students/batch', requireRole(['teacher', 'admin']), classroomController.batchAddStudents);
+  // Cấp phát tài khoản tự động (Bulk Provisioning & Sequential Generator)
+  router.post('/:id/students/provision', requireRole(['teacher', 'admin']), classroomController.provisionStudents);
   router.delete('/:id/students/:studentId', requireRole(['teacher', 'admin']), classroomController.removeStudent);
 
   // Quản lý đề thi của lớp học phần

@@ -9,9 +9,10 @@ class JwtTokenService extends ITokenService {
     this.expiresIn = expiresIn;
   }
 
-  generateToken(payload) {
+  generateToken(payload, options = {}) {
+    const expiresIn = options.expiresIn || this.expiresIn;
     return jwt.sign(payload, this.secret, {
-      expiresIn: this.expiresIn
+      expiresIn
     });
   }
 

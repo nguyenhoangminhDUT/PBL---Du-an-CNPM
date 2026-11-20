@@ -49,7 +49,7 @@ export default function Navbar() {
 
   const isActive = (path) => location.pathname === path
   const isDashboardPage = location.pathname === '/dashboard'
-  const isAuthPage = ['/login', '/register'].includes(location.pathname)
+  const isAuthPage = ['/login', '/activate-account'].includes(location.pathname)
   const roleText = {
     teacher: 'Giảng viên',
     student: 'Sinh viên',
@@ -151,7 +151,6 @@ export default function Navbar() {
           ) : (
             <div className="hidden items-center gap-2 sm:flex">
               <Link to="/login" className="btn-primary rounded-xl px-4 py-2 text-sm">Đăng nhập</Link>
-              <Link to="/register" className="btn-primary rounded-xl px-4 py-2 text-sm">Đăng ký</Link>
             </div>
           )}
 
@@ -178,7 +177,6 @@ export default function Navbar() {
               ) : (
                 <>
                   <Link to="/login" className="mobile-nav-item"><Users size={16} /> Đăng nhập</Link>
-                  <Link to="/register" className="mobile-nav-item"><Plus size={16} /> Đăng ký</Link>
                   <Link to="/#features" className="mobile-nav-item"><BookOpen size={16} /> Tính năng</Link>
                 </>
               )}
