@@ -1367,7 +1367,7 @@ export default function PlayQuiz() {
   }
 
   const rawAnswerForCurrent = currentQ ? answers[currentQ.origQIdx] : -1
-  const selectedAnswerForCurrent = currentQ
+  const selectedAnswerForCurrent = currentQ && Array.isArray(currentQ.options)
     ? currentQ.options.findIndex(o => o.origOptIdx === rawAnswerForCurrent)
     : -1
   const isCurrentFlagged = flags[currentIdx]

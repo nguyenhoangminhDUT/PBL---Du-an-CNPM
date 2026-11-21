@@ -77,7 +77,7 @@ class PostgresQuizRepository extends IQuizRepository {
     });
   }
 
-  _mapRowToEntity(row, questions = []) {
+  _mapRowToEntity(row, questions = [], questionCount = null) {
     if (!row) return null;
     return new Quiz({
       id: row.id,
@@ -90,6 +90,7 @@ class PostgresQuizRepository extends IQuizRepository {
       createdBy: row.created_by,
       creatorName: row.creator_name,
       questions,
+      questionCount: questionCount !== null ? questionCount : (row.question_count || questions.length),
       isPublished: row.is_published,
       totalAttempts: row.total_attempts,
       averageScore: Number(row.average_score),
@@ -108,11 +109,17 @@ class PostgresQuizRepository extends IQuizRepository {
     });
   }
 
-  async findAll({ category, difficulty, search, quizType, isPublished = true } = {}) {
+  async findAll({ category, difficulty, search, quizType, isPublished = true, includeQuestions = false } = {}) {
     let sql = `
-      SELECT q.*, u.name as creator_name
+      SELECT q.*, u.name as creator_name,
+             COALESCE(qc.question_count, 0)::integer as question_count
       FROM quizzes q
       LEFT JOIN users u ON q.created_by = u.id
+      LEFT JOIN (
+        SELECT quiz_id, COUNT(*) as question_count 
+        FROM questions 
+        GROUP BY quiz_id
+      ) qc ON q.id = qc.quiz_id
       WHERE 1=1
     `;
     const params = [];
@@ -150,18 +157,27 @@ class PostgresQuizRepository extends IQuizRepository {
     const quizzes = [];
 
     for (const row of res.rows) {
-      const questions = await this._loadQuestionsForQuiz(row.id);
-      quizzes.push(this._mapRowToEntity(row, questions));
+      let questions = [];
+      if (includeQuestions) {
+        questions = await this._loadQuestionsForQuiz(row.id);
+      }
+      quizzes.push(this._mapRowToEntity(row, questions, row.question_count));
     }
 
     return quizzes;
   }
 
-  async findByTeacherId(teacherId) {
+  async findByTeacherId(teacherId, { includeQuestions = false } = {}) {
     const sql = `
-      SELECT q.*, u.name as creator_name
+      SELECT q.*, u.name as creator_name,
+             COALESCE(qc.question_count, 0)::integer as question_count
       FROM quizzes q
       LEFT JOIN users u ON q.created_by = u.id
+      LEFT JOIN (
+        SELECT quiz_id, COUNT(*) as question_count 
+        FROM questions 
+        GROUP BY quiz_id
+      ) qc ON q.id = qc.quiz_id
       WHERE q.created_by = $1
       ORDER BY q.created_at DESC
     `;
@@ -169,8 +185,11 @@ class PostgresQuizRepository extends IQuizRepository {
     const quizzes = [];
 
     for (const row of res.rows) {
-      const questions = await this._loadQuestionsForQuiz(row.id);
-      quizzes.push(this._mapRowToEntity(row, questions));
+      let questions = [];
+      if (includeQuestions) {
+        questions = await this._loadQuestionsForQuiz(row.id);
+      }
+      quizzes.push(this._mapRowToEntity(row, questions, row.question_count));
     }
 
     return quizzes;

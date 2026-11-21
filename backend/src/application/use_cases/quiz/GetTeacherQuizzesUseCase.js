@@ -16,10 +16,10 @@ class GetTeacherQuizzesUseCase {
     AccessPolicy.authorize(currentUser, ACTIONS.QUIZ_LIST_OWN);
 
     const quizzes = currentUser.role === ROLES.ADMIN
-      ? await this.quizRepository.findAll({ isPublished: null })
+      ? await this.quizRepository.findAll({ isPublished: null, includeQuestions: false })
       : await this.quizRepository.findByTeacherId(currentUser.id);
 
-    return quizzes.map(q => q.toJSON(true));
+    return quizzes.map(q => q.toJSON(true, false));
   }
 }
 

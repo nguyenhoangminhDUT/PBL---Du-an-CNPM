@@ -9,11 +9,12 @@ class GetQuizzesUseCase {
       difficulty,
       search,
       quizType,
-      isPublished: true
+      isPublished: true,
+      includeQuestions: false
     });
 
-    // For public browse, hide correct answers
-    return quizzes.map(q => q.toJSON(false));
+    // Tối ưu hóa: Chỉ trả về metadata, tuyệt đối KHÔNG include mảng questions/options bên trong
+    return quizzes.map(q => q.toJSON(false, false));
   }
 }
 

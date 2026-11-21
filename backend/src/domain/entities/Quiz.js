@@ -12,6 +12,7 @@ class Quiz {
     createdBy, // user ID or populated user object
     creatorName = null,
     questions = [],
+    questionCount = null,
     isPublished = true,
     totalAttempts = 0,
     averageScore = 0,
@@ -38,6 +39,7 @@ class Quiz {
     this.createdBy = createdBy;
     this.creatorName = creatorName;
     this.questions = questions;
+    this._questionCount = questionCount !== null && questionCount !== undefined ? Number(questionCount) : (Array.isArray(questions) ? questions.length : 0);
     this.isPublished = Boolean(isPublished);
     this.totalAttempts = Number(totalAttempts) || 0;
     this.averageScore = Number(averageScore) || 0;
@@ -64,15 +66,17 @@ class Quiz {
   }
 
   get questionCount() {
-    return this.questions.length;
+    return this._questionCount !== null && this._questionCount !== undefined
+      ? this._questionCount
+      : (Array.isArray(this.questions) ? this.questions.length : 0);
   }
 
-  toJSON(includeCorrectAnswers = true) {
+  toJSON(includeCorrectAnswers = true, includeQuestions = true) {
     const populatedCreatedBy = typeof this.createdBy === 'object' && this.createdBy !== null
       ? { _id: this.createdBy.id || this.createdBy._id, id: this.createdBy.id, name: this.createdBy.name }
       : { _id: this.createdBy, id: this.createdBy, name: this.creatorName || 'Unknown Teacher' };
 
-    return {
+    const result = {
       id: this.id,
       _id: this.id,
       title: this.title,
@@ -82,17 +86,8 @@ class Quiz {
       subjectId: this.subjectId,
       topicId: this.topicId,
       createdBy: populatedCreatedBy,
-      questions: this.questions.map(q => {
-        if (typeof q?.toJSON === 'function') {
-          return q.toJSON(includeCorrectAnswers);
-        }
-        if (!includeCorrectAnswers && q && typeof q === 'object') {
-          const { correctAnswer, correctAnswerIndex, explanation, ...safeQ } = q;
-          return safeQ;
-        }
-        return q;
-      }),
-      questionCount: this.questions.length,
+      creatorName: this.creatorName,
+      questionCount: this.questionCount,
       isPublished: this.isPublished,
       totalAttempts: this.totalAttempts,
       averageScore: this.averageScore,
@@ -110,6 +105,21 @@ class Quiz {
       createdAt: this.createdAt,
       updatedAt: this.updatedAt
     };
+
+    if (includeQuestions && Array.isArray(this.questions) && this.questions.length > 0) {
+      result.questions = this.questions.map(q => {
+        if (typeof q?.toJSON === 'function') {
+          return q.toJSON(includeCorrectAnswers);
+        }
+        if (!includeCorrectAnswers && q && typeof q === 'object') {
+          const { correctAnswer, correctAnswerIndex, explanation, ...safeQ } = q;
+          return safeQ;
+        }
+        return q;
+      });
+    }
+
+    return result;
   }
 }
 
