@@ -29,15 +29,21 @@ import {
   UserPlus
 } from 'lucide-react'
 
-export default function AdminUsers() {
+export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
   const { user: currentUser } = useAuth()
   const [searchParams] = useSearchParams()
-  const requestedTab = searchParams.get('tab')
+  const requestedTab = initialTab || searchParams.get('tab')
 
   // Active Tab: 'users' | 'audit' | 'settings' | 'classrooms'
   const [activeTab, setActiveTab] = useState(() =>
     ['users', 'audit', 'settings', 'classrooms'].includes(requestedTab) ? requestedTab : 'users'
   )
+
+  useEffect(() => {
+    if (initialTab && ['users', 'audit', 'settings', 'classrooms'].includes(initialTab)) {
+      setActiveTab(initialTab)
+    }
+  }, [initialTab])
 
   // Common notification state
   const [actionSuccess, setActionSuccess] = useState('')
@@ -344,27 +350,34 @@ export default function AdminUsers() {
   const totalAuditPages = Math.ceil(totalLogs / auditLimit) || 1
 
   return (
-    <div className="mx-auto max-w-[1160px] px-4 py-8 sm:px-6">
-      <Breadcrumbs
-        items={[
-          { label: 'Trang chủ', to: '/dashboard' },
-          { label: 'Trung tâm quản trị Admin', current: true }
-        ]}
-      />
+    <div className={isEmbedded ? "w-full pb-8 animate-fade-in" : "mx-auto max-w-[1160px] px-4 py-8 sm:px-6"}>
+      {!isEmbedded && (
+        <Breadcrumbs
+          items={[
+            { label: 'Trang chủ', to: '/dashboard' },
+            { label: 'Trung tâm quản trị Admin', current: true }
+          ]}
+        />
+      )}
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">
+            <span className="badge bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 font-semibold">
               Quản trị hệ thống
             </span>
+            {isEmbedded && (
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                Toàn quyền quản trị
+              </span>
+            )}
           </div>
-          <h1 className="text-3xl font-bold sm:text-4xl">
-            Quản lý người dùng
+          <h1 className={isEmbedded ? "text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white" : "text-3xl font-bold sm:text-4xl"}>
+            Trung tâm quản trị
           </h1>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-            Quản lý tài khoản, nhật ký kiểm toán, giám sát gian lận và lớp học.
+          <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
+            Quản lý tài khoản, phân quyền vai trò, cấu hình hệ thống, nhật ký kiểm toán và lớp học toàn trường.
           </p>
         </div>
 

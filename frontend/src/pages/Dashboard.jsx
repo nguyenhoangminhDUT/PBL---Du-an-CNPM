@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
 import QuizSubmissionsModal from '../components/QuizSubmissionsModal'
+import AdminUsers from './AdminUsers'
 import {
   Plus,
   Play,
@@ -13,6 +14,7 @@ import {
   Users,
   Loader2,
   AlertCircle,
+  Shield,
   ShieldAlert,
   Compass,
   LayoutGrid,
@@ -69,16 +71,30 @@ function formatDuration(seconds) {
 }
 
 function DashboardSidebar({ user, activeTab, totalViolationsCount, onTabChange, onScrollTo }) {
-  const navItems = user?.role === 'student'
+  const isAdmin = user?.role === 'admin'
+  const isStudent = user?.role === 'student'
+
+  const navItems = isStudent
     ? [
         { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
+        { id: 'classrooms', label: 'Lớp học phần', icon: GraduationCap, to: '/classrooms' },
         { id: 'browse', label: 'Khám phá đề thi', icon: Compass },
         { id: 'results', label: 'Kết quả của tôi', icon: Award, to: '/my-results' }
       ]
+    : isAdmin
+    ? [
+        { id: 'admin_center', label: 'Trung tâm quản trị', icon: Shield },
+        { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
+        { id: 'classrooms', label: 'Quản lý lớp học phần', icon: GraduationCap, to: '/classrooms' },
+        { id: 'quizzes', label: 'Tất cả đề thi', icon: BookOpen },
+        { id: 'submissions', label: 'Giám sát toàn hệ thống', icon: ShieldAlert },
+        { id: 'browse', label: 'Khám phá', icon: Compass }
+      ]
     : [
         { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
-        { id: 'quizzes', label: user?.role === 'admin' ? 'Tất cả đề thi' : 'Đề thi của tôi', icon: BookOpen },
-        { id: 'submissions', label: user?.role === 'admin' ? 'Giám sát toàn hệ thống' : 'Giám sát gian lận', icon: ShieldAlert },
+        { id: 'classrooms', label: 'Quản lý lớp học phần', icon: GraduationCap, to: '/classrooms' },
+        { id: 'quizzes', label: 'Đề thi của tôi', icon: BookOpen },
+        { id: 'submissions', label: 'Giám sát gian lận', icon: ShieldAlert },
         { id: 'browse', label: 'Khám phá', icon: Compass }
       ]
 
@@ -144,6 +160,8 @@ function DashboardOverview({
   onCreateFromPrompt,
   onApplyPrompt,
   onOpenSubmissions,
+  onTabChange,
+  onOpenAdminTab,
   categories,
   quizzes,
   submissions,
@@ -189,7 +207,7 @@ function DashboardOverview({
 
       <header className="dashboard-welcome">
         <div>
-          <p className="dashboard-welcome-kicker">{isAdmin ? 'Trung tâm quản trị hệ thống' : 'Không gian giảng viên'}</p>
+          <p className="dashboard-welcome-kicker">{isAdmin ? 'Tổng quan hệ thống' : 'Không gian giảng viên'}</p>
           <h1>{isAdmin ? `Xin chào ${firstName}, quản trị hệ thống` : `Chào ${firstName}, hôm nay lớp thế nào?`}</h1>
           <p>{isAdmin
             ? 'Theo dõi đề thi, kết quả và hoạt động trên toàn hệ thống.'
@@ -218,9 +236,13 @@ function DashboardOverview({
             <GraduationCap size={16} /> Quản lý Lớp học phần
           </Link>
           {isAdmin && (
-            <Link to="/admin/users" className="btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold">
+            <button
+              type="button"
+              onClick={() => onTabChange ? onTabChange('admin_center') : null}
+              className="btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold"
+            >
               <Users size={16} /> Trung tâm quản trị
-            </Link>
+            </button>
           )}
         </div>
       </section>
@@ -241,17 +263,18 @@ function DashboardOverview({
               { title: 'Ngưỡng gian lận', detail: 'Cấu hình mặc định cho các kỳ thi', tab: 'settings', icon: ShieldAlert },
               { title: 'Lớp học toàn hệ thống', detail: 'Xem lớp và thêm sinh viên vào mọi lớp', tab: 'classrooms', icon: GraduationCap }
             ].map(({ title, detail, tab, icon: Icon }) => (
-              <Link
+              <button
                 key={tab}
-                to={`/admin/users?tab=${tab}`}
-                className="group rounded-xl border border-slate-200 bg-white p-4 transition hover:border-violet-300 hover:bg-violet-50/60 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-500/40 dark:hover:bg-violet-500/10"
+                type="button"
+                onClick={() => onOpenAdminTab ? onOpenAdminTab(tab) : (onTabChange && onTabChange('admin_center'))}
+                className="group rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/60 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-500/40 dark:hover:bg-violet-500/10"
               >
                 <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
                   <Icon size={18} />
                 </span>
                 <strong className="block text-sm text-slate-900 dark:text-white">{title}</strong>
                 <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">{detail}</span>
-              </Link>
+              </button>
             ))}
           </div>
           <p className="mt-4 rounded-lg bg-violet-50 px-3 py-2 text-xs text-violet-800 dark:bg-violet-500/10 dark:text-violet-200">
@@ -764,11 +787,34 @@ export default function Dashboard() {
   const isTeacher = user?.role === 'teacher'
   const canManage = isAdmin || isTeacher
 
-  // Tab switch: 'main' (quizzes) | 'submissions' (gradebook & proctoring) | 'browse' (catalog)
-  const [activeTab, setActiveTab] = useState('main')
+  const [adminActiveTab, setAdminActiveTab] = useState('users')
+
+  // Tab switch: 'admin_center' (quản trị admin) | 'main' (tổng quan) | 'submissions' (gradebook & proctoring) | 'browse' (catalog)
+  const [activeTab, setActiveTab] = useState(() => {
+    const params = new URLSearchParams(window.location.search)
+    const tabParam = params.get('tab')
+    if (tabParam === 'overview' || tabParam === 'main') return 'main'
+    if (tabParam === 'admin_center' || tabParam === 'admin') return 'admin_center'
+    if (tabParam === 'submissions') return 'submissions'
+    if (tabParam === 'browse') return 'browse'
+    return user?.role === 'admin' ? 'admin_center' : 'main'
+  })
 
   // Lắng nghe hash (#quiz-library, #quick-review, #recent-submissions) và query params từ Footer / Navbar
   useEffect(() => {
+    const params = new URLSearchParams(location.search)
+    const tabParam = params.get('tab')
+    if (tabParam === 'overview' || tabParam === 'main') {
+      setActiveTab('main')
+    } else if (tabParam === 'admin_center' || tabParam === 'admin') {
+      if (isAdmin) setActiveTab('admin_center')
+    } else if (['users', 'audit', 'settings', 'classrooms'].includes(tabParam)) {
+      if (isAdmin) {
+        setAdminActiveTab(tabParam)
+        setActiveTab('admin_center')
+      }
+    }
+
     if (location.hash) {
       const hashId = location.hash.replace('#', '')
       if (hashId === 'recent-submissions') {
@@ -791,7 +837,6 @@ export default function Dashboard() {
       return () => clearTimeout(timer)
     }
 
-    const params = new URLSearchParams(location.search)
     const filter = params.get('filter')
     if (filter === 'adaptive' || filter === 'cat') {
       setActiveTab('main')
@@ -805,7 +850,7 @@ export default function Dashboard() {
       }, 150)
       return () => clearTimeout(timer)
     }
-  }, [location.hash, location.search, location.pathname])
+  }, [location.hash, location.search, location.pathname, isAdmin])
 
   // Alternative Views: Grid View vs Table List View (for quizzes)
   const [viewMode, setViewMode] = useState('grid')
@@ -1537,31 +1582,40 @@ export default function Dashboard() {
         )}
 
         <main className="dashboard-main">
-          {canManage && (
-            <DashboardOverview
-              user={user}
-              activeTab={activeTab}
-              searchTerm={searchTerm}
-              onSearchChange={setSearchTerm}
-              searchInputRef={searchInputRef}
-              promptRef={dashboardPromptRef}
-              onCreateFromPrompt={handleOverviewCreate}
-              onApplyPrompt={applyOverviewPrompt}
-              onOpenSubmissions={() => {
-                setActiveTab('submissions')
-                setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all')
-              }}
-              categories={categories}
-              quizzes={quizzes}
-              submissions={submissions}
-              liveAlerts={liveAlerts}
-              totalAttempts={totalAttempts}
-              avgSystemScore={avgSystemScore}
-              totalViolationsCount={totalViolationsCount}
-              activityDays={activityDays}
-              topicPerformance={topicPerformance}
-            />
-          )}
+          {isAdmin && activeTab === 'admin_center' ? (
+            <AdminUsers isEmbedded={true} initialTab={adminActiveTab} />
+          ) : (
+            <>
+              {canManage && (
+                <DashboardOverview
+                  user={user}
+                  activeTab={activeTab}
+                  searchTerm={searchTerm}
+                  onSearchChange={setSearchTerm}
+                  searchInputRef={searchInputRef}
+                  promptRef={dashboardPromptRef}
+                  onCreateFromPrompt={handleOverviewCreate}
+                  onApplyPrompt={applyOverviewPrompt}
+                  onOpenSubmissions={() => {
+                    setActiveTab('submissions')
+                    setSubmissionViolationFilter(totalViolationsCount > 0 ? 'violations_only' : 'all')
+                  }}
+                  onTabChange={setActiveTab}
+                  onOpenAdminTab={(tab) => {
+                    setAdminActiveTab(tab)
+                    setActiveTab('admin_center')
+                  }}
+                  categories={categories}
+                  quizzes={quizzes}
+                  submissions={submissions}
+                  liveAlerts={liveAlerts}
+                  totalAttempts={totalAttempts}
+                  avgSystemScore={avgSystemScore}
+                  totalViolationsCount={totalViolationsCount}
+                  activityDays={activityDays}
+                  topicPerformance={topicPerformance}
+                />
+              )}
 
       {!canManage && (
       <section className="mb-6 overflow-hidden rounded-[24px] border border-brand-200 bg-brand-50 dark:border-brand-800 dark:bg-[var(--color-primary-soft)]">
@@ -4307,6 +4361,8 @@ export default function Dashboard() {
           </div>
         </>
       )}
+            </>
+          )}
 
         </main>
       </div>

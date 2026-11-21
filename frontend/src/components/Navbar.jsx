@@ -12,9 +12,11 @@ import {
   Keyboard,
   KeyRound,
   LayoutDashboard,
+  LayoutGrid,
   LogOut,
   Menu,
   Plus,
+  Shield,
   Trophy,
   Users
 } from 'lucide-react'
@@ -59,40 +61,74 @@ export default function Navbar() {
 
   const dashboardLinks = (
     <>
-      <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
-        <LayoutDashboard size={16} /> Trang chủ
-      </Link>
-      <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
-        <GraduationCap size={16} /> Lớp học phần
-      </Link>
-      <a href="/dashboard#quiz-library" className="nav-item">
-        <BookOpen size={16} /> Kho đề thi
-      </a>
-      {canManage && (
-        <a href="/dashboard#recent-submissions" className="nav-item">
-          <BarChart2 size={16} /> {user?.role === 'admin' ? 'Giám sát toàn hệ thống' : 'Giám sát'}
-          <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
-        </a>
-      )}
-      {user?.role !== 'admin' && (
-        <a href="/dashboard#quick-review" className="nav-item">
-          <Coffee size={16} /> Ôn nhanh
-        </a>
-      )}
-      {user?.role === 'admin' && (
-        <Link to="/admin/users" className={`nav-item ${isActive('/admin/users') ? 'is-active' : ''}`}>
-          <Users size={16} /> Người dùng
-        </Link>
-      )}
-      {user?.role === 'student' && (
-        <Link to="/my-results" className={`nav-item ${isActive('/my-results') ? 'is-active' : ''}`}>
-          <Trophy size={16} /> Kết quả
-        </Link>
-      )}
-      {canManage && (
-        <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
-          <Plus size={16} /> Tạo đề
-        </Link>
+      {user?.role === 'admin' ? (
+        <>
+          <Link
+            to="/dashboard"
+            className={`nav-item ${isActive('/dashboard') && !location.search.includes('tab=overview') ? 'is-active' : ''}`}
+          >
+            <Shield size={16} /> Trung tâm quản trị
+          </Link>
+          <Link
+            to="/dashboard?tab=overview"
+            className={`nav-item ${isActive('/dashboard') && location.search.includes('tab=overview') ? 'is-active' : ''}`}
+          >
+            <LayoutGrid size={16} /> Tổng quan
+          </Link>
+          <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+            <GraduationCap size={16} /> Lớp học phần
+          </Link>
+          <a href="/dashboard#quiz-library" className="nav-item">
+            <BookOpen size={16} /> Kho đề thi
+          </a>
+          <a href="/dashboard#recent-submissions" className="nav-item">
+            <BarChart2 size={16} /> Giám sát toàn hệ thống
+            <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
+          </a>
+          <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
+            <Plus size={16} /> Tạo đề
+          </Link>
+        </>
+      ) : user?.role === 'teacher' ? (
+        <>
+          <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
+            <LayoutDashboard size={16} /> Tổng quan
+          </Link>
+          <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+            <GraduationCap size={16} /> Quản lý lớp học phần
+          </Link>
+          <a href="/dashboard#quiz-library" className="nav-item">
+            <BookOpen size={16} /> Kho đề thi
+          </a>
+          <a href="/dashboard#recent-submissions" className="nav-item">
+            <BarChart2 size={16} /> Giám sát gian lận
+            <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
+          </a>
+          <a href="/dashboard#quick-review" className="nav-item">
+            <Coffee size={16} /> Ôn nhanh
+          </a>
+          <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
+            <Plus size={16} /> Tạo đề
+          </Link>
+        </>
+      ) : (
+        <>
+          <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
+            <LayoutDashboard size={16} /> Trang chủ
+          </Link>
+          <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+            <GraduationCap size={16} /> Lớp học phần
+          </Link>
+          <a href="/dashboard#quiz-library" className="nav-item">
+            <BookOpen size={16} /> Kho đề thi
+          </a>
+          <a href="/dashboard#quick-review" className="nav-item">
+            <Coffee size={16} /> Ôn nhanh
+          </a>
+          <Link to="/my-results" className={`nav-item ${isActive('/my-results') ? 'is-active' : ''}`}>
+            <Trophy size={16} /> Kết quả
+          </Link>
+        </>
       )}
     </>
   )
