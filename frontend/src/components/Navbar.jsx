@@ -1,4 +1,4 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom'
+import { Link, NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { useAuth } from '../context/AuthContext'
 import KeyboardHelpModal from './KeyboardHelpModal'
@@ -63,77 +63,75 @@ export default function Navbar() {
     <>
       {user?.role === 'admin' ? (
         <>
-          <Link
+          <NavLink
             to="/dashboard"
-            className={`nav-item ${isActive('/dashboard') && !location.search.includes('tab=admin_center') && !location.search.includes('tab=submissions') ? 'is-active' : ''}`}
+            end
+            className={({ isActive }) => `nav-item ${isActive && !location.search.includes('tab=admin_center') ? 'is-active' : ''}`}
           >
             <LayoutGrid size={16} /> Tổng quan
-          </Link>
-          <Link
+          </NavLink>
+          <NavLink
             to="/dashboard?tab=admin_center"
-            className={`nav-item ${(isActive('/dashboard') && location.search.includes('tab=admin_center')) || isActive('/admin/users') ? 'is-active' : ''}`}
+            className={() => `nav-item ${(location.pathname === '/dashboard' && location.search.includes('tab=admin_center')) || location.pathname === '/admin/users' ? 'is-active' : ''}`}
           >
             <Shield size={16} /> Trung tâm quản trị
-          </Link>
-          <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+          </NavLink>
+          <NavLink to="/classrooms" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <GraduationCap size={16} /> Lớp học phần
-          </Link>
-          <a href="/dashboard#quiz-library" className="nav-item">
+          </NavLink>
+          <NavLink to="/quizzes" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <BookOpen size={16} /> Kho đề thi
-          </a>
-          <Link
-            to="/dashboard?tab=submissions"
-            className={`nav-item ${isActive('/dashboard') && (location.search.includes('tab=submissions') || location.hash === '#recent-submissions') ? 'is-active' : ''}`}
-          >
+          </NavLink>
+          <NavLink to="/proctoring" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <BarChart2 size={16} /> Giám sát toàn hệ thống
             <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
-          </Link>
-          <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
+          </NavLink>
+          <NavLink to="/quick-practice" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
+            <Coffee size={16} /> Ôn nhanh
+          </NavLink>
+          <NavLink to="/quiz/create" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <Plus size={16} /> Tạo đề
-          </Link>
+          </NavLink>
         </>
       ) : user?.role === 'teacher' ? (
         <>
-          <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') && !location.search.includes('tab=submissions') ? 'is-active' : ''}`}>
+          <NavLink to="/dashboard" end className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <LayoutDashboard size={16} /> Tổng quan
-          </Link>
-          <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+          </NavLink>
+          <NavLink to="/classrooms" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <GraduationCap size={16} /> Quản lý lớp học phần
-          </Link>
-          <a href="/dashboard#quiz-library" className="nav-item">
+          </NavLink>
+          <NavLink to="/quizzes" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <BookOpen size={16} /> Kho đề thi
-          </a>
-          <Link
-            to="/dashboard?tab=submissions"
-            className={`nav-item ${isActive('/dashboard') && (location.search.includes('tab=submissions') || location.hash === '#recent-submissions') ? 'is-active' : ''}`}
-          >
+          </NavLink>
+          <NavLink to="/proctoring" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <BarChart2 size={16} /> Giám sát gian lận
             <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
-          </Link>
-          <a href="/dashboard#quick-review" className="nav-item">
+          </NavLink>
+          <NavLink to="/quick-practice" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <Coffee size={16} /> Ôn nhanh
-          </a>
-          <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
+          </NavLink>
+          <NavLink to="/quiz/create" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <Plus size={16} /> Tạo đề
-          </Link>
+          </NavLink>
         </>
       ) : (
         <>
-          <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
+          <NavLink to="/dashboard" end className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <LayoutDashboard size={16} /> Trang chủ
-          </Link>
-          <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
+          </NavLink>
+          <NavLink to="/classrooms" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <GraduationCap size={16} /> Lớp học phần
-          </Link>
-          <a href="/dashboard#quiz-library" className="nav-item">
+          </NavLink>
+          <NavLink to="/quizzes" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <BookOpen size={16} /> Kho đề thi
-          </a>
-          <a href="/dashboard#quick-review" className="nav-item">
+          </NavLink>
+          <NavLink to="/quick-practice" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <Coffee size={16} /> Ôn nhanh
-          </a>
-          <Link to="/my-results" className={`nav-item ${isActive('/my-results') ? 'is-active' : ''}`}>
+          </NavLink>
+          <NavLink to="/my-results" className={({ isActive }) => `nav-item ${isActive ? 'is-active' : ''}`}>
             <Trophy size={16} /> Kết quả
-          </Link>
+          </NavLink>
         </>
       )}
     </>

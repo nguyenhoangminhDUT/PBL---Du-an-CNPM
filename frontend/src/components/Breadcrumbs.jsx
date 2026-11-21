@@ -26,15 +26,24 @@ export default function Breadcrumbs({ items, className = '' }) {
       if (pathnames.length > 1) {
         defaultItems.push({ label: 'Chi tiết lớp học phần', current: true })
       }
+    } else if (pathnames[0] === 'quizzes') {
+      defaultItems.push({ label: 'Kho đề thi', current: true })
+    } else if (pathnames[0] === 'proctoring') {
+      defaultItems.push({ label: 'Giám sát gian lận', current: true })
+    } else if (pathnames[0] === 'quick-practice') {
+      defaultItems.push({ label: 'Ôn nhanh', current: true })
+    } else if (pathnames[0] === 'create-quiz') {
+      defaultItems.push({ label: 'Kho đề thi', to: '/quizzes' })
+      defaultItems.push({ label: 'Tạo đề thi mới', current: true })
     } else if (pathnames[0] === 'quiz') {
       if (pathnames[1] === 'create') {
-        defaultItems.push({ label: 'Kho đề thi', to: '/dashboard#quiz-library' })
+        defaultItems.push({ label: 'Kho đề thi', to: '/quizzes' })
         defaultItems.push({ label: 'Tạo đề thi mới', current: true })
       } else if (pathnames[1] === 'edit') {
-        defaultItems.push({ label: 'Kho đề thi', to: '/dashboard#quiz-library' })
+        defaultItems.push({ label: 'Kho đề thi', to: '/quizzes' })
         defaultItems.push({ label: 'Chỉnh sửa đề thi', current: true })
       } else if (pathnames[1] === 'play') {
-        defaultItems.push({ label: 'Kho đề thi', to: '/dashboard#quiz-library' })
+        defaultItems.push({ label: 'Kho đề thi', to: '/quizzes' })
         defaultItems.push({ label: 'Phòng thi trực tuyến', current: true })
       } else if (pathnames[1] === 'results') {
         defaultItems.push({ label: 'Lịch sử thi', to: '/my-results' })

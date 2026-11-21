@@ -219,9 +219,9 @@ function DashboardOverview({
                 <span className="dashboard-eyebrow">Cập nhật trực tiếp</span>
                 <h2><Radio size={18} /> Giám sát phòng thi</h2>
               </div>
-              <button type="button" className="dashboard-text-action" onClick={onOpenSubmissions}>
+              <Link to="/proctoring" className="dashboard-text-action">
                 Mở bảng giám sát <ArrowRight size={14} />
-              </button>
+              </Link>
             </div>
             {liveAlerts.length > 0 ? (
               <div className="dashboard-live-list">
@@ -306,9 +306,9 @@ function DashboardOverview({
                 <span className="dashboard-eyebrow">Hoạt động gần đây</span>
                 <h2>{isAdmin ? 'Bài nộp gần nhất toàn hệ thống' : 'Bài nộp gần nhất của lớp'}</h2>
               </div>
-              <button type="button" className="dashboard-text-action" onClick={onOpenSubmissions}>
-                Xem bảng điểm <ArrowRight size={14} />
-              </button>
+              <Link to="/proctoring" className="dashboard-text-action">
+                Xem toàn bộ giám sát <ArrowRight size={14} />
+              </Link>
             </div>
             {recentSubmissions.length > 0 ? (
               <div className="dashboard-table-wrap">
@@ -1572,7 +1572,15 @@ export default function Dashboard() {
               <p className="text-sm font-semibold text-brand-600 dark:text-brand-400">Thư viện học tập</p>
               <h2 className="mt-1 text-[22px] font-bold text-slate-900 dark:text-white">Kho đề theo chủ đề</h2>
             </div>
-            <span className="text-sm text-slate-500 dark:text-slate-400">{categories.length} chủ đề</span>
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-slate-500 dark:text-slate-400">{categories.length} chủ đề</span>
+              <Link
+                to="/quizzes"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
+              >
+                <span>Xem toàn bộ kho đề ({quizzes.length})</span> <ArrowRight size={15} />
+              </Link>
+            </div>
           </div>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {categories.map((category, index) => {
@@ -2037,12 +2045,12 @@ export default function Dashboard() {
                     <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">Cập nhật điểm số và tình trạng giám sát</p>
                   </div>
                 </div>
-                <button
-                  onClick={() => setActiveTab('submissions')}
+                <Link
+                  to="/proctoring"
                   className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
                 >
-                  Xem toàn bộ bảng điểm ({submissions.length}) <ArrowRight size={15} />
-                </button>
+                  <span>Xem toàn bộ bảng điểm ({submissions.length})</span> <ArrowRight size={15} />
+                </Link>
               </div>
 
               {submissions.length > 0 ? (
@@ -2417,18 +2425,12 @@ export default function Dashboard() {
                   Chọn một đề luyện tập ngắn và xem giải thích ngay sau mỗi câu.
                 </p>
             </div>
-            {popularQuizzes[0] ? (
-              <Link
-                to={`/quiz/play/${popularQuizzes[0]._id || popularQuizzes[0].id}?mode=practice`}
-                className="quick-review-action"
-              >
-                <span>Vào ôn nhanh</span> <ArrowRight size={15} />
-              </Link>
-            ) : (
-              <button type="button" onClick={() => setActiveTab('browse')} className="quick-review-action">
-                Chọn đề ôn tập <ArrowRight size={15} />
-              </button>
-            )}
+            <Link
+              to="/quick-practice"
+              className="quick-review-action"
+            >
+              <span>Vào không gian ôn nhanh</span> <ArrowRight size={15} />
+            </Link>
           </section>
 
           {/* Đề được làm nhiều */}

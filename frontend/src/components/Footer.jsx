@@ -109,23 +109,21 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2 text-xs">
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setShowQuizBank(true)}
+                  <Link
+                    to="/quizzes"
                     className="hover:text-brand-600 dark:hover:text-white transition-colors text-left"
                   >
                     Kho đề thi trắc nghiệm
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setShowAdaptiveModal(true)}
+                  <Link
+                    to="/quizzes?type=adaptive"
                     className="hover:text-brand-600 dark:hover:text-white transition-colors flex items-center gap-1 text-left"
                   >
                     <span>Khảo thí thích ứng (CAT)</span>
                     <span className="text-[10px] px-1.5 py-0.2 rounded bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300 font-bold">Elo</span>
-                  </button>
+                  </Link>
                 </li>
                 {isTeacherOrAdmin && (
                   <li>
@@ -136,13 +134,12 @@ export default function Footer() {
                   </li>
                 )}
                 <li>
-                  <button
-                    type="button"
-                    onClick={() => setShowQuickReview(true)}
+                  <Link
+                    to="/quick-practice"
                     className="hover:text-brand-600 dark:hover:text-white transition-colors text-left"
                   >
-                    Ôn tập nhanh thông minh
-                  </button>
+                    Ôn tập nhanh 5 phút
+                  </Link>
                 </li>
                 <li>
                   <Link to="/my-results" className="hover:text-brand-600 dark:hover:text-white transition-colors">
@@ -178,11 +175,10 @@ export default function Footer() {
                     </li>
                     <li>
                       <Link
-                        to="/dashboard#recent-submissions"
-                        onClick={(e) => handleDashboardHashClick(e, 'recent-submissions')}
+                        to="/proctoring"
                         className="hover:text-brand-600 dark:hover:text-white transition-colors"
                       >
-                        Giám sát bài nộp trực tuyến
+                        Giám sát gian lận trực tuyến
                       </Link>
                     </li>
                   </>
