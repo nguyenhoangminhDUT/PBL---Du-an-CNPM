@@ -65,15 +65,15 @@ export default function Navbar() {
         <>
           <Link
             to="/dashboard"
-            className={`nav-item ${isActive('/dashboard') && !location.search.includes('tab=overview') ? 'is-active' : ''}`}
-          >
-            <Shield size={16} /> Trung tâm quản trị
-          </Link>
-          <Link
-            to="/dashboard?tab=overview"
-            className={`nav-item ${isActive('/dashboard') && location.search.includes('tab=overview') ? 'is-active' : ''}`}
+            className={`nav-item ${isActive('/dashboard') && !location.search.includes('tab=admin_center') && !location.search.includes('tab=submissions') ? 'is-active' : ''}`}
           >
             <LayoutGrid size={16} /> Tổng quan
+          </Link>
+          <Link
+            to="/dashboard?tab=admin_center"
+            className={`nav-item ${(isActive('/dashboard') && location.search.includes('tab=admin_center')) || isActive('/admin/users') ? 'is-active' : ''}`}
+          >
+            <Shield size={16} /> Trung tâm quản trị
           </Link>
           <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
             <GraduationCap size={16} /> Lớp học phần
@@ -81,17 +81,20 @@ export default function Navbar() {
           <a href="/dashboard#quiz-library" className="nav-item">
             <BookOpen size={16} /> Kho đề thi
           </a>
-          <a href="/dashboard#recent-submissions" className="nav-item">
+          <Link
+            to="/dashboard?tab=submissions"
+            className={`nav-item ${isActive('/dashboard') && (location.search.includes('tab=submissions') || location.hash === '#recent-submissions') ? 'is-active' : ''}`}
+          >
             <BarChart2 size={16} /> Giám sát toàn hệ thống
             <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
-          </a>
+          </Link>
           <Link to="/quiz/create" className={`nav-item ${isActive('/quiz/create') ? 'is-active' : ''}`}>
             <Plus size={16} /> Tạo đề
           </Link>
         </>
       ) : user?.role === 'teacher' ? (
         <>
-          <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') ? 'is-active' : ''}`}>
+          <Link to="/dashboard" className={`nav-item ${isActive('/dashboard') && !location.search.includes('tab=submissions') ? 'is-active' : ''}`}>
             <LayoutDashboard size={16} /> Tổng quan
           </Link>
           <Link to="/classrooms" className={`nav-item ${isActive('/classrooms') ? 'is-active' : ''}`}>
@@ -100,10 +103,13 @@ export default function Navbar() {
           <a href="/dashboard#quiz-library" className="nav-item">
             <BookOpen size={16} /> Kho đề thi
           </a>
-          <a href="/dashboard#recent-submissions" className="nav-item">
+          <Link
+            to="/dashboard?tab=submissions"
+            className={`nav-item ${isActive('/dashboard') && (location.search.includes('tab=submissions') || location.hash === '#recent-submissions') ? 'is-active' : ''}`}
+          >
             <BarChart2 size={16} /> Giám sát gian lận
             <span className="nav-alert-dot" aria-label="Có bài nộp cần xem" />
-          </a>
+          </Link>
           <a href="/dashboard#quick-review" className="nav-item">
             <Coffee size={16} /> Ôn nhanh
           </a>
@@ -135,14 +141,14 @@ export default function Navbar() {
 
   return (
     <nav className={`site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-nav' : ''} ${isAuthPage ? 'auth-nav' : ''}`}>
-      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-3 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="DUTQuiz - Trang chủ">
           <img src="/images/dutquiz-logo.png" alt="" className="h-9 w-9 rounded-xl object-cover shadow-sm" />
           <span className="text-lg font-bold tracking-tight text-brand-600">DUTQuiz</span>
         </Link>
 
         {user && (
-          <div className={`hidden items-center gap-1 xl:flex ${isDashboardPage ? 'dashboard-desktop-links' : ''}`}>
+          <div className="hidden items-center gap-1 lg:flex">
             {dashboardLinks}
           </div>
         )}

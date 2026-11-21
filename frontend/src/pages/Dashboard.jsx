@@ -70,86 +70,6 @@ function formatDuration(seconds) {
   return `${m}p ${s < 10 ? '0' : ''}${s}s`
 }
 
-function DashboardSidebar({ user, activeTab, totalViolationsCount, onTabChange, onScrollTo }) {
-  const isAdmin = user?.role === 'admin'
-  const isStudent = user?.role === 'student'
-
-  const navItems = isStudent
-    ? [
-        { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
-        { id: 'classrooms', label: 'Lớp học phần', icon: GraduationCap, to: '/classrooms' },
-        { id: 'browse', label: 'Khám phá đề thi', icon: Compass },
-        { id: 'results', label: 'Kết quả của tôi', icon: Award, to: '/my-results' }
-      ]
-    : isAdmin
-    ? [
-        { id: 'admin_center', label: 'Trung tâm quản trị', icon: Shield },
-        { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
-        { id: 'classrooms', label: 'Quản lý lớp học phần', icon: GraduationCap, to: '/classrooms' },
-        { id: 'quizzes', label: 'Tất cả đề thi', icon: BookOpen },
-        { id: 'submissions', label: 'Giám sát toàn hệ thống', icon: ShieldAlert },
-        { id: 'browse', label: 'Khám phá', icon: Compass }
-      ]
-    : [
-        { id: 'main', label: 'Tổng quan', icon: LayoutGrid },
-        { id: 'classrooms', label: 'Quản lý lớp học phần', icon: GraduationCap, to: '/classrooms' },
-        { id: 'quizzes', label: 'Đề thi của tôi', icon: BookOpen },
-        { id: 'submissions', label: 'Giám sát gian lận', icon: ShieldAlert },
-        { id: 'browse', label: 'Khám phá', icon: Compass }
-      ]
-
-  return (
-    <aside className="dashboard-sidebar">
-      <nav className="dashboard-sidebar-nav" aria-label="Điều hướng bảng điều khiển">
-        {navItems.map(({ id, label, icon: Icon, to }) => {
-          const tab = id === 'quizzes' ? 'main' : id
-          const isActive = activeTab === tab && id !== 'quizzes' && !to
-          if (to) {
-            return (
-              <Link key={id} to={to} className="dashboard-sidebar-link">
-                <Icon size={18} />
-                <span>{label}</span>
-              </Link>
-            )
-          }
-
-          return (
-            <button
-              key={id}
-              type="button"
-              onClick={() => id === 'quizzes' ? onScrollTo('quiz-library') : onTabChange(tab)}
-              className={`dashboard-sidebar-link ${isActive ? 'is-active' : ''}`}
-              aria-current={isActive ? 'page' : undefined}
-            >
-              <Icon size={18} />
-              <span>{label}</span>
-              {id === 'submissions' && totalViolationsCount > 0 && (
-                <span className="dashboard-sidebar-count">{totalViolationsCount}</span>
-              )}
-            </button>
-          )
-        })}
-        {user?.role !== 'admin' && (
-          <button type="button" onClick={() => onScrollTo('quick-review')} className="dashboard-sidebar-link">
-            <Coffee size={18} />
-            <span>Ôn nhanh 5 phút</span>
-          </button>
-        )}
-      </nav>
-
-      <div className="dashboard-sidebar-user">
-        <span className="dashboard-sidebar-avatar">
-          {(user?.name || 'U').charAt(0).toUpperCase()}
-        </span>
-        <span className="dashboard-sidebar-user-copy">
-          <strong>{user?.name || 'Người dùng'}</strong>
-          <span>{user?.role === 'admin' ? 'Quản trị viên' : user?.role === 'student' ? 'Sinh viên' : 'Giảng viên'}</span>
-        </span>
-      </div>
-    </aside>
-  )
-}
-
 function DashboardOverview({
   user,
   activeTab,
@@ -217,71 +137,6 @@ function DashboardOverview({
           {isAdmin ? 'Quản trị viên' : 'Giảng viên'}
         </span>
       </header>
-
-      <section className={`mb-5 flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center sm:justify-between ${isAdmin
-        ? 'border-violet-200 bg-violet-50 dark:border-violet-500/30 dark:bg-violet-500/10'
-        : 'border-sky-200 bg-sky-50 dark:border-sky-500/30 dark:bg-sky-500/10'}`}>
-        <div>
-          <p className={`text-xs font-bold uppercase tracking-wide ${isAdmin ? 'text-violet-700 dark:text-violet-300' : 'text-sky-700 dark:text-sky-300'}`}>
-            {isAdmin ? 'Phạm vi quyền: toàn hệ thống' : 'Phạm vi quyền: nội dung bạn phụ trách'}
-          </p>
-          <p className="mt-1 text-sm text-slate-700 dark:text-slate-200">
-            {isAdmin
-              ? 'Admin quản lý mọi đề thi, lớp học, tài khoản và kết quả; được cấu hình giám sát và xem nhật ký kiểm toán.'
-              : 'Giảng viên quản lý đề thi, lớp học, điểm và nhật ký gian lận thuộc phạm vi mình phụ trách; không quản lý tài khoản hay cấu hình hệ thống.'}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <Link to="/classrooms" className="btn-primary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold">
-            <GraduationCap size={16} /> Quản lý Lớp học phần
-          </Link>
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => onTabChange ? onTabChange('admin_center') : null}
-              className="btn-secondary inline-flex shrink-0 items-center justify-center gap-2 px-4 py-2 text-sm font-semibold"
-            >
-              <Users size={16} /> Trung tâm quản trị
-            </button>
-          )}
-        </div>
-      </section>
-
-      {isAdmin && activeTab === 'main' && (
-        <section className="dashboard-panel mb-5 border-violet-200 dark:border-violet-500/30">
-          <div className="dashboard-panel-heading">
-            <div>
-              <span className="dashboard-eyebrow">Chỉ dành cho quản trị viên</span>
-              <h2><ShieldAlert size={18} /> Quản trị toàn hệ thống</h2>
-            </div>
-            <span className="dashboard-panel-note">Các quyền giảng viên không có</span>
-          </div>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {[
-              { title: 'Tài khoản & vai trò', detail: 'Tạo, khóa/mở, đổi vai trò và reset mật khẩu', tab: 'users', icon: Users },
-              { title: 'Nhật ký kiểm toán', detail: 'Theo dõi thao tác quản trị toàn hệ thống', tab: 'audit', icon: FileSpreadsheet },
-              { title: 'Ngưỡng gian lận', detail: 'Cấu hình mặc định cho các kỳ thi', tab: 'settings', icon: ShieldAlert },
-              { title: 'Lớp học toàn hệ thống', detail: 'Xem lớp và thêm sinh viên vào mọi lớp', tab: 'classrooms', icon: GraduationCap }
-            ].map(({ title, detail, tab, icon: Icon }) => (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => onOpenAdminTab ? onOpenAdminTab(tab) : (onTabChange && onTabChange('admin_center'))}
-                className="group rounded-xl border border-slate-200 bg-white p-4 text-left transition hover:border-violet-300 hover:bg-violet-50/60 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-violet-500/40 dark:hover:bg-violet-500/10"
-              >
-                <span className="mb-3 grid h-9 w-9 place-items-center rounded-lg bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
-                  <Icon size={18} />
-                </span>
-                <strong className="block text-sm text-slate-900 dark:text-white">{title}</strong>
-                <span className="mt-1 block text-xs leading-5 text-slate-500 dark:text-slate-400">{detail}</span>
-              </button>
-            ))}
-          </div>
-          <p className="mt-4 rounded-lg bg-violet-50 px-3 py-2 text-xs text-violet-800 dark:bg-violet-500/10 dark:text-violet-200">
-            Admin còn có thể sửa đề thi và xem điểm của mọi giảng viên. Mọi lần sửa điểm đều cần ghi lý do và được lưu vào audit log.
-          </p>
-        </section>
-      )}
 
       {activeTab === 'main' && (
         <div className="dashboard-overview-grid">
@@ -793,11 +648,10 @@ export default function Dashboard() {
   const [activeTab, setActiveTab] = useState(() => {
     const params = new URLSearchParams(window.location.search)
     const tabParam = params.get('tab')
-    if (tabParam === 'overview' || tabParam === 'main') return 'main'
     if (tabParam === 'admin_center' || tabParam === 'admin') return 'admin_center'
     if (tabParam === 'submissions') return 'submissions'
     if (tabParam === 'browse') return 'browse'
-    return user?.role === 'admin' ? 'admin_center' : 'main'
+    return 'main'
   })
 
   // Lắng nghe hash (#quiz-library, #quick-review, #recent-submissions) và query params từ Footer / Navbar
@@ -1570,18 +1424,8 @@ export default function Dashboard() {
         </div>
       )}
 
-      <div className={`dashboard-workspace ${canManage || user?.role === 'student' ? 'has-sidebar' : ''}`}>
-        {(canManage || user?.role === 'student') && (
-          <DashboardSidebar
-            user={user}
-            activeTab={activeTab}
-            totalViolationsCount={totalViolationsCount}
-            onTabChange={setActiveTab}
-            onScrollTo={sectionId => scrollToDashboardSection('main', sectionId)}
-          />
-        )}
-
-        <main className="dashboard-main">
+      <div className="dashboard-workspace">
+        <main className="dashboard-main w-full">
           {isAdmin && activeTab === 'admin_center' ? (
             <AdminUsers isEmbedded={true} initialTab={adminActiveTab} />
           ) : (
