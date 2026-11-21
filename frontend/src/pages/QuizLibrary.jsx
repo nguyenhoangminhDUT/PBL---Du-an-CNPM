@@ -341,10 +341,14 @@ export default function QuizLibrary() {
     navigate('/quiz/create')
   }
 
-  // Điều hướng vào thi
-  const handlePlayQuiz = (quiz) => {
+  // Điều hướng vào thi hoặc ôn tập
+  const handlePlayQuiz = (quiz, forceMode = null) => {
     const qId = quiz._id || quiz.id
-    if (quiz.isAdaptive) {
+    if (forceMode === 'practice') {
+      navigate(`/quiz/play/${qId}?mode=practice`)
+    } else if (forceMode === 'adaptive') {
+      navigate(`/quiz/play/${qId}?adaptive=true`)
+    } else if (quiz.isAdaptive) {
       navigate(`/quiz/play/${qId}?adaptive=true`)
     } else if (quiz.quizType === 'practice') {
       navigate(`/quiz/play/${qId}?mode=practice`)
@@ -667,13 +671,41 @@ export default function QuizLibrary() {
 
                   {/* Bottom Actions */}
                   <div className="mt-5 pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
-                    <button
-                      onClick={() => handlePlayQuiz(quiz)}
-                      className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 rounded-xl font-bold"
-                    >
-                      <Play size={13} />
-                      <span>{isPractice ? 'Ôn tập ngay' : 'Vào làm bài'}</span>
-                    </button>
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      {isAdaptive ? (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => handlePlayQuiz(quiz, 'adaptive')}
+                            className="btn-primary text-xs py-2 px-3 flex items-center gap-1.5 rounded-xl font-bold bg-purple-600 hover:bg-purple-700 text-white shadow-xs"
+                            title="Làm bài khảo thí thích ứng CAT (8 - 15 câu chọn theo năng lực Elo-IRT)"
+                          >
+                            <Sparkles size={13} />
+                            <span>Khảo thí CAT</span>
+                          </button>
+                          {isPractice && (
+                            <button
+                              type="button"
+                              onClick={() => handlePlayQuiz(quiz, 'practice')}
+                              className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 rounded-xl font-semibold border-emerald-300 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10"
+                              title="Ôn tập tự do toàn bộ ngân hàng câu hỏi (không giới hạn, có xem giải thích)"
+                            >
+                              <BookOpen size={13} />
+                              <span>Ôn tập</span>
+                            </button>
+                          )}
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => handlePlayQuiz(quiz)}
+                          className="btn-primary text-xs py-2 px-3.5 flex items-center gap-1.5 rounded-xl font-bold"
+                        >
+                          <Play size={13} />
+                          <span>{isPractice ? 'Ôn tập ngay' : 'Vào làm bài'}</span>
+                        </button>
+                      )}
+                    </div>
 
                     <div className="flex items-center gap-1">
                       {canManage && (
@@ -824,13 +856,39 @@ export default function QuizLibrary() {
                       </td>
                       <td className="py-3 px-4 text-right">
                         <div className="flex items-center justify-end gap-1">
-                          <button
-                            onClick={() => handlePlayQuiz(quiz)}
-                            className="btn-primary text-xs py-1.5 px-3 rounded-lg flex items-center gap-1"
-                          >
-                            <Play size={12} />
-                            <span>Thi</span>
-                          </button>
+                          {isAdaptive ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => handlePlayQuiz(quiz, 'adaptive')}
+                                className="btn-primary text-xs py-1.5 px-2.5 rounded-lg flex items-center gap-1 bg-purple-600 hover:bg-purple-700 text-white"
+                                title="Khảo thí thích ứng CAT (Elo-IRT)"
+                              >
+                                <Sparkles size={12} />
+                                <span>CAT</span>
+                              </button>
+                              {isPractice && (
+                                <button
+                                  type="button"
+                                  onClick={() => handlePlayQuiz(quiz, 'practice')}
+                                  className="btn-secondary text-xs py-1.5 px-2.5 rounded-lg flex items-center gap-1 text-emerald-700 dark:text-emerald-400 border-emerald-300"
+                                  title="Ôn tập tự do"
+                                >
+                                  <BookOpen size={12} />
+                                  <span>Ôn</span>
+                                </button>
+                              )}
+                            </>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => handlePlayQuiz(quiz)}
+                              className="btn-primary text-xs py-1.5 px-3 rounded-lg flex items-center gap-1"
+                            >
+                              <Play size={12} />
+                              <span>{isPractice ? 'Ôn' : 'Thi'}</span>
+                            </button>
+                          )}
                           {canManage && (
                             <button
                               onClick={() => setSubmissionsModalQuiz(quiz)}

@@ -307,10 +307,14 @@ export default function QuickPractice() {
                 <div className="mt-5 pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
                   <button
                     onClick={() => handleStartQuiz(quiz)}
-                    className="btn-primary text-xs py-2 px-4 flex items-center gap-1.5 rounded-xl font-bold bg-amber-600 hover:bg-amber-500 border-amber-600"
+                    className={`btn-primary text-xs py-2 px-4 flex items-center gap-1.5 rounded-xl font-bold ${
+                      isAdaptive
+                        ? 'bg-purple-600 hover:bg-purple-700 border-purple-600 text-white'
+                        : 'bg-amber-600 hover:bg-amber-500 border-amber-600'
+                    }`}
                   >
-                    <Lightbulb size={13} />
-                    <span>Vào ôn ngay</span>
+                    {isAdaptive ? <Sparkles size={13} /> : <Lightbulb size={13} />}
+                    <span>{isAdaptive ? 'Khảo thí CAT' : 'Vào ôn ngay'}</span>
                     <ArrowRight size={13} />
                   </button>
 

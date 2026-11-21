@@ -395,7 +395,8 @@ export default function PlayQuiz() {
         return
       }
 
-      const isAdaptiveQuiz = Boolean(qData.isAdaptive || initialIsAdaptive)
+      // Nếu người dùng chủ động yêu cầu ôn tập (?mode=practice), tôn trọng chế độ ôn tập
+      const isAdaptiveQuiz = Boolean(initialIsAdaptive || (qData.isAdaptive && !initialIsPractice))
 
       if (isAdaptiveQuiz) {
         setIsAdaptive(true)
