@@ -2611,11 +2611,6 @@ html.dark .dashboard-nav {
   max-width: 1440px;
 }
 
-.dashboard-nav .dashboard-desktop-links,
-.dashboard-nav .dashboard-mobile-links-hidden {
-  display: none !important;
-}
-
 .dashboard-nav .bg-brand-600,
 .dashboard-nav .bg-brand-50 {
   background-color: var(--dashboard-blue);

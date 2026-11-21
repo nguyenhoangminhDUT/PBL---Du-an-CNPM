@@ -692,9 +692,9 @@ export default function CreateQuiz() {
         difficulty: meta.difficulty,
         isPublished: meta.isPublished,
         timeLimitMinutes: Number(meta.timeLimitMinutes) || 0,
-        accessCode: meta.accessCode?.trim() || null,
-        startTime: meta.startTime ? new Date(meta.startTime).toISOString() : null,
-        endTime: meta.endTime ? new Date(meta.endTime).toISOString() : null,
+        accessCode: meta.quizType === 'practice' ? null : (meta.accessCode?.trim() || null),
+        startTime: meta.quizType === 'practice' ? null : (meta.startTime ? new Date(meta.startTime).toISOString() : null),
+        endTime: meta.quizType === 'practice' ? null : (meta.endTime ? new Date(meta.endTime).toISOString() : null),
         shuffleQuestions: Boolean(meta.shuffleQuestions),
         shuffleOptions: Boolean(meta.shuffleOptions),
         isAdaptive: Boolean(meta.isAdaptive),
@@ -909,7 +909,13 @@ export default function CreateQuiz() {
 
                 <button
                   type="button"
-                  onClick={() => setMet('quizType', 'practice')}
+                  onClick={() => setMeta(prev => ({
+                    ...prev,
+                    quizType: 'practice',
+                    accessCode: '',
+                    startTime: '',
+                    endTime: ''
+                  }))}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                     meta.quizType === 'practice'
                       ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-500/10 ring-2 ring-brand-500/30'
@@ -1004,7 +1010,9 @@ export default function CreateQuiz() {
                 <span>Bảo Mật Phòng Thi & Lịch Trình (Exam Scheduling & Security)</span>
               </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className={`grid grid-cols-1 sm:grid-cols-3 gap-4 transition-opacity ${
+                meta.quizType === 'practice' ? 'opacity-50' : ''
+              }`}>
                 <div>
                   <label className="label">Mã PIN phòng thi (Access Code)</label>
                   <input
@@ -1013,6 +1021,7 @@ export default function CreateQuiz() {
                     placeholder="Ví dụ: DUT2026 (Để trống nếu thi tự do)"
                     value={meta.accessCode}
                     onChange={e => setMet('accessCode', e.target.value.toUpperCase())}
+                    disabled={meta.quizType === 'practice'}
                   />
                   <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                     Thí sinh phải nhập đúng mã PIN này mới được phát đề.
@@ -1026,6 +1035,7 @@ export default function CreateQuiz() {
                     className="input text-sm"
                     value={meta.startTime}
                     onChange={e => setMet('startTime', e.target.value)}
+                    disabled={meta.quizType === 'practice'}
                   />
                   <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                     Hệ thống sẽ khóa đề trước thời điểm này.
@@ -1039,6 +1049,7 @@ export default function CreateQuiz() {
                     className="input text-sm"
                     value={meta.endTime}
                     onChange={e => setMet('endTime', e.target.value)}
+                    disabled={meta.quizType === 'practice'}
                   />
                   <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                     Hệ thống sẽ khóa đề sau thời điểm này.
