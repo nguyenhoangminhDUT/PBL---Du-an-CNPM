@@ -2,9 +2,10 @@ const { NotFoundError, UnauthorizedError, ValidationError } = require('../../../
 const User = require('../../../domain/entities/User');
 
 class ChangePasswordUseCase {
-  constructor({ userRepository, passwordHasher }) {
+  constructor({ userRepository, passwordHasher, tokenService = null }) {
     this.userRepository = userRepository;
     this.passwordHasher = passwordHasher;
+    this.tokenService = tokenService;
   }
 
   /**
@@ -33,12 +34,32 @@ class ChangePasswordUseCase {
       throw new ValidationError('Mật khẩu mới phải khác mật khẩu hiện tại');
     }
 
+    const studentCode = (user.studentId || user.username || '').toString().trim();
+    if (user.role === 'student' && studentCode && newPassword.trim() === studentCode) {
+      throw new ValidationError('Mật khẩu mới không được trùng với Mã số sinh viên (MSSV)');
+    }
+
     const newHash = await this.passwordHasher.hash(newPassword);
-    await this.userRepository.update(userId, { passwordHash: newHash });
+    const updates = { passwordHash: newHash };
+    if (user.mustChangePassword) {
+      updates.mustChangePassword = false;
+    }
+    await this.userRepository.update(userId, updates);
+
+    const token = this.tokenService
+      ? this.tokenService.generateToken({
+          id: user.id,
+          email: user.email,
+          studentId: user.studentId,
+          role: user.role,
+          scope: 'FULL'
+        })
+      : undefined;
 
     return {
       success: true,
-      message: 'Đổi mật khẩu thành công'
+      message: 'Đổi mật khẩu thành công',
+      ...(token ? { token } : {})
     };
   }
 }

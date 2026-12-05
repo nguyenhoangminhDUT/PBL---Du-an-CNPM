@@ -66,8 +66,6 @@ function cleanOptions(optArr) {
   });
   if (opts.length < 2) {
     opts = ['Đúng', 'Sai'];
-  } else if (opts.length > 4) {
-    opts = opts.slice(0, 4);
   }
   return opts;
 }
@@ -230,10 +228,12 @@ async function run() {
       });
     }
 
-    // Đề thi từ PDF 1 (123DOC)
-    const chunk1 = 55;
-    for (let i = 0; i < Math.ceil(pdf1Questions.length / chunk1); i++) {
+    // Đề thi từ PDF 1 (123DOC) — chia đều 4 phần cân đối (43 + 42 + 42 + 42 = 169 câu)
+    const numParts1 = 4;
+    const chunk1 = Math.ceil(pdf1Questions.length / numParts1);
+    for (let i = 0; i < numParts1; i++) {
       const slice = pdf1Questions.slice(i * chunk1, (i + 1) * chunk1);
+      if (slice.length === 0) continue;
       quizSetsToCreate.push({
         title: `Đề Thi Trắc Nghiệm QLDA CNTT - Đề Điểm B (123DOC - Phần ${i + 1})`,
         description: `Bộ đề trắc nghiệm thi thực tế ${slice.length} câu trích xuất từ đề thi đại học (Bài điểm B), có đáp án và lời giải chi tiết.`,
@@ -320,13 +320,15 @@ async function run() {
           const expl = q.explanation || 'Không có giải thích chi tiết.';
           const diff = qs.difficulty || 'medium';
           const order = i + bIdx + 1;
+          const qType = q.question_type || 'single_choice';
+          const corrArr = Array.isArray(q.correct_answers) ? JSON.stringify(q.correct_answers) : null;
 
-          qValues.push(`($${qParamIdx}, $${qParamIdx+1}, $${qParamIdx+2}, $${qParamIdx+3}, $${qParamIdx+4}, $${qParamIdx+5}, $${qParamIdx+6}, $${qParamIdx+7}, $${qParamIdx+8}, $${qParamIdx+9}, $${qParamIdx+10})`);
-          qParams.push(qId, quizId, qs.topic_id, q.text, 'single_choice', correctIdx, expl, diff, 'APPROVED', order, 60);
-          qParamIdx += 11;
+          qValues.push(`($${qParamIdx}, $${qParamIdx+1}, $${qParamIdx+2}, $${qParamIdx+3}, $${qParamIdx+4}, $${qParamIdx+5}, $${qParamIdx+6}, $${qParamIdx+7}, $${qParamIdx+8}, $${qParamIdx+9}, $${qParamIdx+10}, $${qParamIdx+11})`);
+          qParams.push(qId, quizId, qs.topic_id, q.text, qType, correctIdx, corrArr, expl, diff, 'APPROVED', order, 60);
+          qParamIdx += 12;
 
           optTexts.forEach((optText, oIdx) => {
-            const isCorrect = (oIdx === correctIdx);
+            const isCorrect = Array.isArray(q.correct_answers) ? q.correct_answers.includes(oIdx) : (oIdx === correctIdx);
             optValues.push(`($${optParamIdx}, $${optParamIdx+1}, $${optParamIdx+2}, $${optParamIdx+3})`);
             optParams.push(qId, oIdx, optText, isCorrect);
             optParamIdx += 4;
@@ -335,7 +337,7 @@ async function run() {
 
         if (qValues.length > 0) {
           await client.query(
-            `INSERT INTO questions (id, quiz_id, topic_id, question_text, question_type, correct_answer_index, explanation, difficulty, status, question_order, time_limit_seconds)
+            `INSERT INTO questions (id, quiz_id, topic_id, question_text, question_type, correct_answer_index, correct_answers, explanation, difficulty, status, question_order, time_limit_seconds)
              VALUES ${qValues.join(', ')}`,
             qParams
           );

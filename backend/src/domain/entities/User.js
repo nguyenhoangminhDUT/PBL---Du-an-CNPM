@@ -47,7 +47,7 @@ class User {
 
   static validatePassword(password) {
     if (!password || password.length < 6) {
-      throw new ValidationError('Password must be at least 6 characters long');
+      throw new ValidationError('Mật khẩu phải có tối thiểu 6 ký tự');
     }
   }
 

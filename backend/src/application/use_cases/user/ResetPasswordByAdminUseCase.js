@@ -2,16 +2,17 @@ const { ForbiddenError, ValidationError, NotFoundError } = require('../../../dom
 const AuditService = require('../../../infrastructure/services/AuditService');
 
 class ResetPasswordByAdminUseCase {
-  constructor({ userRepository, passwordHasher }) {
+  constructor({ userRepository, passwordHasher, checkStudentInTeacherClass = null }) {
     this.userRepository = userRepository;
     this.passwordHasher = passwordHasher;
+    this.checkStudentInTeacherClass = checkStudentInTeacherClass;
   }
 
   /**
    * Reset mật khẩu người dùng
    * @param {object} params
    * @param {string} params.userId - Target user ID
-   * @param {string} params.newPassword - Mật khẩu mới (hoặc sinh mặc định)
+   * @param {string} params.newPassword - Mật khẩu mới (hoặc khôi phục mặc định)
    * @param {object} params.currentUser - User thực hiện
    */
   async execute({ userId, newPassword, currentUser }) {
@@ -31,15 +32,29 @@ class ResetPasswordByAdminUseCase {
       throw new NotFoundError('Không tìm thấy tài khoản người dùng');
     }
 
-    // Nếu là Giảng viên: chỉ được reset mật khẩu cho Sinh viên
+    // Nếu là Giảng viên: chỉ được reset mật khẩu cho Sinh viên thuộc lớp học phần mình dạy
     if (isTeacher && targetUser.role !== 'student') {
       throw new ForbiddenError('Giảng viên chỉ có quyền đặt lại mật khẩu cho tài khoản Sinh viên');
     }
+    if (isTeacher && typeof this.checkStudentInTeacherClass === 'function') {
+      const ownsStudent = await this.checkStudentInTeacherClass(currentUser.id, targetUser.id);
+      if (!ownsStudent) {
+        throw new ForbiddenError('Giảng viên chỉ được đặt lại mật khẩu cho sinh viên thuộc lớp mình phụ trách');
+      }
+    }
 
-    const rawPassword = newPassword && newPassword.trim().length >= 6 ? newPassword.trim() : 'Reset@123456';
+    const fallbackStudentPassword = targetUser.studentId || targetUser.username || 'Reset@123456';
+    const rawPassword = newPassword && newPassword.trim().length >= 6
+      ? newPassword.trim()
+      : (targetUser.role === 'student' ? String(fallbackStudentPassword).trim() : 'Reset@123456');
     const passwordHash = await this.passwordHasher.hash(rawPassword);
 
-    await this.userRepository.update(userId, { passwordHash });
+    // Sinh viên bị đặt lại mật khẩu phải xác thực & đổi lại mật khẩu ở lần đăng nhập kế tiếp
+    const updates = { passwordHash };
+    if (targetUser.role === 'student') {
+      updates.mustChangePassword = true;
+    }
+    await this.userRepository.update(userId, updates);
 
     // Ghi Audit Log
     await AuditService.log({

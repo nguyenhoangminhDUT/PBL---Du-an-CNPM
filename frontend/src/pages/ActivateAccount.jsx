@@ -65,6 +65,7 @@ export default function ActivateAccount() {
       setSuccessMsg(res.message || 'Mã OTP gồm 6 chữ số đã được gửi tới email của bạn.')
       if (res.otpPreview) {
         setOtpPreview(res.otpPreview)
+        setOtpCode(res.otpPreview)
       }
     } catch (err) {
       setError(err.response?.data?.message || err.message || 'Lỗi khi gửi mã OTP')
@@ -79,23 +80,18 @@ export default function ActivateAccount() {
     setError('')
     setSuccessMsg('')
 
-    if (!hasExistingName && (!fullName || fullName.trim().split(/\s+/).length < 2)) {
-      setError('Vui lòng điền đầy đủ Họ và tên (tối thiểu 2 từ, ví dụ: Nguyễn Văn An)')
+    if (!hasExistingName && !fullName.trim()) {
+      setError('Vui lòng điền Họ và tên của bạn')
       return
     }
 
     if (!otpCode || otpCode.trim().length !== 6) {
-      setError('Vui lòng nhập đủ 6 chữ số của mã xác thực OTP')
+      setError('Vui lòng bấm "Nhận mã OTP" và nhập đủ 6 chữ số xác thực')
       return
     }
 
-    if (newPassword.length < 8) {
-      setError('Mật khẩu mới phải có tối thiểu 8 ký tự')
-      return
-    }
-
-    if (!/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
-      setError('Mật khẩu mới phải chứa ít nhất 1 chữ hoa, 1 chữ thường và 1 chữ số')
+    if (newPassword.length < 6) {
+      setError('Mật khẩu mới phải có tối thiểu 6 ký tự')
       return
     }
 
@@ -157,8 +153,8 @@ export default function ActivateAccount() {
               <div className="space-y-1">
                 <p>{successMsg}</p>
                 {otpPreview && (
-                  <p className="font-mono text-amber-300 text-xs bg-amber-500/10 px-2 py-1 rounded inline-block">
-                    Mã OTP thử nghiệm (Dev Mode): <strong>{otpPreview}</strong>
+                  <p className="font-mono text-amber-300 text-xs bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-lg inline-block">
+                    Mã xác thực OTP của bạn: <strong className="text-sm tracking-widest">{otpPreview}</strong> (đã tự động điền bên dưới)
                   </p>
                 )}
               </div>
@@ -261,7 +257,7 @@ export default function ActivateAccount() {
                 <Input
                   type={showPassword ? 'text' : 'password'}
                   required
-                  placeholder="Tối thiểu 8 ký tự, có hoa, thường và số"
+                  placeholder="Tối thiểu 6 ký tự, không trùng MSSV"
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   className="w-full bg-slate-900 border-white/15 text-white pr-10"
@@ -275,7 +271,7 @@ export default function ActivateAccount() {
                 </button>
               </div>
               <p className="text-[11px] text-slate-500 mt-1">
-                Điều kiện: Ít nhất 8 ký tự, chứa cả chữ hoa, chữ thường và chữ số, không trùng MSSV.
+                Điều kiện: Tối thiểu 6 ký tự và không đặt trùng với Mã số sinh viên (MSSV).
               </p>
             </div>
 

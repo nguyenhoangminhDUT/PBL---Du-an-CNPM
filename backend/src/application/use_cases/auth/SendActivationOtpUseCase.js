@@ -17,7 +17,13 @@ class SendActivationOtpUseCase {
       throw new UnauthorizedError('Phiên làm việc không hợp lệ hoặc đã hết hạn');
     }
 
-    const studentId = (currentUser.studentId || currentUser.username || '').toString().trim();
+    let studentId = (currentUser.studentId || currentUser.username || '').toString().trim();
+    if (!studentId && currentUser.id) {
+      const uRes = await query('SELECT student_id, username FROM users WHERE id = $1 LIMIT 1', [currentUser.id]);
+      if (uRes.rows.length > 0) {
+        studentId = (uRes.rows[0].student_id || uRes.rows[0].username || '').toString().trim();
+      }
+    }
     if (!studentId) {
       throw new ValidationError('Không tìm thấy Mã số sinh viên (MSSV) tương ứng với tài khoản này');
     }
@@ -59,13 +65,17 @@ class SendActivationOtpUseCase {
 
     console.info(`[ACTIVATION OTP] Mã xác thực cho SV ${studentId} (${cleanEmail}): ${otpCode} (Hết hạn: 5 phút)`);
 
+    const hasRealSmtp = Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+
     return {
       success: true,
-      message: `Mã OTP xác thực gồm 6 chữ số đã được gửi tới ${cleanEmail} (Hiệu lực trong 5 phút).`,
+      message: hasRealSmtp
+        ? `Mã OTP xác thực gồm 6 chữ số đã được gửi tới ${cleanEmail} (Hiệu lực trong 5 phút).`
+        : `Đã khởi tạo mã xác thực OTP gồm 6 chữ số cho ${cleanEmail} (Hiệu lực trong 5 phút).`,
       email: cleanEmail,
       studentId,
-      // Trong môi trường dev/test, trả về otpPreview để sinh viên/giảng viên trải nghiệm mượt mà không bị nghẽn SMTP
-      otpPreview: process.env.NODE_ENV !== 'production' ? otpCode : undefined
+      // Khi máy chủ chưa cấu hình SMTP gửi mail thực tế (hoặc môi trường dev/demo), trả kèm mã OTP để sinh viên xác thực trực tiếp không bị kẹt
+      otpPreview: !hasRealSmtp || process.env.NODE_ENV !== 'production' ? otpCode : undefined
     };
   }
 }

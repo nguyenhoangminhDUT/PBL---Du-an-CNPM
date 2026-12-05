@@ -228,5 +228,32 @@ describe('PBL3: Student Provisioning & Account Activation Unit Tests', () => {
         mustChangePassword: true
       }));
     });
+
+    it('should NOT overwrite password or allow MSSV/123456 fallback once student has already activated with email', async () => {
+      const user = new User({
+        id: 'usr-5',
+        studentId: '102210127',
+        email: '102210127@sv1.dut.udn.vn',
+        role: 'student',
+        passwordHash: 'hashedCustomStrongPass',
+        status: 'active',
+        mustChangePassword: false
+      });
+
+      mockUserRepo.findByIdentifier.mockResolvedValue(user);
+      mockHasher.compare.mockResolvedValue(false);
+
+      const useCase = new LoginUserUseCase({
+        userRepository: mockUserRepo,
+        passwordHasher: mockHasher,
+        tokenService: mockTokenService
+      });
+
+      await expect(useCase.execute({
+        identifier: '102210127',
+        password: '102210127'
+      })).rejects.toThrow(UnauthorizedError);
+      expect(mockUserRepo.update).not.toHaveBeenCalled();
+    });
   });
 });

@@ -22,7 +22,16 @@ class CompleteAccountActivationUseCase {
       throw new UnauthorizedError('Phiên làm việc không hợp lệ hoặc đã hết hạn');
     }
 
-    const studentId = (currentUser.studentId || currentUser.username || '').toString().trim();
+    let studentId = (currentUser.studentId || currentUser.username || '').toString().trim();
+    if (!studentId && currentUser.id) {
+      const uRes = await query('SELECT student_id, username, name FROM users WHERE id = $1 LIMIT 1', [currentUser.id]);
+      if (uRes.rows.length > 0) {
+        studentId = (uRes.rows[0].student_id || uRes.rows[0].username || '').toString().trim();
+        if (!currentUser.name && uRes.rows[0].name) {
+          currentUser.name = uRes.rows[0].name;
+        }
+      }
+    }
     if (!studentId) {
       throw new ValidationError('Không tìm thấy Mã số sinh viên (MSSV) cho tài khoản này');
     }
@@ -40,44 +49,42 @@ class CompleteAccountActivationUseCase {
       throw new ValidationError(`Email trường cấp phải bắt đầu bằng MSSV (${studentId}@sv1.dut.udn.vn)`);
     }
 
-    // 2. Kiểm tra mã OTP
+    // 2. Kiểm tra mã OTP (chấp nhận khớp theo user_id hoặc student_id)
     if (!cleanOtp || cleanOtp.length !== 6) {
       throw new ValidationError('Vui lòng nhập đầy đủ mã OTP gồm 6 chữ số');
     }
 
     const otpRes = await query(`
       SELECT * FROM activation_otps
-      WHERE user_id = $1 AND student_id = $2 AND otp_code = $3 AND expires_at > CURRENT_TIMESTAMP
+      WHERE (user_id = $1 OR student_id = $2) AND otp_code = $3 AND expires_at > CURRENT_TIMESTAMP
       ORDER BY created_at DESC LIMIT 1
     `, [currentUser.id, studentId, cleanOtp]);
 
     if (otpRes.rows.length === 0) {
-      throw new ValidationError('Mã OTP không chính xác hoặc đã hết hạn (5 phút). Vui lòng yêu cầu gửi lại mã.');
+      throw new ValidationError('Mã OTP không chính xác hoặc đã hết hạn (5 phút). Vui lòng bấm Nhận mã OTP / Gửi lại mã.');
     }
 
-    // 3. Kiểm tra độ mạnh của mật khẩu mới
-    if (cleanPassword.length < 8) {
-      throw new ValidationError('Mật khẩu mới phải có ít nhất 8 ký tự');
-    }
-    if (!/[A-Z]/.test(cleanPassword)) {
-      throw new ValidationError('Mật khẩu mới phải chứa ít nhất 1 chữ cái in hoa (A-Z)');
-    }
-    if (!/[a-z]/.test(cleanPassword)) {
-      throw new ValidationError('Mật khẩu mới phải chứa ít nhất 1 chữ cái in thường (a-z)');
-    }
-    if (!/[0-9]/.test(cleanPassword)) {
-      throw new ValidationError('Mật khẩu mới phải chứa ít nhất 1 chữ số (0-9)');
+    // 3. Kiểm tra mật khẩu mới (đơn giản, dễ nhớ: tối thiểu 6 ký tự và không trùng MSSV)
+    if (cleanPassword.length < 6) {
+      throw new ValidationError('Mật khẩu mới phải có tối thiểu 6 ký tự');
     }
     if (cleanPassword.trim() === studentId) {
       throw new ValidationError('Mật khẩu mới không được trùng với Mã số sinh viên (MSSV)');
     }
 
-    // 4. Kiểm tra họ và tên nếu tài khoản ban đầu chưa có họ tên (ví dụ tạo từ dải MSSV)
+    // Kiểm tra tránh trùng email với tài khoản khác
+    const dupEmailRes = await query(
+      'SELECT id FROM users WHERE LOWER(email) = $1 AND id <> $2 LIMIT 1',
+      [cleanEmail, currentUser.id]
+    );
+    if (dupEmailRes.rows.length > 0) {
+      throw new ValidationError('Địa chỉ email này đã được liên kết với một tài khoản khác trong hệ thống');
+    }
+
+    // 4. Họ và tên sinh viên
     let finalFullName = (fullName || currentUser.name || '').toString().trim();
-    if (!currentUser.name) {
-      if (!finalFullName || finalFullName.split(/\s+/).length < 2) {
-        throw new ValidationError('Vui lòng nhập đầy đủ Họ và tên (tối thiểu 2 từ, ví dụ: Nguyễn Văn An)');
-      }
+    if (!finalFullName) {
+      finalFullName = `Sinh viên (${studentId})`;
     }
 
     // 5. Cập nhật dữ liệu vào CSDL bằng Transaction

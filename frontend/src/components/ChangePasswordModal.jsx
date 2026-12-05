@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import api from '../api'
 import {
   X,
@@ -62,6 +63,10 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
         currentPassword,
         newPassword
       })
+      if (res.data?.token) {
+        localStorage.setItem('wg_token', res.data.token)
+        api.defaults.headers.common['Authorization'] = `Bearer ${res.data.token}`
+      }
       setSuccess(res.data.message || 'Đổi mật khẩu thành công!')
       setTimeout(() => {
         handleReset()
@@ -73,9 +78,14 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
     }
   }
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl p-6 sm:p-7 overflow-hidden">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn"
+      onClick={(e) => {
+        if (e.target === e.currentTarget && !loading) handleReset()
+      }}
+    >
+      <div className="relative my-auto w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-white/10 shadow-2xl p-6 sm:p-7">
         
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-white/10 mb-5">
@@ -208,6 +218,7 @@ export default function ChangePasswordModal({ isOpen, onClose }) {
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

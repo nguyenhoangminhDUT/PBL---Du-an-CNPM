@@ -138,7 +138,8 @@ export default function Navbar() {
   )
 
   return (
-    <nav className={`site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-nav' : ''} ${isAuthPage ? 'auth-nav' : ''}`}>
+    <>
+      <nav className={`site-nav sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[var(--card-bg)] ${isDashboardPage ? 'dashboard-nav' : ''} ${isAuthPage ? 'auth-nav' : ''}`}>
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="DUTQuiz - Trang chủ">
           <img src="/images/dutquiz-logo.png" alt="" className="h-9 w-9 rounded-xl object-cover shadow-sm" />
@@ -206,7 +207,13 @@ export default function Navbar() {
                   <div className="my-1 border-t border-slate-200 pt-2 dark:border-white/10">
                     <span className="block px-3 py-1 text-sm font-semibold text-slate-900 dark:text-white">{user.name}</span>
                     <span className="block px-3 pb-2 text-xs text-slate-500 dark:text-slate-400">{roleText[user.role] || user.role}</span>
-                    <button onClick={() => setShowPasswordModal(true)} className="mobile-nav-item w-full text-left">
+                    <button
+                      onClick={(e) => {
+                        e.currentTarget.closest('details')?.removeAttribute('open')
+                        setShowPasswordModal(true)
+                      }}
+                      className="mobile-nav-item w-full text-left"
+                    >
                       <KeyRound size={16} /> Đổi mật khẩu
                     </button>
                     <button onClick={handleLogout} className="mobile-nav-item w-full text-left text-red-700 dark:text-red-400">
@@ -225,8 +232,10 @@ export default function Navbar() {
         </div>
       </div>
 
+      </nav>
+
       <KeyboardHelpModal isOpen={showHelp} onClose={() => setShowHelp(false)} />
       <ChangePasswordModal isOpen={showPasswordModal} onClose={() => setShowPasswordModal(false)} />
-    </nav>
+    </>
   )
 }

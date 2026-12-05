@@ -16,23 +16,32 @@ export function AuthProvider({ children }) {
     api.get('/auth/me')
       .then(res => {
         const u = res.data.user
-        setUser(u)
-        localStorage.setItem('wg_user', JSON.stringify(u))
-      })
-      .catch(() => {
-        const cached = localStorage.getItem('wg_user')
-        if (cached && token) {
-          try {
-            setUser(JSON.parse(cached))
-          } catch (e) {
-            localStorage.removeItem('wg_token')
-            localStorage.removeItem('wg_user')
-            delete api.defaults.headers.common['Authorization']
-          }
-        } else {
-          localStorage.removeItem('wg_token')
-          delete api.defaults.headers.common['Authorization']
+        const normalizedUser = {
+          ...u,
+          requireActivation: Boolean(u?.requireActivation || u?.mustChangePassword || u?.must_change_password)
         }
+        setUser(normalizedUser)
+        localStorage.setItem('wg_user', JSON.stringify(normalizedUser))
+      })
+      .catch((err) => {
+        const cached = localStorage.getItem('wg_user')
+        // Chỉ dùng cache khi mất mạng/chưa nhận phản hồi HTTP; nếu server từ chối (401/403) thì xóa phiên
+        if (!err?.response && cached && token) {
+          try {
+            const parsed = JSON.parse(cached)
+            setUser({
+              ...parsed,
+              requireActivation: Boolean(parsed?.requireActivation || parsed?.mustChangePassword || parsed?.must_change_password)
+            })
+            return
+          } catch {
+            // fallback dọn cache bên dưới
+          }
+        }
+        localStorage.removeItem('wg_token')
+        localStorage.removeItem('wg_user')
+        delete api.defaults.headers.common['Authorization']
+        setUser(null)
       })
       .finally(() => setLoading(false))
   }, [])
@@ -85,6 +94,11 @@ export function AuthProvider({ children }) {
     api.post('/auth/logout').catch(() => {})
     localStorage.removeItem('wg_token')
     localStorage.removeItem('wg_user')
+    try {
+      sessionStorage.removeItem('dutquiz_library_cache_v1')
+    } catch {
+      // Bỏ qua nếu trình duyệt chặn sessionStorage
+    }
     delete api.defaults.headers.common['Authorization']
     setUser(null)
   }

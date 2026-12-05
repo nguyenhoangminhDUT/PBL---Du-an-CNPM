@@ -556,6 +556,27 @@ describe('Clean Architecture Unit Tests (Pure Domain & Use Cases without DB)', (
         newPassword: '123'
       })).rejects.toThrow(ValidationError);
     });
+
+    it('should forbid a student from changing password back to their studentId (MSSV)', async () => {
+      const student = new User({
+        id: 'u-stu-1',
+        role: 'student',
+        studentId: '123230197',
+        passwordHash: 'hashed_Custom@123'
+      });
+      await mockUserRepository.create(student);
+
+      const useCase = new ChangePasswordUseCase({
+        userRepository: mockUserRepository,
+        passwordHasher: mockPasswordHasher
+      });
+
+      await expect(useCase.execute({
+        userId: 'u-stu-1',
+        currentPassword: 'Custom@123',
+        newPassword: '123230197'
+      })).rejects.toThrow(ValidationError);
+    });
   });
 
   describe('Admin User Management Use Cases', () => {

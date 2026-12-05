@@ -5,6 +5,7 @@
 
 // 1. Infrastructure Services & Database
 const postgres = require('./infrastructure/database/postgres');
+const { query } = require('./infrastructure/database/postgres');
 const PostgresUserRepository = require('./infrastructure/repositories/PostgresUserRepository');
 const PostgresQuizRepository = require('./infrastructure/repositories/PostgresQuizRepository');
 const PostgresResultRepository = require('./infrastructure/repositories/PostgresResultRepository');
@@ -97,7 +98,7 @@ function createContainer() {
   const registerUserUseCase = new RegisterUserUseCase({ userRepository, passwordHasher, tokenService });
   const loginUserUseCase = new LoginUserUseCase({ userRepository, passwordHasher, tokenService });
   const getCurrentUserUseCase = new GetCurrentUserUseCase({ userRepository });
-  const changePasswordUseCase = new ChangePasswordUseCase({ userRepository, passwordHasher });
+  const changePasswordUseCase = new ChangePasswordUseCase({ userRepository, passwordHasher, tokenService });
   const sendActivationOtpUseCase = new SendActivationOtpUseCase({ userRepository });
   const completeAccountActivationUseCase = new CompleteAccountActivationUseCase({ userRepository, tokenService });
 
@@ -105,7 +106,20 @@ function createContainer() {
   const updateUserStatusUseCase = new UpdateUserStatusUseCase({ userRepository });
   const updateUserRoleUseCase = new UpdateUserRoleUseCase({ userRepository });
   const createUserByAdminUseCase = new CreateUserByAdminUseCase({ userRepository, passwordHasher });
-  const resetPasswordByAdminUseCase = new ResetPasswordByAdminUseCase({ userRepository, passwordHasher });
+  const resetPasswordByAdminUseCase = new ResetPasswordByAdminUseCase({
+    userRepository,
+    passwordHasher,
+    checkStudentInTeacherClass: async (teacherId, studentUserId) => {
+      const res = await query(
+        `SELECT 1 FROM classroom_students cs
+         JOIN classrooms c ON c.id = cs.classroom_id
+         WHERE c.teacher_id = $1 AND cs.student_id = $2
+         LIMIT 1`,
+        [teacherId, studentUserId]
+      );
+      return res.rows.length > 0;
+    }
+  });
 
   const createQuizUseCase = new CreateQuizUseCase({ quizRepository });
   const getQuizzesUseCase = new GetQuizzesUseCase({ quizRepository });

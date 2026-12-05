@@ -88,6 +88,40 @@ describe('Admin Permissions & Controls Use Cases', () => {
       expect(res.success).toBe(true);
       expect(mockUserRepo.update).toHaveBeenCalledWith('target-user-uuid', { passwordHash: 'hashed_secret_pw' });
     });
+
+    it('đặt mustChangePassword=true khi reset mật khẩu tài khoản Sinh viên và kiểm tra quyền sở hữu lớp của Giảng viên', async () => {
+      const studentUser = {
+        id: 'stu-1',
+        name: 'SV A',
+        email: '123230197@sv1.dut.udn.vn',
+        studentId: '123230197',
+        role: 'student'
+      };
+      const mockUserRepo = {
+        findById: jest.fn().mockResolvedValue(studentUser),
+        update: jest.fn().mockResolvedValue(studentUser)
+      };
+      const useCase = new ResetPasswordByAdminUseCase({
+        userRepository: mockUserRepo,
+        passwordHasher: mockPasswordHasher,
+        checkStudentInTeacherClass: jest.fn().mockResolvedValue(false)
+      });
+
+      await expect(useCase.execute({
+        userId: 'stu-1',
+        currentUser: { id: 'teacher-1', role: 'teacher', name: 'GV 1' }
+      })).rejects.toThrow(ForbiddenError);
+
+      const adminRes = await useCase.execute({
+        userId: 'stu-1',
+        currentUser: { id: 'admin-1', role: 'admin', name: 'Admin' }
+      });
+      expect(adminRes.success).toBe(true);
+      expect(mockUserRepo.update).toHaveBeenCalledWith('stu-1', {
+        passwordHash: 'hashed_secret_pw',
+        mustChangePassword: true
+      });
+    });
   });
 
   describe('UpdateResultScoreUseCase', () => {

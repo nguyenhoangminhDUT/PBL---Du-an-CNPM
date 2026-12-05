@@ -6,10 +6,11 @@ function createAuthMiddleware({ userRepository, tokenService }) {
   const protect = async (req, res, next) => {
     try {
       let token = null;
-      if (req.cookies && req.cookies.token) {
-        token = req.cookies.token;
-      } else if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
+      // Ưu tiên Bearer token từ session hiện tại của SPA; fallback cookie nếu client không gửi header
+      if (req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
         token = req.headers.authorization.split(' ')[1];
+      } else if (req.cookies && req.cookies.token) {
+        token = req.cookies.token;
       }
 
       if (!token) {
@@ -18,24 +19,8 @@ function createAuthMiddleware({ userRepository, tokenService }) {
 
       const decoded = tokenService.verifyToken(token);
 
-      // Chặn các token hạn chế chỉ phục vụ kích hoạt (scope: ACTIVATE_ONLY) truy cập vào route thông thường
-      if (decoded.scope === 'ACTIVATE_ONLY') {
-        const path = (req.originalUrl || req.path || '').split('?')[0];
-        const isActivationAllowed = path.endsWith('/send-activation-otp') ||
-                                    path.endsWith('/complete-activation') ||
-                                    path.endsWith('/me') ||
-                                    path.endsWith('/logout');
-        if (!isActivationAllowed) {
-          return res.status(403).json({
-            success: false,
-            code: 'ACCOUNT_ACTIVATION_REQUIRED',
-            message: 'Tài khoản yêu cầu kích hoạt và đổi mật khẩu lần đầu trước khi truy cập hệ thống'
-          });
-        }
-      }
-
-      // Luôn đọc role/status từ DB thay vì tin vào payload JWT,
-      // để việc đổi vai trò hoặc khóa tài khoản có hiệu lực ngay lập tức.
+      // Luôn đọc role/status/mustChangePassword mới nhất từ DB thay vì tin hoàn toàn payload JWT,
+      // để việc đổi vai trò, khóa tài khoản hoặc yêu cầu đổi mật khẩu sau reset có hiệu lực ngay lập tức.
       const user = await userRepository.findById(decoded.id);
       if (!user) {
         throw new UnauthorizedError('User account not found');
@@ -43,6 +28,25 @@ function createAuthMiddleware({ userRepository, tokenService }) {
 
       if (user.status && user.status !== 'active') {
         throw new ForbiddenError('Tài khoản đã bị khóa hoặc chưa kích hoạt');
+      }
+
+      // Chặn các token giới hạn (scope: ACTIVATE_ONLY) hoặc tài khoản đang bị yêu cầu đổi mật khẩu (mustChangePassword)
+      // truy cập vào các API nghiệp vụ thông thường trước khi hoàn tất kích hoạt
+      if (decoded.scope === 'ACTIVATE_ONLY' || Boolean(user.mustChangePassword)) {
+        const path = (req.originalUrl || req.path || '').split('?')[0];
+        const isActivationAllowed =
+          path.endsWith('/send-activation-otp') ||
+          path.endsWith('/complete-activation') ||
+          path.endsWith('/me') ||
+          path.endsWith('/logout') ||
+          (user.role !== 'student' && path.endsWith('/change-password'));
+        if (!isActivationAllowed) {
+          return res.status(403).json({
+            success: false,
+            code: 'ACCOUNT_ACTIVATION_REQUIRED',
+            message: 'Tài khoản yêu cầu kích hoạt và đổi mật khẩu lần đầu trước khi truy cập hệ thống'
+          });
+        }
       }
 
       req.user = user;

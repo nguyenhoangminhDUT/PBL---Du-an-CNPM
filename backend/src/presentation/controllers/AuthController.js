@@ -23,12 +23,19 @@ class AuthController {
     this.completeActivation = this.completeActivation.bind(this);
   }
 
+  getCookieOptions() {
+    const isProd = process.env.NODE_ENV === 'production';
+    return {
+      httpOnly: true,
+      secure: isProd,
+      sameSite: isProd ? 'none' : 'lax'
+    };
+  }
+
   setTokenCookie(res, token) {
     if (!token) return;
     res.cookie('token', token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
+      ...this.getCookieOptions(),
       maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     });
   }
@@ -92,7 +99,7 @@ class AuthController {
   }
 
   logout(req, res) {
-    res.clearCookie('token');
+    res.clearCookie('token', this.getCookieOptions());
     res.json({
       success: true,
       message: 'Logged out successfully'
@@ -119,6 +126,9 @@ class AuthController {
         currentPassword,
         newPassword
       });
+      if (result.token) {
+        this.setTokenCookie(res, result.token);
+      }
       res.json(result);
     } catch (error) {
       next(error);

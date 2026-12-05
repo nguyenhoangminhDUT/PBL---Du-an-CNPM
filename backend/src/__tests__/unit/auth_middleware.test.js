@@ -69,4 +69,56 @@ describe('auth middleware role checks', () => {
 
     expect(next).toHaveBeenCalledWith(expect.any(UnauthorizedError));
   });
+
+  it('protect prioritizes Authorization Bearer header over stale cookie and checks mustChangePassword in DB', async () => {
+    const mockTokenService = { verifyToken: jest.fn() };
+    const mockUserRepo = { findById: jest.fn() };
+    const { protect } = createAuthMiddleware({
+      userRepository: mockUserRepo,
+      tokenService: mockTokenService
+    });
+
+    mockTokenService.verifyToken.mockReturnValue({ id: 'u-full', scope: 'FULL' });
+    mockUserRepo.findById.mockResolvedValue({ id: 'u-full', role: 'student', status: 'active', mustChangePassword: false });
+
+    const req = {
+      headers: { authorization: 'Bearer fresh.full.jwt' },
+      cookies: { token: 'stale.activate.cookie' },
+      originalUrl: '/api/results/my'
+    };
+    const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
+    const next = jest.fn();
+
+    await protect(req, res, next);
+
+    expect(mockTokenService.verifyToken).toHaveBeenCalledWith('fresh.full.jwt');
+    expect(next).toHaveBeenCalledWith();
+  });
+
+  it('protect blocks student with mustChangePassword=true even on non-activation routes with 403 ACCOUNT_ACTIVATION_REQUIRED', async () => {
+    const mockTokenService = { verifyToken: jest.fn() };
+    const mockUserRepo = { findById: jest.fn() };
+    const { protect } = createAuthMiddleware({
+      userRepository: mockUserRepo,
+      tokenService: mockTokenService
+    });
+
+    mockTokenService.verifyToken.mockReturnValue({ id: 'u-reset', scope: 'FULL' });
+    mockUserRepo.findById.mockResolvedValue({ id: 'u-reset', role: 'student', status: 'active', mustChangePassword: true });
+
+    const req = {
+      headers: { authorization: 'Bearer old.full.jwt' },
+      originalUrl: '/api/auth/change-password'
+    };
+    const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
+    const next = jest.fn();
+
+    await protect(req, res, next);
+
+    expect(res.status).toHaveBeenCalledWith(403);
+    expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+      code: 'ACCOUNT_ACTIVATION_REQUIRED'
+    }));
+    expect(next).not.toHaveBeenCalled();
+  });
 });

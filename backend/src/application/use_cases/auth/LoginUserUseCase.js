@@ -35,9 +35,10 @@ class LoginUserUseCase {
 
     let isMatch = await this.passwordHasher.compare(password, user.passwordHash);
 
-    // Fallback thông minh cho tài khoản sinh viên đăng nhập lần đầu theo danh sách lớp:
-    // Nếu chưa khớp mật khẩu và tài khoản là sinh viên có MSSV, cho phép khớp nếu mật khẩu là chính MSSV hoặc '123456'
-    if (!isMatch && user.role === 'student' && (user.studentId || user.username)) {
+    // Fallback thông minh CHỈ áp dụng cho tài khoản sinh viên chưa hoàn tất kích hoạt/chưa gắn email trường:
+    // Tránh ghi đè mật khẩu mới của sinh viên đã kích hoạt và đổi mật khẩu thành công.
+    const isUnactivatedStudent = Boolean(user.mustChangePassword || !user.email || !user.passwordHash);
+    if (!isMatch && isUnactivatedStudent && user.role === 'student' && (user.studentId || user.username)) {
       const studentCode = (user.studentId || user.username || '').toString().trim();
       if (password === studentCode || password === '123456') {
         isMatch = true;

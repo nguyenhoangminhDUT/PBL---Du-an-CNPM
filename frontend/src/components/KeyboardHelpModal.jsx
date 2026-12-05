@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { X, Keyboard, CheckCircle2 } from 'lucide-react'
 
 export default function KeyboardHelpModal({ isOpen, onClose }) {
@@ -48,10 +49,13 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
     }
   ]
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
+  return createPortal(
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto p-4 bg-black/70 backdrop-blur-sm animate-fade-in"
+      onClick={onClose}
+    >
       <div
-        className="modal-card max-w-xl w-full relative"
+        className="modal-card my-auto max-h-[90vh] overflow-y-auto max-w-xl w-full relative"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3.5 border-b dark:border-white/10 border-slate-200 mb-3.5">
@@ -109,6 +113,7 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   )
 }

@@ -516,12 +516,10 @@ export default function PlayQuiz() {
     if (isSubmittingRef.current) return // Đang trong quá trình nộp bài thì không ghi nhận thêm
 
     const now = Date.now()
-    // THỜI GIAN ÂN HẠN KHỞI ĐỘNG (GRACE PERIOD 5 GIÂY):
-    // Khi vừa mở trang bài thi, trình duyệt cần ổn định DOM, layout, phông chữ và tiêu điểm window
-    // Tuyệt đối không phát sinh cảnh báo vi phạm trong 5 giây đầu tiên sau khi tải đề
-    if (!quizLoadedAtRef.current || now - quizLoadedAtRef.current < 5000) return
+    // Thời gian ổn định trang lúc mới mở đề (1.5 giây)
+    if (!quizLoadedAtRef.current || now - quizLoadedAtRef.current < 1500) return
 
-    if (now - lastViolationTimeRef.current < 1500) return // debounce chống đúp sự kiện dồn dập
+    if (now - lastViolationTimeRef.current < 1200) return // chống ghi nhận trùng cùng một thao tác
     lastViolationTimeRef.current = now
 
     setViolationReason(reason)
@@ -572,60 +570,150 @@ export default function PlayQuiz() {
     })
   }, [id, quiz?.title, user?.id, user?.name, user?.email, isPracticeMode])
 
-  // Lớp 1: Lắng nghe sự kiện chuyển tab hoặc ẩn cửa sổ thực tế
+  const isAwayFromExamRef = useRef(false)
+  const blurVerifyTimerRef = useRef(null)
+
+  // Lớp 1: Bắt mọi hành vi rời trang thi bằng chuột (mở/chuyển tab, bấm ra ngoài), vuốt 3 ngón chuyển màn hình hoặc bấm mở Popup Extension
   useEffect(() => {
     if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
-    const onVisibilityChange = () => {
-      // Khi tab thực sự bị ẩn (người dùng chuyển sang tab khác hoặc thu nhỏ trình duyệt)
-      if (document.visibilityState === 'hidden') {
-        handleViolation('tab_hidden')
+    const clearPendingBlur = () => {
+      if (blurVerifyTimerRef.current) {
+        clearTimeout(blurVerifyTimerRef.current)
+        blurVerifyTimerRef.current = null
       }
     }
 
-    const onBlur = () => {
-      // Đợi 400ms để xác minh xem người dùng có thực sự chuyển sang ứng dụng/cửa sổ khác không
-      // Tránh việc click chuột vào thanh cuộn, dropdown hoặc các thành phần tương tác nội bộ của trang
-      setTimeout(() => {
-        if (document.visibilityState === 'hidden') {
+    const onVisibilityChange = () => {
+      if (document.hidden || document.visibilityState === 'hidden') {
+        clearPendingBlur()
+        if (!isAwayFromExamRef.current) {
+          isAwayFromExamRef.current = true
           handleViolation('tab_hidden')
         }
-      }, 400)
+      } else if (document.hasFocus()) {
+        isAwayFromExamRef.current = false
+      }
     }
 
+    const triggerFocusLossCheck = () => {
+      clearPendingBlur()
+      blurVerifyTimerRef.current = setTimeout(() => {
+        blurVerifyTimerRef.current = null
+        if (document.hidden || document.visibilityState === 'hidden') {
+          if (!isAwayFromExamRef.current) {
+            isAwayFromExamRef.current = true
+            handleViolation('tab_hidden')
+          }
+          return
+        }
+        // Khi vuốt 3 ngón sang Desktop/App khác, click chuột ra ngoài hoặc bấm icon Extension trên thanh công cụ trình duyệt:
+        // document.visibilityState vẫn là 'visible' nhưng document.hasFocus() chuyển sang false
+        if (!document.hasFocus() && !isAwayFromExamRef.current) {
+          isAwayFromExamRef.current = true
+          const activeTag = document.activeElement?.tagName
+          handleViolation(activeTag === 'IFRAME' ? 'extension_iframe_click' : 'toolbar_extension_access')
+        }
+      }, 250)
+    }
+
+    const onFocus = () => {
+      clearPendingBlur()
+      if (!document.hidden && document.visibilityState === 'visible') {
+        isAwayFromExamRef.current = false
+      }
+    }
+
+    // Bộ canh gác định kỳ 600ms để bắt chắc chắn trường hợp macOS Fullscreen vuốt 3 ngón sang Space khác hoặc mở Popup Extension
+    const focusWatchdog = setInterval(() => {
+      if (document.hidden || document.visibilityState === 'hidden') {
+        if (!isAwayFromExamRef.current) {
+          isAwayFromExamRef.current = true
+          handleViolation('tab_hidden')
+        }
+      } else if (!document.hasFocus()) {
+        if (!isAwayFromExamRef.current && !blurVerifyTimerRef.current) {
+          triggerFocusLossCheck()
+        }
+      } else {
+        isAwayFromExamRef.current = false
+      }
+    }, 600)
+
     document.addEventListener('visibilitychange', onVisibilityChange)
-    window.addEventListener('blur', onBlur)
+    window.addEventListener('pagehide', onVisibilityChange)
+    window.addEventListener('blur', triggerFocusLossCheck)
+    window.addEventListener('focus', onFocus)
 
     return () => {
+      clearPendingBlur()
+      clearInterval(focusWatchdog)
       document.removeEventListener('visibilitychange', onVisibilityChange)
-      window.removeEventListener('blur', onBlur)
+      window.removeEventListener('pagehide', onVisibilityChange)
+      window.removeEventListener('blur', triggerFocusLossCheck)
+      window.removeEventListener('focus', onFocus)
     }
   }, [quiz, quizLocked, loading, submitting, scheduledMessage, handleViolation, isPracticeMode])
 
-  // Lớp 2: Loại bỏ và dọn dẹp các tiện ích AI can thiệp DOM nếu có (không phạt vi phạm giả đối với extension thông thường)
+  // Lớp 2: Phát hiện, gỡ bỏ và cảnh báo ngay khi Tiện ích mở rộng (Extension / AI Sidebar / Iframe) chèn vào DOM trang thi
   useEffect(() => {
     if (isPracticeMode || !quiz || quizLocked || loading || submitting || scheduledMessage) return
 
-    const purgeKnownAiSolvers = () => {
-      const aiCheatSelectors = [
-        '#monica-sidebar', '#sider-sidebar', '#harpa-app', '.ai-solver-panel',
-        '#merlin-sidebar', '[id*="ai-assistant-sidebar"]', '[id*="ai-solver"]'
-      ]
-      for (const sel of aiCheatSelectors) {
-        const el = document.querySelector(sel)
-        if (el) {
-          try { el.remove() } catch {}
+    const aiCheatSelectors = [
+      '#monica-sidebar', '#monica-content-root', 'monica-widget',
+      '#sider-sidebar', 'sider-chatgpt', '#chatgpt-sidebar',
+      '#harpa-app', '.ai-solver-panel', '#merlin-sidebar', 'merlin-component',
+      '#USE_CHAT_GPT_AI_ROOT', '[id*="maxai"]', '[id*="ai-assistant-sidebar"]',
+      '[id*="ai-solver"]', '[class*="ai-solver"]',
+      'iframe[src^="chrome-extension://"]', 'iframe[src^="moz-extension://"]',
+      '[src^="chrome-extension://"]', '[data-extension-id]',
+      '#gtx-trans', '.goog-te-banner-frame'
+    ]
+    const combinedSelector = aiCheatSelectors.join(', ')
+
+    const scanAndBlockExtensions = () => {
+      let detected = false
+      const matches = document.querySelectorAll(combinedSelector)
+      matches.forEach(el => {
+        detected = true
+        try { el.remove() } catch {}
+      })
+
+      // Kiểm tra các phần tử lạ cố tình chèn trực tiếp vào body bên ngoài #root có shadowRoot (đặc trưng của AI Extension)
+      Array.from(document.body?.children || []).forEach(child => {
+        if (child.id === 'root' || child.tagName === 'SCRIPT' || child.tagName === 'LINK' || child.tagName === 'STYLE') return
+        const tag = (child.tagName || '').toLowerCase()
+        const idCls = `${child.id || ''} ${typeof child.className === 'string' ? child.className : ''}`.toLowerCase()
+        if (
+          tag.includes('-') ||
+          Boolean(child.shadowRoot) ||
+          /(monica|sider|merlin|harpa|copilot|chatgpt|extension|translate|solver)/i.test(idCls)
+        ) {
+          detected = true
+          try { child.remove() } catch {}
         }
+      })
+
+      if (detected) {
+        handleViolation('extension_injected')
+        showSecurityNotice('Đã phát hiện và chặn tiện ích mở rộng (Extension) can thiệp vào trang thi!')
       }
     }
 
-    purgeKnownAiSolvers()
-    const domScanInterval = setInterval(purgeKnownAiSolvers, 2000)
+    scanAndBlockExtensions()
+    const observer = new MutationObserver(() => {
+      scanAndBlockExtensions()
+    })
+    if (document.body) {
+      observer.observe(document.body, { childList: true, subtree: true })
+    }
+    const domScanInterval = setInterval(scanAndBlockExtensions, 1500)
 
     return () => {
+      observer.disconnect()
       clearInterval(domScanInterval)
     }
-  }, [quiz, quizLocked, loading, submitting, scheduledMessage, isPracticeMode])
+  }, [quiz, quizLocked, loading, submitting, scheduledMessage, isPracticeMode, handleViolation, showSecurityNotice])
 
   // Lớp 5: Vô hiệu hóa bôi đen văn bản (Chặn Extension AI đọc đề thi)
   useEffect(() => {
@@ -749,7 +837,7 @@ export default function PlayQuiz() {
 
     const handleResize = () => {
       const now = Date.now()
-      if (!quizLoadedAtRef.current || now - quizLoadedAtRef.current < 5000) {
+      if (!quizLoadedAtRef.current || now - quizLoadedAtRef.current < 1500) {
         lastViewportWidthRef.current = window.innerWidth
         return
       }
@@ -757,9 +845,8 @@ export default function PlayQuiz() {
       const currentWidth = window.innerWidth
       const widthShrink = lastViewportWidthRef.current - currentWidth
 
-      // Khi người dùng mở Side Panel của Chrome (Cmd+Option+B) hoặc Edge Copilot (Ctrl+Shift+.),
-      // chiều rộng của viewport web (window.innerWidth) bị thu hẹp đột ngột >= 160px trong khi tab đang hiển thị
-      if (widthShrink >= 160 && !document.fullscreenElement && document.visibilityState === 'visible') {
+      // Khi mở Side Panel của Chrome/Edge hoặc Extension Sidebar, bề ngang trang bị thu hẹp đột ngột >= 140px (kể cả khi đang bật toàn màn hình)
+      if (widthShrink >= 140 && document.visibilityState === 'visible') {
         handleViolation('sidebar_opened_violation')
       }
       lastViewportWidthRef.current = currentWidth
@@ -1523,15 +1610,17 @@ export default function PlayQuiz() {
               <HelpCircle size={16} />
             </button>
 
-            {/* Nút Tạm Dừng & Lưu Tiến Trình (Tâm lý Changes in Midstream & Safe Exploration) */}
-            <button
-              onClick={() => setShowPauseModal(true)}
-              className="p-2 sm:px-3 sm:py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
-              title="Tạm dừng làm bài và lưu bản nháp an toàn (Tâm lý Changes in Midstream)"
-            >
-              <PauseCircle size={15} className="text-amber-500 flex-shrink-0" />
-              <span className="hidden sm:inline">Tạm dừng</span>
-            </button>
+            {/* Nút Tạm Dừng chỉ hiển thị ở chế độ Ôn tập */}
+            {isPracticeMode && (
+              <button
+                onClick={() => setShowPauseModal(true)}
+                className="p-2 sm:px-3 sm:py-2.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 bg-slate-100 dark:bg-white/5 border-slate-200 dark:border-white/10 text-slate-600 dark:text-white/70 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-white/10 transition-colors"
+                title="Tạm dừng làm bài và lưu bản nháp an toàn"
+              >
+                <PauseCircle size={15} className="text-amber-500 flex-shrink-0" />
+                <span className="hidden sm:inline">Tạm dừng</span>
+              </button>
+            )}
 
             {/* Minimalist High-Contrast Countdown Pill (chỉ hiện khi thi thật) */}
             {!isPracticeMode ? (
@@ -1684,27 +1773,29 @@ export default function PlayQuiz() {
                 </div>
               )}
 
-              {/* Gợi ý tìm hiểu thêm về chủ đề câu hỏi. */}
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 p-3 text-xs dark:border-brand-500/20 dark:bg-brand-500/5">
-                <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
-                  <span className="flex-shrink-0 rounded-lg bg-brand-500/15 p-1.5 text-brand-600 dark:text-brand-300">
-                    <Compass size={15} />
-                  </span>
-                  <span>
-                    <strong>Khám phá thêm kiến thức:</strong> Tìm hiểu sâu hơn về lý thuyết và bối cảnh của câu hỏi này.
-                  </span>
+              {/* Gợi ý tìm hiểu thêm về chủ đề câu hỏi (chỉ hiển thị khi Ôn tập). */}
+              {isPracticeMode && (
+                <div className="mb-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50/60 p-3 text-xs dark:border-brand-500/20 dark:bg-brand-500/5">
+                  <div className="flex items-center gap-2.5 text-slate-800 dark:text-slate-200">
+                    <span className="flex-shrink-0 rounded-lg bg-brand-500/15 p-1.5 text-brand-600 dark:text-brand-300">
+                      <Compass size={15} />
+                    </span>
+                    <span>
+                      <strong>Khám phá thêm kiến thức:</strong> Tìm hiểu sâu hơn về lý thuyết và bối cảnh của câu hỏi này.
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowBranchModal(true)}
+                    className="flex items-center gap-1.5 rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white transition-all hover:bg-brand-700"
+                    title="Mở bài đọc bổ trợ"
+                  >
+                    <BookOpen size={13} />
+                    <span>Đọc bài bổ trợ (2 phút)</span>
+                    <ExternalLink size={12} />
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setShowBranchModal(true)}
-                  className="flex items-center gap-1.5 rounded-xl bg-brand-600 px-3 py-1.5 text-xs font-semibold text-white transition-all hover:bg-brand-700"
-                  title="Mở bài đọc bổ trợ"
-                >
-                  <BookOpen size={13} />
-                  <span>Đọc bài bổ trợ (2 phút)</span>
-                  <ExternalLink size={12} />
-                </button>
-              </div>
+              )}
 
               {/* POLYMORPHIC QUESTION RENDERING */}
               {currentQ?.questionType === 'fill_blank' ? (
@@ -2423,7 +2514,7 @@ export default function PlayQuiz() {
                 : violationReason === 'extension_sidebar_detected' || violationReason === 'extension_iframe_detected'
                   ? 'Phát hiện tiện ích mở rộng trên trang thi'
                 : violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access'
-                  ? 'Phát hiện rời tiêu điểm bài thi'
+                  ? 'Phát hiện rời màn hình thi hoặc mở Tiện ích'
                 : violationReason === 'extension_injected'
                   ? 'Phát hiện tiện ích can thiệp vào đề thi'
                 : violationReason === 'extension_iframe_click' || violationReason === 'foreign_element_focus'
@@ -2450,7 +2541,7 @@ export default function PlayQuiz() {
                 </>
               ) : violationReason === 'loss_of_focus_extension' || violationReason === 'toolbar_extension_access' ? (
                 <>
-                  Hệ thống phát hiện tiêu điểm bài thi bị gián đoạn do bạn vừa <strong>kích hoạt Tiện ích mở rộng (Extension / AI Solver)</strong>, thanh công cụ trình duyệt hoặc chuyển sang cửa sổ khác!
+                  Hệ thống phát hiện bạn vừa <strong>rời khỏi cửa sổ bài thi (mở cửa sổ khác, vuốt chuyển không gian màn hình) hoặc bấm mở Tiện ích mở rộng (Extension)</strong> trên thanh công cụ trình duyệt!
                 </>
               ) : violationReason === 'extension_injected' ? (
                 <>
