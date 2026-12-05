@@ -4,6 +4,7 @@ import api from '../api'
 import { useAuth } from '../context/AuthContext'
 import Breadcrumbs from '../components/Breadcrumbs'
 import AnnotatedScrollbar from '../components/AnnotatedScrollbar'
+import RichStudyText from '../components/RichStudyText'
 import {
   CheckCircle2,
   XCircle,
@@ -641,9 +642,9 @@ export default function Results() {
                         </span>
                       )}
                     </div>
-                    <p className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed whitespace-pre-line">
-                      {item.question}
-                    </p>
+                    <div className="text-slate-900 dark:text-white text-sm font-semibold leading-relaxed">
+                      <RichStudyText text={item.question} />
+                    </div>
                     {item.imageUrl && (
                       <div className="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-white/10 flex flex-col items-center">
                         <img
@@ -733,9 +734,9 @@ export default function Results() {
                           key={oi}
                           className={`text-xs p-2.5 rounded-xl border flex items-center justify-between gap-3 ${rowCls}`}
                         >
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold w-4">{String.fromCharCode(65 + oi)}.</span>
-                            <span>{opt}</span>
+                          <div className="flex items-start gap-2">
+                            <span className="font-mono font-bold w-4 shrink-0 mt-0.5">{String.fromCharCode(65 + oi)}.</span>
+                            <RichStudyText text={opt} variant="inline" className="leading-snug" />
                           </div>
                           {curCorrect && (
                             <span className="badge bg-emerald-100 dark:bg-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-[10px] py-0.5 font-semibold">
@@ -755,9 +756,9 @@ export default function Results() {
 
                 {/* Explanation */}
                 {item.explanation && (
-                  <div className="mt-3 ml-7 p-3 rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs text-slate-700 dark:text-white/70">
-                    <span className="text-brand-600 dark:text-brand-400 font-semibold">Giải thích chi tiết: </span>
-                    <span>{item.explanation}</span>
+                  <div className="mt-3 ml-7 p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-white/80">
+                    <div className="text-brand-600 dark:text-brand-400 font-bold mb-1.5">Giải thích chi tiết & Ghi nhớ:</div>
+                    <RichStudyText text={item.explanation} variant="explanation" />
                   </div>
                 )}
 
