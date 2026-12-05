@@ -34,12 +34,21 @@ class UpdateResultScoreUseCase {
     const quiz = this.quizRepository ? await this.quizRepository.findById(result.quizId) : null;
 
     // RBAC & ABAC:
-    // Giáo viên chỉ sửa điểm bài thi thuộc đề của mình, Admin sửa điểm tất cả
-    AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.SCORE_UPDATE, quiz);
+    // Giáo viên sửa điểm bài thi thuộc đề của mình hoặc đề gán vào lớp mình, Admin sửa điểm tất cả
+    if (currentUser.role === 'teacher' && typeof this.resultRepository.isTeacherAuthorizedForQuiz === 'function') {
+      const authorized = await this.resultRepository.isTeacherAuthorizedForQuiz(currentUser.id, result.quizId);
+      if (authorized) {
+        AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.SCORE_UPDATE, null);
+      } else {
+        AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.SCORE_UPDATE, quiz);
+      }
+    } else {
+      AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.SCORE_UPDATE, quiz);
+    }
 
     const oldScore = result.score;
     const totalQuestions = result.totalQuestions || 10;
-    const cleanScore = Math.min(totalQuestions, Math.max(0, Number(newScore)));
+    const cleanScore = Math.round(Math.min(totalQuestions, Math.max(0, Number(newScore))));
     const percentage = totalQuestions > 0 ? Math.round((cleanScore / totalQuestions) * 100) : 0;
 
     // Cập nhật CSDL qua ResultRepository
@@ -50,6 +59,17 @@ class UpdateResultScoreUseCase {
       reason: reason.trim(),
       adjustedBy: currentUser.id
     });
+
+    if (this.quizRepository && typeof this.quizRepository.updateStats === 'function' && typeof this.resultRepository.findByQuizId === 'function') {
+      const allResults = await this.resultRepository.findByQuizId(result.quizId).catch(() => null);
+      if (Array.isArray(allResults) && allResults.length > 0) {
+        const avgScore = allResults.reduce((sum, r) => sum + (Number(r.percentage) || 0), 0) / allResults.length;
+        await this.quizRepository.updateStats(result.quizId, {
+          totalAttempts: allResults.length,
+          averageScore: Math.round(avgScore)
+        }).catch(() => {});
+      }
+    }
 
     // BẮT BUỘC GHI AUDIT LOG (Đặc biệt bắt buộc đối với Admin theo quy định)
     await AuditService.log({

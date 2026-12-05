@@ -15,38 +15,47 @@ import {
   AlertTriangle,
   CheckCircle2,
   Clock,
-  ArrowRight,
   Loader2,
   AlertCircle,
   Eye,
   Radio,
-  FileSpreadsheet,
   Award,
-  BookOpen,
-  Filter,
-  Flame,
+  Ban,
   X
 } from 'lucide-react'
+
+const REASON_LABELS = {
+  tab_hidden: 'Chuyển sang tab hoặc cửa sổ khác',
+  tab_switch: 'Rời khỏi màn hình bài thi',
+  toolbar_extension_access: 'Rời khung thi / Mở tiện ích trình duyệt',
+  extension_iframe_click: 'Tương tác khung tiện ích mở rộng (Iframe)',
+  extension_injected: 'Tiện ích mở rộng (Extension) can thiệp trang thi',
+  sidebar_shortcut_blocked: 'Bấm phím tắt mở bảng điều khiển phụ',
+  sidebar_opened_violation: 'Mở thanh bên (Side Panel) hoặc chia đôi màn hình',
+  exit_fullscreen: 'Thoát chế độ toàn màn hình khi đang thi'
+}
 
 export default function ProctoringMonitor() {
   const { user } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
 
   const [submissions, setSubmissions] = useState([])
+  const [liveSessions, setLiveSessions] = useState([])
   const [quizzes, setQuizzes] = useState([])
   const [loading, setLoading] = useState(true)
+  const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
 
-  // Real-time live alerts
+  // Real-time + persisted recent violation alerts
   const [liveAlerts, setLiveAlerts] = useState([])
 
   // Search & Filter
   const [searchTerm, setSearchTerm] = useState(() => searchParams.get('q') || '')
   const [selectedQuizId, setSelectedQuizId] = useState(() => searchParams.get('quizId') || '')
-  const [selectedViolationFilter, setSelectedViolationFilter] = useState(() => searchParams.get('filter') || 'all') // 'all' | 'violations_only' | 'clean_only'
+  const [selectedViolationFilter, setSelectedViolationFilter] = useState(() => searchParams.get('filter') || 'all') // 'all' | 'violations_only' | 'disqualified_only' | 'clean_only'
   const [sortBy, setSortBy] = useState('newest') // 'newest' | 'violations_desc' | 'score_desc' | 'score_asc'
 
-  // Modal xem bài nộp chi tiết của đề
+  // Modal xem bài nộp chi tiết / sửa điểm / hủy bài của đề
   const [selectedQuizForModal, setSelectedQuizForModal] = useState(null)
 
   // Đồng bộ searchParams
@@ -58,26 +67,79 @@ export default function ProctoringMonitor() {
     setSearchParams(params, { replace: true })
   }, [searchTerm, selectedQuizId, selectedViolationFilter, setSearchParams])
 
-  // Lấy dữ liệu bài nộp và danh sách đề thi
-  const fetchData = useCallback(async () => {
-    setLoading(true)
-    setError('')
+  // Lấy dữ liệu bài nộp, phiên đang thi và danh sách đề thi
+  const fetchData = useCallback(async (silent = false) => {
+    if (silent) {
+      setRefreshing(true)
+    } else {
+      setLoading(true)
+      setError('')
+    }
     try {
       const [submissionsRes, quizzesRes] = await Promise.all([
-        api.get('/results/teacher/submissions').catch(() => ({ data: { submissions: [] } })),
-        api.get('/quizzes').catch(() => ({ data: { quizzes: [] } }))
+        api.get('/results/teacher/submissions?limit=200'),
+        api.get(user?.role === 'teacher' ? '/quizzes/my' : '/quizzes').catch(() => ({ data: { quizzes: [] } }))
       ])
-      setSubmissions(submissionsRes.data.submissions || [])
-      setQuizzes(quizzesRes.data.quizzes || [])
+
+      const loadedResults = submissionsRes.data?.results || submissionsRes.data?.submissions || []
+      const loadedLiveSessions = submissionsRes.data?.liveSessions || []
+      const loadedViolations = submissionsRes.data?.recentViolations || []
+
+      setSubmissions(loadedResults)
+      setLiveSessions(loadedLiveSessions)
+      setLiveAlerts(prev => {
+        const merged = [...prev]
+        for (const item of loadedViolations) {
+          const exists = merged.some(x =>
+            String(x.studentId) === String(item.studentId) &&
+            String(x.quizId) === String(item.quizId) &&
+            Number(x.tabSwitchCount) === Number(item.tabSwitchCount)
+          )
+          if (!exists) merged.push(item)
+        }
+        merged.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0))
+        return merged.slice(0, 15)
+      })
+
+      // Với giảng viên, gộp cả đề tự tạo và đề từ bài nộp lớp học phần để dropdown lọc đủ 100%
+      const rawQuizzes = quizzesRes.data?.quizzes || []
+      const quizMap = new Map()
+      rawQuizzes.forEach(q => {
+        const qId = q._id || q.id
+        if (qId) quizMap.set(String(qId), q)
+      })
+      loadedResults.forEach(sub => {
+        const q = sub.quiz
+        const qId = q?._id || q?.id
+        if (qId && !quizMap.has(String(qId))) {
+          quizMap.set(String(qId), q)
+        }
+      })
+      loadedLiveSessions.forEach(sess => {
+        const q = sess.quiz
+        const qId = q?._id || q?.id
+        if (qId && !quizMap.has(String(qId))) {
+          quizMap.set(String(qId), q)
+        }
+      })
+      setQuizzes(Array.from(quizMap.values()))
     } catch (err) {
-      setError(err.message || 'Không thể tải dữ liệu giám sát phòng thi.')
+      if (!silent) {
+        setError(err.message || 'Không thể tải dữ liệu giám sát phòng thi.')
+      }
     } finally {
       setLoading(false)
+      setRefreshing(false)
     }
-  }, [])
+  }, [user?.role])
 
   useEffect(() => {
-    fetchData()
+    fetchData(false)
+    // Đồng bộ định kỳ 8 giây để luôn bắt kịp dữ liệu ngay cả khi mở trang sau hoặc mạng chặn WebSocket
+    const pollTimer = setInterval(() => {
+      fetchData(true)
+    }, 8000)
+    return () => clearInterval(pollTimer)
   }, [fetchData])
 
   // Kết nối Socket.io theo dõi trực tiếp phòng thi
@@ -85,55 +147,84 @@ export default function ProctoringMonitor() {
     const socket = getSocket()
     if (!socket) return
 
-    socket.emit('join_proctoring_dashboard')
+    const joinRoom = () => {
+      socket.emit('join_proctoring_dashboard')
+    }
+    joinRoom()
+    socket.on('connect', joinRoom)
 
     const handleViolationAlert = (alertData) => {
-      setLiveAlerts(prev => [alertData, ...prev.slice(0, 7)])
+      setLiveAlerts(prev => {
+        const filtered = prev.filter(x =>
+          !(String(x.studentId) === String(alertData.studentId) &&
+            String(x.quizId) === String(alertData.quizId) &&
+            Number(x.tabSwitchCount) === Number(alertData.tabSwitchCount))
+        )
+        return [alertData, ...filtered].slice(0, 15)
+      })
 
-      // Cập nhật trạng thái vi phạm trực tiếp trong danh sách bài nộp nếu có
-      setSubmissions(prev => {
-        const index = prev.findIndex(s => s.id === alertData.submissionId || s._id === alertData.submissionId)
-        if (index >= 0) {
+      // Cập nhật ngay phiên đang làm bài
+      setLiveSessions(prev => {
+        const idx = prev.findIndex(s =>
+          String(s.studentId) === String(alertData.studentId) &&
+          String(s.quizId) === String(alertData.quizId)
+        )
+        if (idx >= 0) {
           const updated = [...prev]
-          updated[index] = {
-            ...updated[index],
-            tabSwitchCount: alertData.tabSwitchCount || (Number(updated[index].tabSwitchCount) || 0) + 1,
-            isDisqualified: alertData.isDisqualified ?? updated[index].isDisqualified
+          updated[idx] = {
+            ...updated[idx],
+            tabSwitchCount: Math.max(Number(updated[idx].tabSwitchCount) || 0, Number(alertData.tabSwitchCount) || 1),
+            lastHeartbeat: alertData.timestamp || new Date().toISOString()
           }
           return updated
         }
-        return prev
+        return [
+          {
+            id: `live-${alertData.quizId}-${alertData.studentId}`,
+            quizId: alertData.quizId,
+            studentId: alertData.studentId,
+            tabSwitchCount: Number(alertData.tabSwitchCount) || 1,
+            lastHeartbeat: alertData.timestamp || new Date().toISOString(),
+            status: 'in_progress',
+            quiz: { id: alertData.quizId, _id: alertData.quizId, title: alertData.quizTitle || 'Bài kiểm tra' },
+            student: { id: alertData.studentId, name: alertData.studentName || 'Thí sinh', email: alertData.studentEmail || '' }
+          },
+          ...prev
+        ]
       })
     }
 
-    const handleLiveSubmission = (subData) => {
-      setSubmissions(prev => [subData, ...prev])
+    const handleLiveSubmission = () => {
+      fetchData(true)
     }
 
     socket.on('student_violation_alert', handleViolationAlert)
     socket.on('live_submission_created', handleLiveSubmission)
 
     return () => {
+      socket.off('connect', joinRoom)
       socket.off('student_violation_alert', handleViolationAlert)
       socket.off('live_submission_created', handleLiveSubmission)
     }
-  }, [])
+  }, [fetchData])
 
   // Thống kê nhanh
   const stats = useMemo(() => {
     const total = submissions.length
-    const violations = submissions.filter(s => (Number(s.tabSwitchCount) || 0) > 0).length
-    const complianceRate = total > 0 ? Math.round(((total - violations) / total) * 100) : 100
+    const submittedViolations = submissions.filter(s => (Number(s.tabSwitchCount) || 0) > 0 || s.isDisqualified).length
+    const liveViolations = liveSessions.filter(s => (Number(s.tabSwitchCount) || 0) > 0).length
+    const disqualifiedCount = submissions.filter(s => s.isDisqualified).length
+    const violations = submittedViolations + liveViolations
+    const complianceRate = total > 0 ? Math.round(((total - submittedViolations) / total) * 100) : 100
     const avgScore = total > 0
       ? Math.round(submissions.reduce((acc, cur) => acc + (Number(cur.percentage) || 0), 0) / total)
       : 0
-    return { total, violations, complianceRate, avgScore }
-  }, [submissions])
+    return { total, violations, submittedViolations, liveViolations, disqualifiedCount, complianceRate, avgScore }
+  }, [submissions, liveSessions])
 
   // Lọc bài nộp
   const filteredSubmissions = useMemo(() => {
-    let result = submissions.filter(sub => {
-      // 1. Tìm kiếm
+    const result = submissions.filter(sub => {
       if (searchTerm) {
         const query = searchTerm.toLowerCase()
         const matchName = sub.student?.name?.toLowerCase().includes(query)
@@ -142,16 +233,16 @@ export default function ProctoringMonitor() {
         if (!matchName && !matchEmail && !matchQuiz) return false
       }
 
-      // 2. Lọc theo đề
       if (selectedQuizId) {
-        const qId = sub.quiz?._id || sub.quiz?.id || sub.quiz_id
-        if (qId !== selectedQuizId) return false
+        const qId = sub.quiz?._id || sub.quiz?.id || sub.quizId || sub.quiz_id
+        if (String(qId) !== String(selectedQuizId)) return false
       }
 
-      // 3. Lọc theo vi phạm
       const count = Number(sub.tabSwitchCount) || 0
       if (selectedViolationFilter === 'violations_only') {
         if (count === 0 && !sub.isDisqualified) return false
+      } else if (selectedViolationFilter === 'disqualified_only') {
+        if (!sub.isDisqualified) return false
       } else if (selectedViolationFilter === 'clean_only') {
         if (count > 0 || sub.isDisqualified) return false
       }
@@ -159,7 +250,6 @@ export default function ProctoringMonitor() {
       return true
     })
 
-    // Sắp xếp
     result.sort((a, b) => {
       if (sortBy === 'violations_desc') {
         return (Number(b.tabSwitchCount) || 0) - (Number(a.tabSwitchCount) || 0)
@@ -170,14 +260,34 @@ export default function ProctoringMonitor() {
       if (sortBy === 'score_asc') {
         return (Number(a.percentage) || 0) - (Number(b.percentage) || 0)
       }
-      // 'newest'
-      const timeA = new Date(a.completedAt || a.created_at || a.updated_at || 0).getTime()
-      const timeB = new Date(b.completedAt || b.created_at || b.updated_at || 0).getTime()
+      const timeA = new Date(a.completedAt || a.createdAt || a.created_at || 0).getTime()
+      const timeB = new Date(b.completedAt || b.createdAt || b.created_at || 0).getTime()
       return timeB - timeA
     })
 
     return result
   }, [submissions, searchTerm, selectedQuizId, selectedViolationFilter, sortBy])
+
+  // Hủy bài thi trực tiếp từ bảng giám sát
+  const handleQuickInvalidate = async (sub) => {
+    const subId = sub.id || sub._id
+    const studentName = sub.student?.name || 'Thí sinh'
+    const defaultReason = (Number(sub.tabSwitchCount) || 0) > 0
+      ? `Rời màn hình thi ${sub.tabSwitchCount} lần vi phạm quy chế giám sát phòng thi`
+      : 'Vi phạm quy chế phòng thi trực tuyến'
+    const reason = window.prompt(`Nhập lý do hủy bài thi của "${studentName}" (tối thiểu 5 ký tự):`, defaultReason)
+    if (reason === null) return
+    if (reason.trim().length < 5) {
+      alert('Vui lòng nhập lý do hủy bài tối thiểu 5 ký tự.')
+      return
+    }
+    try {
+      await api.patch(`/results/${subId}/invalidate`, { reason: reason.trim() })
+      await fetchData(true)
+    } catch (err) {
+      alert(err.message || 'Không thể hủy bài thi.')
+    }
+  }
 
   // Xuất file CSV báo cáo giám sát
   const handleExportCSV = () => {
@@ -186,24 +296,26 @@ export default function ProctoringMonitor() {
       return
     }
 
-    const headers = ['STT', 'Mã Bài Làm', 'Họ Và Tên Thí Sinh', 'Email Thí Sinh', 'Tên Đề Thi', 'Điểm Đạt', 'Tổng Điểm', 'Tỷ Lệ (%)', 'Số Lần Rời Tab', 'Tình Trạng Giám Sát', 'Thời Gian Nộp']
+    const headers = ['STT', 'Mã Bài Làm', 'Họ Và Tên Thí Sinh', 'Email Thí Sinh', 'Tên Đề Thi', 'Điểm Đạt', 'Tổng Câu', 'Tỷ Lệ (%)', 'Số Lần Rời Tab', 'Tình Trạng Giám Sát', 'Thời Gian Làm (giây)', 'Thời Gian Nộp']
     const rows = filteredSubmissions.map((sub, idx) => {
       const id = sub.id || sub._id
       const violations = Number(sub.tabSwitchCount) || 0
-      const statusText = sub.isDisqualified ? 'Bị đình chỉ' : violations > 0 ? `Vi phạm (${violations} lần)` : 'Hợp lệ'
+      const statusText = sub.isDisqualified ? 'Bị đình chỉ (0 điểm)' : violations > 0 ? `Vi phạm (${violations} lần)` : 'Hợp lệ'
       const dateText = sub.completedAt ? new Date(sub.completedAt).toLocaleString('vi-VN') : 'Chưa rõ'
+      const durationSec = sub.timeTakenSeconds ?? sub.timeTaken ?? 0
 
       return [
         idx + 1,
         `"${id}"`,
-        `"${sub.student?.name || 'Thí sinh'}"`,
-        `"${sub.student?.email || ''}"`,
-        `"${sub.quiz?.title || 'Đề thi'}"`,
+        `"${(sub.student?.name || 'Thí sinh').replace(/"/g, '""')}"`,
+        `"${(sub.student?.email || '').replace(/"/g, '""')}"`,
+        `"${(sub.quiz?.title || 'Đề thi').replace(/"/g, '""')}"`,
         sub.score ?? 0,
         sub.totalQuestions ?? 0,
         sub.percentage ?? 0,
         violations,
         `"${statusText}"`,
+        durationSec,
         `"${dateText}"`
       ]
     })
@@ -238,7 +350,7 @@ export default function ProctoringMonitor() {
               <Radio size={12} className="animate-pulse text-amber-600" /> Giám sát phòng thi trực tuyến
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              WebSockets (Socket.io) Active
+              WebSockets (Socket.io) + Đồng bộ thời gian thực
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -246,19 +358,19 @@ export default function ProctoringMonitor() {
             <span>Trung Tâm Giám Sát Phòng Thi & Chống Gian Lận</span>
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-            Phát hiện tức thì các hành vi chuyển tab, mất focus, mở ứng dụng khác và quản lý toàn bộ bài nộp của thí sinh.
+            Phát hiện tức thì các hành vi chuyển tab, mất focus, mở tiện ích ngoài và quản lý toàn bộ bài nộp của thí sinh.
           </p>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={fetchData}
-            disabled={loading}
+            onClick={() => fetchData(false)}
+            disabled={loading || refreshing}
             className="btn-secondary text-xs py-2 px-3 flex items-center gap-1.5 rounded-xl"
             title="Làm mới dữ liệu bài nộp"
           >
-            <RotateCcw size={14} className={loading ? 'animate-spin' : ''} />
+            <RotateCcw size={14} className={loading || refreshing ? 'animate-spin' : ''} />
             <span>Làm mới</span>
           </button>
           <button
@@ -273,33 +385,87 @@ export default function ProctoringMonitor() {
         </div>
       </div>
 
-      {/* 3. Live Real-time Violation Toast Drawer */}
+      {/* 3A. Nhật ký cảnh báo vi phạm trực tiếp & gần đây */}
       {liveAlerts.length > 0 && (
         <div className="mb-6 rounded-2xl border border-red-200 bg-red-50/90 dark:border-red-500/30 dark:bg-red-500/10 p-4 shadow-sm animate-fade-in">
-          <div className="flex items-center justify-between gap-2 mb-2">
+          <div className="flex items-center justify-between gap-2 mb-2.5">
             <div className="flex items-center gap-2 text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-wider">
               <span className="h-2 w-2 rounded-full bg-red-600 animate-ping" />
-              <span>Cảnh báo vi phạm trực tiếp (Live Stream):</span>
+              <span>Nhật ký cảnh báo vi phạm phòng thi ({liveAlerts.length} sự kiện gần nhất):</span>
             </div>
             <button
               onClick={() => setLiveAlerts([])}
               className="text-xs text-red-600 hover:underline dark:text-red-400"
             >
-              Đóng cảnh báo
+              Ẩn danh sách
             </button>
           </div>
-          <div className="flex items-center gap-2 overflow-x-auto py-1">
+          <div className="flex items-center gap-2.5 overflow-x-auto py-1">
             {liveAlerts.map((alert, idx) => (
               <div
-                key={idx}
-                className="shrink-0 flex items-center gap-2 bg-white dark:bg-slate-800 rounded-xl px-3 py-1.5 border border-red-200 dark:border-red-500/30 text-xs shadow-xs"
+                key={`${alert.studentId || idx}-${alert.quizId || idx}-${alert.tabSwitchCount || idx}`}
+                className="shrink-0 flex flex-col gap-0.5 bg-white dark:bg-slate-800 rounded-xl px-3.5 py-2 border border-red-200 dark:border-red-500/30 text-xs shadow-xs"
               >
-                <AlertTriangle size={13} className="text-red-600 shrink-0" />
-                <span className="font-bold text-slate-900 dark:text-white">{alert.studentName || 'Thí sinh'}</span>
-                <span className="text-red-600 font-semibold">Rời tab lần {alert.tabSwitchCount || 1}</span>
-                <span className="text-slate-400 text-[10px]">({alert.quizTitle || 'Phòng thi'})</span>
+                <div className="flex items-center gap-1.5">
+                  <AlertTriangle size={13} className="text-red-600 shrink-0" />
+                  <span className="font-bold text-slate-900 dark:text-white">{alert.studentName || 'Thí sinh'}</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 font-bold text-[11px]">
+                    Vi phạm lần {alert.tabSwitchCount || 1}
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                  {REASON_LABELS[alert.reason] || 'Rời màn hình phòng thi'} · <span className="text-slate-500">{alert.quizTitle || 'Phòng thi'}</span>
+                </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* 3B. Danh sách thí sinh đang làm bài trực tiếp (Active Exam Sessions) */}
+      {liveSessions.length > 0 && (
+        <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/60 dark:border-amber-500/25 dark:bg-amber-500/5 p-4 shadow-xs">
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">
+              <Radio size={14} className="animate-pulse text-amber-600" />
+              <span>Thí sinh đang trong phòng thi ({liveSessions.length} phiên đang mở)</span>
+            </div>
+            <span className="text-[11px] text-slate-500 dark:text-slate-400">
+              Tự động cập nhật khi thí sinh chuyển câu hoặc rời tab
+            </span>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            {liveSessions.map((sess) => {
+              const vCount = Number(sess.tabSwitchCount) || 0
+              return (
+                <div
+                  key={sess.id || `${sess.quizId}-${sess.studentId}`}
+                  className={`rounded-xl p-3 border bg-white dark:bg-slate-900 flex items-center justify-between gap-3 ${
+                    vCount > 0
+                      ? 'border-red-300 dark:border-red-500/40'
+                      : 'border-slate-200 dark:border-white/10'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                      {sess.student?.name || 'Thí sinh'}
+                    </div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                      {sess.quiz?.title || 'Đề thi'} · Đang ở câu {(Number(sess.currentIdx) || 0) + 1}
+                    </div>
+                  </div>
+                  {vCount > 0 ? (
+                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300">
+                      <AlertTriangle size={12} /> Rời tab {vCount} lần
+                    </span>
+                  ) : (
+                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                      Đang thi nghiêm túc
+                    </span>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </div>
       )}
@@ -312,7 +478,9 @@ export default function ProctoringMonitor() {
             <Users size={16} className="text-brand-500" />
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">{stats.total}</div>
-          <div className="mt-1 text-[11px] text-slate-500">Trên toàn bộ đề thi</div>
+          <div className="mt-1 text-[11px] text-slate-500">
+            {liveSessions.length > 0 ? `${liveSessions.length} thí sinh đang làm bài` : 'Trên toàn bộ đề thi'}
+          </div>
         </div>
 
         <div className="card p-4 rounded-2xl bg-white dark:bg-[var(--card-bg)] border border-slate-200 dark:border-white/10 shadow-xs">
@@ -321,7 +489,9 @@ export default function ProctoringMonitor() {
             <AlertTriangle size={16} className="text-amber-500" />
           </div>
           <div className="mt-2 text-2xl font-bold text-amber-600 dark:text-amber-400">{stats.violations}</div>
-          <div className="mt-1 text-[11px] text-slate-500">Bài làm có ghi nhận vi phạm</div>
+          <div className="mt-1 text-[11px] text-slate-500">
+            {stats.disqualifiedCount > 0 ? `${stats.disqualifiedCount} bài bị đình chỉ quy chế` : 'Bài làm có ghi nhận vi phạm'}
+          </div>
         </div>
 
         <div className="card p-4 rounded-2xl bg-white dark:bg-[var(--card-bg)] border border-slate-200 dark:border-white/10 shadow-xs">
@@ -369,7 +539,7 @@ export default function ProctoringMonitor() {
 
           {/* Lọc theo đề thi */}
           <select
-            className="input text-xs py-2 max-w-52 cursor-pointer font-medium"
+            className="input text-xs py-2 max-w-56 cursor-pointer font-medium"
             value={selectedQuizId}
             onChange={e => setSelectedQuizId(e.target.value)}
           >
@@ -386,12 +556,13 @@ export default function ProctoringMonitor() {
 
           {/* Lọc theo vi phạm */}
           <select
-            className="input text-xs py-2 max-w-48 cursor-pointer font-medium"
+            className="input text-xs py-2 max-w-52 cursor-pointer font-medium"
             value={selectedViolationFilter}
             onChange={e => setSelectedViolationFilter(e.target.value)}
           >
             <option value="all">Tất cả bài nộp ({submissions.length})</option>
-            <option value="violations_only">Có vi phạm rời tab ({stats.violations})</option>
+            <option value="violations_only">Có vi phạm rời tab ({stats.submittedViolations})</option>
+            <option value="disqualified_only">Đã bị đình chỉ ({stats.disqualifiedCount})</option>
             <option value="clean_only">Hoàn thành trung thực</option>
           </select>
 
@@ -424,7 +595,7 @@ export default function ProctoringMonitor() {
           <AlertCircle size={32} className="mx-auto mb-2 text-red-500" />
           <p className="font-semibold text-base">{error}</p>
           <button
-            onClick={fetchData}
+            onClick={() => fetchData(false)}
             className="mt-4 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-semibold"
           >
             Thử tải lại
@@ -435,7 +606,7 @@ export default function ProctoringMonitor() {
           <Users size={44} className="mx-auto mb-3 text-slate-300 dark:text-white/20" />
           <h3 className="text-lg font-bold text-slate-800 dark:text-white">Chưa có bài thi nào khớp bộ lọc</h3>
           <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
-            Không tìm thấy bài nộp nào phù hợp với điều kiện tìm kiếm. Hãy kiểm tra lại bộ lọc hoặc mời sinh viên làm bài.
+            Không tìm thấy bài nộp nào phù hợp với điều kiện tìm kiếm. Hãy kiểm tra lại bộ lọc hoặc theo dõi các phiên đang thi ở phía trên.
           </p>
         </div>
       ) : (
@@ -447,23 +618,25 @@ export default function ProctoringMonitor() {
                 <th className="py-3.5 px-3">Đề thi</th>
                 <th className="py-3.5 px-3">Điểm số</th>
                 <th className="py-3.5 px-3">Tình trạng giám sát</th>
-                <th className="py-3.5 px-3">Thời gian nộp</th>
+                <th className="py-3.5 px-3">Thời gian</th>
                 <th className="py-3.5 px-4 text-right">Thao tác</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-white/5 font-medium text-slate-700 dark:text-slate-300">
               {filteredSubmissions.map(sub => {
                 const subId = sub.id || sub._id
-                const pct = Math.min(100, Math.max(0, Number(sub.percentage) || 0))
+                const isDisqualified = Boolean(sub.isDisqualified)
+                const pct = isDisqualified ? 0 : Math.min(100, Math.max(0, Number(sub.percentage) || 0))
                 const violations = Number(sub.tabSwitchCount) || 0
-                const isDisqualified = sub.isDisqualified
                 const studentName = sub.student?.name || 'Thí sinh'
                 const studentEmail = sub.student?.email || ''
                 const quizTitle = sub.quiz?.title || 'Đề thi'
                 const completedDate = sub.completedAt ? new Date(sub.completedAt).toLocaleString('vi-VN') : 'Đang xử lý'
+                const durationSec = Number(sub.timeTakenSeconds ?? sub.timeTaken ?? 0)
+                const durationText = durationSec > 0 ? `${Math.floor(durationSec / 60)}p ${durationSec % 60}s` : '0p 0s'
 
                 return (
-                  <tr key={subId} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
+                  <tr key={subId} className={`hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors ${isDisqualified ? 'bg-rose-50/40 dark:bg-rose-950/10' : ''}`}>
                     {/* Thí sinh */}
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2.5">
@@ -487,7 +660,7 @@ export default function ProctoringMonitor() {
                         {quizTitle}
                       </div>
                       <div className="text-[10px] text-slate-500 dark:text-slate-400">
-                        {sub.quiz?.category || 'Môn học'}
+                        {sub.quiz?.category || 'Môn học'} · {sub.quiz?.quizType === 'practice' ? 'Ôn tập' : 'Phòng thi chính thức'}
                       </div>
                     </td>
 
@@ -496,37 +669,53 @@ export default function ProctoringMonitor() {
                       <div className="flex items-center gap-2">
                         <div className="h-2 w-16 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
                           <div
-                            className={`h-full rounded-full ${pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-sky-500' : 'bg-rose-500'}`}
+                            className={`h-full rounded-full ${isDisqualified ? 'bg-rose-500' : pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-sky-500' : 'bg-rose-500'}`}
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="font-bold text-slate-900 dark:text-white text-xs">{pct}%</span>
+                        <span className={`font-bold text-xs ${isDisqualified ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}`}>
+                          {pct}%
+                        </span>
                       </div>
                       <div className="text-[10px] text-slate-500 mt-0.5">
-                        {sub.score ?? 0}/{sub.totalQuestions ?? 0} câu
+                        {isDisqualified ? (
+                          <span className="text-rose-600 dark:text-rose-400 font-semibold">
+                            0/{sub.totalQuestions ?? 0} câu (Gốc: {sub.originalScore ?? sub.score ?? 0})
+                          </span>
+                        ) : (
+                          <span>
+                            {sub.score ?? 0}/{sub.totalQuestions ?? 0} câu
+                            {sub.originalScore !== null && sub.originalScore !== undefined ? ` (Gốc: ${sub.originalScore})` : ''}
+                          </span>
+                        )}
                       </div>
                     </td>
 
                     {/* Giám sát */}
                     <td className="py-3 px-3">
                       {isDisqualified ? (
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
-                          <AlertCircle size={12} /> Bị đình chỉ
-                        </span>
+                        <div className="space-y-0.5">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/40 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30">
+                            <AlertCircle size={12} /> Bị đình chỉ ({violations} lần rời tab)
+                          </span>
+                        </div>
                       ) : violations > 0 ? (
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
                           <AlertTriangle size={12} /> Rời tab {violations} lần
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30">
-                          <CheckCircle2 size={12} /> Hoàn thành
+                          <CheckCircle2 size={12} /> Nghiêm túc (0)
                         </span>
                       )}
                     </td>
 
                     {/* Thời gian */}
                     <td className="py-3 px-3 text-slate-500 dark:text-slate-400 text-[11px]">
-                      {completedDate}
+                      <div>{completedDate}</div>
+                      <div className="text-[10px] flex items-center gap-1 mt-0.5">
+                        <Clock size={10} /> {durationText}
+                      </div>
                     </td>
 
                     {/* Thao tác */}
@@ -540,12 +729,22 @@ export default function ProctoringMonitor() {
                           <Eye size={12} />
                           <span>Chi tiết</span>
                         </Link>
+                        {!isDisqualified && (
+                          <button
+                            type="button"
+                            onClick={() => handleQuickInvalidate(sub)}
+                            className="p-1.5 text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 rounded-lg transition-colors"
+                            title="Hủy bài thi do gian lận (chuyển về 0 điểm & ghi Audit Log)"
+                          >
+                            <Ban size={13} />
+                          </button>
+                        )}
                         {sub.quiz && (
                           <button
                             type="button"
                             onClick={() => setSelectedQuizForModal(sub.quiz)}
                             className="p-1.5 text-slate-500 hover:text-brand-600 rounded-lg hover:bg-slate-100 dark:hover:bg-white/5"
-                            title="Mở bảng điểm toàn bộ đề thi này"
+                            title="Mở bảng điểm & phúc khảo điểm số đề thi này"
                           >
                             <BarChart2 size={13} />
                           </button>
@@ -566,7 +765,7 @@ export default function ProctoringMonitor() {
           quiz={selectedQuizForModal}
           onClose={() => {
             setSelectedQuizForModal(null)
-            fetchData()
+            fetchData(true)
           }}
         />
       )}

@@ -12,6 +12,9 @@ function createResultRoutes({ resultController, authMiddleware }) {
   router.post('/draft', protect, resultController.saveDraft);
   router.get('/draft/:quizId', protect, resultController.getDraft);
 
+  // Ghi nhận tức thì sự kiện vi phạm rời tab / mở tiện ích ngoài trong lúc thi (HTTP + WebSocket kép)
+  router.post('/proctoring-event', protect, resultController.reportViolation);
+
   // Sinh viên xem lịch sử của chính mình
   router.get('/my', protect, requirePermission(ACTIONS.RESULT_READ_OWN), resultController.getMy);
 

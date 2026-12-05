@@ -166,11 +166,11 @@ class ClassroomController {
 
   async addStudent(req, res, next) {
     try {
-      const { studentEmail, studentCode, studentName, studentClass } = req.body;
+      const { studentEmail, studentCode, studentId, studentName, studentClass } = req.body;
       const result = await this.addStudentToClassroomUseCase.execute({
         classroomId: req.params.id,
         studentEmail,
-        studentCode,
+        studentCode: studentCode || studentId,
         studentName,
         studentClass,
         currentUser: req.user

@@ -12,6 +12,8 @@ class CreateQuizUseCase {
     description,
     category,
     difficulty,
+    subjectId = null,
+    topicId = null,
     questions,
     createdBy,
     accessCode,
@@ -41,6 +43,7 @@ class CreateQuizUseCase {
         timeLimitSeconds: q.timeLimit || q.timeLimitSeconds || 30,
         difficulty: q.difficulty || difficulty || 'medium',
         difficultyRating: q.difficultyRating || null,
+        imageUrl: q.imageUrl || q.image || null,
         questionOrder: idx + 1
       });
     });
@@ -50,6 +53,8 @@ class CreateQuizUseCase {
       description: description?.trim() || '',
       category: category?.trim() || 'General',
       difficulty: difficulty || 'medium',
+      subjectId: subjectId || null,
+      topicId: topicId || null,
       timeLimitMinutes: Number(timeLimitMinutes) || 0,
       createdBy,
       questions: questionEntities,

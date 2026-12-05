@@ -140,15 +140,18 @@ export default function Results() {
     )
   }
 
-  const score = Number(result.score) || 0
+  const rawScore = Number(result.score) || 0
+  const originalScore = result.originalScore !== null && result.originalScore !== undefined ? Number(result.originalScore) : rawScore
   const totalQuestions = Number(result.totalQuestions) || 0
-  const percentage = Math.round(Number(result.percentage) || (totalQuestions > 0 ? (score / totalQuestions) * 100 : 0))
-  const timeTaken = Number(result.timeTaken) || 0
+  const timeTaken = Number(result.timeTaken ?? result.timeTakenSeconds) || 0
   const review = Array.isArray(result.review) ? result.review : []
-  const wrongCount = Math.max(0, totalQuestions - score)
   const violations = Number(result.tabSwitchCount) || Number(state?.tabSwitchCount) || 0
-  const isDisqualified = Boolean(state?.isDisqualified || result?.isDisqualified || result?.is_disqualified || violations > 3)
-  const disqualificationReason = result?.disqualificationReason || result?.disqualification_reason || (violations > 3 ? `Rời tab quá ${violations} lần vi phạm quy chế thi` : '')
+  const isDisqualified = Boolean(state?.isDisqualified || result?.isDisqualified || result?.is_disqualified)
+  const score = isDisqualified ? 0 : rawScore
+  const percentage = isDisqualified ? 0 : Math.round(Number(result.percentage) || (totalQuestions > 0 ? (score / totalQuestions) * 100 : 0))
+  const wrongCount = Math.max(0, totalQuestions - score)
+  const rawReason = (result?.disqualificationReason || result?.disqualification_reason || (violations > 3 ? `Rời màn hình thi ${violations} lần (vượt quá giới hạn cho phép).` : '')).trim()
+  const disqualificationReason = rawReason && !/[.!?]$/.test(rawReason) ? `${rawReason}.` : rawReason
 
 
   const handleSocraticExplain = async (item, idx) => {
@@ -198,13 +201,25 @@ export default function Results() {
     result?.isAnswerProtected || (!isPractice && !isTeacherOrAdmin)
   )
 
-  const grade = percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D'
-  const gradeColor = percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400' : 'text-red-500 dark:text-red-400'
-  const message = percentage >= 80
-    ? 'Xuất sắc! Bạn đã nắm rất vững kiến thức phần này.'
-    : percentage >= 60
-      ? 'Làm tốt lắm! Chỉ cần ôn lại một số câu chưa chính xác.'
-      : 'Hãy luyện tập lại các câu sai để ghi nhớ tốt hơn.'
+  const grade = isDisqualified
+    ? 'HỦY BÀI (0Đ)'
+    : (percentage >= 90 ? 'A+' : percentage >= 80 ? 'A' : percentage >= 70 ? 'B' : percentage >= 60 ? 'C' : 'D')
+  const gradeColor = isDisqualified
+    ? 'text-red-600 dark:text-red-400 text-2xl sm:text-3xl'
+    : (percentage >= 70 ? 'text-emerald-500 dark:text-emerald-400 text-5xl' : percentage >= 50 ? 'text-amber-500 dark:text-amber-400 text-5xl' : 'text-red-500 dark:text-red-400 text-5xl')
+  const message = isDisqualified
+    ? 'Bài thi không được công nhận kết quả do vi phạm quy chế giám sát phòng thi.'
+    : isProtected
+      ? (percentage >= 80
+          ? 'Kết quả bài thi chính thức đạt mức rất tốt.'
+          : percentage >= 50
+            ? 'Bài thi chính thức đã được hệ thống ghi nhận điểm số.'
+            : 'Bài thi chính thức đã được lưu vào bảng điểm học phần.')
+      : (percentage >= 80
+          ? 'Xuất sắc! Bạn đã nắm rất vững kiến thức phần này.'
+          : percentage >= 60
+            ? 'Làm tốt lắm! Chỉ cần ôn lại một số câu chưa chính xác.'
+            : 'Hãy luyện tập lại các câu sai để ghi nhớ tốt hơn.')
 
   // Trắc nghiệm Thích ứng (CAT Diagnostics)
   const hasAdaptiveData = Boolean(
@@ -310,15 +325,19 @@ export default function Results() {
         <ScoreRing pct={percentage} />
 
         <div className="mt-4 mb-5">
-          <p className={`font-display text-5xl font-extrabold ${gradeColor}`}>{grade}</p>
+          <p className={`font-display font-extrabold ${gradeColor}`}>{grade}</p>
           <p className="text-slate-800 dark:text-white text-base font-semibold mt-1.5">{message}</p>
         </div>
 
         {/* Property Sheet Thống Kê 3 Chỉ Số */}
         <div className="mx-auto mt-2 grid max-w-md grid-cols-1 gap-3 border-t border-slate-200 pt-5 dark:border-white/10 sm:grid-cols-3">
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
-            <p className="font-display font-bold text-xl text-emerald-600 dark:text-emerald-400">{score}/{totalQuestions}</p>
-            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Số câu đúng</p>
+            <p className={`font-display font-bold text-xl ${isDisqualified ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+              {score}/{totalQuestions}
+            </p>
+            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">
+              {isDisqualified ? `Đã hủy (Gốc: ${originalScore}/${totalQuestions})` : 'Số câu đúng'}
+            </p>
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
             <p className="font-display font-bold text-xl text-brand-600 dark:text-brand-400">{percentage}%</p>
@@ -462,22 +481,26 @@ export default function Results() {
             </div>
           )}
 
-          {/* Branch 2: Sinh đề tương tự bằng AI */}
+          {/* Branch 2: Sinh đề tương tự bằng AI (Giảng viên/Admin) hoặc Ôn nhanh chuyên đề (Sinh viên) */}
           <div
-            onClick={() => navigate('/quiz/create')}
+            onClick={() => navigate(isTeacherOrAdmin ? '/quiz/create' : '/quick-practice')}
             className="card border-brand-200 dark:border-brand-500/25 bg-brand-50/60 dark:bg-brand-500/5 hover:border-brand-400 dark:hover:bg-brand-500/10 cursor-pointer transition-all p-4 flex flex-col justify-between group"
           >
             <div>
-              <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-2 font-semibold">Trợ lý AI</span>
+              <span className="badge bg-brand-100 dark:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-[11px] mb-2 font-semibold">
+                {isTeacherOrAdmin ? 'Trợ lý AI' : 'Ôn nhanh 5 phút'}
+              </span>
               <h4 className="font-display font-bold text-slate-900 dark:text-white text-sm group-hover:text-brand-600 dark:group-hover:text-brand-300 transition-colors">
-                Tạo đề mới cùng chủ đề
+                {isTeacherOrAdmin ? 'Tạo đề mới cùng chủ đề' : 'Ôn nhanh chuyên đề tương tự'}
               </h4>
               <p className="text-slate-600 dark:text-white/40 text-xs mt-1">
-                Sử dụng AI Gemini sinh nhanh 5 câu hỏi mới để thử thách mức độ cao hơn.
+                {isTeacherOrAdmin
+                  ? 'Sử dụng AI sinh nhanh bộ câu hỏi mới để kiểm tra mức độ cao hơn.'
+                  : 'Rèn luyện nhanh các bộ đề tự luyện có hiển thị đáp án và lời giải thích.'}
               </p>
             </div>
             <span className="text-brand-600 dark:text-brand-400 text-xs font-semibold mt-4 flex items-center gap-1">
-              Sinh đề AI <Sparkles size={13} />
+              {isTeacherOrAdmin ? 'Sinh đề AI' : 'Vào ôn nhanh'} <Sparkles size={13} />
             </span>
           </div>
 

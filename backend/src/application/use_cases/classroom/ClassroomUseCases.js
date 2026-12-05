@@ -68,6 +68,15 @@ class GetClassroomDetailUseCase {
     if (currentUser.role === 'teacher' && String(classroom.teacher_id) !== String(currentUser.id)) {
       throw new ForbiddenError('Bạn không có quyền truy cập thông tin lớp học phần này');
     }
+    if (currentUser.role === 'student') {
+      const enrollRes = await query(
+        'SELECT 1 FROM classroom_students WHERE classroom_id = $1 AND student_id = $2 LIMIT 1',
+        [classroomId, currentUser.id]
+      );
+      if (enrollRes.rows.length === 0) {
+        throw new ForbiddenError('Bạn không thuộc lớp học phần này');
+      }
+    }
 
     // 2. Lấy danh sách sinh viên trong lớp kèm kết quả học tập
     const studentsRes = await query(`
@@ -356,11 +365,12 @@ class AddStudentToClassroomUseCase {
     `, [cleanCode, targetEmail, `${cleanCode}@%`]);
     let student = userRes.rows[0];
 
-    // Nếu chưa có, tự động tạo tài khoản Sinh viên DUT
+    // Nếu chưa có, tự động tạo tài khoản Sinh viên DUT (mật khẩu lần đầu = MSSV theo quy chế)
     if (!student) {
       const defaultName = (studentName || '').trim() || `Sinh viên DUT (${cleanCode || targetEmail.split('@')[0]})`;
       const salt = await bcrypt.genSalt(10);
-      const passwordHash = await bcrypt.hash('123456', salt);
+      const initialPassword = cleanCode || '123456';
+      const passwordHash = await bcrypt.hash(initialPassword, salt);
       const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(targetEmail)}`;
 
       const insertRes = await query(`
@@ -500,11 +510,12 @@ class BatchAddStudentsUseCase {
 
         if (!student) {
           const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(email)}`;
+          const initialPasswordHash = code ? await bcrypt.hash(code, defaultSalt) : defaultPasswordHash;
           const insertRes = await query(`
             INSERT INTO users (name, email, username, student_id, password_hash, role, avatar, status, must_change_password)
             VALUES ($1, $2, $3, $3, $4, 'student', $5, 'active', true)
             RETURNING *
-          `, [name, email, code || null, defaultPasswordHash, avatarUrl]);
+          `, [name, email, code || null, initialPasswordHash, avatarUrl]);
           student = insertRes.rows[0];
 
           if (code) {
@@ -604,6 +615,11 @@ class AssignQuizToClassroomUseCase {
 
     const classRes = await query('SELECT * FROM classrooms WHERE id = $1', [classroomId]);
     if (classRes.rows.length === 0) throw new NotFoundError('Không tìm thấy lớp học phần');
+    const classroom = classRes.rows[0];
+
+    if (currentUser.role === 'teacher' && String(classroom.teacher_id) !== String(currentUser.id)) {
+      throw new ForbiddenError('Bạn chỉ có quyền gán đề thi vào lớp học phần do chính mình phụ trách');
+    }
 
     const quizRes = await query('SELECT * FROM quizzes WHERE id = $1', [quizId]);
     if (quizRes.rows.length === 0) throw new NotFoundError('Không tìm thấy đề thi');
@@ -628,6 +644,14 @@ class RemoveQuizFromClassroomUseCase {
       throw new ForbiddenError('Chỉ Giảng viên hoặc Quản trị viên mới có quyền hủy gán đề thi');
     }
 
+    const classRes = await query('SELECT * FROM classrooms WHERE id = $1', [classroomId]);
+    if (classRes.rows.length === 0) throw new NotFoundError('Không tìm thấy lớp học phần');
+    const classroom = classRes.rows[0];
+
+    if (currentUser.role === 'teacher' && String(classroom.teacher_id) !== String(currentUser.id)) {
+      throw new ForbiddenError('Bạn chỉ có quyền quản lý đề thi của lớp học phần do chính mình phụ trách');
+    }
+
     await query('DELETE FROM classroom_quizzes WHERE classroom_id = $1 AND quiz_id = $2', [classroomId, quizId]);
 
     return {
@@ -645,6 +669,19 @@ class GetClassroomGradebookUseCase {
     const classRes = await query('SELECT * FROM classrooms WHERE id = $1', [classroomId]);
     if (classRes.rows.length === 0) throw new NotFoundError('Không tìm thấy lớp học phần');
     const classroom = classRes.rows[0];
+
+    if (currentUser.role === 'teacher' && String(classroom.teacher_id) !== String(currentUser.id)) {
+      throw new ForbiddenError('Bạn không có quyền xem sổ điểm của lớp học phần này');
+    }
+    if (currentUser.role === 'student') {
+      const enrollRes = await query(
+        'SELECT 1 FROM classroom_students WHERE classroom_id = $1 AND student_id = $2 LIMIT 1',
+        [classroomId, currentUser.id]
+      );
+      if (enrollRes.rows.length === 0) {
+        throw new ForbiddenError('Bạn không thuộc lớp học phần này');
+      }
+    }
 
     // 2. Lấy danh sách đề thi của lớp
     const quizzesRes = await query(`
@@ -721,10 +758,14 @@ class GetClassroomGradebookUseCase {
       };
     });
 
+    const visibleMatrix = currentUser.role === 'student'
+      ? gradeMatrix.filter(row => String(row.student_id) === String(currentUser.id))
+      : gradeMatrix;
+
     return {
       classroom,
       quizzes,
-      gradeMatrix
+      gradeMatrix: visibleMatrix
     };
   }
 }

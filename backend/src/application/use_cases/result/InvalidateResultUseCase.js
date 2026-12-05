@@ -28,10 +28,30 @@ class InvalidateResultUseCase {
 
     const quiz = this.quizRepository ? await this.quizRepository.findById(result.quizId) : null;
 
-    // RBAC & ABAC: Giáo viên bài thi của mình, Admin tất cả
-    AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.QUIZ_INVALIDATE, quiz);
+    // RBAC & ABAC: Giáo viên bài thi của mình / lớp mình, Admin tất cả
+    if (currentUser.role === 'teacher' && typeof this.resultRepository.isTeacherAuthorizedForQuiz === 'function') {
+      const authorized = await this.resultRepository.isTeacherAuthorizedForQuiz(currentUser.id, result.quizId);
+      if (authorized) {
+        AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.QUIZ_INVALIDATE, null);
+      } else {
+        AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.QUIZ_INVALIDATE, quiz);
+      }
+    } else {
+      AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.QUIZ_INVALIDATE, quiz);
+    }
 
     const updated = await this.resultRepository.invalidate(resultId, { reason: cleanReason });
+
+    if (this.quizRepository && typeof this.quizRepository.updateStats === 'function' && typeof this.resultRepository.findByQuizId === 'function') {
+      const allResults = await this.resultRepository.findByQuizId(result.quizId).catch(() => null);
+      if (Array.isArray(allResults) && allResults.length > 0) {
+        const avgScore = allResults.reduce((sum, r) => sum + (Number(r.percentage) || 0), 0) / allResults.length;
+        await this.quizRepository.updateStats(result.quizId, {
+          totalAttempts: allResults.length,
+          averageScore: Math.round(avgScore)
+        }).catch(() => {});
+      }
+    }
 
     // Ghi audit log
     await AuditService.log({

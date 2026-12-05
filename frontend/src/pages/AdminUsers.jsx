@@ -330,7 +330,7 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
     try {
       const payload = studentInput.includes('@')
         ? { studentEmail: studentInput.trim() }
-        : { studentId: studentInput.trim() }
+        : { studentCode: studentInput.trim(), studentId: studentInput.trim() }
 
       const res = await api.post(`/classrooms/${targetClassroom.id}/students`, payload)
       setActionSuccess(res.data.message || 'Đã thêm sinh viên vào lớp thành công!')
@@ -716,16 +716,18 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
                 className="input text-xs py-2 cursor-pointer"
               >
                 <option value="">Tất cả hoạt động</option>
-                <option value="UPDATE_SCORE">Sửa điểm thi (UPDATE_SCORE)</option>
-                <option value="DISQUALIFY_QUIZ">Hủy bài thi gian lận (DISQUALIFY_QUIZ)</option>
-                <option value="RESET_PASSWORD">Reset mật khẩu (RESET_PASSWORD)</option>
-                <option value="CREATE_USER">Tạo người dùng mới (CREATE_USER)</option>
+                <option value="EXAM_VIOLATION">Cảnh báo rời tab phòng thi (EXAM_VIOLATION)</option>
+                <option value="AUTO_DISQUALIFY_EXAM">Đình chỉ thi tự động (AUTO_DISQUALIFY_EXAM)</option>
+                <option value="INVALIDATE_RESULT">Hủy bài thi gian lận (INVALIDATE_RESULT)</option>
+                <option value="UPDATE_SCORE">Sửa điểm thi phúc khảo (UPDATE_SCORE)</option>
+                <option value="RESET_PASSWORD">Đặt lại mật khẩu (RESET_PASSWORD)</option>
+                <option value="CREATE_TEACHER_ACCOUNT">Tạo tài khoản Giảng viên (CREATE_TEACHER_ACCOUNT)</option>
+                <option value="CREATE_STUDENT_ACCOUNT">Tạo tài khoản Sinh viên (CREATE_STUDENT_ACCOUNT)</option>
                 <option value="LOCK_USER">Khóa tài khoản (LOCK_USER)</option>
-                <option value="UNLOCK_USER">Mở tài khoản (UNLOCK_USER)</option>
-                <option value="UPDATE_ROLE">Đổi vai trò RBAC (UPDATE_ROLE)</option>
+                <option value="ACTIVATE_USER">Mở khóa tài khoản (ACTIVATE_USER)</option>
+                <option value="CHANGE_USER_ROLE">Đổi vai trò RBAC (CHANGE_USER_ROLE)</option>
                 <option value="UPDATE_CHEAT_THRESHOLD">Đổi ngưỡng gian lận (UPDATE_CHEAT_THRESHOLD)</option>
-                <option value="CREATE_CLASSROOM">Tạo lớp học (CREATE_CLASSROOM)</option>
-                <option value="ADD_STUDENT_TO_CLASS">Thêm SV vào lớp (ADD_STUDENT_TO_CLASS)</option>
+                <option value="CREATE_CLASSROOM">Tạo lớp học phần (CREATE_CLASSROOM)</option>
               </select>
             </div>
 
@@ -768,11 +770,18 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
                   <tbody className="divide-y divide-slate-200 dark:divide-white/5">
                     {auditLogs.map(log => {
                       const actionBadge = {
+                        EXAM_VIOLATION: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
+                        AUTO_DISQUALIFY_EXAM: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
+                        INVALIDATE_RESULT: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
                         UPDATE_SCORE: 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30',
                         DISQUALIFY_QUIZ: 'bg-red-500/15 text-red-700 dark:text-red-300 border-red-500/30',
                         RESET_PASSWORD: 'bg-blue-500/15 text-blue-700 dark:text-blue-300 border-blue-500/30',
+                        CREATE_TEACHER_ACCOUNT: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+                        CREATE_STUDENT_ACCOUNT: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
                         CREATE_USER: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
                         LOCK_USER: 'bg-rose-500/15 text-rose-700 dark:text-rose-300 border-rose-500/30',
+                        ACTIVATE_USER: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
+                        CHANGE_USER_ROLE: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30',
                         UPDATE_ROLE: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30'
                       }[log.action] || 'bg-slate-500/15 text-slate-700 dark:text-slate-300 border-slate-500/30'
 

@@ -49,9 +49,9 @@ class ResetPasswordByAdminUseCase {
       : (targetUser.role === 'student' ? String(fallbackStudentPassword).trim() : 'Reset@123456');
     const passwordHash = await this.passwordHasher.hash(rawPassword);
 
-    // Sinh viên bị đặt lại mật khẩu phải xác thực & đổi lại mật khẩu ở lần đăng nhập kế tiếp
+    // Sinh viên có MSSV bị đặt lại mật khẩu phải xác thực & đổi lại mật khẩu ở lần đăng nhập kế tiếp
     const updates = { passwordHash };
-    if (targetUser.role === 'student') {
+    if (targetUser.role === 'student' && (targetUser.studentId || targetUser.username)) {
       updates.mustChangePassword = true;
     }
     await this.userRepository.update(userId, updates);

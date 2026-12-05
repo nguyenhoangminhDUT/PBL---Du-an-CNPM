@@ -45,6 +45,8 @@ class QuizResult {
     return {
       _id: this.id,
       id: this.id,
+      quizId: this.quizId,
+      studentId: this.studentId,
       quiz: this.quiz ? {
         _id: this.quiz.id || this.quizId,
         id: this.quiz.id || this.quizId,
@@ -63,6 +65,7 @@ class QuizResult {
       totalQuestions: this.totalQuestions,
       percentage: this.percentage,
       timeTaken: this.timeTakenSeconds,
+      timeTakenSeconds: this.timeTakenSeconds,
       tabSwitchCount: this.tabSwitchCount,
       isDisqualified: this.isDisqualified,
       disqualificationReason: this.disqualificationReason,

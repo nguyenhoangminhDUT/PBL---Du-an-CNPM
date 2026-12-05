@@ -124,8 +124,8 @@ export default function PlayQuiz() {
   const [unlocking, setUnlocking] = useState(false)
   const [scheduledMessage, setScheduledMessage] = useState('')
 
-  // Giám sát gian lận và ghi nhận thao tác rời tab.
-  const MAX_ALLOWED_VIOLATIONS = 3 // Giới hạn vi phạm tối đa: quá 3 lần sẽ tự động dừng và nộp bài
+  // Giám sát gian lận và ghi nhận thao tác rời tab (đồng bộ ngưỡng động từ Admin Settings)
+  const MAX_ALLOWED_VIOLATIONS = Number(quiz?.cheatThreshold) > 0 ? Number(quiz.cheatThreshold) : 3
   const [tabSwitchCount, setTabSwitchCount] = useState(0)
   const [showTabWarningModal, setShowTabWarningModal] = useState(false)
   const [violationReason, setViolationReason] = useState('')
@@ -193,12 +193,19 @@ export default function PlayQuiz() {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const socketRef = useRef(null)
 
-  // Khởi tạo kết nối Socket.io và tham gia phòng thi
+  // Khởi tạo kết nối Socket.io và tham gia phòng thi (tự động vào lại phòng khi kết nối lại)
   useEffect(() => {
     const socket = getSocket()
     socketRef.current = socket
-    if (id) {
-      socket.emit('join_quiz_session', { quizId: id })
+    const joinSession = () => {
+      if (id) {
+        socket.emit('join_quiz_session', { quizId: id })
+      }
+    }
+    joinSession()
+    socket.on('connect', joinSession)
+    return () => {
+      socket.off('connect', joinSession)
     }
   }, [id])
 
@@ -218,13 +225,16 @@ export default function PlayQuiz() {
     return val !== -1
   }, [])
 
-  // Chuẩn hóa và đảo câu hỏi/đáp án (Shuffle Questions & Options)
+  // Chuẩn hóa và đảo câu hỏi/đáp án (Shuffle Questions & Options — tôn trọng optionsMap từ Server Seed)
   const setupQuizQuestions = useCallback((qData) => {
     const rawQuestions = qData.questions || []
     let decorated = rawQuestions.map((q, qIndex) => {
       const rawOpts = (q.options || []).map((opt, oIndex) => {
         const text = typeof opt === 'string' ? opt : (opt.text || opt.optionText || '')
-        return { origOptIdx: oIndex, text }
+        const mappedOrigOptIdx = Array.isArray(q.optionsMap) && q.optionsMap[oIndex] !== undefined
+          ? q.optionsMap[oIndex]
+          : (typeof opt === 'object' && opt?.origOptIdx !== undefined ? opt.origOptIdx : oIndex)
+        return { origOptIdx: mappedOrigOptIdx, text }
       })
 
       let finalOpts = [...rawOpts]
@@ -264,14 +274,16 @@ export default function PlayQuiz() {
 
     setDisplayQuestions(decorated)
 
-    // Khởi tạo answers theo kích thước mảng câu hỏi gốc và từng dạng câu hỏi
+    // Khởi tạo answers theo chỉ số câu hỏi gốc (origQIdx) và từng dạng câu hỏi
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
     const rawCount = rawQuestions.length
-    let initAnswers = rawQuestions.map(q => {
-      const type = q.questionType || q.question_type || 'single_choice'
-      if (type === 'multiple_choice') return []
-      if (type === 'fill_blank' || type === 'short_answer') return ''
-      return -1
+    let initAnswers = new Array(rawCount).fill(-1)
+    decorated.forEach((q, dIdx) => {
+      const targetIdx = typeof q.origQIdx === 'number' && q.origQIdx >= 0 && q.origQIdx < rawCount ? q.origQIdx : dIdx
+      const type = q.questionType || 'single_choice'
+      if (type === 'multiple_choice') initAnswers[targetIdx] = []
+      else if (type === 'fill_blank' || type === 'short_answer') initAnswers[targetIdx] = ''
+      else initAnswers[targetIdx] = -1
     })
     let initFlags = new Array(decorated.length).fill(false)
     let initIdx = 0
@@ -315,6 +327,7 @@ export default function PlayQuiz() {
             }
             if (typeof sDraft.tabSwitchCount === 'number') {
               setTabSwitchCount(sDraft.tabSwitchCount)
+              tabSwitchCountRef.current = sDraft.tabSwitchCount
             }
             setRestoredDraft(true)
           }
@@ -329,12 +342,14 @@ export default function PlayQuiz() {
   const askSocraticTutor = async () => {
     const q = displayQuestions[currentIdx]
     if (!q) return
+    const qText = q.questionText || q.question || ''
+    const chosenVal = answers[q.origQIdx]
     setSocraticLoading(true)
     setShowSocratic(true)
     try {
       const res = await api.post('/ai/socratic-explain', {
-        question: q.question,
-        chosenAnswer: answers[currentIdx],
+        question: qText,
+        chosenAnswer: chosenVal,
         correctAnswer: q.correctAnswer,
         options: (q.options || []).map(o => typeof o === 'string' ? o : o.text),
         topic: quiz?.title || 'Kiến thức chuyên môn',
@@ -347,7 +362,7 @@ export default function PlayQuiz() {
       console.warn('Lỗi gọi Gia sư AI Socratic:', err)
       setSocraticResult({
         concept: 'Khái niệm trọng tâm của câu hỏi',
-        isCorrect: answers[currentIdx] === q.correctAnswer,
+        isCorrect: chosenVal === q.correctAnswer,
         studentAnalysis: 'Bạn cần chú ý đối chiếu với định nghĩa lý thuyết cốt lõi để tránh các phương án gây nhiễu.',
         correctAnalysis: q.explanation || 'Đáp án đúng dựa trên kiến thức chuẩn của học phần.',
         socraticHint: 'Ghi nhớ từ khóa quan trọng và suy luận theo phương pháp loại trừ.'
@@ -529,19 +544,25 @@ export default function PlayQuiz() {
 
       const isOverLimit = next > MAX_ALLOWED_VIOLATIONS
 
-      // BẮN SỰ KIỆN WEBSOCKET NGAY LẬP TỨC VỀ DASHBOARD GIẢNG VIÊN (Live Monitoring)
-      if (socketRef.current) {
-        socketRef.current.emit('student_tab_switch', {
-          quizId: id,
-          quizTitle: quiz?.title || 'Bài kiểm tra',
-          studentId: user?.id,
-          studentName: user?.name || 'Thí sinh',
-          studentEmail: user?.email || '',
-          tabSwitchCount: next,
-          reason,
-          isDisqualified: isOverLimit
-        })
+      // BẮN SỰ KIỆN WEBSOCKET + ĐỒNG BỘ HTTP NGAY LẬP TỨC VỀ HỆ THỐNG GIÁM SÁT (Live + Persisted Monitoring)
+      const violationPayload = {
+        quizId: id,
+        quizTitle: quiz?.title || 'Bài kiểm tra',
+        studentId: user?.id,
+        studentName: user?.name || 'Thí sinh',
+        studentEmail: user?.email || '',
+        tabSwitchCount: next,
+        reason,
+        isDisqualified: isOverLimit
       }
+      if (socketRef.current) {
+        socketRef.current.emit('student_tab_switch', violationPayload)
+      }
+      api.post('/results/proctoring-event', {
+        ...violationPayload,
+        currentIdx,
+        elapsedSeconds: Math.round((Date.now() - startTime) / 1000)
+      }).catch(() => {})
 
       // XỬ LÝ KHI VI PHẠM QUÁ 3 LẦN: DỪNG BÀI THI & TỰ ĐỘNG NỘP
       if (isOverLimit) {
@@ -568,7 +589,7 @@ export default function PlayQuiz() {
 
       return next
     })
-  }, [id, quiz?.title, user?.id, user?.name, user?.email, isPracticeMode])
+  }, [id, quiz?.title, user?.id, user?.name, user?.email, isPracticeMode, MAX_ALLOWED_VIOLATIONS, currentIdx, startTime])
 
   const isAwayFromExamRef = useRef(false)
   const blurVerifyTimerRef = useRef(null)
@@ -970,20 +991,32 @@ export default function PlayQuiz() {
   const currentQ = activeQuestions[currentIdx] || activeQuestions[0]
   const questionTimeLimit = currentQ?.timeLimitSeconds || 30
 
-  // Thống kê kết quả ôn tập trực tiếp (Practice Stats)
+  // Thống kê kết quả ôn tập trực tiếp (Practice Stats — hỗ trợ đa dạng loại câu hỏi)
   const practiceStats = useMemo(() => {
     let answered = 0
     let correct = 0
     let wrong = 0
     activeQuestions.forEach(q => {
       const ans = answers[q.origQIdx]
-      if (ans !== undefined && ans !== -1 && ans !== null && ans !== '') {
+      const complete = Array.isArray(ans)
+        ? ans.length > 0
+        : (typeof ans === 'string' ? ans.trim().length > 0 : (ans !== undefined && ans !== -1 && ans !== null))
+      if (complete) {
         answered++
-        if (ans === q.correctAnswer) {
-          correct++
+        let isRight = false
+        if (q.questionType === 'multiple_choice') {
+          const chosen = (Array.isArray(ans) ? ans : [ans]).map(Number).sort((a, b) => a - b)
+          const expected = (Array.isArray(q.correctAnswers) ? q.correctAnswers : [q.correctAnswer]).map(Number).sort((a, b) => a - b)
+          isRight = chosen.length === expected.length && chosen.every((v, idx) => v === expected[idx])
+        } else if (q.questionType === 'fill_blank') {
+          const txt = String(ans || '').trim().toLowerCase()
+          const kws = Array.isArray(q.correctAnswers) ? q.correctAnswers.map(k => String(k).trim().toLowerCase()) : []
+          isRight = kws.some(k => k && (txt === k || txt.includes(k)))
         } else {
-          wrong++
+          isRight = ans === q.correctAnswer
         }
+        if (isRight) correct++
+        else wrong++
       }
     })
     const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0
@@ -1018,8 +1051,8 @@ export default function PlayQuiz() {
 
   // Chọn phương án đơn (single_choice, true_false)
   const selectOption = useCallback((displayOptionIdx) => {
-    if (!displayQuestions[currentIdx]) return
-    const activeQ = displayQuestions[currentIdx]
+    const activeQ = activeQuestions[currentIdx]
+    if (!activeQ) return
     const chosenOpt = activeQ.options[displayOptionIdx]
     if (!chosenOpt) return
 
@@ -1028,12 +1061,12 @@ export default function PlayQuiz() {
       next[activeQ.origQIdx] = chosenOpt.origOptIdx
       return next
     })
-  }, [currentIdx, displayQuestions])
+  }, [currentIdx, activeQuestions])
 
   // Chọn/bỏ chọn nhiều phương án (multiple_choice)
   const toggleOption = useCallback((displayOptionIdx) => {
-    if (!displayQuestions[currentIdx]) return
-    const activeQ = displayQuestions[currentIdx]
+    const activeQ = activeQuestions[currentIdx]
+    if (!activeQ) return
     const chosenOpt = activeQ.options[displayOptionIdx]
     if (!chosenOpt) return
 
@@ -1050,18 +1083,18 @@ export default function PlayQuiz() {
       next[activeQ.origQIdx] = cur
       return next
     })
-  }, [currentIdx, displayQuestions])
+  }, [currentIdx, activeQuestions])
 
   // Nhập đáp án văn bản (fill_blank, short_answer)
   const handleTextAnswer = useCallback((text) => {
-    if (!displayQuestions[currentIdx]) return
-    const activeQ = displayQuestions[currentIdx]
+    const activeQ = activeQuestions[currentIdx]
+    if (!activeQ) return
     setAnswers(prev => {
       const next = [...prev]
       next[activeQ.origQIdx] = text
       return next
     })
-  }, [currentIdx, displayQuestions])
+  }, [currentIdx, activeQuestions])
 
   // Gắn cờ câu hỏi hiện tại
   const toggleFlag = useCallback(() => {
@@ -1155,6 +1188,7 @@ export default function PlayQuiz() {
       localStorage.removeItem(draftKey)
 
       const isQuizPractice = Boolean(isPracticeMode || quiz?.quizType === 'practice')
+      const finalDisqualified = !isQuizPractice && (Boolean(res.data?.result?.isDisqualified) || isDisqualified || finalTabCount > MAX_ALLOWED_VIOLATIONS)
       const resultId = res.data.result._id || res.data.result.id
       navigate(`/quiz/results/${resultId}`, {
         state: {
@@ -1164,7 +1198,7 @@ export default function PlayQuiz() {
           quizType: isQuizPractice ? 'practice' : 'exam',
           isPractice: isQuizPractice,
           tabSwitchCount: finalTabCount,
-          isDisqualified: isDisqualified || finalTabCount > MAX_ALLOWED_VIOLATIONS
+          isDisqualified: finalDisqualified
         }
       })
     } catch (e) {

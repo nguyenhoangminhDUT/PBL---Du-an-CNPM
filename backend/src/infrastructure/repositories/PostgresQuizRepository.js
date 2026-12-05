@@ -42,15 +42,17 @@ class PostgresQuizRepository extends IQuizRepository {
     }
 
     return questionsRes.rows.map(qRow => {
+      const qType = qRow.question_type || 'single_choice';
       let qOptions = optionsByQuestionId[qRow.id] || [];
-      if (!Array.isArray(qOptions) || qOptions.length < 2) {
+      if (qType !== 'fill_blank' && qType !== 'short_answer' && (!Array.isArray(qOptions) || qOptions.length < 2)) {
+        const rawCorrect = Number(qRow.correct_answer_index) === 1 ? 1 : 0;
         qOptions = [
-          new QuestionOption({ questionId: qRow.id, optionIndex: 0, optionText: 'Đúng', isCorrect: true }),
-          new QuestionOption({ questionId: qRow.id, optionIndex: 1, optionText: 'Sai', isCorrect: false })
+          new QuestionOption({ questionId: qRow.id, optionIndex: 0, optionText: 'Đúng', isCorrect: rawCorrect === 0 }),
+          new QuestionOption({ questionId: qRow.id, optionIndex: 1, optionText: 'Sai', isCorrect: rawCorrect === 1 })
         ];
       }
       let correctIdx = Number(qRow.correct_answer_index);
-      if (isNaN(correctIdx) || correctIdx < 0 || correctIdx >= qOptions.length) {
+      if (qOptions.length > 0 && (isNaN(correctIdx) || correctIdx < 0 || correctIdx >= qOptions.length)) {
         correctIdx = 0;
       }
       return new Question({
@@ -59,7 +61,7 @@ class PostgresQuizRepository extends IQuizRepository {
         topicId: qRow.topic_id,
         topicName: qRow.topic_name,
         questionText: qRow.question_text || 'Câu hỏi',
-        questionType: qRow.question_type || 'single_choice',
+        questionType: qType,
         options: qOptions,
         correctAnswerIndex: correctIdx,
         correctAnswers: qRow.correct_answers,

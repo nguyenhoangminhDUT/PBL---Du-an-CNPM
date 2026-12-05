@@ -58,11 +58,16 @@ class AuditService {
     }
 
     sql += ` ORDER BY created_at DESC LIMIT $${idx++} OFFSET $${idx++}`;
+    const countWhereParams = [...params];
+    let countSql = `SELECT COUNT(*) as total FROM audit_logs WHERE 1=1`;
+    let cIdx = 1;
+    if (action) countSql += ` AND action = $${cIdx++}`;
+    if (targetType) countSql += ` AND target_type = $${cIdx++}`;
+
     params.push(limit, offset);
 
     const res = await query(sql, params);
-
-    const countRes = await query(`SELECT COUNT(*) as total FROM audit_logs`);
+    const countRes = await query(countSql, countWhereParams);
     const total = parseInt(countRes.rows[0]?.total || 0, 10);
 
     return {

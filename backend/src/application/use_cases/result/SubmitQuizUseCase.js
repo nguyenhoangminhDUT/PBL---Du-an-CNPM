@@ -3,10 +3,12 @@ const AccessPolicy = require('../../../domain/services/AccessPolicy');
 const { NotFoundError, ValidationError } = require('../../../domain/errors/DomainError');
 
 class SubmitQuizUseCase {
-  constructor({ quizRepository, resultRepository, llmJudgeService }) {
+  constructor({ quizRepository, resultRepository, llmJudgeService, getCheatThreshold = null, onAutoDisqualify = null }) {
     this.quizRepository = quizRepository;
     this.resultRepository = resultRepository;
     this.llmJudgeService = llmJudgeService || require('../../../infrastructure/services/LLMJudgeService');
+    this.getCheatThreshold = getCheatThreshold;
+    this.onAutoDisqualify = onAutoDisqualify;
   }
 
   /**
@@ -113,17 +115,43 @@ class SubmitQuizUseCase {
     }
 
     const totalQuestions = quiz.questions.length;
-    const finalScore = Math.round(score * 10) / 10;
-    const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+    const rawScore = Math.round(score);
+    const rawPercentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+    const cleanTabSwitchCount = Number(tabSwitchCount) || 0;
+
+    // Đọc ngưỡng vi phạm quy chế động (mặc định 3 lần nếu chưa cấu hình)
+    let cheatThreshold = 3;
+    if (typeof this.getCheatThreshold === 'function') {
+      try {
+        const dynamicThreshold = await this.getCheatThreshold();
+        if (Number.isInteger(dynamicThreshold) && dynamicThreshold >= 1) {
+          cheatThreshold = dynamicThreshold;
+        }
+      } catch {
+        // Fallback an toàn về ngưỡng 3 lần
+      }
+    }
+
+    const isOfficialExam = (quiz.quizType || 'exam') === 'exam';
+    const isDisqualified = isOfficialExam && cleanTabSwitchCount > cheatThreshold;
+    const disqualificationReason = isDisqualified
+      ? `Đình chỉ bài thi tự động: Phát hiện rời màn hình thi / mở tiện ích ngoài ${cleanTabSwitchCount} lần (vượt quá giới hạn tối đa ${cheatThreshold} lần theo quy chế).`
+      : null;
+
+    const finalRecordedScore = isDisqualified ? 0 : rawScore;
+    const finalRecordedPercentage = isDisqualified ? 0 : rawPercentage;
 
     const resultEntity = new QuizResult({
       quizId,
       studentId,
-      score: Math.round(finalScore),
+      score: finalRecordedScore,
       totalQuestions,
-      percentage,
+      percentage: finalRecordedPercentage,
       timeTakenSeconds: timeTaken,
-      tabSwitchCount: Number(tabSwitchCount) || 0,
+      tabSwitchCount: cleanTabSwitchCount,
+      isDisqualified,
+      disqualificationReason,
+      originalScore: isDisqualified ? rawScore : null,
       completedAt: new Date(),
       answers: processedAnswers,
       review: reviewData
@@ -131,11 +159,23 @@ class SubmitQuizUseCase {
 
     const savedResult = await this.resultRepository.create(resultEntity);
 
+    if (isDisqualified && typeof this.onAutoDisqualify === 'function') {
+      await this.onAutoDisqualify({
+        user: currentUser,
+        quiz,
+        resultId: savedResult.id,
+        rawScore,
+        tabSwitchCount: cleanTabSwitchCount,
+        cheatThreshold,
+        reason: disqualificationReason
+      }).catch(() => {});
+    }
+
     // Update quiz aggregate stats
     const allResults = await this.resultRepository.findByQuizId(quizId);
     const avgScore = allResults.length > 0
       ? allResults.reduce((sum, r) => sum + r.percentage, 0) / allResults.length
-      : percentage;
+      : finalRecordedPercentage;
 
     await this.quizRepository.updateStats(quizId, {
       totalAttempts: allResults.length,
@@ -158,11 +198,15 @@ class SubmitQuizUseCase {
     return {
       _id: savedResult.id,
       id: savedResult.id,
-      score: Math.round(finalScore),
+      score: finalRecordedScore,
+      originalScore: isDisqualified ? rawScore : null,
       totalQuestions,
-      percentage,
+      percentage: finalRecordedPercentage,
       timeTaken,
-      tabSwitchCount: Number(tabSwitchCount) || 0,
+      timeTakenSeconds: timeTaken,
+      tabSwitchCount: cleanTabSwitchCount,
+      isDisqualified,
+      disqualificationReason,
       quizType: quiz.quizType || 'exam',
       isAnswerProtected,
       review: isAnswerProtected ? [] : reviewData

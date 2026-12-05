@@ -3,11 +3,12 @@ const QuizResult = require('../../../domain/entities/QuizResult');
 const PsychometricEngine = require('../../../domain/services/PsychometricEngine');
 
 class SubmitAdaptiveAnswerUseCase {
-  constructor({ quizRepository, adaptiveRepository, resultRepository, llmJudgeService }) {
+  constructor({ quizRepository, adaptiveRepository, resultRepository, llmJudgeService, getCheatThreshold = null }) {
     this.quizRepository = quizRepository;
     this.adaptiveRepository = adaptiveRepository;
     this.resultRepository = resultRepository;
     this.llmJudgeService = llmJudgeService || require('../../../infrastructure/services/LLMJudgeService');
+    this.getCheatThreshold = getCheatThreshold;
   }
 
   /**
@@ -146,15 +147,32 @@ class SubmitAdaptiveAnswerUseCase {
       });
 
       const totalTimeTaken = session.history.reduce((sum, h) => sum + (h.timeTaken || 0), 0);
+      const cleanTabCount = Number(tabSwitchCount) || 0;
+      let cheatThreshold = 3;
+      if (typeof this.getCheatThreshold === 'function') {
+        try {
+          const dynamicThreshold = await this.getCheatThreshold();
+          if (Number.isInteger(dynamicThreshold) && dynamicThreshold >= 1) cheatThreshold = dynamicThreshold;
+        } catch {}
+      }
+      const isOfficialExam = (quiz.quizType || 'exam') === 'exam';
+      const isDisqualified = isOfficialExam && cleanTabCount > cheatThreshold;
+      const rawAdaptiveScore = Math.round(summary.scale10Score);
+      const disqualificationReason = isDisqualified
+        ? `Đình chỉ bài thi tự động: Phát hiện rời màn hình thi / mở tiện ích ngoài ${cleanTabCount} lần (vượt quá giới hạn tối đa ${cheatThreshold} lần theo quy chế).`
+        : null;
 
       const resultEntity = new QuizResult({
         quizId: quiz.id,
         studentId: currentUser.id,
-        score: Math.round(summary.scale10Score),
+        score: isDisqualified ? 0 : rawAdaptiveScore,
         totalQuestions: session.history.length,
-        percentage: summary.percentage,
+        percentage: isDisqualified ? 0 : summary.percentage,
         timeTakenSeconds: totalTimeTaken,
-        tabSwitchCount: Number(tabSwitchCount) || 0,
+        tabSwitchCount: cleanTabCount,
+        isDisqualified,
+        disqualificationReason,
+        originalScore: isDisqualified ? rawAdaptiveScore : null,
         completedAt: new Date(),
         answers: session.history.map((h, i) => ({
           questionId: h.questionId,

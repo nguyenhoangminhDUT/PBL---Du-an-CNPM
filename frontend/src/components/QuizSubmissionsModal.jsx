@@ -66,7 +66,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
     const avgPct = Math.round(pcts.reduce((a, b) => a + b, 0) / total)
     const maxPct = Math.max(...pcts)
     const minPct = Math.min(...pcts)
-    const totalSeconds = results.reduce((acc, r) => acc + (Number(r.timeTakenSeconds) || 0), 0)
+    const totalSeconds = results.reduce((acc, r) => acc + (Number(r.timeTakenSeconds ?? r.timeTaken) || 0), 0)
     const avgDuration = Math.round(totalSeconds / total)
 
     return { total, avgPct, maxPct, minPct, avgDuration }
@@ -100,9 +100,9 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
   const handleSaveScore = async (e) => {
     e.preventDefault()
     if (!editScoreTarget) return
-    const scoreNum = parseFloat(newScoreInput)
+    const scoreNum = Math.round(parseFloat(newScoreInput))
     if (isNaN(scoreNum) || scoreNum < 0 || scoreNum > editScoreTarget.totalQuestions) {
-      setError(`Điểm số phải từ 0 đến ${editScoreTarget.totalQuestions}`)
+      setError(`Điểm số phải là số nguyên từ 0 đến ${editScoreTarget.totalQuestions}`)
       return
     }
     if (!editReasonInput || editReasonInput.trim().length < 5) {
@@ -115,6 +115,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
     try {
       const resId = editScoreTarget._id || editScoreTarget.id
       await api.patch(`/results/${resId}/score`, {
+        score: scoreNum,
         newScore: scoreNum,
         reason: editReasonInput.trim()
       })
@@ -170,7 +171,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
       `${r.percentage}%`,
       r.tabSwitchCount || 0,
       r.isDisqualified ? '"BỊ HỦY (GIAN LẬN)"' : '"HỢP LỆ"',
-      r.timeTakenSeconds || 0,
+      r.timeTakenSeconds ?? r.timeTaken ?? 0,
       `"${new Date(r.completedAt || r.createdAt).toLocaleString('vi-VN')}"`
     ])
 
@@ -417,7 +418,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                           </td>
 
                           <td className="py-3 px-4 text-center font-mono text-slate-600 dark:text-white/60">
-                            {formatDuration(r.timeTakenSeconds)}
+                            {formatDuration(r.timeTakenSeconds ?? r.timeTaken ?? 0)}
                           </td>
 
                           <td className="py-3 px-4 text-slate-500 dark:text-white/50 whitespace-nowrap">
@@ -524,7 +525,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                 </label>
                 <input
                   type="number"
-                  step="0.25"
+                  step="1"
                   min="0"
                   max={editScoreTarget.totalQuestions}
                   required

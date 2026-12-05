@@ -4,8 +4,9 @@ const { NotFoundError } = require('../../../domain/errors/DomainError');
 const { ACTIONS } = AccessPolicy;
 
 class GetQuizByIdUseCase {
-  constructor({ quizRepository }) {
+  constructor({ quizRepository, getCheatThreshold = null }) {
     this.quizRepository = quizRepository;
+    this.getCheatThreshold = getCheatThreshold;
   }
 
   /**
@@ -23,18 +24,23 @@ class GetQuizByIdUseCase {
     // ABAC: đề chưa phát hành chỉ người tạo / admin xem được
     AccessPolicy.authorize(currentUser, ACTIONS.QUIZ_READ, quiz);
 
+    let cheatThreshold = 3;
+    if (typeof this.getCheatThreshold === 'function') {
+      try {
+        const dynamicThreshold = await this.getCheatThreshold();
+        if (Number.isInteger(dynamicThreshold) && dynamicThreshold >= 1) cheatThreshold = dynamicThreshold;
+      } catch {}
+    }
+
     // ABAC: chỉ người tạo / admin mới thấy đáp án đúng
     const isTeacherOrAdmin = AccessPolicy.can(currentUser, ACTIONS.QUIZ_READ_ANSWERS, quiz);
 
-    // NGUYÊN TẮC BẢO MẬT & TÁCH BẠCH ĐỀ THI VỚI ĐỀ ÔN TẬP (ANTI-LEAK):
-    // 1. Nếu là Đề Thi Chính Thức (quizType === 'exam'):
-    //    TUYỆT ĐỐI KHÔNG gửi đáp án đúng và lời giải cho thí sinh khi đang làm bài.
-    //    Dù thí sinh có gửi query mode='practice' cũng KHÔNG được phép lộ đáp án!
-    // 2. Chỉ khi là Bộ Đề Ôn Tập (quizType === 'practice') HOẶC Giáo viên/Admin:
-    //    Mới cho phép gửi kèm đáp án & lời giải thích tức thì để học sinh tự ôn.
     const isPracticeQuiz = quiz.quizType === 'practice';
     if (isTeacherOrAdmin || isPracticeQuiz) {
-      return quiz.toJSON(true);
+      return {
+        ...quiz.toJSON(true),
+        cheatThreshold
+      };
     }
 
     const now = new Date();
@@ -75,7 +81,10 @@ class GetQuizByIdUseCase {
       }
     }
 
-    const quizData = quiz.toJSON(false);
+    const quizData = {
+      ...quiz.toJSON(false),
+      cheatThreshold
+    };
 
     // 3. Server-side Seeded Shuffling (Hoán vị động đề thi theo hạt giống)
     if (quiz.shuffleQuestions || quiz.shuffleOptions) {

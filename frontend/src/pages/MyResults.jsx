@@ -62,22 +62,39 @@ export default function MyResults() {
 
       <div className="space-y-3">
         {results.map(result => {
-          const pct = result.percentage
-          const color = pct >= 80
-            ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/25'
-            : pct >= 50
-              ? 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/25'
-              : 'text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25'
+          const isDisqualified = Boolean(result.isDisqualified)
+          const violations = Number(result.tabSwitchCount) || 0
+          const pct = isDisqualified ? 0 : result.percentage
+          const color = isDisqualified
+            ? 'text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25'
+            : pct >= 80
+              ? 'text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 border-emerald-200 dark:border-emerald-500/25'
+              : pct >= 50
+                ? 'text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-500/10 border-amber-200 dark:border-amber-500/25'
+                : 'text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-500/10 border-red-200 dark:border-red-500/25'
           return (
             <div key={result._id || result.id} className="card flex flex-col items-start gap-4 transition-all hover:border-brand-500/40 sm:flex-row sm:items-center">
               <div className={`w-14 h-14 rounded-xl border flex flex-col items-center justify-center flex-shrink-0 ${color}`}>
                 <span className="font-display font-bold text-lg leading-none">{pct}%</span>
-                <span className="text-[10px] font-medium opacity-80">Điểm</span>
+                <span className="text-[10px] font-medium opacity-80">{isDisqualified ? 'Đình chỉ' : 'Điểm'}</span>
               </div>
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-slate-900 dark:text-white truncate">{result.quiz?.title || 'Đề kiểm tra'}</p>
+                <div className="flex items-center gap-2 flex-wrap">
+                  <p className="font-semibold text-slate-900 dark:text-white truncate">{result.quiz?.title || 'Đề kiểm tra'}</p>
+                  {isDisqualified ? (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300">
+                      Bị đình chỉ
+                    </span>
+                  ) : violations > 0 ? (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                      Rời tab {violations} lần
+                    </span>
+                  ) : null}
+                </div>
                 <div className="flex items-center gap-3 text-xs text-slate-500 dark:text-white/40 mt-1 flex-wrap">
-                  <span className="font-medium">{result.score}/{result.totalQuestions} câu đúng</span>
+                  <span className="font-medium">
+                    {isDisqualified ? `0/${result.totalQuestions} câu (Đã hủy)` : `${result.score}/${result.totalQuestions} câu đúng`}
+                  </span>
                   {result.timeTaken > 0 && <span className="flex items-center gap-1"><Clock size={11} />{Math.floor(result.timeTaken / 60)}p {result.timeTaken % 60}s</span>}
                   {result.quiz?.category && (
                     <span className="bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white/70 px-2 py-0.5 rounded-md border border-slate-200 dark:border-white/5 font-medium">

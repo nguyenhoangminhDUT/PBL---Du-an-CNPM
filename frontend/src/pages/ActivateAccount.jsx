@@ -22,9 +22,10 @@ export default function ActivateAccount() {
   const navigate = useNavigate()
 
   const studentId = user?.studentId || user?.student_code || user?.username || ''
-  const hasExistingName = Boolean(user?.name && user.name.trim().length > 0)
+  const isPlaceholderName = Boolean(user?.name && /^Sinh viên\s*(DUT)?\s*\(/i.test(user.name.trim()))
+  const hasExistingName = Boolean(user?.name && user.name.trim().length > 0 && !isPlaceholderName)
 
-  const [fullName, setFullName] = useState(user?.name || '')
+  const [fullName, setFullName] = useState(isPlaceholderName ? '' : (user?.name || ''))
   const [email, setEmail] = useState(`${studentId}@sv1.dut.udn.vn`)
   const [otpCode, setOtpCode] = useState('')
   const [newPassword, setNewPassword] = useState('')

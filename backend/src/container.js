@@ -121,14 +121,59 @@ function createContainer() {
     }
   });
 
+  // Helper đọc ngưỡng vi phạm quy chế động từ bảng system_settings (có cache ngắn 10 giây)
+  let cachedCheatThreshold = { value: 3, expiresAt: 0 };
+  const getCheatThreshold = async () => {
+    if (Date.now() < cachedCheatThreshold.expiresAt) {
+      return cachedCheatThreshold.value;
+    }
+    try {
+      const res = await query("SELECT value FROM system_settings WHERE key = 'max_cheat_threshold' LIMIT 1");
+      const raw = res.rows[0]?.value?.threshold;
+      const parsed = parseInt(raw, 10);
+      const valid = !isNaN(parsed) && parsed >= 1 && parsed <= 20 ? parsed : 3;
+      cachedCheatThreshold = { value: valid, expiresAt: Date.now() + 10000 };
+      return valid;
+    } catch {
+      return 3;
+    }
+  };
+
+  const AuditService = require('./infrastructure/services/AuditService');
+  const onAutoDisqualify = async ({ user, quiz, resultId, rawScore, tabSwitchCount, cheatThreshold, reason }) => {
+    await AuditService.log({
+      user,
+      action: 'AUTO_DISQUALIFY_EXAM',
+      targetType: 'result',
+      targetId: resultId,
+      details: {
+        quizId: quiz.id,
+        quizTitle: quiz.title,
+        studentId: user?.id,
+        studentName: user?.name,
+        studentEmail: user?.email,
+        rawScore,
+        tabSwitchCount,
+        cheatThreshold,
+        isDisqualified: true,
+        reason
+      }
+    });
+  };
+
   const createQuizUseCase = new CreateQuizUseCase({ quizRepository });
   const getQuizzesUseCase = new GetQuizzesUseCase({ quizRepository });
-  const getQuizByIdUseCase = new GetQuizByIdUseCase({ quizRepository });
+  const getQuizByIdUseCase = new GetQuizByIdUseCase({ quizRepository, getCheatThreshold });
   const getTeacherQuizzesUseCase = new GetTeacherQuizzesUseCase({ quizRepository });
   const updateQuizUseCase = new UpdateQuizUseCase({ quizRepository });
   const deleteQuizUseCase = new DeleteQuizUseCase({ quizRepository });
 
-  const submitQuizUseCase = new SubmitQuizUseCase({ quizRepository, resultRepository });
+  const submitQuizUseCase = new SubmitQuizUseCase({
+    quizRepository,
+    resultRepository,
+    getCheatThreshold,
+    onAutoDisqualify
+  });
   const getStudentResultsUseCase = new GetStudentResultsUseCase({ resultRepository });
   const getQuizResultsUseCase = new GetQuizResultsUseCase({ quizRepository, resultRepository });
   const getResultByIdUseCase = new GetResultByIdUseCase({ resultRepository, quizRepository });
@@ -153,7 +198,12 @@ function createContainer() {
 
   // Adaptive Testing Use Cases
   const startAdaptiveSessionUseCase = new StartAdaptiveSessionUseCase({ quizRepository, adaptiveRepository });
-  const submitAdaptiveAnswerUseCase = new SubmitAdaptiveAnswerUseCase({ quizRepository, adaptiveRepository, resultRepository });
+  const submitAdaptiveAnswerUseCase = new SubmitAdaptiveAnswerUseCase({
+    quizRepository,
+    adaptiveRepository,
+    resultRepository,
+    getCheatThreshold
+  });
   const getAdaptiveSessionUseCase = new GetAdaptiveSessionUseCase({ adaptiveRepository, quizRepository });
 
   const generateQuestionsUseCase = new GenerateQuestionsUseCase({ aiService });
@@ -199,7 +249,8 @@ function createContainer() {
     getTeacherSubmissionsUseCase,
     updateResultScoreUseCase,
     invalidateResultUseCase,
-    resultRepository
+    resultRepository,
+    quizRepository
   });
 
   const adaptiveController = new AdaptiveController({

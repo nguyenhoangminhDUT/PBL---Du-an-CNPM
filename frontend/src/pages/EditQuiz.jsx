@@ -37,7 +37,12 @@ export default function EditQuiz() {
     timeLimitMinutes: 15,
     isAdaptive: false,
     minQuestions: 8,
-    maxQuestions: 15
+    maxQuestions: 15,
+    quizType: 'exam',
+    accessCode: '',
+    shuffleQuestions: false,
+    shuffleOptions: false,
+    isPublished: true
   })
   const [questions, setQuestions] = useState([])
   const [activeQIndex, setActiveQIndex] = useState(0) // Two-Panel Selector
@@ -57,17 +62,27 @@ export default function EditQuiz() {
           description: qData.description || '',
           category: qData.category || '',
           difficulty: qData.difficulty || 'medium',
-          timeLimitMinutes: qData.timeLimitMinutes || 15,
+          timeLimitMinutes: qData.timeLimitMinutes ?? 15,
           isAdaptive: Boolean(qData.isAdaptive),
           minQuestions: Number(qData.minQuestions) || 8,
-          maxQuestions: Number(qData.maxQuestions) || 15
+          maxQuestions: Number(qData.maxQuestions) || 15,
+          quizType: qData.quizType || 'exam',
+          accessCode: qData.accessCode || '',
+          shuffleQuestions: Boolean(qData.shuffleQuestions),
+          shuffleOptions: Boolean(qData.shuffleOptions),
+          isPublished: qData.isPublished !== false
         })
 
         const mappedQuestions = (qData.questions || []).map(q => ({
           _id: q._id || q.id || Math.random().toString(36).slice(2),
           question: q.questionText || q.question || '',
+          questionType: q.questionType || 'single_choice',
           options: (q.options || []).map(o => typeof o === 'string' ? o : o.text || o.optionText || ''),
           correctAnswer: q.correctAnswer ?? q.correctAnswerIndex ?? 0,
+          correctAnswers: q.correctAnswers ?? null,
+          difficulty: q.difficulty || qData.difficulty || 'medium',
+          difficultyRating: q.difficultyRating || null,
+          imageUrl: q.imageUrl || null,
           explanation: q.explanation || '',
           timeLimitSeconds: q.timeLimitSeconds || 30
         }))
@@ -130,11 +145,14 @@ export default function EditQuiz() {
         setActiveQIndex(i)
         return
       }
-      const validOpts = q.options.filter(o => o.trim())
-      if (validOpts.length < 2) {
-        setError(`Câu hỏi số ${i + 1} cần có ít nhất 2 phương án trả lời`)
-        setActiveQIndex(i)
-        return
+      const qType = q.questionType || 'single_choice'
+      if (qType !== 'fill_blank' && qType !== 'short_answer') {
+        const validOpts = q.options.filter(o => o.trim())
+        if (validOpts.length < 2) {
+          setError(`Câu hỏi số ${i + 1} cần có ít nhất 2 phương án trả lời`)
+          setActiveQIndex(i)
+          return
+        }
       }
     }
 

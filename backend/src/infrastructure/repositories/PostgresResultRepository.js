@@ -9,8 +9,12 @@ class PostgresResultRepository extends IResultRepository {
       await client.query('BEGIN');
 
       const resultSql = `
-        INSERT INTO quiz_results (quiz_id, student_id, score, total_questions, percentage, time_taken_seconds, completed_at, tab_switch_count)
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        INSERT INTO quiz_results (
+          quiz_id, student_id, score, total_questions, percentage,
+          time_taken_seconds, completed_at, tab_switch_count,
+          is_disqualified, disqualification_reason, original_score
+        )
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
         RETURNING *
       `;
       const resultParams = [
@@ -21,7 +25,10 @@ class PostgresResultRepository extends IResultRepository {
         resultEntity.percentage,
         resultEntity.timeTakenSeconds,
         resultEntity.completedAt || new Date(),
-        resultEntity.tabSwitchCount || 0
+        resultEntity.tabSwitchCount || 0,
+        Boolean(resultEntity.isDisqualified),
+        resultEntity.disqualificationReason || null,
+        resultEntity.originalScore !== undefined ? resultEntity.originalScore : null
       ];
 
       const res = await client.query(resultSql, resultParams);
@@ -59,6 +66,9 @@ class PostgresResultRepository extends IResultRepository {
         percentage: savedResultRow.percentage,
         timeTakenSeconds: savedResultRow.time_taken_seconds,
         tabSwitchCount: savedResultRow.tab_switch_count || 0,
+        isDisqualified: savedResultRow.is_disqualified || false,
+        disqualificationReason: savedResultRow.disqualification_reason || null,
+        originalScore: savedResultRow.original_score ?? null,
         completedAt: savedResultRow.completed_at,
         createdAt: savedResultRow.created_at,
         review: resultEntity.review
@@ -165,7 +175,7 @@ class PostgresResultRepository extends IResultRepository {
     // Load detailed student answers and question options to rebuild review
     const answersSql = `
       SELECT sa.*,
-             q.question_text, q.correct_answer_index, q.explanation, q.image_url
+             q.question_text, q.question_type, q.correct_answer_index, q.correct_answers, q.explanation, q.image_url
       FROM student_answers sa
       LEFT JOIN questions q ON sa.question_id = q.id
       WHERE sa.result_id = $1
@@ -191,9 +201,11 @@ class PostgresResultRepository extends IResultRepository {
 
     const review = answersRes.rows.map(ans => ({
       question: ans.question_text || `Câu hỏi ${ans.question_index + 1}`,
+      questionType: ans.question_type || 'single_choice',
       imageUrl: ans.image_url || null,
       options: optionsMap[ans.question_id] || [],
       correctAnswer: ans.correct_answer_index,
+      correctAnswers: ans.correct_answers,
       selectedAnswer: ans.selected_answer_index,
       selectedAnswers: ans.selected_answers,
       isCorrect: ans.is_correct,
@@ -236,10 +248,31 @@ class PostgresResultRepository extends IResultRepository {
     });
   }
 
+  async isTeacherAuthorizedForQuiz(teacherId, quizId) {
+    if (!teacherId || !quizId) return false;
+    const sql = `
+      SELECT 1
+      FROM quizzes q
+      WHERE q.id = $1
+        AND (
+          q.created_by = $2
+          OR EXISTS (
+            SELECT 1 FROM classroom_quizzes cq
+            JOIN classrooms c ON cq.classroom_id = c.id
+            WHERE cq.quiz_id = q.id AND c.teacher_id = $2
+          )
+        )
+      LIMIT 1
+    `;
+    const res = await query(sql, [quizId, teacherId]);
+    return res.rows.length > 0;
+  }
+
   async findTeacherSubmissions(teacherId, { limit = 100 } = {}) {
     let sql = `
       SELECT r.*,
              q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty,
+             COALESCE(q.quiz_type, 'exam') as quiz_type,
              u.name as student_name, u.email as student_email
       FROM quiz_results r
       JOIN quizzes q ON r.quiz_id = q.id
@@ -247,7 +280,16 @@ class PostgresResultRepository extends IResultRepository {
     `;
     const params = [];
     if (teacherId) {
-      sql += ` WHERE q.created_by = $1`;
+      sql += `
+        WHERE (
+          q.created_by = $1
+          OR EXISTS (
+            SELECT 1 FROM classroom_quizzes cq
+            JOIN classrooms c ON cq.classroom_id = c.id
+            WHERE cq.quiz_id = q.id AND c.teacher_id = $1
+          )
+        )
+      `;
       params.push(teacherId);
     }
     sql += ` ORDER BY r.completed_at DESC LIMIT $${params.length + 1}`;
@@ -265,7 +307,7 @@ class PostgresResultRepository extends IResultRepository {
       tabSwitchCount: row.tab_switch_count || 0,
       isDisqualified: row.is_disqualified || false,
       disqualificationReason: row.disqualification_reason || null,
-      originalScore: row.original_score || null,
+      originalScore: row.original_score ?? null,
       scoreAdjustmentReason: row.score_adjustment_reason || null,
       scoreAdjustedBy: row.score_adjusted_by || null,
       completedAt: row.completed_at,
@@ -285,6 +327,105 @@ class PostgresResultRepository extends IResultRepository {
         email: row.student_email
       }
     }));
+  }
+
+  async findActiveExamDrafts(teacherId = null, { withinMinutes = 60 } = {}) {
+    let sql = `
+      SELECT d.*,
+             q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty,
+             COALESCE(q.quiz_type, 'exam') as quiz_type,
+             u.name as student_name, u.email as student_email, u.student_id as student_code
+      FROM exam_drafts d
+      JOIN quizzes q ON d.quiz_id = q.id
+      JOIN users u ON d.student_id = u.id
+      WHERE d.last_heartbeat >= NOW() - ($1::int * INTERVAL '1 minute')
+    `;
+    const params = [withinMinutes];
+    if (teacherId) {
+      sql += `
+        AND (
+          q.created_by = $2
+          OR EXISTS (
+            SELECT 1 FROM classroom_quizzes cq
+            JOIN classrooms c ON cq.classroom_id = c.id
+            WHERE cq.quiz_id = q.id AND c.teacher_id = $2
+          )
+        )
+      `;
+      params.push(teacherId);
+    }
+    sql += ` ORDER BY d.tab_switch_count DESC, d.last_heartbeat DESC LIMIT 50`;
+
+    const res = await query(sql, params);
+    return res.rows.map(row => ({
+      id: row.id,
+      quizId: row.quiz_id,
+      studentId: row.student_id,
+      currentIdx: row.current_idx || 0,
+      elapsedSeconds: row.elapsed_seconds || 0,
+      tabSwitchCount: Number(row.tab_switch_count) || 0,
+      lastHeartbeat: row.last_heartbeat,
+      status: 'in_progress',
+      quiz: {
+        id: row.quiz_id,
+        _id: row.quiz_id,
+        title: row.quiz_title,
+        category: row.quiz_category,
+        difficulty: row.quiz_difficulty,
+        quizType: row.quiz_type || 'exam'
+      },
+      student: {
+        id: row.student_id,
+        _id: row.student_id,
+        name: row.student_name || `Sinh viên (${row.student_code || ''})`,
+        email: row.student_email || '',
+        studentCode: row.student_code || ''
+      }
+    }));
+  }
+
+  async findRecentViolations(teacherId = null, { limit = 25 } = {}) {
+    let sql = `
+      SELECT a.id, a.user_id, a.user_name, a.target_id as quiz_id, a.details, a.created_at,
+             q.title as quiz_title, q.created_by
+      FROM audit_logs a
+      LEFT JOIN quizzes q ON q.id::text = a.target_id
+      WHERE a.action IN ('EXAM_VIOLATION', 'AUTO_DISQUALIFY_EXAM')
+        AND a.created_at >= NOW() - INTERVAL '24 hours'
+    `;
+    const params = [];
+    if (teacherId) {
+      sql += `
+        AND (
+          q.created_by = $1
+          OR EXISTS (
+            SELECT 1 FROM classroom_quizzes cq
+            JOIN classrooms c ON cq.classroom_id = c.id
+            WHERE cq.quiz_id = q.id AND c.teacher_id = $1
+          )
+        )
+      `;
+      params.push(teacherId);
+    }
+    sql += ` ORDER BY a.created_at DESC LIMIT $${params.length + 1}`;
+    params.push(limit);
+
+    const res = await query(sql, params);
+    return res.rows.map(row => {
+      const details = row.details || {};
+      return {
+        id: row.id,
+        quizId: details.quizId || row.quiz_id,
+        quizTitle: details.quizTitle || row.quiz_title || 'Bài kiểm tra',
+        studentId: details.studentId || row.user_id,
+        studentName: details.studentName || row.user_name || 'Thí sinh',
+        studentEmail: details.studentEmail || '',
+        tabSwitchCount: Number(details.tabSwitchCount) || 1,
+        reason: details.reason || 'tab_switch',
+        isDisqualified: Boolean(details.isDisqualified),
+        timestamp: row.created_at
+      };
+    });
   }
 
   // ====================================================================

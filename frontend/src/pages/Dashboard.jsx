@@ -873,7 +873,24 @@ export default function Dashboard() {
     if (!canManage) return
     setLoadingSubmissions(true)
     api.get('/results/teacher/submissions')
-      .then(r => setSubmissions(r.data.results || []))
+      .then(r => {
+        setSubmissions(r.data.results || r.data.submissions || [])
+        if (Array.isArray(r.data.recentViolations) && r.data.recentViolations.length > 0) {
+          setLiveAlerts(prev => {
+            const merged = [...prev]
+            for (const item of r.data.recentViolations) {
+              const exists = merged.some(x =>
+                String(x.studentId) === String(item.studentId) &&
+                String(x.quizId) === String(item.quizId) &&
+                Number(x.tabSwitchCount) === Number(item.tabSwitchCount)
+              )
+              if (!exists) merged.push(item)
+            }
+            merged.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0))
+            return merged.slice(0, 30)
+          })
+        }
+      })
       .catch(() => {})
       .finally(() => setLoadingSubmissions(false))
   }
@@ -910,7 +927,9 @@ export default function Dashboard() {
     if (!canManage) return
 
     const socket = getSocket()
-    socket.emit('join_proctoring_dashboard')
+    const joinDashboard = () => socket.emit('join_proctoring_dashboard')
+    joinDashboard()
+    socket.on('connect', joinDashboard)
 
     const playAlertSound = () => {
       try {
@@ -957,6 +976,7 @@ export default function Dashboard() {
     socket.on('live_submission_created', onLiveSubmission)
 
     return () => {
+      socket.off('connect', joinDashboard)
       socket.off('student_violation_alert', onViolationAlert)
       socket.off('live_submission_created', onLiveSubmission)
     }
@@ -1234,7 +1254,7 @@ export default function Dashboard() {
       r.totalQuestions,
       `${r.percentage}%`,
       r.tabSwitchCount || 0,
-      r.timeTakenSeconds || 0,
+      r.timeTakenSeconds ?? r.timeTaken ?? 0,
       `"${new Date(r.completedAt || r.createdAt).toLocaleString('vi-VN')}"`
     ])
 

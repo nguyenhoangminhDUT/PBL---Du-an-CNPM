@@ -75,6 +75,7 @@ class ProvisionStudentsToClassUseCase {
           const salt = await bcrypt.genSalt(10);
           const defaultPasswordHash = await bcrypt.hash(studentId, salt);
           const defaultAvatar = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(studentId)}`;
+          const displayFullName = rawFullName || `Sinh viên DUT (${studentId})`;
 
           const insertUserRes = await client.query(`
             INSERT INTO users (
@@ -83,7 +84,7 @@ class ProvisionStudentsToClassUseCase {
             )
             VALUES ($1, $2, $3, $4, $5, 'student', $6, 'active', true)
             RETURNING *
-          `, [rawFullName, email, studentId, studentId, defaultPasswordHash, defaultAvatar]);
+          `, [displayFullName, email, studentId, studentId, defaultPasswordHash, defaultAvatar]);
 
           studentUser = insertUserRes.rows[0];
 
@@ -93,7 +94,7 @@ class ProvisionStudentsToClassUseCase {
             VALUES ($1, $2, $3)
             ON CONFLICT (student_id) DO UPDATE SET
               full_name = COALESCE(EXCLUDED.full_name, students.full_name)
-          `, [studentUser.id, studentId, rawFullName]);
+          `, [studentUser.id, studentId, displayFullName]);
 
           newProvisionedCount++;
         } else {

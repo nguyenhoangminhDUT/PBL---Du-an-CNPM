@@ -45,7 +45,7 @@ class GetResultByIdUseCase {
       return data;
     }
 
-    // 3. Giảng viên chỉ được xem nếu là người tạo đề thi đó
+    // 3. Giảng viên được xem nếu là người tạo đề thi đó hoặc đề thi được gán trong lớp mình phụ trách
     if (currentUser.role === 'teacher') {
       let isQuizOwner = false;
       if (this.quizRepository) {
@@ -53,6 +53,9 @@ class GetResultByIdUseCase {
         if (quiz && String(quiz.createdBy) === String(currentUser.id)) {
           isQuizOwner = true;
         }
+      }
+      if (!isQuizOwner && typeof this.resultRepository.isTeacherAuthorizedForQuiz === 'function') {
+        isQuizOwner = await this.resultRepository.isTeacherAuthorizedForQuiz(currentUser.id, result.quizId);
       }
 
       if (isQuizOwner) {
