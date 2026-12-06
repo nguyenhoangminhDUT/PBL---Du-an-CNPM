@@ -1,335 +1,496 @@
-// Chuyên đề SE4: Thiết kế phần mềm, Kiến trúc & Giao diện người dùng (Slide SE4-Thiet_ke_phan_mem-New.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE4: Thiết kế phần mềm, Kiến trúc & Giao diện người dùng (Bám sát 100% Slide SE4-Thiet_ke_phan_mem-New.pdf - TS. Lê Thị Mỹ Hạnh)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
     difficultyRating: 1680,
-    questionText: 'Hãy sắp xếp ĐẦY ĐỦ 7 mức Độ gắn kết nội tại của mô-đun (Cohesion) theo đúng thứ tự từ TỆ NHẤT (gắn kết yếu nhất, cần tránh) đến TỐT NHẤT (gắn kết cao nhất, lý tưởng) theo bài giảng Thiết kế phần mềm SE4:',
+    questionText: 'Theo bài giảng Thiết kế phần mềm (Chương 4), thứ tự đúng của 7 mức độ Gắn kết (Cohesion) sắp xếp từ mức TỐT NHẤT (cao nhất) xuống mức XẤU NHẤT (thấp nhất) là gì?',
     options: [
-      'Functional < Sequential < Communicational < Procedural < Temporal < Logical < Coincidental',
-      'Coincidental (Ngẫu nhiên) < Logical (Lô-gíc) < Temporal (Thời điểm) < Procedural (Thủ tục) < Communicational (Truyền thông) < Sequential (Tuần tự) < Functional (Chức năng)',
-      'Coincidental < Temporal < Logical < Communicational < Procedural < Sequential < Functional',
-      'Content < Common < Control < Stamp < Data < Sequential < Functional'
+      'Chức năng → Truyền thông → Tuần tự → Thủ tục → Thời điểm → Lô-gíc → Ngẫu nhiên.',
+      'Chức năng → Tuần tự → Truyền thông → Thủ tục → Thời điểm → Lô-gíc → Ngẫu nhiên.',
+      'Chức năng → Tuần tự → Thủ tục → Truyền thông → Lô-gíc → Thời điểm → Ngẫu nhiên.',
+      'Tuần tự → Chức năng → Truyền thông → Thời điểm → Thủ tục → Lô-gíc → Ngẫu nhiên.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Thang đo 7 mức COHESION từ Thấp (Xấu) → Cao (Tốt nhất) bắt buộc thuộc lòng khi thi SE4:
-1. Coincidental (Ngẫu nhiên — TỆ NHẤT): Gom các lệnh chẳng liên quan gì vào chung 1 hàm chỉ cho tiện.
-2. Logical (Lô-gíc): Gom các chức năng cùng thể loại (vd \`inputAll(flag)\` nhập từ chuột/phím/file tùy cờ \`flag\`).
-3. Temporal (Thời điểm): Gom các việc khác nhau nhưng cần chạy CÙNG MỘT LÚC (vd \`initSystem()\`: mở file log + xóa màn hình + khởi tạo biến đếm).
-4. Procedural (Thủ tục): Các bước bắt buộc chạy theo thứ tự lưu đồ điều khiển nhưng thao tác trên dữ liệu khác nhau.
-5. Communicational (Truyền thông): Nhiều thao tác cùng đọc/ghi trên CÙNG MỘT tập dữ liệu vào/ra.
-6. Sequential (Tuần tự): Đầu ra (Output) của phần tử trước là Đầu vào (Input) trực tiếp của phần tử kế tiếp như dây chuyền.
-7. Functional (Chức năng — TỐT NHẤT): Mọi phần tử cùng phối hợp thực hiện TRỌN VẸN ĐÚNG MỘT nhiệm vụ duy nhất!
-⚠️ Lưu ý tránh bẫy: Content/Common/Control/Stamp/Data là các mức của Coupling (Ghép nối), không phải Cohesion!`
+    explanation: `💡 Kiến thức giáo trình (Slide Gắn kết - Cohesion (1, 2, 3) - SE4, trang 21-23):
+Thang đo 7 mức gắn kết nội bộ mô-đun từ cao nhất (high & best) xuống thấp nhất (lowest & worst) trên slide 21:
+1. Functional (Gắn kết chức năng - tốt nhất)
+2. Sequential (Gắn kết tuần tự - output phần này là input phần kế tiếp)
+3. Communicational (Gắn kết truyền thông - cùng thao tác trên một tập dữ liệu)
+4. Procedural (Gắn kết thủ tục - thực hiện theo một trình tự xác định)
+5. Temporal (Gắn kết thời điểm - chạy cùng một thời điểm như hàm khởi tạo)
+6. Logical (Gắn kết lô-gíc - gom các việc có logic tương tự như hàm xử lý lỗi chung)
+7. Coincidental (Gắn kết ngẫu nhiên - các thành phần không liên quan nhau, xấu nhất).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1665,
-    questionText: 'Hãy sắp xếp 5 mức Độ ghép nối giữa các mô-đun (Coupling) theo đúng thứ tự từ TỐT NHẤT (lỏng lẻo nhất, dễ bảo trì nhất) đến XẤU NHẤT (chặt chẽ nhất, nguy hiểm nhất) theo bài giảng SE4:',
+    questionText: 'Hãy phân loại ĐÚNG mức độ gắn kết (Cohesion) cho ba mô-đun ví dụ được nêu trực tiếp trong bài giảng Chương 4:\n(1) Hàm khởi tạo hệ thống cùng lúc thực hiện đọc tệp cấu hình và cấp phát bộ nhớ.\n(2) Mô-đun thống kê cùng truy cập một mảng dữ liệu để tính giá trị lớn nhất, nhỏ nhất, trung bình và phương sai.\n(3) Mô-đun xử lý ảnh chuyển ảnh màu sang ảnh đen trắng rồi lấy kết quả đó nén thành ảnh dung lượng nhỏ.',
     options: [
-      'Content (Nội dung) → Common (Chung) → Control (Điều khiển) → Stamp (Nhãn/Cấu trúc) → Data (Dữ liệu)',
-      'Data (Dữ liệu — tốt nhất) → Stamp (Nhãn/Cấu trúc) → Control (Điều khiển) → Common (Chung/Toàn cục) → Content (Nội dung — xấu nhất)',
-      'Stamp → Data → Common → Control → Content',
-      'Functional → Sequential → Control → Common → Coincidental'
+      '(1) Gắn kết lô-gíc; (2) Gắn kết tuần tự; (3) Gắn kết truyền thông.',
+      '(1) Gắn kết thời điểm; (2) Gắn kết truyền thông; (3) Gắn kết tuần tự.',
+      '(1) Gắn kết thủ tục; (2) Gắn kết chức năng; (3) Gắn kết thời điểm.',
+      '(1) Gắn kết ngẫu nhiên; (2) Gắn kết truyền thông; (3) Gắn kết thủ tục.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Thang đo 5 mức COUPLING từ Lỏng/Tốt nhất → Chặt/Xấu nhất (ngoài mức No direct coupling):
-1. Data Coupling (Ghép nối Dữ liệu — TỐT NHẤT): Chỉ truyền qua tham số đúng các giá trị dữ liệu nguyên tố mà mô-đun con thực sự cần dùng.
-2. Stamp Coupling (Ghép nối Nhãn / Bản ghi): Truyền nguyên cả một cấu trúc \`struct / Object\` lớn trong khi mô-đun con chỉ cần 1–2 trường bên trong (làm lộ dữ liệu thừa và phụ thuộc vào định dạng bản ghi!).
-3. Control Coupling (Ghép nối Điều khiển): Mô-đun A truyền một biến cờ điều khiển (\`flag / mode\`) để ra lệnh cho nhánh \`if/switch\` bên trong mô-đun B phải chạy như thế nào.
-4. Common Coupling (Ghép nối Chung): Nhiều mô-đun cùng truy cập/sửa đổi chung một vùng dữ liệu/biến toàn cục (\`Global variables\`).
-5. Content Coupling (Ghép nối Nội dung — XẤU NHẤT): Mô-đun A thọc sâu sửa trực tiếp biến cục bộ/mã lệnh của mô-đun B hoặc nhảy \`goto\` vào giữa thân mô-đun B!`
+    explanation: `💡 Kiến thức giáo trình (Slide Gắn kết - Cohesion (2, 3) - SE4, trang 22-23):
+Đây là đúng 3 ví dụ chuẩn trên slide của TS. Lê Thị Mỹ Hạnh:
+- (1) Hàm khởi tạo (đọc dữ liệu, cấp phát bộ nhớ): các việc không truyền dữ liệu cho nhau nhưng cần chạy CÙNG THỜI ĐIỂM khởi động -> Gắn kết thời điểm (Temporal cohesion).
+- (2) Thống kê (tính max, min, mean, variation): các phép tính độc lập nhưng CÙNG TRUY CẬP MỘT DỮ LIỆU đầu vào -> Gắn kết truyền thông (Communicational cohesion).
+- (3) Ảnh màu -> đen trắng -> ảnh nén: OUTPUT của bước trước là INPUT trực tiếp của bước sau -> Gắn kết tuần tự (Sequential cohesion).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1650,
-    questionText: 'Xét hai tình huống thiết kế thực tế sau:\n• Tình huống 1: Hàm `tinhPhiGiaoHang(DonHang dh)` nhận vào nguyên đối tượng `DonHang` (chứa 25 thuộc tính khách hàng, giỏ hàng, thẻ tín dụng...), dù bên trong hàm chỉ đọc duy nhất trường `dh.khoangCachKm`.\n• Tình huống 2: Mô-đun `KhoiTaoUngDung()` thực hiện lần lượt: kết nối CSDL, nạp tệp cấu hình ngôn ngữ, xóa thư mục tạm và bật bộ đếm giờ lúc chương trình vừa khởi động.\nHãy xác định ĐÚNG loại Coupling của Tình huống 1 và loại Cohesion của Tình huống 2!',
+    questionText: 'Theo bài giảng Chương 4 về tính Ghép nối (Coupling) giữa các mô-đun, thứ tự nào sắp xếp đúng từ mức ghép nối LỎNG LẺO / TỐT NHẤT đến mức ghép nối CHẶT / XẤU NHẤT?',
     options: [
-      'Tình huống 1 là Data Coupling; Tình huống 2 là Functional Cohesion.',
-      'Tình huống 1 là Stamp Coupling (Ghép nối nhãn/cấu trúc); Tình huống 2 là Temporal Cohesion (Gắn kết thời điểm).',
-      'Tình huống 1 là Content Coupling; Tình huống 2 là Sequential Cohesion.',
-      'Tình huống 1 là Control Coupling; Tình huống 2 là Coincidental Cohesion.'
+      'Ghép nối nhãn → Ghép nối dữ liệu → Ghép nối điều khiển → Ghép nối chung → Ghép nối nội dung.',
+      'Ghép nối dữ liệu → Ghép nối nhãn → Ghép nối điều khiển → Ghép nối chung → Ghép nối nội dung.',
+      'Ghép nối dữ liệu → Ghép nối điều khiển → Ghép nối nhãn → Ghép nối nội dung → Ghép nối chung.',
+      'Ghép nối chung → Ghép nối dữ liệu → Ghép nối nhãn → Ghép nối điều khiển → Ghép nối nội dung.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Phân tích tình huống vận dụng rất hay gặp trong đề thi cuối kỳ CNPM:
-1. Tình huống 1: Hàm chỉ cần con số \`khoangCachKm\` nhưng lại truyền cả bản ghi \`DonHang\` -> chính xác là **Stamp Coupling**! (Để tối ưu thành **Data Coupling**, nên đổi chữ ký hàm thành \`tinhPhiGiaoHang(double khoangCachKm)\`).
-2. Tình huống 2: Các công việc mở DB, đọc config, xóa file tạm không truyền dữ liệu nối tiếp cho nhau, nhưng được gom chung vì ĐỀU CẦN CHẠY TẠI CÙNG MỘT THỜI ĐIỂM (lúc khởi động app, hoặc lúc tắt app/xử lý lỗi) -> chính xác là **Temporal Cohesion**!`
+    explanation: `💡 Kiến thức giáo trình (Slide Tính ghép nối - Coupling (1..6) - SE4, trang 25-30):
+Ngoài trường hợp không liên kết / ghép nối thông thường (normal/loose), 5 mức ghép nối chính từ tốt (lỏng) đến xấu nhất (chặt) trên slide 25 là:
+1. Data coupling (Ghép nối dữ liệu - tốt nhất: chỉ truyền các tham số dữ liệu thực sự dùng hết),
+2. Stamp coupling (Ghép nối nhãn: truyền cả bản ghi/cấu trúc dữ liệu nhưng chỉ dùng một vài trường),
+3. Control coupling (Ghép nối điều khiển: truyền cờ/biến điều khiển làm đổi luồng thực thi mô-đun được gọi),
+4. Common coupling (Ghép nối chung: nhiều mô-đun cùng đọc/ghi biến toàn cục hoặc bản ghi dùng chung),
+5. Content coupling (Ghép nối nội dung - xấu nhất: mô-đun p can thiệp trực tiếp vào câu lệnh, nhãn nhảy hoặc dữ liệu cục bộ bên trong mô-đun q).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1635,
-    questionText: 'Theo bài giảng SE4 về lý thuyết Mô-đun hóa, nếu gọi `C(P)` là độ phức tạp nhận thức của bài toán `P` và `E(P)` là công sức (Effort) giải quyết nó thì khi gộp hai bài toán `P1, P2` ta có `C(P1 + P2) > C(P1) + C(P2)` dẫn tới `E(P1 + P2) > E(P1) + E(P2)`. Tuy nhiên, nhìn trên đồ thị tổng chi phí theo số lượng mô-đun, điều gì xảy ra nếu ta chia hệ thống thành QUÁ NHIỀU mô-đun siêu nhỏ?',
+    questionText: 'Mô-đun quản lý nhân sự truyền nguyên một bản ghi PersonnelRecord (gồm họ tên, địa chỉ, bậc lương, ngày sinh...) làm tham số cho hàm Calc_age, trong khi hàm Calc_age chỉ đọc duy nhất trường ngày sinh để tính tuổi. Đây là ví dụ của loại ghép nối nào?',
     options: [
-      'Tổng chi phí phần mềm giảm dần tiến về 0 khi số lượng mô-đun tiến ra vô cùng.',
-      'Chi phí phát triển từng mô-đun riêng lẻ giảm xuống, NHƯNG chi phí giao tiếp và tích hợp giữa các mô-đun (Integration & Interface cost) lại tăng vọt khiến đường tổng chi phí đi lên trở lại (tạo đồ thị hình chữ U có một vùng "Số lượng mô-đun tối ưu").',
-      'Số lượng mô-đun không ảnh hưởng gì đến công sức phát triển và tích hợp.',
-      'Chia càng ít mô-đun (gộp hết vào 1 hàm duy nhất) thì tổng chi phí luôn thấp nhất.'
+      'Ghép nối dữ liệu (Data coupling).',
+      'Ghép nối nhãn (Stamp coupling).',
+      'Ghép nối điều khiển (Control coupling).',
+      'Ghép nối chung (Common coupling).'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô-đun hóa & Đường cong chữ U chi phí tối ưu - SE4):
-- Nhờ bất đẳng thức \`E(P1 + P2) > E(P1) + E(P2)\` ("Chia để trị"), ban đầu khi tăng số mô-đun thì công sức viết từng mô-đun giảm mạnh.
-- NHƯNG mỗi mô-đun sinh thêm giao diện gọi hàm, truyền tham số và kiểm thử tích hợp -> đường "Chi phí tích hợp mô-đun" tăng dần theo số mô-đun.
-- Cộng hai đường lại ta thu được **Đường cong tổng chi phí hình chữ U**, đáy chữ U chính là vùng **Số mô-đun tối ưu (Optimal number of modules M*)** — không quá to cồng kềnh mà cũng không chia vụn quá mức!`
+    explanation: `💡 Kiến thức giáo trình (Slide Tính ghép nối - Coupling (5, 6) - SE4, trang 29-30):
+Slide 29 minh họa chính xác ví dụ Calc_age nhận cả cấu trúc Personnel record:
+- Nếu truyền cấu trúc dữ liệu mà mô-đun nhận sử dụng TẤT CẢ các thành phần của nó (vd truyền Date cho Calc_day_of_week trang 30) -> Ghép nối dữ liệu (Data coupling).
+- Nếu truyền cả cấu trúc dữ liệu chung nhưng mô-đun nhận chỉ dùng MỘT PHẦN nhỏ của nó -> Ghép nối nhãn (Stamp coupling): làm trao đổi thừa thông tin, lộ dữ liệu không cần thiết và giảm tính thích nghi khi cấu trúc bản ghi thay đổi.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1620,
-    questionText: 'Trong Mô hình Kiến trúc `4 + 1 Khung nhìn` (4+1 View Model của Philippe Kruchten) được giảng dạy ở Chương 4, hãy ghép nối chính xác nhiệm vụ của từng khung nhìn kiến trúc:',
+    questionText: 'Theo bài giảng Thiết kế phần mềm về mối quan hệ giữa kiến trúc và đặc trưng phi chức năng của hệ thống, cặp giải pháp kiến trúc nào sau đây là ĐÚNG khi cần ưu tiên "Hiệu suất" so với khi cần ưu tiên "Khả năng bảo trì"?',
     options: [
-      'Logical View mô tả phần cứng mạng; Physical View mô tả sơ đồ lớp OOP; Development View mô tả tiến trình đa luồng.',
-      'Logical View (cấu trúc lớp/đối tượng phục vụ chức năng) | Process View (đồng thời, đa luồng, hiệu năng lúc chạy) | Development View (tổ chức phân hệ, gói package/module trong môi trường lập trình) | Physical View (ánh xạ phần mềm lên nút phần cứng/mạng vật lý) | +1 Scenarios / Use Cases (kịch bản gắn kết và kiểm chứng cả 4 khung nhìn trên).',
-      'Mô hình 4+1 gồm 4 pha của RUP cộng thêm 1 pha Bảo trì.',
-      'Development View dùng để chỉ cách phân bố máy chủ cơ sở dữ liệu trên các châu lục.'
+      'Ưu tiên Hiệu suất: chia nhỏ thành nhiều thành phần mịn phân tán; ưu tiên Bảo trì: gom chung vào một thành phần lớn.',
+      'Ưu tiên Hiệu suất: cục bộ hóa xử lý chính vào ít thành phần lớn giảm truyền thông; ưu tiên Bảo trì: dùng thành phần mịn, dễ thay thế.',
+      'Ưu tiên Hiệu suất: bố trí nhiều lớp kiểm tra trung gian nối tiếp; ưu tiên Bảo trì: dùng biến toàn cục chia sẻ giữa các hệ con.',
+      'Ưu tiên Hiệu suất: nhân bản dữ liệu dự phòng trên nhiều nút mạng; ưu tiên Bảo trì: ghép nối trực tiếp vào cấu trúc nội bộ lớp khác.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Mẹo nhớ nhanh Mô hình 4+1 Views (Kruchten) để không bao giờ dính bẫy đề thi:
-• Logical View (Khung nhìn Lô-gíc): Trừu tượng hóa đối tượng/lớp đáp ứng yêu cầu chức năng (Class/Object diagram).
-• Process View (Khung nhìn Tiến trình): Tương tác lúc chạy (Runtime), luồng đồng thời, đồng bộ hóa, thông lượng.
-• Development View (Khung nhìn Phát triển): Tổ chức tệp mã nguồn, thư viện, package/component cho lập trình viên quản lý build.
-• Physical / Deployment View (Khung nhìn Vật lý): Phần mềm triển khai lên máy chủ, thiết bị mạng nào (Deployment diagram).
-• +1 Use Case / Scenarios: Các ca sử dụng cốt lõi đóng vai trò chất keo kết dính 4 khung nhìn.
-⚠️ Bẫy rất hay gặp: Nói Development View biểu diễn phân bố trên mạng vật lý -> SAI (đó là Physical View)!`
+    explanation: `💡 Kiến thức giáo trình (Slide Kiến trúc và đặc trưng của hệ thống - SE4, trang 57):
+Slide 57 tóm tắt 5 quy tắc đánh đổi kiến trúc cực kỳ quan trọng:
+- Hiệu suất (Performance): cục bộ hóa hoạt động quan trọng, dùng các thành phần lớn (coarse-grained) để giảm thiểu chi phí truyền thông liên thành phần.
+- Bảo trì (Maintainability): ngược lại, dùng các thành phần nhỏ/mịn (fine-grained), độc lập, dễ thay thế.
+- Bảo mật (Security): dùng kiến trúc phân lớp, đặt tài sản quan trọng nhất ở các lớp sâu bên trong.
+- An toàn (Safety): cô lập/cục bộ hóa các tính năng an toàn ở một số ít hệ thống con.
+- Khả dụng / Sẵn sàng (Availability): bố trí các thành phần dự phòng (redundancy) để chịu lỗi.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1600,
-    questionText: 'Khi thiết kế kiến trúc phần mềm để đáp ứng các Yêu cầu phi chức năng đối lập nhau (Hiệu suất, Khả năng bảo trì, Bảo mật, An toàn, Tính khả dụng), chiến lược kiến trúc nào sau đây là ĐÚNG theo bài giảng SE4?',
+    difficultyRating: 1605,
+    questionText: 'Trong mô hình "4 + 1 khung nhìn kiến trúc phần mềm" (Kruchten), bốn khung nhìn chính và phần "+1" lần lượt biểu diễn những khía cạnh nào?',
     options: [
-      'Để tăng Hiệu suất (Performance) nên chia hệ thống thành thật nhiều thành phần hạt mịn phân tán qua mạng; còn để dễ Bảo trì (Maintainability) nên gom hết vào một khối hạt thô duy nhất.',
-      'Để tối ưu Hiệu suất (Performance): cục bộ hóa các xử lý quan trọng vào ít thành phần hạt thô (Coarse-grained) nhằm giảm giao tiếp mạng; ngược lại để tối ưu Khả năng bảo trì (Maintainability): tách thành các thành phần hạt mịn (Fine-grained) độc lập dễ thay thế; còn để tối ưu Bảo mật (Security): dùng kiến trúc phân lớp đặt tài sản nhạy cảm nhất ở lớp trong cùng.',
-      'Để tăng Tính khả dụng (Availability) thì phải loại bỏ mọi thành phần dự phòng dư thừa.',
-      'Kiến trúc phần mềm hoàn toàn không ảnh hưởng đến Hiệu suất hay Bảo mật.'
+      'Khung nhìn dữ liệu, khung nhìn giao diện, khung nhìn bảo mật, khung nhìn hiệu năng và (+1) đặc tả hợp đồng.',
+      'Khung nhìn logic, khung nhìn quy trình, khung nhìn phát triển, khung nhìn vật lý và (+1) các kịch bản / ca sử dụng.',
+      'Khung nhìn ngữ cảnh, khung nhìn luồng dữ liệu, khung nhìn thực thể quan hệ, khung nhìn trạng thái và (+1) từ điển dữ liệu.',
+      'Khung nhìn người dùng, khung nhìn phân tích viên, khung nhìn lập trình viên, khung nhìn kiểm thử và (+1) quản lý dự án.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Bảng tóm tắt vàng "Kiến trúc ↔ Thuộc tính phi chức năng" (Slide Kiến trúc hệ thống - SE4):
-1. Hiệu suất (Performance): Gom xử lý tới hạn vào ít thành phần hạt thô (Coarse-grained) để GIẢM truyền thông liên tiến trình/mạng!
-2. Bảo trì (Maintainability): Dùng các thành phần hạt mịn (Fine-grained), tự chứa, ít phụ thuộc để dễ sửa/thay thế -> XUNG ĐỘT trực tiếp với Hiệu suất!
-3. Bảo mật (Security): Kiến trúc phân lớp đồng tâm (Layered protection) — dữ liệu tối mật đặt ở lớp lõi sâu nhất có nhiều tầng kiểm tra quyền bọc ngoài.
-4. An toàn (Safety): Cô lập các thao tác liên quan an toàn sinh mạng vào một số ít hệ con chuyên biệt để giảm chi phí thẩm định an toàn.
-5. Khả dụng / Sẵn sàng (Availability): Bố trí các thành phần dư thừa (Redundant components / Fault tolerance) để chuyển mạch dự phòng nóng mà không dừng hệ thống.`
+    explanation: `💡 Kiến thức giáo trình (Slide 4 + 1 view model of software architecture - SE4, trang 59):
+Mỗi sơ đồ đơn lẻ chỉ phản ánh được một góc nhìn nên tài liệu kiến trúc cần mô hình 4 + 1 khung nhìn:
+1. Khung nhìn logic (Logical view): các lớp/đối tượng trừu tượng chính của hệ thống.
+2. Khung nhìn quy trình (Process view): các tiến trình/luồng tương tác đồng thời tại thời điểm chạy (run-time).
+3. Khung nhìn phát triển (Development view): cách phần mềm được chia thành các gói/mô-đun cho nhóm lập trình.
+4. Khung nhìn vật lý (Physical view): hạ tầng phần cứng và cách phân bổ phần mềm lên các nút xử lý mạng.
+(+1) Scenarios / Use cases: các kịch bản/ca sử dụng kết nối xuyên suốt 4 khung nhìn trên.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1580,
-    questionText: 'Khi lựa chọn trong 5 Mẫu kiến trúc kinh điển (`MVC`, `Layered`, `Repository`, `Client-Server`, `Pipe and Filter`), tại sao mẫu `Pipe and Filter` (Ống dẫn và Bộ lọc) là lựa chọn hoàn hảo cho Trình biên dịch (Compiler) hoặc hệ thống xử lý hóa đơn theo lô, nhưng lại KHÔNG phù hợp cho hệ thống giao diện tương tác thời gian thực (Interactive GUI)?',
+    difficultyRating: 1590,
+    questionText: 'Khi áp dụng Mẫu kiến trúc Kho lưu trữ (Repository pattern - ví dụ các công cụ trong bộ IDE cùng chia sẻ chung một Project Repository), nhược điểm lớn nhất của mẫu kiến trúc này theo bài giảng Chương 4 là gì?',
     options: [
-      'Vì `Pipe and Filter` bắt buộc mọi bộ lọc phải truy cập chung vào một bảng cơ sở dữ liệu duy nhất.',
-      'Vì `Pipe and Filter` biến đổi luồng dữ liệu một chiều tuần tự qua các bộ lọc độc lập (`Phân tích từ vựng → Cú pháp → Ngữ nghĩa → Sinh mã`), không duy trì trạng thái hiển thị chung và rất khó xử lý các sự kiện tương tác người dùng bất đồng bộ đòi hỏi phản hồi tức thời cũng như phải thống nhất định dạng truyền dữ liệu giữa các ống.',
-      'Vì `Pipe and Filter` không cho phép tái sử dụng bất kỳ bộ lọc nào.',
-      'Vì Trình biên dịch bắt buộc dùng kiến trúc `MVC` chứ không dùng được `Pipe and Filter`.'
+      'Các công cụ thành phần phải phụ thuộc trực tiếp vào cấu trúc nội bộ của nhau để trao đổi thông điệp điểm-nối-điểm.',
+      'Kho lưu trữ trung tâm là điểm thất bại duy nhất ảnh hưởng toàn hệ thống và khó phân tán kho trên nhiều máy tính.',
+      'Dữ liệu bị phân mảnh rải rác ở từng thành phần con khiến việc sao lưu và kiểm soát đồng bộ trở nên bất khả thi.',
+      'Mỗi khi bổ sung một công cụ mới đọc dữ liệu từ kho thì bắt buộc phải sửa đổi lại toàn bộ các công cụ hiện có.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Phân biệt nhanh 5 Mẫu kiến trúc (Architectural Patterns - Slide SE4):
-1. MVC (Model-View-Controller): Tách dữ liệu & nghiệp vụ (Model) khỏi hiển thị (View) và điều phối sự kiện (Controller) -> Rất hợp Web / GUI nhiều cách hiển thị dữ liệu!
-2. Layered (Phân lớp): Tầng trên chỉ gọi dịch vụ tầng kề dưới -> dễ thay thế từng tầng, hợp bảo mật; nhược: khó giữ tách biệt sạch tuyệt đối và giảm hiệu năng nếu đi qua quá nhiều tầng.
-3. Repository (Kho dữ liệu trung tâm): Mọi hệ con trao đổi qua 1 kho chung (vd: bộ công cụ IDE/CASE cùng thao tác cây cú pháp chung) -> dễ chia sẻ dữ liệu lớn; nhược: Kho trung tâm là điểm hỏng duy nhất (Single point of failure) và khó phân tán!
-4. Client-Server: Phân tán dịch vụ qua mạng; nhược: mạng là điểm nghẽn và máy chủ dễ quá tải/bị tấn công.
-5. Pipe & Filter: Luồng dữ liệu đi qua chuỗi bộ lọc biến đổi (Compiler, Batch processing) -> dễ ghép nối tái sử dụng filter, chạy song song được; nhược: KHÔNG hợp hệ thống tương tác sự kiện GUI!`
+    explanation: `💡 Kiến thức giáo trình (Slide Mẫu Kiến trúc kho lưu trữ - SE4, trang 68-71):
+- Ưu điểm của Repository pattern: các thành phần con độc lập nhau (chỉ tương tác qua kho chung), quản lý và sao lưu dữ liệu nhất quán tại một nơi, phù hợp bài toán khối lượng dữ liệu lớn lưu trữ lâu dài.
+- Nhược điểm nêu rõ ở trang 70: Kho lưu trữ là "điểm thất bại duy nhất" (nếu kho gặp sự cố thì toàn bộ hệ thống tê liệt), giao tiếp mọi thứ qua kho có thể kém hiệu quả và khó phân phối kho trên nhiều máy tính.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1555,
-    questionText: 'Một nhóm sinh viên thiết kế ứng dụng đặt vé trực tuyến: khi người dùng lỡ tay bấm nút "Xóa hành trình đang chọn", hệ thống xóa vĩnh viễn toàn bộ dữ liệu đã nhập trong 10 phút mà không có thông báo xác nhận hay nút "Hoàn tác (Undo)", đồng thời ở trang thanh toán người dùng phải tự nhớ mã chuyến bay 12 ký tự từ màn hình trước để gõ lại bằng tay. Thiết kế này đã vi phạm trực tiếp hai Quy tắc vàng nào của Ben Shneiderman?',
+    difficultyRating: 1575,
+    questionText: 'Theo bài giảng Thiết kế phần mềm, Mẫu kiến trúc Đường ống và Bộ lọc (Pipe and filter pattern) KHÔNG phù hợp với loại hệ thống nào và có nhược điểm kỹ thuật gì?',
     options: [
-      'Vi phạm quy tắc "Chỉ dùng giao diện dòng lệnh CLI" và quy tắc "Tăng số lượng màu sắc".',
-      'Vi phạm quy tắc "Cho phép đảo ngược hành động dễ dàng (Permit easy reversal of actions)" và quy tắc "Giảm tải trí nhớ ngắn hạn của con người (Reduce short-term memory load)".',
-      'Vi phạm quy tắc "Cung cấp phím tắt cho chuyên gia" và quy tắc "Đóng gói hướng đối tượng".',
-      'Không vi phạm quy tắc nào vì giúp máy chủ tiết kiệm bộ nhớ tạm.'
+      'Không hợp với hệ thống xử lý theo lô; nhược điểm là các bộ lọc không thể tái sử dụng hay sắp xếp lại luồng xử lý.',
+      'Không hợp với hệ thống tương tác người dùng; nhược điểm là phải thống nhất định dạng truyền và tốn chi phí phân tích cú pháp ở mỗi bộ lọc.',
+      'Không hợp với trình biên dịch ngôn ngữ; nhược điểm là các bộ lọc buộc phải chia sẻ chung một kho lưu trữ cơ sở dữ liệu tập trung.',
+      'Không hợp với xử lý luồng dữ liệu tuần tự; nhược điểm là không cho phép thực thi tuần tự hay thực thi đồng thời các bộ lọc.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 7/8 Quy tắc vàng thiết kế Giao diện người dùng của Ben Shneiderman & Plaisant (Slide UI Design - SE4):
-1. Phấn đấu vì tính nhất quán (Strive for consistency): thuật ngữ, màu sắc, vị trí nút đồng nhất.
-2. Đáp ứng tính phổ quát / Cung cấp lối tắt (Shortcuts): phím tắt, macro cho người dùng thành thạo thao tác nhanh.
-3. Cung cấp phản hồi thông tin rõ ràng (Offer informative feedback): mọi thao tác đều có phản hồi trực quan tương xứng.
-4. Thiết kế hội thoại có điểm kết thúc rõ ràng (Design dialogs to yield closure): có mở đầu – giữa – màn hình xác nhận hoàn tất để người dùng giải phóng tâm trí sang việc mới.
-5. Phòng ngừa lỗi & xử lý lỗi đơn giản (Prevent errors & simple error handling): chặn nhập sai (chọn lịch thay vì gõ tay), báo lỗi thân thiện chỉ rõ cách sửa.
-6. Cho phép đảo ngược hành động dễ dàng (Permit easy reversal of actions - Undo): giảm lo âu khi khám phá phần mềm! -> Khớp lỗi 1!
-7. Giảm tải trí nhớ ngắn hạn (Reduce short-term memory load - quy luật 7±2 mục): giữ thông tin chuyển tiếp giữa các màn hình, nhận diện thay vì bắt nhớ thuộc lòng! -> Khớp lỗi 2!`
+    explanation: `💡 Kiến thức giáo trình (Slide Kiến trúc Pipe and filter - SE4, trang 75-78 & 94):
+- Pipe and filter rất mạnh cho các hệ thống xử lý dữ liệu theo lô/giao dịch từng chặng (như xử lý hóa đơn trang 78, trình biên dịch Lexical -> Syntactic -> Semantic -> Code Generation trang 94).
+- Trang 75 khẳng định rõ: "Không thực sự phù hợp cho các hệ thống tương tác (interactive systems)".
+- Trang 77 nêu rõ nhược điểm: các bộ lọc phải thống nhất định dạng dữ liệu truyền qua ống dẫn, gây phát sinh chi phí phân tích cú pháp (parsing/unparsing) ở mỗi bước và khó ghép các bộ lọc có cấu trúc dữ liệu không tương thích.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1530,
-    questionText: 'Trong các nguyên tắc nền tảng về chất lượng Thiết kế phần mềm được nhấn mạnh ở Chương 4, phát biểu nào dưới đây là SAI?',
+    difficultyRating: 1560,
+    questionText: 'Theo biểu đồ quan hệ giữa số lượng mô-đun và giá thành phần mềm trong thiết kế hướng mô-đun, khi chia hệ thống thành quá nhiều mô-đun siêu nhỏ vượt quá điểm tối ưu thì tổng giá thành tăng lên lại do nguyên nhân nào?',
     options: [
-      'Thiết kế không phải là mã nguồn (code), và mã nguồn cũng không phải là bản thiết kế.',
-      'Mô hình thiết kế phải cung cấp bức tranh hoàn chỉnh về kiến trúc, dữ liệu, giao diện và thành phần cần thiết để hiện thực hóa các yêu cầu phân tích.',
-      'Chất lượng của bản thiết kế CHỈ nên được đem ra đánh giá sau khi toàn bộ mã nguồn đã viết xong và phát sinh sự cố khi chạy.',
-      'Thiết kế phần mềm phải hướng tới sự thay đổi (Design for change) để giảm thiểu tác động dây chuyền khi bảo trì.'
+      'Chi phí thiết kế và lập trình bên trong từng mô-đun đơn lẻ tăng vọt theo hàm mũ.',
+      'Chi phí tích hợp và giao tiếp liên mô-đun tăng mạnh vượt quá mức giảm chi phí phát triển từng mô-đun.',
+      'Độ gắn kết nội bộ của từng mô-đun tự động suy giảm từ gắn kết chức năng xuống gắn kết ngẫu nhiên.',
+      'Các trình biên dịch ngôn ngữ định kiểu không hỗ trợ liên kết tĩnh khi số lượng mô-đun vượt ngưỡng.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide Các nguyên tắc Thiết kế phần mềm - Pressman / SE4):
-- Thiết kế là cầu nối chuyển từ không gian bài toán (WHAT) sang không gian giải pháp (HOW); thiết kế ở mức trừu tượng cao hơn mã nguồn ("Design is not coding, coding is not design").
-- Nguyên tắc sống còn: Chất lượng thiết kế phải được ĐÁNH GIÁ LIÊN TỤC NGAY TRONG KHI ĐANG TẠO BẢN THIẾT KẾ (thông qua Technical Reviews), tuyệt đối KHÔNG đợi đến khi viết code xong hay khi gặp sự cố mới kiểm tra!`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế hướng mô-đun (3, 5) - SE4, trang 12 & 14):
+Theo nguyên lý chia để trị C(p1+p2) > C(p1)+C(p2), khi tăng số lượng mô-đun thì chi phí phát triển từng mô-đun nhỏ giảm xuống, NHƯNG chi phí tích hợp (integration cost) giữa chúng lại tăng lên. Đồ thị tổng giá thành có dạng chữ U: nếu chia vụn quá mức cần thiết, chi phí tích hợp tăng cao làm tổng chi phí phần mềm đắt đỏ trở lại.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1545,
+    questionText: 'Theo 7 quy tắc vàng thiết kế giao diện đồ họa người dùng (GUI) của Shneiderman và Plaisant, quy tắc "Cho phép đảo ngược hành động dễ dàng" (Undo) mang lại tác dụng chính nào?',
+    options: [
+      'Giúp giảm dung lượng lưu trữ trạng thái phiên làm việc trên bộ nhớ chính của máy chủ.',
+      'Giảm sự lo lắng khi thao tác nhầm và khuyến khích người dùng tự tin khám phá các lựa chọn mới.',
+      'Thay thế hoàn toàn cơ chế kiểm tra tính hợp lệ dữ liệu đầu vào và thông báo lỗi của hệ thống.',
+      'Tối ưu hóa tốc độ nhập lệnh hàng loạt qua bàn phím dành riêng cho nhóm người dùng chuyên gia.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Quy tắc thiết kế Giao diện người dùng - SE4, trang 114):
+7 quy tắc vàng của Shneiderman & Plaisant trên slide 114:
+1. Nhất quán (Consistency)
+2. Sử dụng các lối tắt (Shortcuts — cho người dùng chuyên gia)
+3. Phản hồi thông tin (Informative feedback)
+4. Thiết kế hộp thoại khép kín để tăng năng suất (Dialogues to yield closure)
+5. Xử lý lỗi đơn giản (Simple error handling)
+6. Cho phép đảo ngược hành động dễ dàng (Permit easy reversal of actions): giảm sự lo lắng cho người dùng và khuyến khích khám phá các lựa chọn lạ.
+7. Giảm tải bộ nhớ ngắn hạn của con người (Reduce short-term memory load).`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1525,
+    questionText: 'Khi so sánh hai chiến lược tiếp cận thiết kế "Từ trên xuống" (Top-down) và "Từ dưới lên" (Bottom-up) trong bài giảng Thiết kế phần mềm, nhận định nào sau đây là ĐÚNG?',
+    options: [
+      'Từ trên xuống phù hợp khi thiết kế mới từ đầu; từ dưới lên phù hợp khi tận dụng thành phần sẵn có; thực tế nên kết hợp cả hai.',
+      'Từ dưới lên xuất phát từ mô hình hệ thống tổng quát rồi làm mịn dần xuống mô-đun chi tiết; thực tế chỉ nên chọn một hướng.',
+      'Từ trên xuống giúp tái sử dụng tối đa thư viện cũ ngay từ đầu; từ dưới lên giúp định hình sớm kiến trúc tổng thể toàn hệ thống.',
+      'Từ trên xuống chỉ áp dụng cho thiết kế hướng chức năng thủ tục; từ dưới lên chỉ áp dụng cho thiết kế hướng đối tượng UML.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Cách tiếp cận thiết kế phần mềm - SE4, trang 43-44):
+- Thiết kế từ trên xuống (Top-down): đi từ thực thể hệ thống tổng quát phân tách dần thành hệ con và mô-đun chi tiết -> hợp khi thiết kế mới từ đầu.
+- Thiết kế từ dưới lên (Bottom-up): bắt đầu từ các thành phần cơ bản/nguyên thủy cụ thể rồi lắp ghép lên thành phần cấp cao trừu tượng hơn -> hợp khi tận dụng thành phần sẵn có.
+- Kết luận trang 44: "Cả hai cách tiếp cận đều không thực tế nếu dùng riêng lẻ => sử dụng kết hợp cả hai".`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
-    difficultyRating: 1375,
-    questionText: 'Ba mức độ thiết kế phần mềm đi từ tổng thể xuống chi tiết trong bài giảng SE4 bao gồm những mức nào?',
+    difficultyRating: 1385,
+    questionText: 'Ba mức thiết kế phần mềm chính đi từ tổng quát đến cụ thể được trình bày trong bài giảng Thiết kế phần mềm bao gồm những mức nào?',
     options: [
-      '(1) Thiết kế Kiến trúc (xác định các hệ con/thành phần tổng thể và quan hệ giữa chúng), (2) Thiết kế Mức cao / Giao diện (phân rã hệ con thành các mô-đun và đặc tả giao diện kết nối), và (3) Thiết kế Chi tiết (thiết kế cấu trúc dữ liệu cục bộ và giải thuật bên trong từng mô-đun).',
-      '(1) Thiết kế Mạng LAN, (2) Thiết kế Tủ rack máy chủ, (3) Thiết kế Bàn phím.',
-      '(1) Kiểm thử đơn vị, (2) Kiểm thử tích hợp, (3) Kiểm thử hệ thống.',
-      '(1) Khảo sát, (2) Đấu thầu, (3) Bảo hành.'
+      'Thiết kế kiến trúc (Architectural Design), Thiết kế mức cao (High-level Design) và Thiết kế chi tiết (Detailed Design).',
+      'Thiết kế dữ liệu quan niệm (Conceptual Design), Thiết kế giao diện màn hình (UI Design) và Thiết kế kiểm thử (Test Design).',
+      'Thiết kế hạ tầng mạng (Network Design), Thiết kế cơ sở dữ liệu vật lý (Physical DB Design) và Thiết kế mã máy (Code Design).',
+      'Thiết kế khả thi sơ bộ (Preliminary Design), Thiết kế nguyên mẫu (Prototype Design) và Thiết kế bảo trì (Maintenance Design).'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide 3 mức Thiết kế phần mềm - SE4):
-1. Thiết kế Kiến trúc (Architectural Design): Khung xương tổng thể của toàn hệ thống.
-2. Thiết kế Mức cao (High-level / Interface Design): Phân rã các phân hệ thành mô-đun, tại bước thiết kế giao diện mỗi mô-đun được nhìn như một "hộp đen" qua đặc tả đầu vào/đầu ra với các tác tử khác.
-3. Thiết kế Chi tiết (Detailed Design): Đi vào bên trong hộp đen (cấu trúc dữ liệu chi tiết + thuật toán xử lý).`
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế phần mềm - các mức - SE4, trang 4):
+3 mức thiết kế chính gồm:
+1. Thiết kế kiến trúc: xác định các thành phần chính của giải pháp, vai trò và giao diện tương tác giữa chúng.
+2. Thiết kế mức cao: phân rã các thành phần thành các hệ con, các mô-đun và mô tả tương tác giữa các mô-đun.
+3. Thiết kế chi tiết: thiết kế cấu trúc logic nội bộ của từng mô-đun, cấu trúc dữ liệu và thuật toán.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1370,
+    questionText: 'Trong tiến trình 6 giai đoạn thiết kế phần mềm của bài giảng Chương 4, giai đoạn "Thiết kế giao diện" (Interface design) có đặc điểm trừu tượng quan trọng nào?',
+    options: [
+      'Xác định đầy đủ cấu trúc dữ liệu cục bộ, biến trạng thái và giải thuật xử lý chi tiết bên trong từng thành phần phần mềm.',
+      'Coi hệ thống/thành phần như hộp đen, bỏ qua bên trong để đặc tả rõ giao thức, thông điệp và dữ liệu vào/ra với các tác tử.',
+      'Tập trung xây dựng bộ quy chuẩn thẩm mỹ màu sắc, phông chữ, biểu tượng đồ họa và bố cục khung nhìn cho người dùng cuối.',
+      'Phân bổ vật lý các tiến trình phần mềm lên từng nút máy chủ phần cứng và cấu hình băng thông đường truyền mạng nội bộ.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế phần mềm - các giai đoạn: Interface Design - SE4, trang 5-8):
+6 hoạt động thiết kế gồm: Architectural design -> Abstract specification -> Interface design -> Component design -> Data structure design -> Algorithm design. Ở bước Interface design (trang 8), phần bên trong của hệ thống/thành phần hoàn toàn được bỏ qua (coi là hộp đen) để đặc tả rõ giao thức trao đổi sự kiện, thông điệp và định dạng dữ liệu với người dùng, thiết bị và hệ thống khác (gọi chung là các tác tử).`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1355,
-    questionText: 'Trong 6 giai đoạn (hoạt động) của tiến trình Thiết kế phần mềm tổng quát, ở hoạt động "Thiết kế giao diện thành phần" (Interface Design), mỗi thành phần phần mềm được xem xét dưới góc nhìn nào?',
+    questionText: 'Một thiết kế phần mềm hướng cấu trúc và hướng mô-đun có chất lượng tốt cần hướng tới mục tiêu nào về Gắn kết (Cohesion) và Ghép nối (Coupling)?',
     options: [
-      'Như một hộp trắng phơi bày toàn bộ các biến đếm vòng lặp bên trong cho mọi thành phần khác sửa đổi.',
-      'Như một "hộp đen" (Black box) chỉ công khai đặc tả rõ ràng các dịch vụ cung cấp/yêu cầu ở biên giao tiếp với các tác tử bên ngoài mà che giấu hoàn toàn cách cài đặt bên trong.',
-      'Chỉ là bản vẽ phối cảnh màu sắc logo trang chủ.',
-      'Là bước viết kịch bản kiểm thử chấp nhận của khách hàng.'
+      'Gắn kết cao (High cohesion) và ghép nối thấp / lỏng lẻo (Low coupling).',
+      'Gắn kết thấp (Low cohesion) và ghép nối cao / chặt chẽ (High coupling).',
+      'Cả độ gắn kết lẫn độ ghép nối đều càng cao càng tốt.',
+      'Cả độ gắn kết lẫn độ ghép nối đều càng thấp càng tốt.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 6 giai đoạn Thiết kế - SE4):
-6 hoạt động thiết kế: Thiết kế kiến trúc -> Đặc tả trừu tượng -> Thiết kế giao diện (Interface design between subsystems/modules) -> Thiết kế thành phần -> Thiết kế cấu trúc dữ liệu -> Thiết kế giải thuật.
-Khi đặc tả giao diện thành phần đã rõ ràng và chuẩn xác, nhiều lập trình viên có thể phát triển song song phần ruột của các thành phần khác nhau mà không giẫm chân lên nhau!`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế có cấu trúc (2) - SE4, trang 20-21, 25, 37):
+Quy tắc vàng của thiết kế mô-đun hóa: Gắn kết cao (High cohesion — mỗi mô-đun tập trung làm trọn vẹn một chức năng duy nhất) đi đôi với Ghép nối thấp (Low/Loose coupling — giảm tối đa sự phụ thuộc giữa các mô-đun để sửa đổi một mô-đun không gây hiệu ứng dây chuyền sang mô-đun khác).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1335,
-    questionText: 'Khi so sánh hai chiến lược thiết kế: Thiết kế hướng chức năng (Function-Oriented Design) và Thiết kế hướng đối tượng (Object-Oriented Design), điểm khác biệt căn bản nhất về cách quản lý trạng thái dữ liệu là gì?',
+    difficultyRating: 1340,
+    questionText: 'Khi mô-đun PrintRec truyền biến cờ giới tính sex vào thủ tục DisplayName(name, sex) để điều khiển luồng rẽ nhánh if-else bên trong DisplayName, hai mô-đun này đang có loại ghép nối nào?',
     options: [
-      'Thiết kế hướng chức năng không có hàm, còn Thiết kế hướng đối tượng không có dữ liệu.',
-      'Thiết kế hướng chức năng tập trung phân rã các thao tác xử lý và thường có trạng thái dữ liệu tập trung dùng chung truyền qua các hàm; còn Thiết kế hướng đối tượng xem hệ thống là tập các đối tượng tương tác, mỗi đối tượng ĐÓNG GÓI và ẨN trạng thái dữ liệu riêng bên trong cùng các phương thức của nó.',
-      'Thiết kế hướng chức năng luôn dễ bảo trì và tái sử dụng hơn Thiết kế hướng đối tượng cho các hệ thống lớn.',
-      'Hai chiến lược hoàn toàn không thể kết hợp trong cùng một hệ thống phần mềm.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Chiến lược Thiết kế Hướng chức năng vs Hướng đối tượng - SE4):
-- Hướng chức năng: Dữ liệu/trạng thái hệ thống tập trung (shared state), các hàm truyền và biến đổi dữ liệu -> khi cấu trúc dữ liệu trung tâm thay đổi, hàng loạt hàm bị ảnh hưởng.
-- Hướng đối tượng (OOD): Phân tán trạng thái vào từng đối tượng độc lập (che giấu thông tin - Information Hiding), giao tiếp bằng truyền thông điệp -> khi đổi cấu trúc dữ liệu nội bộ của 1 lớp, các lớp ngoài không bị ảnh hưởng -> Dễ bảo trì và tái sử dụng cao hơn nhiều!`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1315,
-    questionText: 'Về chiến lược triển khai phân rã thiết kế từ trên xuống (`Top-down`) so với tích hợp từ dưới lên (`Bottom-up`) trong thực tế kỹ thuật phần mềm hiện đại, nhận định nào sau đây là chính xác nhất?',
-    options: [
-      'Chỉ được phép dùng thuần túy `Top-down` và cấm dùng lại các thư viện bậc thấp.',
-      'Chỉ được phép dùng thuần túy `Bottom-up` mà không cần kiến trúc tổng thể.',
-      '`Top-down` giúp định hình rõ khung kiến trúc tổng thể từ yêu cầu bài toán, trong khi `Bottom-up` tận dụng tốt việc tái sử dụng các thành phần/thư viện nền tảng sẵn có; do đó thiết kế thực tế luôn KẾT HỢP cả `Top-down` và `Bottom-up` gặp nhau ở tầng giữa!',
-      'Cả hai chiến lược đều chỉ dùng trong giai đoạn bảo trì.'
+      'Ghép nối nội dung (Content coupling).',
+      'Ghép nối chung (Common coupling).',
+      'Ghép nối điều khiển (Control coupling).',
+      'Ghép nối dữ liệu thuần túy (Data coupling).'
     ],
     correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide Top-down vs Bottom-up Design - SE4):
-Không dự án thực tế nào thiết kế thuần túy 100% một chiều: Kiến trúc sư đi \`Top-down\` từ bài toán tổng thể xuống phân hệ, đồng thời đi \`Bottom-up\` từ các dịch vụ hạ tầng/thư viện/CSDL tái sử dụng để hai nhánh khớp khít với nhau.`
+    explanation: `💡 Kiến thức giáo trình (Slide Tính ghép nối - Coupling (4) - SE4, trang 28):
+Đây chính là đoạn mã minh họa trên slide 28: hai mô-đun có Ghép nối điều khiển (Control coupling) khi mô-đun gọi truyền thông tin điều khiển (cờ, mã lệnh, biến chọn nhánh) quyết định cách thức hoạt động hoặc thay đổi luồng thực thi bên trong của mô-đun được gọi.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1325,
+    questionText: 'Khi nhiều mô-đun (ví dụ mô-đun A, B, C) cùng có quyền truy cập đọc và ghi trực tiếp vào một vùng biến toàn cục hoặc cùng một bản ghi dữ liệu dùng chung, đó là loại ghép nối nào?',
+    options: [
+      'Ghép nối dữ liệu (Data coupling).',
+      'Ghép nối nhãn (Stamp coupling).',
+      'Ghép nối chung (Common coupling).',
+      'Không có ghép nối (No coupling).'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Tính ghép nối - Coupling (3) - SE4, trang 27):
+Ghép nối chung (Common coupling) xảy ra khi nhiều mô-đun cùng đọc/ghi vào dữ liệu toàn cục dùng chung. Rủi ro rất lớn: mô-đun A ghi dữ liệu lỗi vào vùng chung làm mô-đun B gặp sự cố dù bản thân mã của B không sai, đồng thời rất khó tái sử dụng độc lập từng mô-đun.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1310,
+    questionText: 'Sự khác biệt giữa "Kiến trúc nhỏ" (Architecture in the small) và "Kiến trúc lớn" (Architecture in the large) trong bài giảng Thiết kế kiến trúc là gì?',
+    options: [
+      'Kiến trúc nhỏ phân tách một chương trình riêng lẻ thành các thành phần; kiến trúc lớn thiết kế hệ thống doanh nghiệp phân tán.',
+      'Kiến trúc nhỏ thiết kế giải thuật xử lý bên trong một hàm đơn lẻ; kiến trúc lớn thiết kế sơ đồ lớp cho một chương trình độc lập.',
+      'Kiến trúc nhỏ áp dụng cho phần mềm thiết bị di động hoặc nhúng; kiến trúc lớn áp dụng cho phần mềm máy trạm để bàn cấu hình cao.',
+      'Kiến trúc nhỏ biểu diễn khung nhìn vật lý triển khai phần cứng; kiến trúc lớn biểu diễn khung nhìn logic nội bộ của từng mô-đun.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Trừu tượng hóa kiến trúc - SE4, trang 49):
+- Kiến trúc nhỏ (Architecture in the small): liên quan đến kiến trúc của từng chương trình riêng lẻ (cách phân tách chương trình thành các thành phần).
+- Kiến trúc lớn (Architecture in the large): liên quan đến kiến trúc hệ thống doanh nghiệp lớn bao gồm nhiều hệ thống, chương trình phân tán trên các máy tính khác nhau, thậm chí thuộc quyền quản lý của nhiều công ty khác nhau.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1295,
-    questionText: 'Trong 4 loại Kiến trúc ứng dụng đặc thù (Application Architectures) ở bài giảng SE4, hệ thống rút tiền tự động ATM và đặt vé máy bay trực tuyến (nơi nhiều người dùng gửi yêu cầu đọc/cập nhật CSDL từ xa cần đảm bảo tính toàn vẹn nguyên tử ACID) thuộc loại kiến trúc ứng dụng nào và gồm các tầng xử lý chuẩn nào?',
+    questionText: 'Sơ đồ khối "Box and line" thường dùng để mô tả kiến trúc hệ thống có ưu điểm và hạn chế gì theo bài giảng Chương 4?',
     options: [
-      'Hệ thống xử lý theo lô (Batch processing) — gom cuối tháng mới trừ tiền.',
-      'Hệ thống xử lý giao dịch (Transaction Processing System) — luồng kiến trúc chuẩn gồm: Xử lý vào/ra (I/O Processing) → Lô-gíc ứng dụng (Application Logic) → Bộ quản lý giao dịch (Transaction Manager) → Cơ sở dữ liệu (Database).',
-      'Hệ thống xử lý ngôn ngữ (Language Processing System) — gồm bộ phân tích từ vựng và sinh mã.',
-      'Hệ thống soạn thảo đồ họa đơn máy.'
+      'Chặt chẽ tuyệt đối về ngữ nghĩa toán học hình thức, nhưng ký pháp quá phức tạp khiến khách hàng và nhà quản lý khó nắm bắt.',
+      'Trực quan, thuận lợi cho giao tiếp và lập kế hoạch dự án, nhưng thiếu ngữ nghĩa rõ ràng về bản chất liên kết và thành phần.',
+      'Cho phép công cụ CASE tự động sinh trọn vẹn mã nguồn thực thi, nhưng không biểu diễn được sự phân rã thành các hệ thống con.',
+      'Mô tả chính xác giao diện lập trình chi tiết của từng lớp đối tượng, nhưng không thể hiện được bức tranh tổng quan hệ thống.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Phân biệt 4 Kiến trúc ứng dụng chuẩn (Slide SE4):
-1. Xử lý theo lô (Data/Batch processing): Đọc lô bản ghi đầu vào -> Xử lý định kỳ không cần người dùng tương tác -> Xuất báo cáo/cập nhật tệp chủ (vd tính lương/sao kê cuối tháng).
-2. Xử lý giao dịch (Transaction processing): Đáp ứng yêu cầu tức thời của người dùng truy vấn/cập nhật DB thông qua Bộ quản lý giao dịch (ATM, ngân hàng, thương mại điện tử, đặt vé).
-3. Xử lý sự kiện (Event processing): Đáp ứng sự kiện thời gian thực từ môi trường/người dùng (trò chơi, soạn thảo văn bản, hệ nhúng).
-4. Xử lý ngôn ngữ (Language processing): Dịch ngôn ngữ nguồn sang biểu diễn khác/thực thi (Trình biên dịch Compiler, Trình thông dịch).`
+    explanation: `💡 Kiến thức giáo trình (Slide Biểu diễn kiến trúc & Sơ đồ khối Box and line - SE4, trang 51-52):
+Các sơ đồ khối đơn giản (Box and line) rất phổ biến và hữu ích để trao đổi tổng quan với các bên liên quan, lập kế hoạch dự án mà không bị rối bởi chi tiết; tuy nhiên hạn chế là thiếu ngữ nghĩa chuẩn (không chỉ rõ bản chất loại liên kết giao tiếp hay các thuộc tính giao diện của hệ con).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1275,
-    questionText: 'Khi đối chiếu Giao diện dòng lệnh (`CLI - Command Line Interface`) với Giao diện đồ họa (`GUI - Graphical User Interface / WIMP`), trong trường hợp nào `CLI` vẫn vượt trội hơn `GUI`?',
+    difficultyRating: 1280,
+    questionText: 'Trong Mẫu kiến trúc MVC (Model – View – Controller), trách nhiệm của ba thành phần Model, View và Controller được phân định như thế nào?',
     options: [
-      'Khi phục vụ người dùng phổ thông mới làm quen máy tính lần đầu và không nhớ cú pháp lệnh.',
-      'Khi phục vụ quản trị viên hệ thống / chuyên gia kỹ thuật cần kết hợp chuỗi lệnh phức tạp bằng kịch bản tự động hóa (Scripting / Piping), điều khiển máy chủ từ xa băng thông cực thấp và thao tác lặp lại tốc độ cao bằng bàn phím.',
-      '`CLI` luôn dễ học hơn và ít lỗi gõ sai cú pháp hơn `GUI` đối với trẻ em.',
-      '`CLI` không thể chạy trên các hệ điều hành hiện đại như Linux hay macOS.'
+      'Model trình bày giao diện người dùng; View quản lý dữ liệu và nghiệp vụ cốt lõi; Controller lưu trữ trạng thái vào cơ sở dữ liệu.',
+      'Model quản lý dữ liệu và nghiệp vụ; View trình bày dữ liệu ra giao diện; Controller nhận tương tác người dùng điều phối sang Model và View.',
+      'Model tiếp nhận sự kiện bàn phím và chuột; View kiểm tra phân quyền truy cập; Controller trực tiếp vẽ các thành phần đồ họa màn hình.',
+      'Model đóng vai trò ống dẫn truyền dữ liệu; View đóng vai trò bộ lọc biến đổi tuần tự; Controller đóng vai trò kho lưu trữ tập trung.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide CLI vs GUI - SE4):
-• GUI (Windows, Icons, Menus, Pointing): Trực quan WYSIWYG, rất dễ học cho người dùng phổ thông, thao tác trực tiếp, ít lỗi cú pháp.
-• CLI: Khó học, đòi hỏi nhớ lệnh chính xác (tải bộ nhớ cao cho người mới), NHƯNG cực kỳ mạnh mẽ, linh hoạt, tốn ít tài nguyên và viết script tự động hóa hàng ngàn tác vụ dễ hơn GUI gấp nhiều lần cho chuyên gia!`
+    explanation: `💡 Kiến thức giáo trình (Slide Mẫu kiến trúc MVC - SE4, trang 61-63):
+Mẫu MVC tách biệt dữ liệu khỏi cách trình bày và tương tác:
+- Model: quản lý dữ liệu/trạng thái ứng dụng và logic nghiệp vụ liên quan, thông báo khi trạng thái đổi.
+- View: xác định và hiển thị dữ liệu cho người dùng (hỗ trợ nhiều cách nhìn khác nhau trên cùng một dữ liệu).
+- Controller: nhận sự kiện tương tác người dùng (nhấp chuột, nhấn phím, HTTP request) và ánh xạ thành cập nhật Model hoặc chọn View. (Nhược điểm: có thể làm tăng độ phức tạp mã nếu dữ liệu và tương tác quá đơn giản).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1265,
+    questionText: 'Ưu điểm nổi bật và nhược điểm thực tế của Mẫu kiến trúc phân lớp (Layered architecture pattern) là gì?',
+    options: [
+      'Cho phép thay thế cả một lớp khi giữ nguyên giao diện và hỗ trợ bảo mật đa cấp; nhưng khó tách biệt hoàn toàn và dễ giảm hiệu suất qua nhiều tầng.',
+      'Tối ưu hóa tốc độ xử lý nhờ các lớp trên gọi thẳng xuống phần cứng; nhưng không hỗ trợ phát triển độc lập từng lớp bởi các nhóm khác nhau.',
+      'Loại bỏ hoàn toàn chi phí thông dịch dữ liệu giữa các tầng xử lý; nhưng khi thay đổi nội bộ một lớp sẽ bắt buộc viết lại mọi lớp còn lại.',
+      'Tập trung toàn bộ dữ liệu dùng chung tại một kho duy nhất dễ sao lưu; nhưng không phù hợp cho các hệ thống thông tin doanh nghiệp phân quyền.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mẫu kiến trúc phân lớp - SE4, trang 64-67):
+Trong kiến trúc phân lớp, mỗi lớp cung cấp dịch vụ cho lớp ngay trên nó. Khi giao diện lớp không đổi, có thể thay thế toàn bộ cài đặt lớp đó (chỉ lớp liền kề bị ảnh hưởng nếu đổi giao diện). Tuy nhiên trên thực tế đôi khi lớp cao vẫn buộc phải gọi tắt xuống lớp thấp, và việc thông dịch yêu cầu qua nhiều lớp liên tiếp có thể gây chi phí giảm hiệu suất.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1250,
-    questionText: 'Quy trình thiết kế Giao diện người dùng (UI Design Process) trong bài giảng SE4 diễn ra theo vòng lặp gồm các bước cốt lõi nào?',
+    questionText: 'Theo bài giảng Thiết kế phần mềm, hạn chế kỹ thuật cần lưu ý khi áp dụng Mẫu kiến trúc Khách – Chủ (Client-server pattern) là gì?',
     options: [
-      'Lập trình cơ sở dữ liệu trước → Đóng gói bộ cài đặt → Viết hướng dẫn sử dụng.',
-      'Phân tích & hiểu người dùng + tác vụ của họ → Phác thảo nguyên mẫu trên giấy (Paper prototype) → Xây dựng nguyên mẫu động (Executable prototype) → Đánh giá tính khả dụng cùng người dùng cuối (Evaluate design with end-users) rồi tinh chỉnh lặp lại.',
-      'Do một lập trình viên Backend tự thiết kế trong phòng kín mà không bao giờ thử nghiệm với người dùng thật.',
-      'Chỉ kiểm tra màu sắc màn hình ở ngày cuối cùng trước khi bàn giao.'
+      'Các máy chủ dịch vụ không thể phân phối trên mạng mà phải triển khai tập trung trên cùng một máy vật lý.',
+      'Mỗi máy chủ dễ thành điểm thất bại đơn lẻ (lỗi hoặc bị tấn công DoS) và hiệu năng phụ thuộc băng thông mạng.',
+      'Mọi dữ liệu dùng chung phải sao chép trùng lặp về từng máy khách khiến việc nâng cấp máy chủ làm ngưng toàn mạng.',
+      'Kiến trúc này chỉ hỗ trợ xử lý dữ liệu tuần tự theo lô chứ không hỗ trợ tương tác trực tuyến nhiều người dùng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Tiến trình thiết kế GUI - SE4):
-Thiết kế giao diện BẮT BUỘC là quy trình LẶP lấy người dùng làm trung tâm (User-centered iterative process): Phân tích người dùng -> Bản mẫu giấy rẻ tiền -> Bản mẫu giao diện tương tác -> Cho người dùng thật dùng thử & đánh giá -> Cải tiến trước khi cài đặt hoàn chỉnh.`
+    explanation: `💡 Kiến thức giáo trình (Slide Mẫu kiến trúc Client-server - SE4, trang 72-74):
+- Ưu điểm: dễ phân phối các máy chủ trên mạng, chia sẻ chức năng/dữ liệu chung cho nhiều client từ xa, dễ nhân bản mở rộng máy chủ khi tải đổi.
+- Nhược điểm (trang 73): mỗi dịch vụ máy chủ dễ thành điểm thất bại đơn lẻ (lỗi server hoặc bị tấn công DoS), hiệu năng phụ thuộc vào độ trễ mạng, và khó quản lý nếu các máy chủ thuộc các tổ chức khác nhau.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1235,
+    questionText: 'Trong các loại kiến trúc ứng dụng điển hình của bài giảng Chương 4, cấu trúc chuẩn của một "Hệ thống xử lý giao dịch" (Transaction processing application - như ATM, thương mại điện tử) gồm chuỗi 4 thành phần nào?',
+    options: [
+      'Lexical Analysis (Từ vựng) → Syntactic Analysis (Cú pháp) → Semantic Analysis (Ngữ nghĩa) → Code Generation (Sinh mã).',
+      'I/O Processing (Xử lý vào/ra) → Application Logic (Logic ứng dụng) → Transaction Manager (Quản lý giao dịch) → Database.',
+      'Data Capture (Thu nhận) → Rule Base (Cơ sở luật suy diễn) → Working Memory (Bộ nhớ làm việc) → Report Generator (Báo cáo).',
+      'Event Listener (Bắt sự kiện) → View Renderer (Hiển thị khung nhìn) → File System (Tệp cục bộ) → Device Driver (Trình thiết bị).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Cấu trúc của ứng dụng xử lý giao dịch - SE4, trang 84-86):
+Sơ đồ trang 85 chỉ rõ luồng kiến trúc của ứng dụng xử lý giao dịch: Người dùng gửi yêu cầu qua thành phần Xử lý I/O -> xử lý bởi Logic ứng dụng (Application Logic) -> chuyển tới Trình quản lý giao dịch (Transaction Manager) -> cập nhật an toàn vào Cơ sở dữ liệu (Database). (Phương án A là kiến trúc trình biên dịch thuộc Hệ thống xử lý ngôn ngữ!).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1220,
+    questionText: 'Đối với hệ thống thông tin trên nền Web triển khai theo kiến trúc Client-Server nhiều tầng, vai trò của ba tầng máy chủ Web server, Application server và Database server là gì?',
+    options: [
+      'Web server quản lý giao dịch dữ liệu; Application server hiển thị trang trên trình duyệt; Database server định tuyến gói tin HTTP.',
+      'Web server giao tiếp HTTP với trình duyệt; Application server xử lý logic nghiệp vụ ứng dụng; Database server lưu trữ dữ liệu và quản lý giao dịch.',
+      'Web server biên dịch mã nguồn ứng dụng; Application server sao lưu tệp vật lý định kỳ; Database server kiểm tra giao diện biểu mẫu phía khách.',
+      'Web server thực thi quy tắc nghiệp vụ lõi; Application server quản lý kết nối mạng nội bộ; Database server sinh giao diện HTML trả thẳng về máy khách.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Hệ thống thông tin trên web - Cài đặt máy chủ - SE4, trang 91):
+Slide 91 phân định rành mạch 3 tầng máy chủ:
+1. Máy chủ web (Web server): chịu trách nhiệm giao tiếp với trình duyệt người dùng.
+2. Máy chủ ứng dụng (Application server): triển khai logic cụ thể của ứng dụng và yêu cầu truy xuất thông tin.
+3. Máy chủ cơ sở dữ liệu (Database server): chuyển thông tin đến/đi từ CSDL và quản lý giao dịch.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1205,
+    questionText: 'Khi so sánh Giao diện dòng lệnh (CLI) và Giao diện đồ họa người dùng (GUI) theo bài giảng Thiết kế giao diện, nhận định nào sau đây là ĐÚNG?',
+    options: [
+      'CLI tiêu tốn nhiều bộ nhớ và tài nguyên xử lý hệ thống hơn GUI, nhưng giúp người dùng mới ít kinh nghiệm làm quen nhanh hơn.',
+      'CLI tốn ít tài nguyên và mạnh về tổ hợp lệnh, kịch bản tự động nhưng khó nhớ với người mới; GUI trực quan nhưng tốn tài nguyên hơn.',
+      'GUI hỗ trợ viết kịch bản xử lý lô tự động qua dòng lệnh mạnh hơn CLI, đồng thời tốn ít công sức thiết kế và cài đặt hơn CLI.',
+      'CLI không cho phép kết hợp nhiều bộ lọc xử lý nối tiếp nhau, trong khi GUI chỉ cho phép tương tác tuần tự qua bàn phím văn bản.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Giao diện dòng lệnh CLI & Giao diện đồ họa GUI - SE4, trang 106-109):
+- CLI: tốn ít tài nguyên, dễ cài đặt, kết hợp các bộ lọc/lệnh phức tạp và tự động hóa qua shell script/macro cực mạnh cho chuyên gia, nhưng khó học, khó nhớ cú pháp, dễ gõ nhầm với người ít kinh nghiệm.
+- GUI: trực quan, dễ học, thân thiện với người ít kinh nghiệm, nhưng tiêu tốn nhiều tài nguyên phần cứng và công sức thiết kế hơn CLI.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1190,
+    questionText: 'Theo chu trình 5 hoạt động thiết kế giao diện đồ họa người dùng (GUI) trong bài giảng Chương 4, các hoạt động diễn ra theo vòng khép kín nào?',
+    options: [
+      'Đặc tả yêu cầu GUI → Phân tích người dùng → Phân tích nhiệm vụ (tác vụ) → Thiết kế & triển khai GUI → Kiểm tra GUI.',
+      'Phân tích cơ sở dữ liệu → Thiết kế kiến trúc lớp → Mã hóa thuật toán xử lý → Kiểm thử hộp trắng → Đóng gói giao diện.',
+      'Thiết kế đồ họa màn hình → Phân tích người dùng → Đặc tả yêu cầu hệ thống → Kiểm thử tích hợp → Phân tích nhiệm vụ.',
+      'Khảo sát phần cứng máy trạm → Lựa chọn hệ quản trị CSDL → Xây dựng dịch vụ mạng → Kiểm thử chịu tải → Bàn giao GUI.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động thiết kế giao diện (1, 2, 3) - SE4, trang 111-113):
+Vòng tròn 5 bước thiết kế GUI trên slide: GUI Requirement Specification (Thu thập/đặc tả yêu cầu GUI) -> GUI User Analysis (Phân tích người dùng) -> GUI Task Analysis (Phân tích nhiệm vụ phân cấp) -> GUI Design & Implementation (Thiết kế bản mẫu & triển khai) -> GUI Testing (Kiểm tra tính khả dụng, tương thích, chấp nhận người dùng).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1175,
+    questionText: 'Thiết kế phần mềm cần luôn dự báo và hướng đến sự thay đổi (Design for change), lý do cốt lõi nhất là gì?',
+    options: [
+      'Vì giai đoạn kiểm thử tích hợp không đối chiếu với tài liệu thiết kế kiến trúc ban đầu.',
+      'Vì sự thay đổi về yêu cầu, thuật toán, dữ liệu và môi trường là tính chất đặc trưng tất yếu của phần mềm.',
+      'Vì hệ thống kiểu của ngôn ngữ lập trình luôn tự động thay đổi quy tắc kiểm tra sau mỗi lần biên dịch.',
+      'Vì thiết kế dự báo sự thay đổi cho phép lược bỏ hoàn toàn bước đặc tả và thẩm định yêu cầu phần mềm.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE4 trang 17-18):
+Slide 17-18 khẳng định: "Sự thay đổi = tính chất đặc trưng của phần mềm" (thuật toán, CTDL, biểu diễn dữ liệu ngoài, thiết bị ngoại vi, môi trường xã hội, yêu cầu khách hàng đều có thể đổi), nên dự báo thay đổi trong thiết kế là chìa khóa giảm chi phí bảo trì.`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1020,
-    questionText: 'Trong Thiết kế phần mềm hướng mô-đun, tiêu chí vàng để đạt được một cấu trúc mô-đun dễ hiểu, dễ kiểm thử độc lập và dễ bảo trì nhất là gì?',
+    difficultyRating: 1050,
+    questionText: 'Trong quá trình phát triển phần mềm, bản chất của hoạt động Thiết kế phần mềm là gì?',
     options: [
-      'Độ gắn kết cao (High Cohesion) bên trong mỗi mô-đun và Độ ghép nối lỏng / thấp (Low / Loose Coupling) giữa các mô-đun.',
-      'Độ gắn kết thấp (Low Cohesion) và Độ ghép nối chặt (High / Tight Coupling).',
-      'Cả Độ gắn kết và Độ ghép nối đều phải cao tối đa.',
-      'Cả Độ gắn kết và Độ ghép nối đều phải bằng không.'
-    ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Khẩu quyết VÀNG xuyên suốt môn Công nghệ phần mềm:
-👉 **HIGH COHESION (Gắn kết nội tại CAO) + LOW COUPLING (Ghép nối liên mô-đun THẤP/LỎNG)!**
-- High Cohesion: Mỗi mô-đun chuyên tâm làm trọn vẹn đúng 1 việc -> dễ hiểu, dễ tái sử dụng.
-- Low Coupling: Các mô-đun ít phụ thuộc nhau -> sửa mô-đun A không gây hiệu ứng domino làm hỏng mô-đun B và cực kỳ dễ tách riêng để chạy Unit Test!`
-  },
-  {
-    difficulty: 'easy',
-    difficultyRating: 990,
-    questionText: 'Trong quá trình phát triển phần mềm, bản chất của hoạt động "Thiết kế phần mềm" (Software Design) là gì?',
-    options: [
-      'Nhận diện bài toán thực tế và thu thập mong muốn ban đầu của khách hàng.',
-      'Xây dựng không gian giải pháp kỹ thuật (Solution Space — kiến trúc, dữ liệu, giao diện, thành phần) cho bài toán đã được đặc tả.',
-      'Thực thi chương trình với bộ dữ liệu thử để tìm lỗi.',
-      'Viết biên bản nghiệm thu thanh lý hợp đồng.'
+      'Dịch trực tiếp mã nguồn ngôn ngữ lập trình bậc cao sang mã máy nhị phân chạy trên vi xử lý đích.',
+      'Chuyển từ miền vấn đề sang miền giải pháp, biến các yêu cầu trong SRS thành cấu trúc giải pháp để cài đặt.',
+      'Đánh giá hiệu quả kinh tế, kỹ thuật và vận hành nhằm quyết định đầu tư phát triển hệ thống phần mềm.',
+      'Thực thi chương trình trên các bộ dữ liệu kiểm thử nhằm phát hiện sự sai lệch so với yêu cầu khách hàng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Phân biệt nhanh 4 định nghĩa hay ghép thành 4 đáp án A, B, C, D trong đề thi DUT:
-• Đặc tả yêu cầu: Nhận biết vấn đề, bài toán thực tế & yêu cầu người dùng (Problem Space - WHAT).
-• Thiết kế phần mềm: Xây dựng KHÔNG GIAN GIẢI PHÁP cho vấn đề (Solution Space - HOW).
-• Lập trình (Coding): Xây dựng hệ thống thực hiện được dựa vào bản thiết kế.
-• Kiểm thử / Thẩm định: Đánh giá tính đúng đắn của giải pháp so với đặc tả & nhu cầu ban đầu.`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE4 trang 3):
+Thiết kế phần mềm là bước chuyển từ "miền vấn đề" (Problem domain - SRS) sang "miền giải pháp" (Solution domain), xác định cấu trúc kiến trúc, giao diện, thành phần, dữ liệu và thuật toán làm cơ sở trực tiếp cho mã hóa.`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 960,
-    questionText: 'Tài liệu xuất phẩm nào sau đây được tạo ra trực tiếp trong giai đoạn Thiết kế phần mềm?',
+    difficultyRating: 1025,
+    questionText: 'Ba ưu điểm lớn nhất của việc thiết kế và tài liệu hóa rõ ràng Kiến trúc phần mềm theo Sommerville trong bài giảng Chương 4 là gì?',
     options: [
-      'Tài liệu thiết kế kiến trúc và thiết kế chi tiết hệ thống (SDD - Software Design Description).',
-      'Đề xuất dự án ban đầu (Project Proposal).',
-      'Biên bản phỏng vấn khảo sát sơ bộ.',
-      'Nhật ký lỗi do khách hàng phản ánh sau 2 năm vận hành.'
+      'Giao tiếp giữa các bên liên quan, Phân tích khả năng đáp ứng yêu cầu phi chức năng và Tái sử dụng quy mô lớn.',
+      'Tự động kiểm tra kiểu dữ liệu tĩnh, Giảm kích thước tệp mã nguồn và Thay thế tài liệu đặc tả yêu cầu SRS.',
+      'Loại bỏ nhu cầu kiểm thử tích hợp, Tự động sinh bộ dữ liệu kiểm thử hộp trắng và Giảm số lượng ca sử dụng.',
+      'Cố định cứng nền tảng phần cứng triển khai, Hợp nhất mọi mô-đun vào một lớp duy nhất và Bỏ qua quản lý cấu hình.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi:
-Đầu vào của pha Thiết kế là tài liệu đặc tả yêu cầu SRS; đầu ra của pha Thiết kế là Tài liệu đặc tả thiết kế phần mềm (SDD - gồm Thiết kế kiến trúc, Thiết kế dữ liệu, Thiết kế giao diện và Thiết kế chi tiết mô-đun).`
+    explanation: `💡 Kiến thức giáo trình (Slide Ưu điểm của thiết kế kiến trúc rõ ràng - SE4, trang 50):
+Ba lợi ích trụ cột của kiến trúc rõ ràng theo Sommerville (trang 50):
+1. Giao tiếp giữa các bên liên quan (Stakeholder communication),
+2. Phân tích hệ thống (System analysis — xét khả năng đạt hiệu suất, tin cậy, bảo trì),
+3. Tái sử dụng quy mô lớn (Large-scale reuse — phát triển dòng sản phẩm chung).`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 930,
-    questionText: 'Lý do căn bản nhất khiến Thiết kế phần mềm luôn phải tuân theo nguyên lý "Hướng tới sự thay đổi" (Anticipation of Change) là gì?',
+    difficultyRating: 1000,
+    questionText: 'Trong thiết kế hướng đối tượng, cơ chế gom các thuộc tính dữ liệu và các phương thức thao tác lại với nhau đồng thời hạn chế quyền truy cập trực tiếp từ bên ngoài được gọi là gì?',
     options: [
-      'Vì sự thay đổi (yêu cầu nghiệp vụ mới, môi trường phần cứng/pháp lý đổi, nâng cấp tính năng) là bản chất tất yếu không thể tránh khỏi trong suốt vòng đời phần mềm.',
-      'Vì lập trình viên muốn xóa đi viết lại phần mềm hàng tuần.',
-      'Vì trình biên dịch bắt buộc đổi tên hàm mỗi tháng một lần.',
-      'Vì khách hàng không bao giờ sử dụng phần mềm sau khi nhận bàn giao.'
+      'Kế thừa phân cấp giữa các lớp đối tượng (Class Inheritance).',
+      'Đa hình liên kết động lúc thực thi (Dynamic Polymorphism).',
+      'Đóng gói và ẩn thông tin (Encapsulation & Information hiding).',
+      'Ghép nối trực tiếp qua vùng dữ liệu chung (Common Coupling).'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế hướng đối tượng (2) - SE4, trang 41):
+Đóng gói (encapsulation) kết hợp biến dữ liệu (thuộc tính) và thao tác trên dữ liệu (phương thức) vào trong lớp/đối tượng, đồng thời che giấu chi tiết nội bộ đối với bên ngoài (ẩn thông tin - information hiding).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 975,
+    questionText: 'Theo bài giảng Thiết kế phần mềm, sáu nguyên lý cơ bản cần tuân thủ khi thiết kế Giao diện người dùng bao gồm những nguyên lý nào?',
+    options: [
+      'Thân thiện người dùng, Nhất quán, Ít bất ngờ, Phục hồi lỗi, Hướng dẫn người dùng và Đa dạng về người dùng.',
+      'Đóng gói trạng thái, Kế thừa lớp cơ sở, Đa hình giao diện, Chia để trị, Che giấu thông tin và Ghép nối lỏng.',
+      'Tối ưu hóa tốc độ biên dịch, Độc lập hệ quản trị CSDL, Bảo mật đa tầng, Dự phòng phần cứng và Xử lý theo lô.',
+      'Chặt chẽ hình thức, Phân rã chức năng, Mô hình hóa thực thể, Cân bằng luồng dữ liệu và Kiểm chứng tiên đề.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Nguyên tắc CNPM & Thiết kế):
-Phần mềm sống trong thế giới nghiệp vụ biến động liên tục. Một thiết kế đóng gói tốt, ghép nối lỏng giúp cô lập thay đổi trong phạm vi 1 vài mô-đun thay vì phải đập đi xây lại toàn hệ thống.`
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc thiết kế giao diện người dùng - SE4, trang 101):
+6 nguyên lý cốt lõi của thiết kế giao diện người dùng: (1) Tính thân thiện người dùng (User familiarity), (2) Tính nhất quán (Consistency), (3) Tính ít bất ngờ (Minimal surprise), (4) Tính phục lỗi (Recoverability), (5) Hướng dẫn người dùng (User guidance), và (6) Tính đa dạng về người dùng (User diversity).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 950,
+    questionText: 'Điều nào sau đây phản ánh ĐÚNG vai trò và đặc trưng của một bản thiết kế phần mềm tốt?',
+    options: [
+      'Tăng cường tối đa sự phụ thuộc dữ liệu toàn cục và ghép nối nội dung trực tiếp giữa mọi mô-đun hệ thống.',
+      'Cung cấp bức tranh tổng thể và mô hình cài đặt rõ ràng, dễ hiểu, dễ sửa đổi giúp giảm công sức mã hóa, bảo trì.',
+      'Thay thế hoàn toàn vai trò của tài liệu đặc tả yêu cầu phần mềm SRS cũng như giai đoạn kiểm thử tích hợp.',
+      'Hợp nhất tất cả các chức năng xử lý vào một mô-đun nguyên khối lớn để triệt tiêu hoàn toàn chi phí tích hợp.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE4 trang 19, 32):
+Thiết kế tốt cung cấp bức tranh hoàn chỉnh từ tổng thể kiến trúc đến chi tiết mô-đun (mô-đun hóa tốt, che giấu thông tin, gắn kết cao, ghép nối lỏng), làm phương tiện trao đổi thông tin đảm bảo chất lượng; nếu thiếu thiết kế hoặc thiết kế tồi sẽ làm tăng mạnh công sức mã hóa và bảo trì.`
   }
 ];

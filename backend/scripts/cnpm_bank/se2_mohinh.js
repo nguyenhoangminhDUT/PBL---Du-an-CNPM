@@ -1,311 +1,417 @@
-// Chuyên đề SE2: Các mô hình tiến trình phát triển phần mềm (Slide SE2-Mo_hinh_phat_trien.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE2: Mô hình phát triển phần mềm (Bám sát 100% Slide SE2-Mo_hinh_phat_trien.pdf - TS. Lê Thị Mỹ Hạnh & Đề thi chuẩn DUT)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
     difficultyRating: 1650,
-    questionText: 'Mô hình Xoắn ốc (Spiral Model) do Barry Boehm đề xuất khác biệt căn bản nhất với Mô hình Thác nước và Mô hình Chế thử ở điểm nào, và mỗi vòng xoắn ốc gồm đúng 4 pha (góc phần tư) nào?',
+    questionText: 'Trong Mô hình chữ V (V-Model), các giai đoạn bên nhánh phát triển kết hợp song hành với các mức kiểm thử bên nhánh kiểm thử theo cặp tương ứng nào?',
     options: [
-      'Không cần khách hàng tham gia; mỗi vòng gồm: Viết mã -> Biên dịch -> Đóng gói -> Bán hàng.',
-      'Đặt hoạt động Phân tích và Giải quyết Rủi ro (Risk Analysis) làm trọng tâm ở MỌI vòng lặp; 4 góc phần tư gồm: (1) Xác định mục tiêu/phương án/ràng buộc, (2) Đánh giá phương án & phân tích rủi ro, (3) Phát triển & thẩm định sản phẩm mức tiếp theo, (4) Lập kế hoạch cho vòng xoắn kế tiếp.',
-      'Chỉ thực hiện kiểm thử một lần duy nhất ở vòng xoắn cuối cùng và cấm tạo bản mẫu.',
-      'Bắt buộc chứng minh toán học toàn bộ mã nguồn mà không được chạy chương trình.'
+      'Đặc tả yêu cầu ↔ Kiểm thử đơn vị; Thiết kế kiến trúc ↔ Kiểm thử tích hợp; Thiết kế chi tiết ↔ Kiểm thử hệ thống.',
+      'Đặc tả yêu cầu ↔ Kiểm thử hệ thống; Thiết kế kiến trúc ↔ Kiểm thử tích hợp; Thiết kế chi tiết ↔ Kiểm thử đơn vị.',
+      'Đặc tả yêu cầu ↔ Kiểm thử tích hợp; Thiết kế kiến trúc ↔ Kiểm thử hệ thống; Thiết kế chi tiết ↔ Kiểm thử đơn vị.',
+      'Đặc tả yêu cầu ↔ Mã hóa; Thiết kế kiến trúc ↔ Kiểm thử đơn vị; Thiết kế chi tiết ↔ Kiểm thử tích hợp.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Xoắn ốc - Boehm 1988):
-- Điểm nhận diện số 1 của Spiral Model: Kết hợp tính lặp của Prototyping với tính hệ thống của Waterfall, đồng thời bổ sung PHÂN TÍCH RỦI RO (Risk Assessment) tường minh ở từng vòng!
-- 4 góc phần tư theo chiều kim đồng hồ của mỗi vòng:
-  1. Xác định mục tiêu, giải pháp thay thế & ràng buộc (Objective setting),
-  2. Đánh giá phương án, nhận diện & giảm thiểu rủi ro (Risk assessment & reduction — thường làm Prototype ở đây),
-  3. Phát triển & thẩm định (Development & Validation),
-  4. Xem xét & lập kế hoạch vòng tiếp theo (Planning).
-⚠️ Nhược điểm cần nhớ: Đòi hỏi chuyên gia phân tích rủi ro giàu kinh nghiệm; không hợp dự án nhỏ giá rẻ.`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình chữ V - SE2, trang 24-25):
+Sơ đồ Mô hình chữ V ở trang 24 thể hiện đối xứng hai nhánh qua đỉnh đáy là Mã hóa:
+- Đặc tả yêu cầu ↔ Kiểm thử hệ thống (System testing / hợp thức hóa),
+- Thiết kế kiến trúc ↔ Kiểm thử tích hợp (Integration testing),
+- Thiết kế chi tiết ↔ Kiểm thử đơn vị (Unit testing).
+Kế hoạch và dữ liệu kiểm thử được chuẩn bị song song ngay từ đầu cùng pha phát triển tương ứng.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1630,
-    questionText: 'Điểm cải tiến cốt lõi của Mô hình Xoắn ốc WINWIN (WINWIN Spiral Model) so với Mô hình Xoắn ốc gốc của Boehm là gì?',
+    difficultyRating: 1635,
+    questionText: 'Theo bài giảng Chương 2, điểm khác biệt bản chất giữa "Mô hình tiến hóa" (Evolutionary model) và mô hình bản mẫu loại bỏ (Throw-away prototyping) là gì?',
     options: [
-      'Loại bỏ hoàn toàn pha đánh giá rủi ro để rút ngắn một nửa thời gian phát triển.',
-      'Bổ sung hoạt động Thương lượng (Negotiation) ở đầu mỗi vòng xoắn nhằm xác định các bên liên quan (Stakeholders), điều kiện thắng (Win conditions) của từng bên và hòa giải các xung đột thành thỏa thuận cùng thắng (Win-Win) trước khi lập đặc tả.',
-      'Chỉ cho phép tối đa 2 lập trình viên làm việc chung trên một máy tính.',
-      'Thay thế toàn bộ tài liệu thiết kế bằng bảng tính kế toán.'
+      'Mô hình tiến hóa cố định cứng mọi yêu cầu từ đầu và không tiếp nhận phản hồi người dùng qua các vòng lặp.',
+      'Mô hình tiến hóa xây dựng chuỗi phiên bản liên tiếp nhằm tái sử dụng và hoàn thiện dần thành sản phẩm cuối.',
+      'Mô hình tiến hóa hủy bỏ toàn bộ mã nguồn mẫu thử sau khi làm rõ yêu cầu để thiết kế kiến trúc mới từ đầu.',
+      'Mô hình tiến hóa chỉ tạo bản mẫu giao diện tĩnh trên giấy chứ không xây dựng phiên bản chương trình chạy được.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Xoắn ốc WINWIN - Boehm):
-Trong thực tế, khách hàng muốn "nhiều tính năng, rẻ, giao ngay" còn nhà phát triển muốn "ngân sách dư dả, tiến độ thoải mái". Nếu ép một bên thua (Win-Lose) sẽ dẫn tới thất bại (Lose-Lose).
-👉 Mô hình WINWIN bổ sung 3 bước ở đầu vòng xoắn để xác định mục tiêu:
-1. Xác định các bên liên quan (Stakeholders) của vòng tiếp theo,
-2. Xác định điều kiện thắng (Win conditions) của mỗi bên,
-3. Thương lượng (Negotiate) để đạt điều kiện cùng thắng (Win-Win) cho cả khách hàng và đội phát triển!`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình tiến hóa - SE2, trang 21 & 26-28):
+Trong mô hình nguyên mẫu loại bỏ, mẫu thử chỉ có tác dụng làm sáng tỏ yêu cầu rồi bỏ đi để thiết kế lại. Ngược lại, Mô hình tiến hóa xây dựng nhiều phiên bản prototype liên tiếp nhau, trong đó các phiên bản trước được xây dựng với mục tiêu tái sử dụng và tinh chỉnh dần thành phiên bản cuối cùng (hạn chế chung: cấu trúc hệ thống dễ trở nên tồi nếu thay đổi liên tục).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1610,
-    questionText: 'Mô hình Phát triển phần mềm Hình thức / Phòng sạch (Formal Methods / Cleanroom Software Engineering) vận hành dựa trên triết lý đặc biệt nào và phù hợp nhất cho loại hệ thống nào?',
+    difficultyRating: 1620,
+    questionText: 'Trong Mô hình hợp nhất (Unified Process), tiến trình phát triển được nhìn dưới hai góc nhìn quản lý và kỹ thuật như thế nào?',
     options: [
-      'Khuyến khích lập trình viên viết code thật nhanh rồi dựa vào người dùng cuối tìm lỗi giúp — phù hợp làm game giải trí.',
-      'Tập trung NGĂN NGỪA LỖI (Defect prevention) thông qua đặc tả hình thức toán học, biến đổi tinh chế chặt chẽ và kiểm chứng tính đúng đắn tĩnh thay vì gỡ lỗi truyền thống, kết hợp kiểm thử thống kê chứng nhận độ tin cậy — phù hợp hệ thống an toàn sinh mạng (y tế, hàng không, hạt nhân).',
-      'Ghép nối các thư viện thương mại đóng gói sẵn mà không cần kiểm tra chất lượng.',
-      'Chỉ áp dụng cho các dự án thiết kế banner quảng cáo tĩnh.'
+      'Góc nhìn quản lý gồm 6 bước kỹ thuật tuần tự; góc nhìn kỹ thuật gồm 4 giai đoạn bàn giao độc lập cố định.',
+      'Góc nhìn quản lý gồm 4 giai đoạn (Khởi đầu, Soạn thảo, Xây dựng, Chuyển giao); góc nhìn kỹ thuật gồm nhiều bước lặp.',
+      'Góc nhìn quản lý gồm 4 góc phần tư đánh giá rủi ro; góc nhìn kỹ thuật gồm các mức kiểm thử đối xứng nhánh chữ V.',
+      'Góc nhìn quản lý chia dự án thành các bản mẫu loại bỏ; góc nhìn kỹ thuật chứng minh tính đúng đắn bằng toán học.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Hình thức & Cleanroom SE):
-- Đặc tả yêu cầu bằng ngôn ngữ toán học hình thức không nhập nhằng.
-- Cleanroom SE nhấn mạnh: Phòng ngừa không cho lỗi lọt vào phần mềm (nhờ chứng minh toán học tính đúng đắn & thanh tra tĩnh nghiêm ngặt, thậm chí lập trình viên không chạy thử mò mẫm để debug) + Kiểm thử sử dụng theo thống kê để đo độ tin cậy (MTTF).
-- Ưu điểm: Độ an toàn/tin cậy cực cao. Nhược điểm: Tốn nhiều thời gian, chi phí đào tạo toán học cao -> chuyên dùng cho hàng không, tàu vũ trụ, thiết bị y tế, nhà máy điện hạt nhân.`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình hợp nhất - SE2, trang 47-52):
+Mô hình hợp nhất kết hợp hai góc nhìn:
+1. Góc nhìn quản lý (quan tâm kinh tế, chiến thuật, con người): gồm 4 giai đoạn tuần tự là Khởi đầu (Inception), Soạn thảo (Elaboration), Xây dựng (Construction) và Chuyển giao (Transition).
+2. Góc nhìn kỹ thuật (quan tâm công nghệ, chất lượng, phương pháp): gồm nhiều bước lặp nối tiếp (chuẩn bị -> kiến trúc -> phát triển -> chuyển giao), mỗi bước lặp đi qua Đặc tả, Phân tích, Thiết kế, Mã hóa, Kiểm thử, Cài đặt như một tiến trình thác đổ thu nhỏ.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1605,
+    questionText: 'Trong mô hình Công nghệ phần mềm dựa trên thành phần (CBSE / COTS), bốn trạng thái chính của quy trình sau bước đặc tả yêu cầu diễn ra theo trình tự nào?',
+    options: [
+      'Thiết kế kiến trúc chi tiết → Mã hóa mới toàn bộ thành phần → Kiểm thử đơn vị → Đóng gói vào kho thư viện.',
+      'Phân tích thành phần sẵn có → Điều chỉnh yêu cầu → Thiết kế hệ thống với kỹ thuật tái sử dụng → Xây dựng và tích hợp.',
+      'Điều chỉnh yêu cầu người dùng → Xây dựng bản mẫu loại bỏ → Viết mới toàn bộ mô-đun → Kiểm thử chấp nhận hệ thống.',
+      'Phân tích rủi ro thương mại → Đặc tả hình thức các thành phần → Mã hóa thủ công từng lớp → Kiểm thử hồi quy.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Công nghệ phần mềm dựa thành phần - SE2, trang 41-42):
+Điểm rất đặc trưng của CBSE (sử dụng các thành phần thương mại COTS) là sau khi có đặc tả yêu cầu ban đầu, ta phải:
+1. Phân tích thành phần sẵn có,
+2. Điều chỉnh yêu cầu (cho khớp với khả năng của các thành phần sẵn có để tận dụng tái sử dụng!),
+3. Thiết kế hệ thống với kỹ thuật tái sử dụng,
+4. Phát triển/xây dựng và tích hợp hệ thống.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1590,
-    questionText: 'Trong Tiến trình Hợp nhất RUP (Rational Unified Process), kiến trúc quy trình hai chiều gồm góc nhìn quản lý theo thời gian (4 pha tuần tự) nào và mỗi pha kết thúc bằng cột mốc gì?',
+    questionText: 'Phát biểu nào sau đây là SAI khi nói về ưu điểm và hạn chế của Mô hình phát triển lặp lại, tăng thêm (Incremental model)?',
     options: [
-      'Khảo sát (Survey) -> Phân tích (Analysis) -> Mã hóa (Coding) -> Bảo trì (Maintenance).',
-      'Khởi đầu (Inception — xác lập bài toán & phạm vi) -> Tinh chỉnh/Phác thảo (Elaboration — chốt kiến trúc nền tảng & giải quyết rủi ro lớn) -> Xây dựng (Construction — cài đặt hoàn chỉnh các tính năng) -> Chuyển giao (Transition — triển khai tới người dùng).',
-      'Lập kế hoạch -> Đấu thầu -> Nghiệm thu -> Thanh lý hợp đồng.',
-      'Đơn vị (Unit) -> Tích hợp (Integration) -> Hệ thống (System) -> Chấp nhận (Acceptance).'
+      'Các yêu cầu có thứ tự ưu tiên càng cao thì càng được đưa vào những vòng phát triển sớm hơn.',
+      'Những chức năng có thứ tự ưu tiên cao nhất được chuyển giao sớm nên được kiểm thử kỹ nhất.',
+      'Tổng chi phí lập kế hoạch phát triển ban đầu cho toàn hệ thống luôn thấp hơn mô hình thác nước.',
+      'Các vòng phát triển trước đóng vai trò như mẫu thử giúp làm rõ thêm yêu cầu cho các vòng tiếp theo.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Hợp nhất RUP - Booch, Jacobson, Rumbaugh):
-RUP có cấu trúc 2 chiều:
-1. Chiều động (Quản lý theo thời gian) gồm ĐÚNG 4 PHA:
-   • Inception (Khởi đầu): xác định nghiệp vụ, phạm vi, tính khả thi.
-   • Elaboration (Tinh chỉnh/Chi tiết hóa): phân tích miền bài toán, thiết lập KIẾN TRÚC CƠ SỞ thực thi được và loại bỏ rủi ro cao nhất!
-   • Construction (Xây dựng): phát triển lặp các thành phần còn lại và kiểm thử tích hợp.
-   • Transition (Chuyển giao): Beta test, đào tạo, bàn giao vận hành thực tế.
-2. Chiều tĩnh (Kỹ thuật): các luồng công việc cốt lõi (Business modeling, Requirements, Analysis & Design, Implementation, Test, Deployment) diễn ra lặp lại với cường độ khác nhau trong cả 4 pha!`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình phát triển lặp lại, tăng thêm - SE2, trang 29-32):
+- Trang 29 & 31 nêu rõ ưu điểm: gán thứ tự ưu tiên cho yêu cầu, ưu tiên cao làm ở vòng sớm hơn, khách hàng thấy kết quả sớm, và chức năng ưu tiên cao được kiểm thử kỹ nhất qua nhiều vòng tích hợp.
+- Trang 32 nêu rõ nhược điểm: "Tổng chi phí lập kế hoạch phát triển ban đầu cho toàn hệ thống có thể CAO HƠN, và yêu cầu về kế hoạch, điều phối quy trình phức tạp hơn". Do đó nói chi phí lập kế hoạch ban đầu luôn thấp hơn là SAI.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1570,
-    questionText: 'Theo số liệu trong bài giảng về Mô hình phát triển dựa trên thành phần (CBSE - Component-Based Software Engineering sử dụng các thành phần COTS có sẵn), việc tái sử dụng thành phần mang lại hiệu quả định lượng và rủi ro đánh đổi nào?',
+    difficultyRating: 1575,
+    questionText: 'Mỗi mệnh đề sau mô tả một công việc trong tiến trình phát triển hệ thống tuần tự:\n(a) Khảo sát, phân tích bài toán thực tế để xác định yêu cầu hệ thống đích.\n(b) Phân chia các chức năng được yêu cầu thành các chương trình/mô-đun.\n(c) Thiết kế các thủ tục xử lý chi tiết, mã hóa và hiệu chỉnh.\n(d) Tiến hành kiểm thử.\n(e) Thiết kế cấu trúc của mỗi chương trình dựa vào tài liệu thiết kế trong.\n(f) Dựa vào đặc tả, xác định các chức năng cần thiết cho hệ thống.\nTrình tự phát triển ĐÚNG là:',
     options: [
-      'Làm tăng gấp đôi thời gian phát triển nhưng giảm chi phí phần cứng.',
-      'Có thể giúp giảm tới khoảng 70% thời gian chu kỳ phát triển và giảm tới 80% chi phí dự án, nhưng người phát triển có thể phải thỏa hiệp yêu cầu để khớp với thành phần COTS và phụ thuộc vào nhà cung cấp bên thứ ba.',
-      'Đảm bảo 100% không cần viết thêm bất kỳ dòng mã kết nối (Glue code) hay kiểm thử tích hợp nào.',
-      'Chỉ dùng được cho các hệ thống viết bằng ngôn ngữ Assembly.'
+      'a - f - b - e - c - d.',
+      'a - f - e - b - c - d.',
+      'a - f - b - c - e - d.',
+      'a - b - f - e - c - d.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình dựa trên thành phần CBSE / COTS):
-- Số liệu trong slide SE2: Tái sử dụng thành phần thương mại đóng gói sẵn (COTS) có thể rút ngắn ~70% thời gian phát triển, giảm tới ~80% tổng chi phí và nâng chỉ số năng suất!
-- Quy trình đặc thù của CBSE: Tìm kiếm thành phần ứng viên -> Đánh giá mức độ phù hợp -> Sửa đổi yêu cầu (nếu cần thỏa hiệp) / Viết mã tiếp hợp (Adapter/Glue code) -> Tích hợp vào kiến trúc.
-- Nhược điểm: Đôi khi phải điều chỉnh yêu cầu theo COTS, mất quyền kiểm soát mã nguồn bên trong và tiến trình nâng cấp của hãng thứ 3.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 8-9):
+Trình tự đi từ mức trừu tượng cao xuống chi tiết cài đặt:
+(a) Khảo sát, xác định yêu cầu đích -> (f) Xác định các chức năng cần thiết từ đặc tả -> (b) Phân chia chức năng thành các chương trình/mô-đun (Thiết kế kiến trúc) -> (e) Thiết kế cấu trúc từng chương trình -> (c) Thiết kế thủ tục chi tiết, mã hóa và hiệu chỉnh -> (d) Kiểm thử.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1550,
-    questionText: 'Trong Mô hình Chữ V (V-Model), các giai đoạn phát triển ở nhánh bên trái được ánh xạ đối xứng 1–1 sang các giai đoạn kiểm thử ở nhánh bên phải như thế nào?',
+    difficultyRating: 1560,
+    questionText: 'Trong Mô hình xoắn ốc (Spiral Model), hạn chế lớn nào khiến mô hình này khó áp dụng đại trà cho các dự án nhỏ hoặc hợp đồng cố định giá?',
     options: [
-      'Phân tích yêu cầu ↔ Kiểm thử đơn vị | Thiết kế chi tiết ↔ Kiểm thử chấp nhận.',
-      'Phân tích yêu cầu người dùng ↔ Kiểm thử chấp nhận (Acceptance Test) | Đặc tả hệ thống ↔ Kiểm thử hệ thống (System Test) | Thiết kế kiến trúc ↔ Kiểm thử tích hợp (Integration Test) | Thiết kế chi tiết mô-đun ↔ Kiểm thử đơn vị (Unit Test).',
-      'Mọi giai đoạn bên trái đều chỉ nối duy nhất vào bước Gỡ lỗi (Debugging) ở đáy chữ V.',
-      'Thiết kế kiến trúc ↔ Kiểm thử hộp trắng câu lệnh | Mã hóa ↔ Nghiên cứu khả thi.'
+      'Không hỗ trợ xây dựng bản mẫu thử nghiệm hay thu thập phản hồi sớm của người dùng qua từng vòng lặp.',
+      'Khó thuyết phục khách hàng về khả năng kiểm soát tiến trình và phụ thuộc lớn vào chuyên gia phân tích rủi ro.',
+      'Đòi hỏi toàn bộ yêu cầu hệ thống phải đóng băng hoàn toàn ngay từ vòng đầu và không cho phép điều chỉnh.',
+      'Không phù hợp với các hệ thống phần mềm quy mô lớn hoặc các dự án cần phát triển qua nhiều phiên bản.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Chữ V - V-Model):
-Đáy chữ V là Mã hóa (Coding). Hai nhánh đối xứng từ trên xuống dưới -> từ dưới lên trên:
-• Yêu cầu nghiệp vụ / người dùng  ⟷  Kiểm thử chấp nhận (Acceptance Testing)
-• Đặc tả yêu cầu hệ thống (SRS)    ⟷  Kiểm thử hệ thống (System Testing)
-• Thiết kế kiến trúc / mức cao     ⟷  Kiểm thử tích hợp (Integration Testing)
-• Thiết kế chi tiết mô-đun         ⟷  Kiểm thử đơn vị (Unit Testing)
-👉 Ý nghĩa sống còn: Kế hoạch và kịch bản kiểm thử của mỗi mức được thiết kế NGAY KHI làm tài liệu ở nhánh trái tương ứng, giúp phát hiện khiếm khuyết đặc tả/thiết kế rất sớm!`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình xoắn ốc - SE2, trang 37):
+Slide 37 chỉ rõ 3 nhược điểm của Mô hình xoắn ốc:
+1. Yêu cầu chưa xác định rõ ràng ngay từ đầu,
+2. Khó thuyết phục khách hàng về việc kiểm soát tiến trình (đặc biệt khi ký hợp đồng),
+3. Dựa nhiều vào những chuyên gia có năng lực phân tích và quản lý rủi ro (nếu bỏ sót rủi ro lớn sẽ thất bại).`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1545,
+    questionText: 'Bạn đang xây dựng hệ thống thanh toán ngân hàng đòi hỏi độ tin cậy rất cao, yêu cầu đã rõ ràng và cần tài liệu kiểm chứng chặt chẽ tương ứng với từng pha phát triển. Mô hình nào phù hợp nhất?',
+    options: [
+      'Mô hình bản mẫu loại bỏ để liên tục thử nghiệm lại các yêu cầu nghiệp vụ còn mơ hồ.',
+      'Mô hình chữ V để thiết kế kế hoạch kiểm thử đối ứng chặt chẽ với từng pha phát triển.',
+      'Mô hình tiến hóa để vừa xây dựng vừa khám phá dần kiến trúc hệ thống qua các bản thử.',
+      'Mô hình phát triển đồng thời không cần đóng băng tài liệu đặc tả yêu cầu ban đầu.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 24-25):
+Với hệ thống tài chính/ngân hàng có yêu cầu rõ ràng, đòi hỏi độ tin cậy cao và tài liệu kiểm chứng nghiêm ngặt ở mọi khâu, Mô hình chữ V là lựa chọn tối ưu vì mỗi giai đoạn phát triển (Đặc tả, Thiết kế kiến trúc, Thiết kế chi tiết) đều gắn chặt với giai đoạn kiểm thử nghiệm thu tương ứng.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1530,
-    questionText: 'Sự khác nhau cốt lõi giữa hai biến thể của phương pháp làm bản mẫu: Nguyên mẫu tiến hóa (Evolutionary Prototyping) và Nguyên mẫu loại bỏ (Throwaway Prototyping) là gì?',
+    questionText: 'Đối với một hệ thống phần mềm quy mô lớn và phức tạp gồm nhiều hệ thống con khác nhau về tính chất, bài giảng Chương 2 khuyến nghị chiến lược lựa chọn mô hình nào?',
     options: [
-      'Nguyên mẫu tiến hóa dùng xong thì vứt bỏ hoàn toàn, còn Nguyên mẫu loại bỏ được giữ lại làm sản phẩm thương mại.',
-      'Nguyên mẫu loại bỏ chỉ dựng nhanh phần yêu cầu chưa rõ để làm sáng tỏ đặc tả rồi HỦY BỎ bản mẫu và viết lại hệ thống chuẩn từ đầu; còn Nguyên mẫu tiến hóa xây dựng từ phần yêu cầu đã hiểu rõ trên nền kiến trúc tốt rồi tinh chỉnh dần bản mẫu thành chính sản phẩm bàn giao cuối cùng.',
-      'Cả hai đều cấm khách hàng dùng thử giao diện.',
-      'Nguyên mẫu tiến hóa chỉ dùng giấy vẽ tay, không viết bất kỳ dòng code nào.'
+      'Áp dụng thống nhất duy nhất mô hình thác nước tuyến tính cho toàn bộ dự án lẫn mọi phân hệ con bên trong.',
+      'Dùng mô hình xoắn ốc hoặc hợp nhất cho toàn dự án; kết hợp nguyên mẫu cho hệ con phức tạp và thác nước cho hệ con rõ yêu cầu.',
+      'Áp dụng mô hình hình thức phòng sạch cho toàn bộ phân hệ giao diện người dùng và mô hình thác nước cho phân hệ thử nghiệm.',
+      'Tách riêng từng hệ thống con để phát triển độc lập không cần khung quy trình quản lý chung ở cấp độ toàn dự án.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Nguyên mẫu & Mô hình Tiến hóa):
-• Throwaway Prototyping (Bản mẫu vứt bỏ): Dùng cho các yêu cầu MƠ HỒ NHẤT -> code nhanh/tạm bợ để khách hàng nhìn thấy & chốt SRS -> sau đó BỎ bản mẫu đi, thiết kế và code hệ thống thật bài bản (tránh giữ lại code rác kém chất lượng!).
-• Evolutionary Development (Phát triển tiến hóa): Bắt đầu từ các yêu cầu ĐÃ HIỂU RÕ nhất để xây dựng khung hệ thống chất lượng tốt, cho người dùng dùng thử rồi lặp lại bổ sung/tiến hóa thành hệ thống hoàn chỉnh.`
-  },
-  {
-    difficulty: 'hard',
-    difficultyRating: 1510,
-    questionText: 'Trong Mô hình Lặp lại và Tăng thêm (Iterative & Incremental Development), các phần tăng trưởng (Increments) được sắp xếp thứ tự xây dựng và kiểm thử theo nguyên tắc nào dẫn đến hệ quả chất lượng rất tích cực?',
-    options: [
-      'Các chức năng phụ ít quan trọng được làm ở Increment 1, chức năng cốt lõi để đến cuối dự án mới làm.',
-      'Các dịch vụ/chức năng có độ ưu tiên cao nhất đối với khách hàng được bàn giao ở Increment đầu tiên; nhờ được tích hợp vào mọi lần phát hành kế tiếp nên phần lõi quan trọng nhất cũng được kiểm thử và vận hành thực tế nhiều lần nhất!',
-      'Tất cả các Increment phải được viết xong cùng lúc rồi mới bàn giao một lần duy nhất ở cuối năm.',
-      'Mỗi Increment bắt buộc phải viết bằng một ngôn ngữ lập trình khác nhau.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Lặp lại & Tăng thêm):
-3 lợi ích lớn nhất của Incremental Model trong slide SE2:
-1. Khách hàng nhận được giá trị kinh doanh sớm ngay từ Increment 1 (chứa các chức năng ưu tiên cao nhất) mà không phải chờ xong 100% dự án.
-2. Các Increment đầu đóng vai trò nguyên mẫu thực tế giúp gợi mở yêu cầu cho các Increment sau.
-3. Rủi ro hỏng các chức năng tối quan trọng giảm tối đa vì Increment 1 được chạy kiểm thử hồi quy và chịu tải thực tế xuyên suốt toàn bộ các đợt phát hành tiếp theo!`
+    explanation: `💡 Kiến thức giáo trình (Slide Kết luận Chương 2 - SE2, trang 53):
+Slide 53 nêu rõ hướng dẫn thực tế khi phát triển hệ thống phức tạp:
+- Chia dự án lớn thành các hệ thống con;
+- Dùng Mô hình xoắn ốc hay Mô hình hợp nhất cho khung tổng thể toàn bộ dự án;
+- Mỗi hệ thống con áp dụng mô hình phù hợp nhất: Mô hình nguyên mẫu cho các hệ thống con phức tạp/chưa rõ yêu cầu (như GUI), và Mô hình thác nước cho các hệ thống con đã ổn định yêu cầu.`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
-    difficultyRating: 1370,
-    questionText: 'Mô hình Phát triển đồng thời (Concurrent Development Model) mô tả tiến trình kỹ thuật phần mềm dưới góc nhìn nào và thường được áp dụng cho loại hệ thống nào?',
+    difficultyRating: 1380,
+    questionText: 'Theo bài giảng Chương 2, sáu hoạt động cơ bản của quá trình phát triển phần mềm bao gồm những hoạt động nào?',
     options: [
-      'Một chuỗi tuyến tính cứng nhắc mà giai đoạn sau phải đợi giai đoạn trước kết thúc 100%.',
-      'Một mạng lưới các hoạt động kỹ thuật (phân tích, thiết kế, kiểm thử...) tồn tại ĐỒNG THỜI ở các trạng thái khác nhau (như `Inactive`, `Under development`, `Awaiting changes`, `Done`) và chuyển trạng thái khi có sự kiện kích hoạt — rất phù hợp cho phát triển ứng dụng Client/Server và làm việc nhiều nhóm song song.',
-      'Một quy trình chỉ dành riêng cho một lập trình viên làm việc độc lập không có mạng.',
-      'Một mô hình cấm mọi sự thay đổi yêu cầu từ khách hàng.'
+      'Phân tích tính khả thi, Phân tích và đặc tả yêu cầu, Thiết kế, Mã hóa, Kiểm thử và Bảo trì.',
+      'Xác định đề án, Đấu thầu hợp đồng, Trang bị phần cứng, Cài đặt mạng, Đào tạo và Nghiệm thu.',
+      'Khởi đầu dự án, Soạn thảo kiến trúc, Xây dựng thành phần, Chuyển giao, Đóng gói và Thanh lý.',
+      'Khảo sát dữ liệu, Mô hình hóa lớp, Viết thủ tục xử lý, Biên dịch mã máy, Gỡ rối và Sao lưu.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động phát triển phần mềm - SE2, trang 3-14):
+6 hoạt động cốt lõi của tiến trình phát triển phần mềm gồm: (1) Phân tích tính khả thi, (2) Phân tích và đặc tả yêu cầu, (3) Thiết kế, (4) Mã hóa (và gỡ rối), (5) Kiểm thử, và (6) Bảo trì.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1365,
+    questionText: 'Trong hoạt động Thiết kế phần mềm ở Chương 2, năm công việc thiết kế nối tiếp nhau từ tổng thể đến chi tiết diễn ra theo thứ tự nào?',
+    options: [
+      'Thiết kế thuật toán → Thiết kế cấu trúc dữ liệu → Thiết kế mô-đun → Thiết kế giao diện → Thiết kế kiến trúc.',
+      'Thiết kế kiến trúc → Thiết kế giao diện → Thiết kế mô-đun → Thiết kế cấu trúc dữ liệu → Thiết kế thuật toán.',
+      'Thiết kế giao diện → Thiết kế thuật toán → Thiết kế kiến trúc → Thiết kế mô-đun → Thiết kế cấu trúc dữ liệu.',
+      'Thiết kế cơ sở dữ liệu → Thiết kế mã nguồn → Thiết kế ca kiểm thử → Thiết kế giao diện → Thiết kế kiến trúc.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Phát triển đồng thời - Concurrent Engineering):
-Thay vì nhìn các pha nối đuôi nhau tuyến tính, mô hình Đồng thời biểu diễn mọi hoạt động (Mô hình hóa, Thiết kế, Xây dựng, Kiểm thử) diễn ra song song và chuyển đổi trạng thái theo sự kiện (ví dụ: khách hàng yêu cầu đổi tính năng -> hoạt động Thiết kế chuyển từ trạng thái \`Under review\` sang \`Awaiting changes\`). Rất phù hợp với hệ thống Client/Server tách nhánh song song.`
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động phát triển phần mềm: Thiết kế (2) - SE2, trang 9):
+Sơ đồ trang 9 chỉ rõ chuỗi hoạt động và sản phẩm đặc tả tương ứng:
+Thiết kế kiến trúc -> Thiết kế giao diện -> Thiết kế mô-đun -> Thiết kế cấu trúc dữ liệu -> Thiết kế thuật toán.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1350,
-    questionText: 'Khi nào Mô hình Thác nước (Waterfall Model) truyền thống là sự lựa chọn HỢP LÝ và hiệu quả nhất?',
+    questionText: 'Phát biểu nào là hợp lý nhất khi đánh giá điều kiện áp dụng của Mô hình thác nước (Waterfall Model)?',
     options: [
-      'Khi khách hàng chỉ mới có ý tưởng mơ hồ và muốn thay đổi giao diện hàng tuần.',
-      'Khi các yêu cầu của bài toán đã được hiểu rất rõ ràng, đầy đủ, ổn định ngay từ đầu và công nghệ thực hiện đã quen thuộc (ví dụ nâng cấp hệ thống nghiệp vụ chuẩn hóa hoặc dự án thầu cố định đặc tả).',
-      'Khi cần ra mắt phiên bản chạy thử ra thị trường trong vòng 2 tuần.',
-      'Khi dự án nghiên cứu công nghệ AI hoàn toàn mới chưa từng có tiền lệ.'
+      'Là hướng tiếp cận tốt nhất khi cần bàn giao gấp một phiên bản thực thi cốt lõi trong vài tuần.',
+      'Là hướng tiếp cận hợp lý khi các yêu cầu đã được hiểu rõ ràng ngay từ đầu và ít thay đổi.',
+      'Là mô hình tối ưu cho các dự án có yêu cầu nghiệp vụ mơ hồ và giao diện phức tạp.',
+      'Là mô hình hoàn toàn loại bỏ sự chậm trễ chờ đợi công việc giữa các thành viên trong nhóm.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Thác nước - Royce 1970):
-- Đặc điểm: Tuần tự tuyến tính qua từng pha (Phân tích yêu cầu -> Thiết kế hệ thống & PM -> Cài đặt & kiểm thử đơn vị -> Tích hợp & kiểm thử hệ thống -> Vận hành & bảo trì), có tài liệu phê duyệt cuối mỗi pha.
-- Ưu điểm: Dễ quản lý tiến độ, mốc bàn giao và tài liệu rõ ràng.
-- Nhược điểm chí mạng: Rất cứng nhắc với thay đổi yêu cầu; khách hàng chỉ thấy phần mềm chạy được ở cuối dự án.
-👉 Chỉ áp dụng tốt khi yêu cầu ĐÃ RÕ RÀNG, ÍT BIẾN ĐỘNG ngay từ đầu!`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 17-19):
+Mô hình thác nước có các pha tách biệt, tiến hành tuần tự, hướng tài liệu nên bảo trì thuận lợi, NHƯNG chỉ thích hợp khi yêu cầu đã rõ ràng và những thay đổi được giới hạn. Nhược điểm của nó là khách hàng phải chờ lâu mới thấy phiên bản chạy được và tồn tại "delay" chờ đợi giữa các nhóm chuyên trách.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1330,
-    questionText: 'Cho 6 công việc trong một tiến trình phát triển hệ thống tuần tự:\n(a) Khảo sát, phân tích bài toán thực tế để xác định yêu cầu hệ thống đích.\n(b) Phân chia các chức năng hệ thống thành các chương trình/phân hệ (Thiết kế kiến trúc/ngoài).\n(c) Thiết kế thủ tục xử lý chi tiết, mã hóa và gỡ rối.\n(d) Tiến hành kiểm thử tích hợp và hệ thống.\n(e) Thiết kế cấu trúc bên trong của từng chương trình dựa trên thiết kế phân hệ.\n(f) Dựa vào yêu cầu khảo sát, đặc tả chính thức các chức năng cần thiết của hệ thống.\nTrình tự thực hiện ĐÚNG là:',
+    difficultyRating: 1335,
+    questionText: 'Trong mô hình thác nước (Waterfall), rủi ro lớn nhất khi khách hàng yêu cầu thay đổi tính năng ở giai đoạn cuối dự án là gì?',
     options: [
-      'a → f → b → e → c → d',
-      'a → b → f → e → c → d',
-      'f → a → e → b → c → d',
-      'a → f → e → c → b → d'
+      'Khách hàng không cần viết bất kỳ tài liệu yêu cầu cập nhật nào cho đội phát triển.',
+      'Chi phí sửa đổi tăng cao và kéo theo thay đổi dây chuyền lên thiết kế, mã nguồn đã làm.',
+      'Nhóm phát triển bắt buộc hủy bỏ toàn bộ cơ sở dữ liệu và đổi sang ngôn ngữ lập trình mới.',
+      'Các bộ dữ liệu kiểm thử hộp đen đã chuẩn bị từ giai đoạn đầu hoàn toàn không thể chỉnh sửa.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 19):
+Vì Waterfall tiến hành tuần tự một chiều (Đặc tả -> Thiết kế -> Cài đặt -> Kiểm thử), việc thay đổi yêu cầu ở cuối dự án buộc phải quay lại sửa từ đặc tả, kiến trúc, mã nguồn đến kiểm thử, làm chi phí rework tăng cấp số nhân và dễ phá vỡ kiến trúc đã đóng khung.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1320,
+    questionText: 'Mô tả nào sau đây phản ánh phù hợp nhất bản chất và mục đích của Mô hình nguyên mẫu (Prototyping Model)?',
+    options: [
+      'Xây dựng sớm mẫu thử nghiệm để người dùng trực tiếp đánh giá, giúp làm rõ yêu cầu còn nhập nhằng.',
+      'Chia tiến trình thành các pha tuyến tính nối tiếp và khóa chặt đặc tả trước khi thiết kế hệ thống.',
+      'Sử dụng hệ tiên đề toán học hình thức để chứng minh tính đúng đắn của chương trình trước khi chạy.',
+      'Phân tích các gói phần mềm thương mại sẵn có rồi điều chỉnh yêu cầu để tích hợp thành hệ thống đích.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Quy trình đi từ mức trừu tượng cao xuống chi tiết):
-1. (a) Khảo sát & phân tích bài toán thực tế
-2. (f) Đặc tả các chức năng hệ thống (SRS)
-3. (b) Chia hệ thống thành các chương trình/mô-đun lớn (Thiết kế mức cao / Thiết kế ngoài)
-4. (e) Thiết kế cấu trúc bên trong từng chương trình (Thiết kế trong)
-5. (c) Thiết kế chi tiết giải thuật, viết code & hiệu chỉnh đơn vị
-6. (d) Kiểm thử hệ thống.
-✅ Trình tự chuẩn: a → f → b → e → c → d.`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 20-22):
+Mô hình bản mẫu/nguyên mẫu xây dựng nhanh một mẫu thử ban đầu đưa cho người dùng xem xét và tinh chỉnh qua phản hồi, đặc biệt hiệu quả để phát hiện yêu cầu, hợp thức hóa yêu cầu và thiết kế giao diện khi khách hàng chưa diễn đạt rõ nhu cầu ngay từ đầu.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1310,
-    questionText: 'Rủi ro quản lý thường gặp nhất khi áp dụng Mô hình Bản mẫu (Prototyping) thiếu kiểm soát với khách hàng là gì?',
+    difficultyRating: 1305,
+    questionText: 'Một hạn chế tâm lý điển hình từ phía khách hàng khi áp dụng Mô hình nguyên mẫu (Prototyping) được nêu trong bài giảng là gì?',
     options: [
-      'Khách hàng không bao giờ muốn nhìn giao diện bản mẫu.',
-      'Khách hàng nhìn thấy giao diện bản mẫu chạy được liền lầm tưởng sản phẩm thật đã gần xong và đòi bàn giao ngay, hoặc đội ngũ vì áp lực tiến độ đã lấy luôn mã nguồn chắp vá của bản mẫu nháp làm hệ thống chính thức khiến bảo trì về sau thảm họa.',
-      'Bản mẫu tốn nhiều dung lượng cơ sở dữ liệu hơn hệ thống thật.',
-      'Không thể áp dụng bản mẫu cho phần mềm có giao diện đồ họa.'
+      'Khách hàng thường e ngại dùng thử bản mẫu vì giao diện chưa đầy đủ các báo cáo thống kê cuối kỳ.',
+      'Khách hàng lầm tưởng bản mẫu đã gần hoàn chỉnh nên thúc giục nhà phát triển sớm bàn giao sản phẩm.',
+      'Khách hàng yêu cầu đội phát triển phải chứng minh tính đúng đắn hình thức cho mọi thao tác trên bản mẫu.',
+      'Khách hàng từ chối điều chỉnh lại các yêu cầu ban đầu sau khi đã quan sát bản mẫu hoạt động thực tế.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Nhược điểm của Mô hình Nguyên mẫu):
-2 cạm bẫy kinh điển của Prototyping được nhấn mạnh trong bài giảng:
-1. Về phía khách hàng: Thấy màn hình chạy demo đẹp mắt tưởng hệ thống đã hoàn thiện 90%, không hiểu bên dưới chưa có kiến trúc bảo mật, xử lý tải, ngoại lệ...
-2. Về phía lập trình viên: Tận dụng luôn code tạm bợ/ngôn ngữ làm nhanh của bản mẫu làm sản phẩm thật -> chất lượng kiến trúc kém và rất khó bảo trì!`
+    explanation: `💡 Kiến thức giáo trình (Slide Hạn chế của Mô hình bản mẫu - SE2, trang 23):
+Slide 23 chỉ rõ các hạn chế của Prototyping: cấu trúc hệ thống nghèo nàn (lựa chọn tạm cho prototype bị giữ lại trong hệ thống thật), thiếu tầm nhìn tổng thể, và "Khách hàng hối thúc nhà phát triển hoàn thành sản phẩm một khi thấy được các prototype đầu tiên" (vì không hiểu bên dưới giao diện chưa có xử lý dữ liệu/bảo mật/hiệu năng thật).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1280,
-    questionText: 'Trong phương pháp Agile / Scrum, vai trò nào đại diện cho quyền lợi khách hàng, chịu trách nhiệm quản lý danh mục yêu cầu (Product Backlog) và sắp xếp độ ưu tiên để tối đa hóa giá trị sản phẩm?',
+    difficultyRating: 1290,
+    questionText: 'Mô hình phát triển lặp lại, tăng thêm (Incremental Model) phát huy hiệu quả rõ rệt nhất trong tình huống nào?',
     options: [
-      'Scrum Master.',
-      'Product Owner (Chủ sở hữu sản phẩm).',
-      'Kiểm thử viên độc lập (QA Lead).',
-      'Quản trị viên hệ thống mạng.'
+      'Khi cần sớm bàn giao một sản phẩm cốt lõi chạy được cho người dùng rồi bổ sung dần các phần tăng thêm.',
+      'Khi khách hàng yêu cầu đóng băng toàn bộ phạm vi và chỉ nghiệm thu bàn giao một lần duy nhất cuối dự án.',
+      'Khi bài toán có quy mô rất nhỏ, logic đơn khối chặt chẽ không thể tách nhỏ thành các phần chức năng độc lập.',
+      'Khi hệ thống điều khiển an toàn sinh mạng đòi hỏi chứng minh toán học toàn diện trước khi viết mã nguồn.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 29-31):
+Mô hình Incremental thiết lập kiến trúc ổn định ở các bước đầu và bàn giao từng phần chức năng hoạt động được theo mức độ ưu tiên giảm dần, giúp khách hàng sớm có sản phẩm lõi (core product) đi vào vận hành và giảm rủi ro sớm.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1275,
+    questionText: 'Trong mỗi chu kỳ của Mô hình xoắn ốc (Spiral Model - Boehm), bốn giai đoạn con diễn ra theo trình tự nào?',
+    options: [
+      'Khởi đầu dự án → Soạn thảo kiến trúc nền tảng → Xây dựng các phần tăng trưởng → Chuyển giao cho người dùng cuối.',
+      'Xác định mục tiêu, giải pháp, ràng buộc → Đánh giá giải pháp, phân tích rủi ro → Phát triển, kiểm định → Lập kế hoạch vòng tới.',
+      'Phân tích thành phần thương mại sẵn có → Điều chỉnh đặc tả yêu cầu → Thiết kế tái sử dụng → Xây dựng và tích hợp hệ thống.',
+      'Khảo sát yêu cầu sơ bộ → Thiết kế nhanh nguyên mẫu → Người dùng đánh giá bản mẫu → Loại bỏ bản mẫu để viết hệ thống thật.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Phân biệt 3 vai trò trong Scrum):
-• Product Owner (PO): Quản lý Product Backlog, quyết định LÀM CÁI GÌ trước để tối đa hóa giá trị nghiệp vụ.
-• Scrum Master: Người phục vụ/điều phối quy trình, tháo gỡ rào cản (Impediments) để nhóm tuân thủ Scrum.
-• Development Team: Đội liên chức năng tự tổ chức quyết định LÀM NHƯ THẾ NÀO trong mỗi Sprint.`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình xoắn ốc - SE2, trang 33-35):
+4 góc phần tư của mỗi vòng xoắn ốc gồm:
+1. Xác định mục tiêu chất lượng, phương án (mua, tái sử dụng, tự xây dựng) và ràng buộc;
+2. Đánh giá các giải pháp, xác định nguy cơ và giải quyết rủi ro (qua bản mẫu/mô phỏng);
+3. Phát triển và kiểm định sản phẩm ở mức tiếp theo;
+4. Kiểm duyệt kết quả và lập kế hoạch cho chu kỳ lặp tiếp theo.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1260,
-    questionText: 'Trong khung làm việc Scrum, sự kiện nào diễn ra vào cuối mỗi Sprint để đội ngũ nhìn lại quy trình phối hợp nội bộ (con người, công cụ, cách làm việc) và đề xuất cải tiến cho Sprint kế tiếp?',
+    questionText: 'Điểm mở rộng đặc trưng của Mô hình xoắn ốc WINWIN so với Mô hình xoắn ốc truyền thống là gì?',
     options: [
-      'Sprint Planning (Họp lập kế hoạch Sprint).',
-      'Daily Scrum (Họp đứng 15 phút hàng ngày).',
-      'Sprint Review (Buổi trình diễn và nghiệm thu phần tăng trưởng sản phẩm với khách hàng).',
-      'Sprint Retrospective (Họp nhìn lại / cải tiến quy trình Sprint).'
+      'Lược bỏ bước phân tích rủi ro kỹ thuật để tập trung tối ưu hóa tốc độ bàn giao bản mẫu giao diện.',
+      'Bổ sung bước xác định cổ đông, điều kiện thắng của mỗi bên và thương lượng thỏa hiệp cùng thắng đầu vòng xoắn.',
+      'Thay thế bốn góc phần tư của Boehm bằng bốn giai đoạn quản lý tuần tự Khởi đầu, Soạn thảo, Xây dựng, Chuyển giao.',
+      'Bắt buộc sử dụng các thành phần thương mại đóng gói sẵn COTS thay vì tự phát triển mã nguồn ở pha kỹ thuật.'
     ],
-    correctAnswerIndex: 3,
-    explanation: `💡 Kiến thức cốt lõi (Tránh nhầm giữa Sprint Review và Sprint Retrospective!):
-• Sprint Review: Xem xét SẢN PHẨM (Demo Increment vừa làm xong cho Stakeholders để lấy phản hồi cập nhật Backlog).
-• Sprint Retrospective: Xem xét QUY TRÌNH & CON NGƯỜI (Điều gì làm tốt? Điều gì vướng mắc? Cải tiến cách làm việc ở Sprint tới như thế nào?).`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình xoắn ốc WINWIN - SE2, trang 38-39):
+Mô hình xoắn ốc WINWIN nhằm đạt thỏa hiệp "cùng thắng" (win-win): khách hàng có phần mềm thỏa mãn yêu cầu chính, người phát triển có kinh phí thỏa đáng và thời gian hợp lý. Đầu mỗi vòng xoắn thực hiện 3 bước: Xác định cổ đông (stakeholders) -> Xác định điều kiện thắng của cổ đông -> Thỏa hiệp/hòa hợp điều kiện thắng.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1240,
-    questionText: 'Đối với một hệ thống phần mềm quy mô rất lớn và phức tạp (như hệ thống điều hành đô thị thông minh gồm cả phần cứng nhúng, lõi giao dịch ngân hàng và ứng dụng di động cho người dân), chiến lược chọn mô hình tiến trình nào đúng đắn nhất theo bài giảng?',
+    difficultyRating: 1245,
+    questionText: 'Mô hình phát triển đồng thời (Concurrent development model) tổ chức tiến trình dự án như thế nào và thường áp dụng cho loại ứng dụng nào?',
     options: [
-      'Bắt buộc ép tất cả các phân hệ phải dùng chung duy nhất mô hình Thác nước.',
-      'Kết hợp linh hoạt nhiều mô hình (Hybrid Process) cho từng phân hệ: ví dụ dùng Hình thức/Chữ V cho lõi an toàn cao, dùng Nguyên mẫu/Tiến hóa/Agile cho phân hệ giao diện người dùng hay thay đổi, dưới khung quản lý lặp tổng thể (như Spiral hoặc RUP).',
-      'Không cần mô hình tiến trình nào cả, chia nhóm tự viết code rồi ghép ngẫu nhiên.',
-      'Chỉ dùng mô hình Cleanroom cho giao diện quảng cáo di động.'
+      'Tổ chức mạng lưới các hoạt động đồng thời chuyển trạng thái theo sự kiện, thường dùng cho ứng dụng client/server.',
+      'Tổ chức các giai đoạn tuyến tính nối tiếp nghiêm ngặt theo tài liệu đóng băng, thường dùng cho xử lý dữ liệu theo lô.',
+      'Tổ chức chuỗi phiên bản mẫu thử giao diện liên tiếp rồi loại bỏ, thường dùng cho hệ thống thông tin văn phòng nhỏ.',
+      'Tổ chức biến đổi tuần tự các đặc tả toán học thành chương trình sạch lỗi, thường dùng cho hệ thống nhúng thời gian thực.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình phát triển đồng thời - SE2, trang 40):
+Mô hình phát triển đồng thời xác định một mạng lưới những hoạt động diễn ra đồng thời (network of concurrent activities), trong đó các sự kiện kích hoạt sự chuyển dịch trạng thái của từng hoạt động; cho bức tranh chính xác về hiện trạng dự án và rất hay dùng khi phát triển song song phần hệ thống & các thành phần trong ứng dụng client/server.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1230,
+    questionText: 'Mô hình hình thức (Formal model / CNPM phòng sạch - Cleanroom SE) thường được lựa chọn cho loại dự án nào và có điểm yếu chính là gì?',
+    options: [
+      'Dùng cho hệ thống quản lý nghiệp vụ vừa và nhỏ; điểm yếu là thiếu tài liệu thiết kế kiến trúc tổng thể.',
+      'Dùng cho phần mềm đòi hỏi độ an toàn rất cao; điểm yếu là tốn thời gian, phí đào tạo cao và khách hàng khó hiểu.',
+      'Dùng cho ứng dụng thương mại cần ra mắt nhanh; điểm yếu là cấu trúc mã nguồn dễ thoái hóa qua các vòng lặp.',
+      'Dùng cho hệ thống tích hợp thành phần COTS; điểm yếu là phụ thuộc vào nhà cung cấp thư viện bên thứ ba.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Kết hợp các mô hình phát triển - SE2 cuối chương):
-Thực tế các hệ thống lớn không dùng thuần khiết 1 mô hình duy nhất mà lai ghép (Hybrid):
-- Các hệ con đã rõ đặc tả hoặc an toàn cao -> Waterfall / V-Model / Formal.
-- Các hệ con tương tác người dùng UI chưa rõ yêu cầu -> Prototyping / Evolutionary / Agile.`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình hình thức - SE2, trang 45-46):
+Mô hình hình thức (còn gọi là CNPM phòng sạch - Cleanroom SE) dùng công cụ đặc tả toán học từ định nghĩa, phát triển đến kiểm chứng để phát hiện các lỗi khó, phù hợp cho hệ thống an toàn cao (y tế, hàng không...). Điểm yếu: tốn nhiều thời gian/công sức, chi phí đào tạo cao và khó áp dụng rộng rãi do đòi hỏi nền tảng toán học của cả kỹ sư lẫn khách hàng.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1215,
+    questionText: 'Một công ty phát triển ứng dụng di động thương mại cần thay đổi tính năng liên tục theo phản hồi nhanh từ thị trường sau mỗi 2 tuần. Mô hình nào phù hợp nhất?',
+    options: [
+      'Mô hình thác nước truyền thống với đặc tả đóng băng từ đầu.',
+      'Mô hình hình thức phòng sạch (Cleanroom SE).',
+      'Mô hình chữ V nghiêm ngặt hướng tài liệu.',
+      'Mô hình linh hoạt Agile (như Scrum hoặc Kanban).'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT):
+Các phương pháp Agile (Scrum, Kanban, XP) chia quá trình phát triển thành các chu kỳ lặp ngắn (Sprint), bàn giao liên tục phần mềm chạy được và đón nhận thay đổi yêu cầu linh hoạt dựa trên phản hồi thực tế của người dùng.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1200,
+    questionText: 'Trong mô hình Scrum, vai trò nào chịu trách nhiệm tối đa hóa giá trị sản phẩm và quản lý thứ tự ưu tiên của Product Backlog?',
+    options: [
+      'Scrum Master.',
+      'Product Owner.',
+      'Development Team.',
+      'System Tester.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+- Product Owner (PO): đại diện quyền lợi khách hàng/doanh nghiệp, quản lý và sắp xếp độ ưu tiên Product Backlog để tối đa hóa giá trị sản phẩm.
+- Scrum Master: người điều phối bảo đảm nhóm hiểu và tuân thủ quy trình Scrum, gỡ bỏ các rào cản.
+- Development Team: nhóm liên chức năng trực tiếp xây dựng phần tăng trưởng sản phẩm.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1185,
+    questionText: 'Trong khung làm việc Scrum, buổi họp nào được tổ chức ở cuối mỗi Sprint để đội ngũ nhìn lại quy trình phối hợp và đề xuất cách cải tiến cho Sprint kế tiếp?',
+    options: [
+      'Sprint Planning.',
+      'Daily Scrum.',
+      'Sprint Review.',
+      'Sprint Retrospective.'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+- Sprint Review: trình diễn sản phẩm tăng trưởng (Increment) để nhận phản hồi về mặt SẢN PHẨM từ các bên liên quan.
+- Sprint Retrospective: họp cải tiến nội bộ để xem xét lại QUY TRÌNH làm việc, công cụ và sự phối hợp con người cho Sprint tiếp theo.`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1010,
-    questionText: 'Sáu hoạt động kỹ thuật nền tảng có mặt trong hầu hết mọi tiến trình phát triển phần mềm (dù sắp xếp tuần tự hay lặp) bao gồm những hoạt động nào?',
+    difficultyRating: 1050,
+    questionText: 'Theo bài giảng Chương 2, sản phẩm bàn giao chính thức của ba hoạt động "Phân tích tính khả thi", "Kiểm thử" và "Mã hóa" lần lượt là gì?',
     options: [
-      'Nghiên cứu khả thi, Phân tích & đặc tả yêu cầu, Thiết kế, Mã hóa (Lập trình), Kiểm thử, Vận hành & Bảo trì.',
-      'Mua máy tính, Tuyển nhân sự, Quảng cáo, Bán lẻ, Kế toán, Thuế.',
-      'Chỉ gồm hai bước: Viết mã nguồn và Sửa lỗi khi khách hàng phàn nàn.',
-      'Vẽ giao diện, Cài cơ sở dữ liệu, Đổi mật khẩu, Sao lưu.'
+      'Tài liệu phát triển, báo cáo kiểm thử và chương trình.',
+      'Tài liệu thiết kế, tài liệu đặc tả yêu cầu và hợp đồng.',
+      'Chương trình, tài liệu phát triển và sơ đồ lớp.',
+      'Báo cáo kiểm thử, hướng dẫn sử dụng và đề án đấu thầu.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Các hoạt động phát triển phần mềm - SE2):
-Mọi mô hình tiến trình (Thác nước, Chữ V, Xoắn ốc, Lặp...) đều xoay quanh 6 hoạt động cốt lõi:
-1. Nghiên cứu khả thi -> Báo cáo khả thi,
-2. Phân tích & Đặc tả yêu cầu -> Tài liệu SRS,
-3. Thiết kế (Kiến trúc & Chi tiết) -> Tài liệu thiết kế SDD,
-4. Lập trình / Mã hóa -> Mã nguồn các mô-đun,
-5. Kiểm thử (Đơn vị, Tích hợp, Hệ thống) -> Báo cáo kiểm thử & PM đã kiểm chứng,
-6. Triển khai, Vận hành & Bảo trì.`
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động phát triển phần mềm - SE2, trang 4, 11, 12):
+Sản phẩm đầu ra của từng hoạt động trong slide:
+- Phân tích tính khả thi -> Tài liệu phát triển (báo cáo khả thi),
+- Phân tích & đặc tả yêu cầu -> Tài liệu đặc tả yêu cầu,
+- Thiết kế -> Tài liệu thiết kế,
+- Mã hóa & gỡ rối -> Chương trình,
+- Kiểm thử -> Báo cáo kiểm thử.`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 980,
-    questionText: 'Trong phương pháp phát triển linh hoạt Agile, một "User Story" (Câu chuyện người dùng) chuẩn thường được viết theo mẫu câu ba thành phần nào?',
+    difficultyRating: 1020,
+    questionText: 'Khái niệm "User Story" dùng để mô tả yêu cầu người dùng trong Agile thường được viết theo khuôn mẫu chuẩn nào?',
     options: [
-      'Khi [sự kiện X], nếu [điều kiện Y], thì gọi hàm [Z].',
-      'Là một [Vai trò người dùng], tôi muốn [Hành động/Tính năng], để đạt được [Lợi ích/Giá trị].',
-      'Bảng [A] nối khóa ngoại với bảng [B] theo quan hệ 1-nhiều.',
-      'Đầu vào [Input], Giải thuật [Algorithm], Độ phức tạp [O(n)].'
+      'Nếu điều kiện tiền đề A thỏa mãn thì hệ thống tự động kích hoạt chuỗi xử lý B.',
+      'Là một [vai trò], tôi muốn [hành động], để đạt được [lợi ích/mục đích].',
+      'Hệ thống cài đặt mô-đun nghiệp vụ X giao tiếp với kho dữ liệu Y qua giao diện Z.',
+      'Danh mục các thực thể dữ liệu, thuộc tính khóa chính và ràng buộc toàn vẹn tham chiếu.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi:
-Cấu trúc User Story chuẩn: "As a [Role], I want [Feature/Action], so that [Business Value/Benefit]". Cách viết này giữ trọng tâm vào đối tượng sử dụng và giá trị thực tế mang lại thay vì sa đà sớm vào chi tiết cài đặt kỹ thuật.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+User Story viết ngắn gọn từ góc nhìn giá trị mang lại cho người dùng theo mẫu: "Là một [vai trò], tôi muốn [hành động], để [lợi ích]" (As a [role], I want [action], so that [benefit]).`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 950,
-    questionText: 'Khi khách hàng chưa thể diễn đạt chính xác các yêu cầu chức năng và giao diện mong muốn ngay từ đầu dự án, mô hình phát triển nào giúp làm rõ yêu cầu trực quan và hiệu quả nhất?',
+    difficultyRating: 990,
+    questionText: 'Kỹ thuật phát triển nào tập trung vào việc xây dựng hệ thống phần mềm bằng cách lắp ghép các thành phần phần mềm độc lập đã được thiết kế và chuẩn hóa sẵn?',
     options: [
-      'Mô hình Thác nước (Waterfall) đóng băng yêu cầu ngay ngày đầu.',
-      'Mô hình Nguyên mẫu / Chế thử (Prototyping Model).',
-      'Mô hình Hình thức thuần toán học (Formal Methods).',
-      'Viết xong toàn bộ hệ thống sau 2 năm rồi mới hỏi ý kiến khách hàng.'
+      'Lập trình cực hạn theo cặp (Extreme programming).',
+      'Làm bản mẫu tiến hóa lặp (Evolutionary prototyping).',
+      'Kiến trúc dựa trên thành phần (Component-based architecture).',
+      'Kiểm thử hộp trắng đường cơ sở (Basis path testing).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình Nguyên mẫu):
-Prototyping dựng sớm một phiên bản mẫu thực nghiệm (có giao diện/luồng chính) để khách hàng trực tiếp trải nghiệm và góp ý, xóa bỏ nhanh nhất khoảng cách hiểu lầm và sự mơ hồ trong yêu cầu ban đầu.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Slide SE2 trang 41-43):
+Kiến trúc/mô hình dựa trên thành phần (Component-based architecture / CBSE) tái sử dụng có hệ thống các thành phần có sẵn từ thư viện hoặc COTS (giúp tiết kiệm đáng kể thời gian và chi phí phát triển).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 960,
+    questionText: 'Theo bài giảng Chương 2, hoạt động "Mã hóa" (Coding) ngoài việc viết lệnh bằng ngôn ngữ lập trình còn bao gồm các công việc kỹ thuật nào sau đây?',
+    options: [
+      'Viết tài liệu mã nguồn, tuân thủ chuẩn lập trình, lập trình theo cặp và quản lý phiên bản.',
+      'Phân tích tính khả thi kinh tế, thương lượng điều khoản hợp đồng và lập dự toán ngân sách.',
+      'Xác định phạm vi nghiệp vụ, xây dựng sơ đồ ngữ cảnh mức 0 và thẩm định tài liệu yêu cầu.',
+      'Xây dựng kiến trúc phân lớp tổng thể, lựa chọn mẫu kiến trúc hệ thống và kiểm thử chấp nhận.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mã hóa và gỡ rối - SE2, trang 11):
+Slide 11 lưu ý rõ: Mã hóa không đơn thuần chỉ là gõ lệnh lập trình, mà còn bao gồm viết tài liệu, chèn kiểm tra bất biến (insertions/invariants), tuân thủ chuẩn lập trình (coding standards), lập trình theo cặp (pair programming), sử dụng công cụ và quản lý phiên bản.`
   }
 ];

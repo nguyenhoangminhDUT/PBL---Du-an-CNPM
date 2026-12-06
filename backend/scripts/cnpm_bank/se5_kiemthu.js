@@ -1,369 +1,492 @@
-// Chuyên đề SE5: Kiểm thử phần mềm (Slide SE7-Software_Testing.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE5: Kiểm thử phần mềm (Bám sát 100% Slide SE7-Software_Testing.pdf - TS. Lê Thị Mỹ Hạnh & Đề thi chuẩn DUT 17-4-2026.docx)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
-    difficultyRating: 1710,
-    questionText: 'Cho đoạn mã hàm ngôn ngữ C dưới đây:\n```c\nint compute(int a, int b, int n) {\n    int sum = 0;\n    while (n > 0) {\n        if (a > 0 && b > 0) {\n            sum += a + b;\n        } else if (a < 0) {\n            sum -= a;\n        }\n        n--;\n    }\n    return sum;\n}\n```\nTheo phương pháp Kiểm thử đường dẫn cơ sở (Basis Path Testing) của Thomas McCabe (tính mỗi điều kiện đơn trong biểu thức kết hợp `&&` là một nút vị từ riêng), Độ phức tạp chu trình `V(G)` (Cyclomatic Complexity) và số đường dẫn độc lập tuyến tính tối thiểu cần kiểm thử của hàm `compute` là bao nhiêu?',
-    options: [
-      'V(G) = 3 đường độc lập.',
-      'V(G) = 5 đường độc lập (vì có 4 điều kiện vị từ đơn `P = 4`: `n > 0`, `a > 0`, `b > 0`, `a < 0` nên `V(G) = P + 1 = 5`).',
-      'V(G) = 8 đường độc lập.',
-      'V(G) = 2 đường độc lập.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Công thức vàng tính nhanh Độ phức tạp Cyclomatic \`V(G)\` của McCabe (Slide Hộp trắng - SE7):
-Có 3 cách tính cho cùng một đáp số chính xác:
-1. Theo nút vị từ đơn \`P\`: \`V(G) = P + 1\` (lưu ý: điều kiện ghép \`A && B\` hoặc \`A || B\` tách thành 2 nút quyết định đơn!).
-   Đếm trong code: (1) \`n > 0\`, (2) \`a > 0\`, (3) \`b > 0\`, (4) \`a < 0\` -> \`P = 4\` => \`V(G) = 4 + 1 = 5\`!
-2. Theo cạnh \`E\` và đỉnh \`N\` trên Đồ thị luồng điều khiển (CFG): \`V(G) = E - N + 2\`.
-3. Theo miền phẳng: \`V(G) = Số vùng kín + 1 vùng bao ngoài\`.
-✅ Ý nghĩa kiểm thử: \`V(G) = 5\` chính là **cận trên của số ca kiểm thử (5 đường độc lập cơ sở)** cần thiết để đảm bảo 100% mọi câu lệnh và mọi nhánh điều kiện đều được thực thi ít nhất 1 lần!`
-  },
-  {
-    difficulty: 'hard',
-    difficultyRating: 1695,
-    questionText: 'Xét đoạn mã có lỗi chia cho 0 tiềm ẩn (ví dụ kinh điển trong bài giảng Kiểm thử hộp trắng của TS. Lê Thị Mỹ Hạnh):\n```c\nif (x > 0) {\n    x = x + 1;\n}\ny = 100 / x;\n```\nNếu người kiểm thử chỉ chạy duy nhất 1 ca kiểm thử `TC1: x = 1`, nhận định nào sau đây về mức độ bao phủ hộp trắng đạt được và khả năng phát hiện lỗi là CHÍNH XÁC NHẤT?',
-    options: [
-      '`TC1 (x = 1)` chỉ đạt 50% Bao phủ câu lệnh (Statement Coverage) và phát hiện được lỗi chia cho 0.',
-      '`TC1 (x = 1)` đã đạt ĐỦ 100% Bao phủ câu lệnh / phủ đỉnh (Statement Coverage) vì mọi dòng lệnh đều đã chạy qua, NHƯNG chỉ đạt 50% Bao phủ nhánh / phủ cung (Branch/Edge Coverage) do bỏ sót cung rỗng `False (x <= 0)` nên KHÔNG phát hiện được lỗi chia cho 0 khi `x = 0`!',
-      '`TC1 (x = 1)` đã đạt 100% Bao phủ nhánh (Branch Coverage) và chứng minh đoạn mã không có lỗi.',
-      'Bao phủ câu lệnh luôn mạnh hơn Bao phủ nhánh trong mọi trường hợp.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 BẪY KINH ĐIỂN SỐ 1 TRONG ĐỀ THI KIỂM THỬ HỘP TRẮNG:
-Với cấu trúc \`if\` KHUYẾT \`else\`:
-- Khi cho \`x = 1\`: điều kiện \`x > 0\` đúng -> chạy \`x = x + 1\` (x thành 2) -> chạy \`y = 100 / 2 = 50\`. Cả 3 dòng lệnh trong chương trình ĐỀU ĐÃ ĐƯỢC CHẠY QUA -> Đạt **100% Phủ câu lệnh (Statement/Node Coverage)**!
-- Thế nhưng nhánh \`False\` (cạnh nối tắt từ \`x > 0\` xuống thẳng \`y = 100 / x\` khi \`x <= 0\`) chưa hề được đi qua -> Mới đạt **50% Phủ nhánh/cung (Branch/Edge Coverage)** và bỏ lọt lỗi nghiêm trọng \`x = 0\` gây \`ZeroDivisionError\`!
-👉 Kết luận bắt buộc nhớ: **Phủ nhánh (C1) MẠNH HƠN Phủ câu lệnh (C0)** (100% C1 chắc chắn kéo theo 100% C0, chiều ngược lại SAI).`
-  },
-  {
-    difficulty: 'hard',
     difficultyRating: 1680,
-    questionText: 'Xét đoạn chương trình gồm hai câu lệnh rẽ nhánh độc lập nối tiếp nhau:\n```c\nif (a > 0)\n    x = x + 1;\nelse\n    x = x - 1;\n\nif (b > 0)\n    y = 10 / x;\nelse\n    y = 0;\n```\nCần tối thiểu bao nhiêu ca kiểm thử để đạt **100% Bao phủ nhánh (Branch Coverage)** và tối thiểu bao nhiêu ca kiểm thử để đạt **100% Bao phủ lộ trình (Path Coverage)** trên đồ thị luồng điều khiển?',
+    questionText: 'Xét đoạn lệnh ví dụ trong bài giảng Kiểm thử hộp trắng: if (x <> 0) then x := 1; y := 1 / x; Nếu chỉ thực hiện một ca kiểm thử duy nhất với đầu vào x = 2, nhận định nào sau đây về mức độ bao phủ và khả năng phát hiện lỗi là ĐÚNG?',
     options: [
-      'Cần 4 ca kiểm thử cho Bao phủ nhánh và 2 ca kiểm thử cho Bao phủ lộ trình.',
-      'Chỉ cần tối thiểu **2 ca kiểm thử** để đạt 100% Bao phủ nhánh (ví dụ `TC1: a>0, b>0` và `TC2: a<=0, b<=0`), nhưng cần tối thiểu **4 ca kiểm thử** (`2 × 2 = 4` tổ hợp đường đi: `TT, TF, FT, FF`) để đạt 100% Bao phủ lộ trình (nhờ đó mới bắt được đường chéo `a<=0` kết hợp `b>0` khi `x` ban đầu bằng `1` làm `x = 0` gây chia cho 0!).',
-      'Chỉ cần 1 ca kiểm thử là đạt 100% cả Bao phủ nhánh lẫn Bao phủ lộ trình.',
-      'Số lộ trình của đoạn mã trên là vô hạn nên không thể đạt 100% Bao phủ lộ trình.'
+      'Chưa đạt tiêu chuẩn phủ tất cả các đỉnh câu lệnh, nhưng đã phát hiện được lỗi chia cho 0.',
+      'Đạt tiêu chuẩn phủ tất cả các đỉnh câu lệnh, nhưng chưa phủ hết các cung nên sót lỗi chia cho 0.',
+      'Đạt đồng thời tiêu chuẩn phủ tất cả các cung rẽ nhánh và phủ tất cả các lộ trình thực thi.',
+      'Chưa đạt phủ các đỉnh nhưng đã đạt phủ tất cả các cung vì biểu thức điều kiện nhận giá trị đúng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 BẪY KINH ĐIỂN SỐ 2 (Phủ nhánh vs Phủ lộ trình - Slide SE7):
-- Với 2 khối \`if-else\` nối tiếp:
-  • **100% Phủ nhánh (Branch Coverage)**: Chỉ cần **2 test case** đi 2 nhánh song song \`(True, True)\` và \`(False, False)\` là cả 4 cạnh rẽ nhánh đều đã được duyệt! Tuy nhiên nếu ban đầu \`x = 1\`, tổ hợp nguy hiểm \`(a <= 0 [False] → x = 1 - 1 = 0)\` đi kèm \`(b > 0 [True] → y = 10 / 0!)\` nằm trên đường chéo \`(False, True)\` bị bỏ lọt!
-  • **100% Phủ lộ trình (Path Coverage)**: Phải duyệt hết mọi tổ hợp đường đi từ đầu đến cuối = \`2 × 2 = 4\` test cases (\`TT, TF, FT, FF\`), bắt gọn lỗi trên đường chéo \`FT\`!
-👉 Thứ tự độ mạnh tăng dần: **Phủ đỉnh (Câu lệnh) < Phủ cung (Nhánh) < Phủ lộ trình (Path)**.`
+    explanation: `💡 Kiến thức giáo trình (Slide Đồ thị luồng điều khiển - Các tiêu chuẩn bao phủ - SE7 Kiểm thử):
+Đây chính là ví dụ kinh điển trên slide của TS. Lê Thị Mỹ Hạnh minh họa điểm yếu của tiêu chuẩn "Phủ tất cả các đỉnh / lệnh":
+- Với x = 2 (x <> 0 đúng): chương trình thực hiện lệnh x := 1 rồi thực hiện y := 1/x = 1. MỌI câu lệnh (đỉnh) trong đoạn mã đều đã chạy qua ít nhất 1 lần -> Đạt 100% Phủ tất cả các đỉnh!
+- Tuy nhiên cung rỗng (nhánh sai khi x = 0 đi thẳng xuống y := 1/x) chưa được duyệt -> Chưa đạt Phủ tất cả các cung, dẫn đến bỏ lọt lỗi chia cho 0!
+⚠️ Nhớ kỹ: Phủ tất cả các cung kéo theo phủ tất cả các đỉnh (chiều ngược lại không đúng).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1665,
-    questionText: 'Xét biểu thức quyết định kết hợp `if (A && B)` trong ngôn ngữ có đánh giá ngắn mạch hoặc không ngắn mạch. Nếu bộ kiểm thử chỉ gồm 2 ca: `TC1: (A = True, B = True)` và `TC2: (A = False, B = True)`, bộ kiểm thử này đã thỏa mãn tiêu chí nào và VI PHẠM tiêu chí nào?',
+    questionText: 'Theo bài giảng Kiểm thử phần mềm về 4 tiêu chuẩn bao phủ trên Đồ thị luồng điều khiển (ĐTLĐK), hạn chế riêng cần lưu ý của tiêu chuẩn "Phủ tất cả các quyết định" là gì?',
     options: [
-      'Vi phạm Bao phủ nhánh nhưng thỏa mãn Bao phủ điều kiện con.',
-      'Đã đạt 100% Bao phủ quyết định / nhánh (vì toàn bộ `A && B` đã nhận cả `True` ở `TC1` lẫn `False` ở `TC2`), NHƯNG VI PHẠM Bao phủ điều kiện con (Condition Coverage) vì điều kiện đơn `B` luôn bằng `True` và chưa bao giờ được kiểm tra với giá trị `False`!',
-      'Đã đạt 100% Bao phủ đa điều kiện (Multiple Condition Coverage).',
-      'Chưa đạt cả Bao phủ câu lệnh lẫn Bao phủ nhánh.'
+      'Không đảm bảo tất cả các câu lệnh trong chương trình được thực thi ít nhất một lần.',
+      'Không kiểm tra hết các giá trị chân lý đúng/sai của các biểu thức điều kiện con thành phần.',
+      'Không phát hiện được một số lỗi phát sinh trong trường hợp không thực thi thân vòng lặp (lặp 0 lần).',
+      'Chỉ áp dụng được cho giai đoạn kiểm thử hợp thức hóa hệ thống mà không dùng được cho kiểm thử đơn vị.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Phân biệt rạch ròi Decision (Branch) Coverage vs Condition Coverage (Slide Hộp trắng - SE7):
-• Bao phủ quyết định / nhánh (Decision Coverage): Chỉ quan tâm kết quả CHUNG CUỘC của cả biểu thức \`(A && B)\` có đủ \`True\` và \`False\` chưa. Ở đây \`TC1 -> True\`, \`TC2 -> False\` => ĐẠT 100%!
-• Bao phủ điều kiện con (Condition Coverage): Đòi hỏi TỪNG điều kiện nguyên tử (\`A\` và \`B\`) đều phải nhận ít nhất 1 lần \`True\` và 1 lần \`False\`. Ở đây \`B\` chỉ nhận \`True\` ở cả 2 TC => KHÔNG ĐẠT!
-• Bao phủ đa điều kiện (Multiple Condition): Đòi hỏi đủ \`2^2 = 4\` tổ hợp \`(TT, TF, FT, FF)\`.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Các tiêu chuẩn bao phủ trên ĐTLĐK - SE7 Kiểm thử):
+So sánh 4 mức bao phủ trong slide bài giảng:
+1. Phủ tất cả các đỉnh/lệnh: yếu nhất, bỏ sót lỗi rẽ nhánh khuyết nhánh else.
+2. Phủ tất cả các cung: mạnh hơn phủ đỉnh, nhưng chưa xét hết các biểu thức con trong điều kiện ghép (and/or).
+3. Phủ tất cả các quyết định: phủ mọi cung đồng thời mọi biểu thức điều kiện con đều nhận đủ True/False; TUY NHIÊN slide chỉ rõ hạn chế: có thể không phát hiện lỗi khi KHÔNG thực thi vòng lặp (0 lần lặp).
+4. Phủ tất cả các lộ trình: mạnh nhất nhưng gặp khó khăn khi vòng lặp có số lần lặp lớn/vô hạn (thực tế thường thử trường hợp không lặp và lặp n = 1 lần).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1650,
-    questionText: 'Một màn hình nhập liệu có 2 biến đầu vào độc lập: `tuoi` thuộc đoạn số nguyên `[18, 60]` và `luong` thuộc đoạn `[5, 50]` (triệu đồng). Theo kỹ thuật Kiểm thử hộp đen **Phân tích giá trị biên tiêu chuẩn (Standard Boundary Value Analysis - BVA)** (giữ một biến ở giá trị trung tâm `nominal` và cho biến kia lần lượt nhận `min, min+, nom, max-, max`), số lượng ca kiểm thử tối thiểu cần thiết là bao nhiêu (và nếu mở rộng sang **Kiểm thử biên mạnh / Robustness BVA** thêm `min-, max+` thì là bao nhiêu)?',
+    questionText: 'Theo bài giảng Kiểm thử phần mềm, ba công thức tương đương dùng để tính Độ phức tạp Cyclomat (C) của McCabe trên Đồ thị luồng điều khiển là gì?',
     options: [
-      'Tiêu chuẩn là `2 × 5 = 10` ca; Biên mạnh là `2 × 7 = 14` ca.',
-      'Tiêu chuẩn là `4n + 1 = 4(2) + 1 = 9` ca kiểm thử; Biên mạnh (Robustness BVA) là `6n + 1 = 6(2) + 1 = 13` ca kiểm thử.',
-      'Tiêu chuẩn là `5^2 = 25` ca; Biên mạnh là `7^2 = 49` ca.',
-      'Tiêu chuẩn là `2n = 4` ca; Biên mạnh là `6` ca.'
+      'Số lượng vòng cơ sở; hoặc (Số cạnh + Số đỉnh - 2); hoặc (Số đỉnh điều kiện × 2).',
+      'Số lượng vòng (miền); hoặc (Số cạnh - Số đỉnh + 2); hoặc (Số đỉnh điều kiện + 1).',
+      'Số dòng mã nguồn chia 10; hoặc (Số đỉnh - Số cạnh + 2); hoặc (Số biến đầu vào + 1).',
+      'Số hàm con được gọi; hoặc (Số cạnh × Số đỉnh); hoặc (Số đỉnh điều kiện - 1).'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Công thức tính nhanh số Test Case Giá trị biên BVA cho \`n\` biến độc lập (giả định lỗi đơn - Single fault assumption, Slide Hộp đen SE7):
-1. **BVA chuẩn (Standard BVA)**: Mỗi biến thử 5 mốc \`{min, min+, nom, max-, max}\` khi các biến khác giữ ở \`nom\`. Vì điểm tâm \`(nom, nom, ...)\` trùng nhau nên không đếm lặp:
-   👉 **Số TC = \`4n + 1\`** -> Với \`n = 2\`: \`4 × 2 + 1 = 9\` ca! (Cụ thể: \`(39, 5), (39, 6), (39, 27), (39, 49), (39, 50), (18, 27), (19, 27), (59, 27), (60, 27)\`).
-2. **Robustness BVA (thêm biên không hợp lệ sát mép \`min-\` và \`max+\`)**: Mỗi biến thêm 2 mốc ngoài biên ->
-   👉 **Số TC = \`6n + 1\`** -> Với \`n = 2\`: \`6 × 2 + 1 = 13\` ca!
-(Lưu ý: \`5^n = 25\` và \`7^n = 49\` là Worst-case BVA khi bỏ giả định lỗi đơn).`
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm thử đường dẫn cơ sở - Độ phức tạp Cyclomat - SE7 Kiểm thử):
+Giáo trình trình bày đúng 3 cách tính Độ phức tạp Cyclomat C của McCabe cho đồ thị luồng điều khiển G(V, E):
+1. C = Số lượng vòng / vùng khép kín trên đồ thị phẳng,
+2. C = Số cạnh (E) - Số đỉnh (N) + 2,
+3. C = Số đỉnh điều kiện (P) + 1.
+Giá trị C xác định số lượng đường dẫn độc lập cơ sở tối đa cần thiết kế ca kiểm thử.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1635,
-    questionText: 'Theo bài giảng Kiểm thử phần mềm SE7 về biểu diễn Đồ thị luồng điều khiển (CFG) bằng **Biểu thức chính quy của các cung đường đi**, nếu khối lệnh tuần tự nối tiếp là `ab` và khối rẽ nhánh `if-then-else` là `b(a + d)c`, thì biểu thức chính quy nào biểu diễn tập hợp mọi lộ trình qua cấu trúc vòng lặp `while (điều_kiện) do { thân_lặp }` (với `a` là cung vào nút điều kiện, `b` là cung vào thân lặp khi Đúng, `c` là cung quay lại điều kiện sau thân lặp, và `d` là cung thoát vòng lặp khi Sai)?',
+    questionText: 'Khi biểu diễn Đồ thị luồng điều khiển bằng biểu thức chính quy của các cung đường đi trong bài giảng Kiểm thử, ba cấu trúc cơ bản "Tuần tự", "Rẽ nhánh if-then-else" và "Lặp while" có dạng biểu thức đặc trưng lần lượt là gì?',
     options: [
-      '`abcd` (chỉ chạy đúng 1 lần duy nhất).',
-      '`a(bc)*d` hoặc `ab(cb)*d` tùy cách đánh nhãn cung: trong đó dấu sao Kleene `(...) *` biểu diễn việc lặp lại chu trình thân vòng lặp **từ 0 lần (thoát ngay khi điều kiện sai lần đầu) đến N lần** trước khi đi ra cung thoát `d`!',
-      '`a + b + c + d` (chọn ngẫu nhiên 1 trong 4 cung).',
-      '`a(bc)+` (không có cung thoát khỏi vòng lặp).'
+      'Tuần tự: a + b; Rẽ nhánh: ab; Lặp: a* + b*.',
+      'Tuần tự: ab; Rẽ nhánh: b(a + d)c; Lặp: ab(cb)*d.',
+      'Tuần tự: (ab)*; Rẽ nhánh: a - b; Lặp: a / b.',
+      'Tuần tự: a + b + c; Rẽ nhánh: abc; Lặp: a + d.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi trực tiếp từ Slide CFG & Biểu thức đường đi của TS. Lê Thị Mỹ Hạnh (SE7):
-- Nối tiếp (Sequence): \`a · b\` (\`ab\`)
-- Rẽ nhánh (Selection \`if-else\`): nhánh cộng \`a + d\` (đi qua \`a\` HOẶC \`d\`), ghép đầu/cuối thành \`b(a + d)c\`.
-- Vòng lặp (Iteration \`while\`): Toán tử bao đóng Kleene \`*\` biểu diễn lặp \`0, 1, 2, ...\` lần! Đặc biệt với \`while\`, trường hợp lặp **0 lần** (vào \`a\` rồi thoát thẳng ra \`d\` khi điều kiện sai ngay từ đầu -> đường \`ad\`) cực kỳ quan trọng khi thiết kế Loop Testing!`
+    explanation: `💡 Kiến thức giáo trình (Slide Đồ thị luồng điều khiển - Biểu thức chính quy - SE7 Kiểm thử):
+Ký pháp biểu thức đường đi nguyên văn trong bài giảng:
+- Cấu trúc nối tiếp / tuần tự: ghép tích các cung liên tiếp -> ab.
+- Cấu trúc rẽ nhánh (if-then-else): vào cung b, rẽ một trong hai nhánh (a hoặc d ký hiệu dấu +), rồi hội tụ ra cung c -> b(a + d)c.
+- Cấu trúc lặp: vào a, kiểm tra b, lặp chu trình thân-quay-lại (cb)* không hoặc nhiều lần rồi thoát ra cung d -> ab(cb)*d.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1620,
-    questionText: 'Theo chuẩn thuật ngữ IEEE trong bài giảng Kiểm thử phần mềm SE7, hãy phân biệt chính xác mối quan hệ nhân – quả giữa 3 khái niệm: **Sai sót (`Error / Mistake`)**, **Khiếm khuyết / Lỗi mã (`Fault / Defect / Bug`)** và **Hỏng hóc / Sự cố (`Failure`)**, đồng thời cho biết một `Fault` nằm trong mã nguồn có LUÔN LUÔN gây ra `Failure` không?',
+    questionText: 'Hãy chỉ ra phát biểu SAI theo bài giảng Kiểm thử phần mềm khi so sánh các chiến lược kiểm thử (Đơn vị, Tích hợp, Hợp thức hóa / Hệ thống, Hồi quy):',
     options: [
-      '`Failure` của lập trình viên tạo ra `Fault`, rồi `Fault` biến thành `Error`; mọi `Fault` luôn làm sập hệ thống ngay khi biên dịch.',
-      'Con người mắc **Sai sót nhận thức (`Error / Mistake`)** khi phân tích/lập trình → dẫn tới cài một **Khiếm khuyết tĩnh (`Fault / Defect`)** nằm trong mã nguồn/tài liệu → khi chạy chương trình gặp đúng dữ liệu kích hoạt `Fault` đó làm kết quả thực tế sai khác đặc tả thì biểu hiện ra ngoài thành **Hỏng hóc (`Failure`)**. Một `Fault` nằm ở nhánh lệnh chưa từng được thực thi sẽ CHƯA gây ra `Failure`!',
-      'Ba thuật ngữ `Error`, `Fault`, `Failure` hoàn toàn giống hệt nhau không có sự phân biệt.',
-      '`Error` chỉ xảy ra ở phần cứng, còn `Failure` là lỗi chính tả trong tài liệu.'
+      'Kiểm thử đơn vị xây dựng dữ liệu thử dựa trên tài liệu thiết kế mô-đun và có thể kết hợp cả hộp đen, hộp trắng lẫn kiểm thử tĩnh.',
+      'Kiểm thử tích hợp xây dựng dữ liệu thử dựa trên thiết kế tổng thể nhằm phát hiện lỗi giao tiếp giữa các thành phần.',
+      'Kiểm thử hợp thức hóa (kiểm thử hệ thống) dựa trên yêu cầu người sử dụng và ưu tiên dùng kỹ thuật kiểm thử hộp trắng để duyệt mã nguồn.',
+      'Kiểm thử hồi quy tái sử dụng các bộ dữ liệu thử ở các giai đoạn trước để phát hiện lỗi mới phát sinh sau khi chỉnh sửa phần mềm.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Chuỗi nhân quả 3 mắt xích chuẩn IEEE 610.12 cực hay hỏi trong đề trắc nghiệm SE7:
-👤 **Con người nhầm lẫn (\`Error / Mistake\`)**
-   ⬇️ *(ghi vào sản phẩm)*
-📄 **Lỗi/Khiếm khuyết tĩnh trong code/SRS (\`Fault / Defect / Bug\`)**
-   ⬇️ *(chạy chương trình chạm đúng trạng thái kích hoạt)*
-💥 **Sự cố/Hỏng hóc hành vi quan sát được (\`Failure\`)**!
-⚠️ Hai lưu ý bẫy đề thi:
-1. Có \`Fault\` chưa chắc đã nổ thành \`Failure\` (nếu nhánh chứa \`Fault\` chưa bao giờ chạy tới, hoặc tình cờ phép toán sau triệt tiêu sai lệch).
-2. Mọi \`Failure\` phần mềm đều bắt nguồn từ ít nhất một \`Fault\`!`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động / Chiến lược kiểm thử - SE7 Kiểm thử):
+Slide "Kiểm thử hợp thức hóa (kiểm thử hệ thống)" của TS. Lê Thị Mỹ Hạnh ghi chú nguyên văn rất rõ:
+- Tiến hành sau kiểm thử tích hợp;
+- Dữ liệu thử dựa vào YÊU CẦU NGƯỜI SỬ DỤNG;
+- CHỈ SỬ DỤNG KỸ THUẬT KIỂM THỬ HỘP ĐEN (tuyệt đối không dùng hộp trắng ở mức này!), và nên thực hiện trong môi trường thực tế. Do đó phương án C nói ưu tiên dùng hộp trắng là SAI.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1605,
-    questionText: 'So sánh quan điểm định nghĩa Kiểm thử phần mềm kinh điển của **Glenford J. Myers (1979)** với tâm lý thông thường của người lập trình: theo Myers, khi nào một ca kiểm thử (Test case) được đánh giá là "một ca kiểm thử TỐT" và "một lần chạy kiểm thử THÀNH CÔNG"?',
+    questionText: 'Theo định nghĩa của Boehm về quy trình V&V, sự khác biệt bản chất nhất giữa Xác minh (Verification) và Hợp thức hóa / Thẩm định (Validation) là gì?',
     options: [
-      'Ca kiểm thử tốt là ca dễ nhất giúp chương trình chạy êm xuôi không báo bất kỳ lỗi nào để chứng minh phần mềm sạch lỗi 100%.',
-      'Theo Myers: "Kiểm thử là quá trình thực thi chương trình với mục đích TÌM RA LỖI"; một ca kiểm thử tốt là ca có **xác suất cao phát hiện ra lỗi chưa từng biết**, và một ca kiểm thử **THÀNH CÔNG** là ca **làm bộc lộ được lỗi mới** (chứ không phải ca chạy qua không thấy lỗi)!',
-      'Ca kiểm thử thành công là ca tự động sửa luôn mã nguồn bị hỏng.',
-      'Kiểm thử có thể chứng minh tuyệt đối phần mềm hoàn toàn không còn bất kỳ lỗi tiềm ẩn nào.'
+      'Xác minh đánh giá hiệu năng tải cực đại của hệ thống; Hợp thức hóa đánh giá tính nhất quán của sơ đồ kiến trúc.',
+      'Xác minh kiểm tra sản phẩm tuân thủ đúng đặc tả giai đoạn trước; Hợp thức hóa kiểm tra sản phẩm đáp ứng đúng nhu cầu thực của người dùng.',
+      'Xác minh chỉ thực hiện một lần ở giai đoạn kiểm thử chấp nhận; Hợp thức hóa chỉ thực hiện tĩnh trên mã nguồn từng mô-đun.',
+      'Xác minh kiểm tra xem có xây dựng đúng sản phẩm khách hàng cần không; Hợp thức hóa kiểm tra cú pháp lệnh có đúng chuẩn ngôn ngữ không.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Định nghĩa đảo ngược tư duy nổi tiếng của Glenford Myers (Slide Mở đầu SE7) & Tiên đề Dijkstra:
-- **IEEE**: Kiểm thử nhằm đánh giá/xác nhận hệ thống có thỏa mãn yêu cầu đặc tả hay không.
-- **Myers (1979)**: Kiểm thử là tiến trình chạy chương trình với ý định **TÌM LỖI**!
-  • Test case TỐT = có khả năng cao tìm ra lỗi chưa phát hiện.
-  • Test case THÀNH CÔNG = TÌM RA ĐƯỢC LỖI! (Nếu chạy test không thấy lỗi mà mừng gọi là "thành công" thì vô thức ta sẽ chọn toàn dữ liệu dễ!).
-- **Tiên đề Dijkstra**: Kiểm thử chỉ có thể chứng minh **sự hiện diện của lỗi**, KHÔNG BAO GIỜ chứng minh được **sự vắng mặt hoàn toàn của lỗi**!`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7 Kiểm thử):
+- Xác minh (Verification): sản phẩm có tuân thủ đúng đặc tả yêu cầu/thiết kế kỹ thuật đã đặt ra không ("Are we building the product right?").
+- Hợp thức hóa / Xác nhận (Validation): sản phẩm xây dựng xong có thực sự đúng là thứ người dùng cần trong thực tế không ("Are we building the right product?").`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1585,
-    questionText: 'Kỹ thuật **Kiểm thử đột biến (`Mutation Testing`)** trong kiểm thử hộp trắng hoạt động theo cơ chế nào và nhằm mục đích đánh giá đối tượng nào?',
+    difficultyRating: 1590,
+    questionText: 'Hãy chỉ ra phát biểu SAI về bản chất, mục tiêu và phạm vi của quy trình V&V (Verification and Validation) và Quá trình kiểm thử phần mềm:',
     options: [
-      'Cố tình thay đổi ngẫu nhiên yêu cầu của khách hàng hàng tuần để kiểm tra sức chịu đựng của quản lý dự án.',
-      'Cố tình tạo ra nhiều phiên bản chương trình bị cài lỗi nhỏ (gọi là các `Mutants`, ví dụ đổi toán tử `>` thành `>=`, `+` thành `-`) rồi cho bộ Test Case hiện tại chạy trên các `Mutants` đó: nếu bộ Test Case làm `Mutant` cho kết quả khác bản gốc (giết được Mutant - `Killed`) thì bộ Test Case mạnh; ngược lại nếu `Mutant` sống sót (`Survived`) thì chứng tỏ **bộ Test Case hiện tại còn yếu và thiếu ca kiểm thử**!',
-      'Dùng giải thuật di truyền để tự động thiết kế giao diện người dùng.',
-      'Kiểm tra xem phần mềm có bị nhiễm virus tự biến đổi mã hay không.'
+      'Kiểm thử phần mềm là một hoạt động thành phần nằm bên trong quy trình tổng thể V&V.',
+      'Quá trình kiểm thử cần có tính chọn lọc, tập trung vào các thành phần có mật độ rủi ro cao.',
+      'Mục đích của kiểm thử là chứng minh bằng thực nghiệm rằng phần mềm hoàn toàn không còn bất kỳ lỗi nào.',
+      'Không tồn tại thuật toán tổng quát nào có thể chứng minh sự đúng đắn hoàn toàn cho mọi chương trình bất kỳ.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Kiểm thử đột biến - Mutation Testing, SE7):
-Câu hỏi bẫy hay gặp nhất: *"Mutation Testing dùng để kiểm tra cái gì?"*
-👉 Đáp án: Dùng để **ĐÁNH GIÁ CHẤT LƯỢNG / ĐỘ ĐẦY ĐỦ CỦA BỘ CA KIỂM THỬ (Test Suite)** ("Test the tests")!
-- Nếu một \`Mutant\` không tương đương mà vẫn vượt qua toàn bộ Test Suite hiện có (\`Survived\`), nghĩa là Test Suite đang bị lọt lưới và cần bổ sung thêm Test Case mới để giết \`Mutant\` đó.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Khó khăn kỹ thuật SE7):
+Không thể kiểm thử "vét cạn" mọi tổ hợp đầu vào và cũng không tồn tại thuật toán vạn năng chứng minh mọi chương trình hoàn toàn sạch lỗi. Mục tiêu của kiểm thử là PHÁT HIỆN LỖI (chứng minh sự có mặt của lỗi), chứ không thể chứng minh phần mềm hoàn toàn không có lỗi!`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1565,
-    questionText: 'Trong nhóm các kỹ thuật **Kiểm thử tĩnh (`Static Testing` / Phân tích tĩnh)** được giới thiệu ở bài giảng SE7, kỹ thuật **Thực thi ký hiệu (`Symbolic Execution`)** kiểm tra chương trình bằng cách nào?',
+    difficultyRating: 1575,
+    questionText: 'Trong kỹ thuật kiểm thử phần mềm, Nguyên lý Pareto (Quy tắc 80/20) được phát biểu như thế nào để giúp tối ưu hóa nguồn lực tìm lỗi?',
     options: [
-      'Biên dịch chương trình sang mã máy rồi chạy thử với hàng triệu số ngẫu nhiên.',
-      'Không chạy chương trình với các con số cụ thể mà gán các **ký hiệu đại số** (như `X, Y, Z`) cho biến đầu vào, lần theo các nhánh lệnh để biểu diễn giá trị các biến dưới dạng biểu thức đại số và điều kiện đường đi (`Path condition`), từ đó kiểm chứng tính đúng đắn hoặc phát hiện nhánh không bao giờ tới được (`Dead code`).',
-      'Đếm số dòng chú thích trong tệp mã nguồn.',
-      'Cho khách hàng dùng thử giao diện nguyên mẫu.'
+      'Khoảng 80% tổng số lỗi tìm thấy trong hệ thống thường tập trung ở khoảng 20% số lượng mô-đun chương trình.',
+      'Khoảng 80% tổng chi phí dự án dành cho kiểm thử đơn vị và 20% còn lại dành cho kiểm thử tích hợp hệ thống.',
+      'Khoảng 20% số ca kiểm thử hộp trắng ngẫu nhiên luôn đảm bảo phát hiện chính xác 80% lỗi yêu cầu nghiệp vụ.',
+      'Khoảng 80% lỗi phần mềm phát sinh ở giai đoạn mã hóa và chỉ 20% phát sinh ở giai đoạn phân tích thiết kế.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Kiểm thử tĩnh - SE7):
-Kiểm thử tĩnh phân tích mã nguồn/tài liệu MÀ KHÔNG THỰC THI mã máy trên dữ liệu thật, gồm 3 đại diện chính trong slide:
-1. Thanh tra / Duyệt mã nguồn (\`Code Inspection / Walkthrough\`): nhóm đọc rà soát theo checklist lỗi thường gặp.
-2. Thực thi ký hiệu (\`Symbolic Execution\`): thế đầu vào bằng ký hiệu đại số \`X, Y\` để tính biểu thức kết quả tượng trưng và kiểm tra điều kiện logic đường đi.
-3. Đo độ phức tạp tĩnh: Độ đo chu trình \`McCabe\` và độ đo số đường không chu trình \`Nejmeh (NPATH)\`.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Nguyên lý Pareto (80/20) trong kiểm thử chỉ ra rằng lỗi không phân bố đều mà thường tụ tập thành cụm: khoảng 80% lỗi phát sinh chỉ nằm trong khoảng 20% các mô-đun phức tạp/nhạy cảm nhất, giúp đội QA tập trung kiểm thử sâu vào các điểm nóng rủi ro cao.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1560,
+    questionText: 'Lý do quan trọng nhất của việc tổ chức Nhóm kiểm thử phần mềm độc lập (Independent Test Group - ITG) thay vì để lập trình viên tự thực hiện toàn bộ kiểm thử là gì?',
+    options: [
+      'Để miễn trừ hoàn toàn trách nhiệm kiểm thử đơn vị và gỡ rối mã nguồn cho đội ngũ lập trình viên.',
+      'Để nhóm kiểm thử thiết kế kịch bản thử nghiệm độc lập mà không cần tham chiếu tài liệu đặc tả SRS.',
+      'Để tránh mâu thuẫn lợi ích và tâm lý chủ quan bảo vệ mã nguồn của người viết, giúp tìm lỗi khách quan hơn.',
+      'Để chuyển giao hoàn toàn quyền nghiệm thu chấp nhận sản phẩm từ phía khách hàng sang bộ phận kỹ thuật.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Người lập trình xây dựng nên chương trình thường có xu hướng tâm lý vô thức muốn chứng minh code mình chạy đúng hơn là "phá" để tìm lỗi. Nhóm kiểm thử độc lập (ITG) tách bạch lợi ích giữa việc xây dựng và việc đánh giá tìm lỗi (lưu ý: lập trình viên vẫn tự làm Unit Test và Debug, còn ITG đảm nhận kiểm thử tích hợp/hệ thống độc lập).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1545,
-    questionText: 'Theo định nghĩa kinh điển của Barry Boehm về `V&V` (Verification & Validation), hãy phân biệt chính xác bản chất của **Xác minh (`Verification`)** và **Thẩm định / Hợp thức hóa (`Validation`)**:',
+    questionText: 'Trong kỹ thuật Kiểm thử lớp tương đương (Equivalence Class Testing) ở bài giảng Kiểm thử hộp đen, sau khi đã xác định các lớp tương đương và chọn giá trị đại diện cho từng biến đầu vào, bước thứ ba kết hợp các giá trị đại diện thành ca kiểm thử sử dụng phép toán nào?',
     options: [
-      'Verification do khách hàng làm cuối dự án; Validation là kiểm tra lỗi chính tả cú pháp của trình biên dịch.',
-      '**Verification** trả lời câu hỏi *"Are we building the product right?"* (Chúng ta có đang xây dựng sản phẩm ĐÚNG CÁCH / tuân thủ đúng đặc tả của pha trước không?); còn **Validation** trả lời câu hỏi *"Are we building the right product?"* (Chúng ta có đang xây dựng ĐÚNG SẢN PHẨM mà người dùng/khách hàng thực sự mong đợi và cần dùng không?).',
-      'Verification chỉ dùng kiểm thử hộp đen; Validation chỉ dùng kiểm thử hộp trắng.',
-      'V&V và Kiểm thử động là hai hoạt động hoàn toàn tách rời không có phần giao nhau.'
+      'Phép hợp giải vị từ lô-gíc (Logical Resolution) trên tập tiên đề.',
+      'Phép tích Đề-các (Cartesian Product) giữa các tập giá trị đại diện.',
+      'Phép bao đóng bắc cầu (Transitive Closure) trên đồ thị luồng điều khiển.',
+      'Phép chiếu quan hệ (Relational Projection) trên từ điển dữ liệu đầu vào.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Cặp câu hỏi tiếng Anh kinh điển của Boehm bắt buộc thuộc lòng (Slide SE7):
-• **Verification (Xác minh)**: *"Are we building the product RIGHT?"* — đối chiếu xuất phẩm pha hiện tại với đặc tả đầu vào của nó (gồm cả Review tĩnh, Inspection lẫn Unit/Integration test theo thiết kế).
-• **Validation (Thẩm định / Hợp thức hóa)**: *"Are we building the RIGHT product?"* — đối chiếu phần mềm với nhu cầu thực sự của khách hàng/người dùng cuối (Acceptance test, System validation).
-⚠️ Lưu ý: Kiểm thử (Testing) là một thành phần con quan trọng nằm BÊN TRONG quy trình tổng thể V&V!`
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm thử lớp tương đương - SE7 Kiểm thử):
+3 bước thiết kế dữ liệu thử bằng phân lớp tương đương theo đúng bài giảng:
+- Bước 1: Xác định các lớp tương đương hợp lệ và không hợp lệ cho từng điều kiện đầu vào (khoảng: 1 lớp lớn hơn, 1 lớp nhỏ hơn, n lớp hợp lệ; tập hợp: 1 lớp rỗng, 1 lớp quá nhiều, n lớp hợp lệ; ràng buộc: 1 lớp thỏa mãn, 1 lớp không thỏa mãn).
+- Bước 2: Chọn các phần tử đại diện cho mỗi lớp tương đương.
+- Bước 3: Kết hợp các giá trị đại diện bằng phép TÍCH ĐỀ-CÁC để tạo thành bộ dữ liệu kiểm thử đầy đủ.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1530,
+    questionText: 'Trong nhóm các kỹ thuật Kiểm thử tĩnh (Static Testing - không thực thi chương trình), kỹ thuật "Thực thi hình thức" (Symbolic Execution) hoạt động theo nguyên lý nào?',
+    options: [
+      'Thực thi tệp nhị phân với hàng vạn bộ dữ liệu số thực sinh tự động theo phân phối xác suất ngẫu nhiên.',
+      'Thay giá trị cụ thể của đầu vào bằng ký hiệu biểu tượng để tính biểu thức đại số và kiểm chứng logic nhánh.',
+      'Theo dõi trực tiếp mức tiêu thụ bộ nhớ và thời gian phản hồi thực tế của tiến trình khi tăng tải đột biến.',
+      'Đưa phiên bản thử nghiệm cho người dùng cuối vận hành thực tế để ghi nhận các hỏng hóc phát sinh.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm thử tĩnh - SE7 Kiểm thử):
+4 kỹ thuật Kiểm thử tĩnh (không chạy mã nhị phân với dữ liệu thật) được nêu trong slide bài giảng gồm:
+1. Thanh tra mã nguồn (Code inspection / review),
+2. Chứng minh hình thức (Formal proof),
+3. Thực thi hình thức (Symbolic execution): gán ký hiệu tượng trưng cho biến đầu vào để suy diễn biểu thức đại số dọc theo đường đi,
+4. Đánh giá độ phức tạp tĩnh (McCabe, Nejmeh).`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1515,
+    questionText: 'Kỹ thuật Kiểm thử đột biến (Mutation Testing) cố tình cấy các thay đổi nhỏ vào chương trình để tạo ra các bản đột biến (mutants) nhằm mục đích chính là gì?',
+    options: [
+      'Tái cấu trúc lại các biểu thức điều kiện phức tạp nhằm giảm độ phức tạp Cyclomat của từng mô-đun chương trình.',
+      'Đánh giá chất lượng và độ mạnh của chính bộ dữ liệu thử hiện có thông qua khả năng phát hiện các bản đột biến.',
+      'Tạo ra các biến thể cấu hình sản phẩm khác nhau để triển khai thử nghiệm song song cho nhiều nhóm khách hàng.',
+      'Kiểm tra khả năng tự động phục hồi dữ liệu giao dịch của hệ thống khi phần cứng máy chủ gặp sự cố ngắt đột ngột.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm thử đột biến - SE7 Kiểm thử):
+Kiểm thử đột biến là kỹ thuật hộp trắng dùng để "kiểm thử lại chính bộ ca kiểm thử": nếu sửa nhẹ một toán tử trong code (tạo mutant) mà bộ dữ liệu thử hiện tại vẫn cho kết quả giống hệt bản gốc (không phát hiện sự khác biệt), chứng tỏ bộ dữ liệu thử hiện tại chưa đủ mạnh và cần bổ sung thêm ca kiểm thử mới.`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
-    difficultyRating: 1380,
-    questionText: 'Trong Kiểm thử tích hợp (Integration Testing), hãy phân biệt chính xác vai trò của hai thành phần giả lập ("giàn giáo" `Scaffolding`): **Trình điều khiển (`Driver`)** và **Nút trám / Mô-đun giả cấp dưới (`Stub`)**, cùng mối liên hệ của chúng với chiến lược `Top-down` và `Bottom-up`:',
+    difficultyRating: 1385,
+    questionText: 'Theo chuẩn thuật ngữ trong bài giảng Kiểm thử phần mềm, mối quan hệ nhân – quả giữa Sai sót (Error), Lỗi (Fault / Defect) và Hỏng hóc (Failure) diễn ra theo trình tự nào?',
     options: [
-      '`Stub` là chương trình chính gọi mô-đun đang test (dùng cho `Bottom-up`); `Driver` là hàm con giả bị gọi (dùng cho `Top-down`).',
-      '`Driver` đóng vai trò mô-đun CẤP TRÊN giả lập để gọi và truyền dữ liệu kiểm thử xuống mô-đun đang test (cần viết nhiều khi tích hợp `Bottom-up`); còn `Stub` đóng vai trò mô-đun CẤP DƯỚI giả lập bị gọi bởi mô-đun đang test và trả kết quả mô phỏng về (cần viết nhiều khi tích hợp `Top-down`).',
-      '`Stub` và `Driver` là các trình điều khiển chuột và bàn phím của hệ điều hành.',
-      'Chiến lược tích hợp từ trên xuống (`Top-down`) hoàn toàn không cần viết `Stub`.'
+      'Hỏng hóc khi vận hành dẫn tới Sai sót của người dùng, từ đó ghi nhận thành Lỗi trong tài liệu thiết kế.',
+      'Sai sót của con người tạo ra Lỗi tiềm ẩn trong phần mềm; khi thực thi chạm điều kiện kích hoạt Lỗi sẽ gây Hỏng hóc.',
+      'Lỗi tiềm ẩn trong mã nguồn luôn gây ra Hỏng hóc tức thời ngay cả khi nhánh lệnh chứa lỗi chưa từng thực thi.',
+      'Sai sót là sự cố lúc chạy chương trình, Lỗi là nhầm lẫn tư duy của con người và Hỏng hóc là khiếm khuyết tĩnh trong mã.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Mẹo nhớ KHÔNG BAO GIỜ NHẦM giữa \`Driver\` và \`Stub\` (Slide Kiểm thử tích hợp - SE7):
-Hãy hình dung cây phân cấp mô-đun: \`[Cấp trên: Driver]  --->  [Mô-đun đang Test M]  --->  [Cấp dưới: Stub]\`
-1. **Driver (Trình điều khiển)**: Đứng Ở TRÊN đóng giả hàm \`main\`/cấp cha gọi \`M\`. Khi tích hợp **Từ dưới lên (\`Bottom-up\`)**, các mô-đun đáy đã có thật nên **KHÔNG cần Stub**, nhưng chưa có cấp trên nên **phải viết Driver** (nhược điểm Bottom-up: kiểm chứng khung kiến trúc điều khiển mức cao muộn!).
-2. **Stub (Nút trám / Cuống giả)**: Đứng Ở DƯỚI đóng giả hàm con chưa viết xong để \`M\` gọi. Khi tích hợp **Từ trên xuống (\`Top-down\`)**, kiểm chứng luồng điều khiển chính rất sớm, nhưng **phải viết rất nhiều Stub** mô phỏng cấp dưới!`
+    explanation: `💡 Kiến thức giáo trình (Slide Các khái niệm cơ bản - SE7 Kiểm thử):
+Chuỗi nhân quả chuẩn cần thuộc lòng:
+Con người nhầm lẫn / hiểu sai -> gọi là Sai sót (Error) -> để lại khiếm khuyết tĩnh bên trong mã nguồn/tài liệu -> gọi là Lỗi (Fault, Defect) -> khi chương trình thực thi chạm vào lỗi làm kết quả sai lệch với mong đợi -> biểu hiện ra ngoài thành Hỏng hóc (Failure).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1360,
-    questionText: 'Một ô nhập mật khẩu yêu cầu độ dài hợp lệ từ `6` đến `12` ký tự (chỉ xét điều kiện độ dài số nguyên). Khi áp dụng kỹ thuật **Phân lớp tương đương (`Equivalence Partitioning - ECP`)**, ta chia miền đầu vào thành bao nhiêu lớp tương đương (gồm hợp lệ và không hợp lệ)?',
+    difficultyRating: 1370,
+    questionText: 'Trong hoạt động kiểm thử phần mềm, khái niệm "Phán xét kiểm thử" (Test Oracle) dùng để chỉ thành phần hoặc cơ chế nào?',
     options: [
-      'Chỉ có 1 lớp tương đương duy nhất `[6..12]`.',
-      'Gồm **3 lớp tương đương**: 1 lớp hợp lệ (`6 ≤ len ≤ 12`, ví dụ chọn đại diện `len = 9`) và 2 lớp không hợp lệ (`len < 6`, ví dụ `len = 3`; và `len > 12`, ví dụ `len = 15`).',
-      'Gồm 7 lớp tương đương ứng với từng con số từ 6 đến 12.',
-      'Gồm 2 lớp tương đương là số chẵn và số lẻ.'
+      'Bộ công cụ tự động sinh dữ liệu đầu vào ngẫu nhiên theo miền giá trị biên và lớp tương đương của từng tham số hàm.',
+      'Cơ chế (tự động hoặc thủ công bởi con người) đánh giá kết quả thực thi kiểm thử là đúng hay sai so với mong đợi.',
+      'Trình phân tích mã tĩnh đo độ phức tạp cấu trúc chương trình và đếm số đường dẫn độc lập cơ sở trên đồ thị luồng.',
+      'Thành phần giả lập mô-đun cấp dưới chưa hoàn thiện để trả về giá trị mô phỏng cố định trong kiểm thử tích hợp.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Quy tắc chia Lớp tương đương (ECP - Slide Hộp đen SE7):
-Với một điều kiện miền giá trị liên tục \`[Min, Max]\`:
-- Luôn tạo **1 lớp tương đương HỢP LỆ**: \`Min ≤ x ≤ Max\`.
-- Và **2 lớp tương đương KHÔNG HỢP LỆ** ở hai đầu: \`x < Min\` và \`x > Max\`.
-👉 Tổng cộng **3 lớp tương đương**, mỗi lớp chỉ cần lấy 1 giá trị đại diện bất kỳ nằm giữa vùng để test (sau đó kết hợp thêm BVA để bắt lỗi sát mép \`5, 6, 12, 13\`!).`
+    explanation: `💡 Kiến thức giáo trình (Slide Các khái niệm: Phán xét kiểm thử - SE7 Kiểm thử):
+Slide định nghĩa rõ thuật ngữ chuẩn của giáo trình: "Phán xét kiểm thử (test oracle)" là nguồn/cơ chế đánh giá kết quả thu được sau khi chạy dữ liệu thử xem đạt hay thất bại (có thể tự động hóa bằng chương trình kiểm tra hoặc đánh giá thủ công bởi con người dựa trên đặc tả).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1355,
+    questionText: 'Khi so sánh Kiểm thử hộp đen (Black-box) và Kiểm thử hộp trắng (White-box) theo bài giảng Kiểm thử phần mềm, nhận định nào sau đây là ĐÚNG?',
+    options: [
+      'Hộp đen dựa vào mã nguồn nên tạo dữ liệu thử sau mã hóa; hộp trắng dựa vào đặc tả nên tạo dữ liệu thử trước mã hóa.',
+      'Hộp đen dựa vào đặc tả nên tạo được dữ liệu thử trước mã hóa; hộp trắng dựa vào cấu trúc mã nên tạo sau mã hóa.',
+      'Hộp trắng có chi phí thấp, dễ thực hiện hơn hộp đen và là kỹ thuật duy nhất dùng trong kiểm thử hợp thức hóa.',
+      'Hộp đen chuyên kiểm tra độ phủ các nhánh lệnh nội bộ; hộp trắng chuyên kiểm tra thiếu sót chức năng người dùng.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm thử động: Hộp đen vs Hộp trắng - SE7 Kiểm thử):
+Bảng đối chiếu trực tiếp từ bài giảng:
+- Kiểm thử hộp đen (= kiểm thử chức năng): dựa vào đặc tả, tạo dữ liệu thử TRƯỚC khi mã hóa, dễ thực hiện, chi phí thấp hơn, phát hiện lỗi thiếu/sai chức năng đặc tả và giao diện.
+- Kiểm thử hộp trắng (= kiểm thử cấu trúc): dựa vào cấu trúc mã nguồn bên trong, tạo dữ liệu thử SAU khi mã hóa, khó thực hiện và chi phí cao hơn, phát hiện sâu lỗi logic lập trình.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1340,
-    questionText: 'Khái niệm **"Bộ tiên tri kiểm thử" (`Test Oracle`)** trong bài giảng Kiểm thử phần mềm SE7 dùng để chỉ điều gì?',
+    questionText: 'Trong Kiểm thử tích hợp, vai trò của hai thành phần giả lập "Nút trám" (Stub) và "Trình điều khiển" (Driver) khác nhau như thế nào?',
     options: [
-      'Hệ quản trị cơ sở dữ liệu thương mại của tập đoàn Oracle.',
-      'Nguồn chuẩn hoặc cơ chế (có thể là tài liệu đặc tả SRS, công thức toán học độc lập, phiên bản hệ thống cũ đáng tin cậy hoặc chuyên gia nghiệp vụ) giúp xác định **kết quả đầu ra mong đợi (`Expected Output`)** để đối chiếu xem kết quả chạy thực tế (`Actual Output`) của chương trình là Đúng hay Sai.',
-      'Công cụ tự động sinh giao diện web từ cơ sở dữ liệu.',
-      'Bộ đếm thời gian chạy của CPU.'
+      'Nút trám giả lập mô-đun cấp trên gọi hàm đang thử; Trình điều khiển giả lập mô-đun cấp dưới chưa cài đặt xong.',
+      'Trình điều khiển giả lập mô-đun cấp trên gọi thành phần đang thử; Nút trám mô phỏng thành phần cấp dưới bị gọi tới.',
+      'Trình điều khiển dùng nhiều trong tích hợp từ trên xuống; Nút trám dùng nhiều trong tích hợp từ dưới lên.',
+      'Cả Nút trám lẫn Trình điều khiển đều là sản phẩm bàn giao chính thức trong gói xuất phẩm phát hành cho khách hàng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Test Case & Test Oracle - SE7):
-Một **Test Case** hoàn chỉnh bắt buộc gồm 2 phần: \`(Bộ dữ liệu đầu vào Input + Kết quả đầu ra mong đợi Expected Output)\`.
-Cơ chế cho ta biết với đầu vào \`I\` thì kết quả đúng phải là bao nhiêu để so sánh với kết quả chạy chương trình chính là **Test Oracle**!`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Kiểm thử tích hợp SE7):
+- Trình điều khiển (Driver): đóng giả mô-đun gọi cấp trên (chương trình điều khiển tạo dữ liệu vào để kích hoạt mô-đun đang test) -> dùng nhiều trong tích hợp Từ dưới lên (Bottom-up).
+- Nút trám (Stub): đóng giả mô-đun bị gọi cấp dưới chưa làm xong để trả về kết quả mô phỏng -> dùng nhiều trong tích hợp Từ trên xuống (Top-down).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1320,
-    questionText: 'Sự khác biệt cốt lõi giữa **Kiểm thử Alpha (`Alpha Testing`)** và **Kiểm thử Beta (`Beta Testing`)** trong giai đoạn Kiểm thử chấp nhận / Thẩm định hệ thống là gì?',
+    difficultyRating: 1325,
+    questionText: 'Thuận lợi lớn nhất và nhược điểm chính của chiến lược Kiểm thử tích hợp từ trên xuống (Top-down Integration) so với Từ dưới lên (Bottom-up) là gì?',
     options: [
-      'Alpha dùng kiểm thử hộp trắng bởi lập trình viên; Beta dùng kiểm thử hộp đen bởi Tester nội bộ.',
-      '**Alpha Testing** được người dùng thực hiện ngay TẠI MÔI TRƯỜNG CỦA NHÀ PHÁT TRIỂN dưới sự quan sát/ghi nhận của đội phát triển; còn **Beta Testing** được phân phối cho người dùng cuối sử dụng thực tế TẠI MÔI TRƯỜNG CỦA KHÁCH HÀNG (không có nhà phát triển đứng cạnh giám sát) rồi gửi báo cáo lỗi về.',
-      'Beta Testing luôn thực hiện trước Alpha Testing.',
-      'Cả Alpha và Beta đều không có sự tham gia của người dùng.'
+      'Thuận lợi: phát hiện sớm lỗi kiến trúc và điều khiển mức cao; nhược điểm: tốn công viết nhiều nút trám (stubs).',
+      'Thuận lợi: không cần viết nút trám giả lập mô-đun dưới; nhược điểm: phát hiện lỗi kiến trúc tổng thể rất muộn.',
+      'Thuận lợi: kiểm thử ngay các mô-đun lá mức thấp với dữ liệu thật; nhược điểm: phải viết nhiều trình điều khiển (drivers).',
+      'Thuận lợi: không phụ thuộc vào thiết kế kiến trúc hệ thống; nhược điểm: không áp dụng được kiểm thử hồi quy.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Mẹo nhớ 1 giây phân biệt Alpha vs Beta Test (Slide Kiểm thử thẩm định - SE7):
-Cả hai đều thuộc Kiểm thử chấp nhận (Acceptance Testing — chỉ dùng Hộp đen bởi người dùng/khách hàng):
-• **Alpha**: Người dùng test tại **sân nhà Developer** (có kiểm soát, có người ghi nhận trực tiếp).
-• **Beta**: Phát hành bản dùng thử ra **môi trường thực tế của User** (không có Developer giám sát trực tiếp).`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Chiến lược tích hợp SE7):
+- Tích hợp từ trên xuống (Top-down): phát hiện SỚM lỗi kiến trúc và luồng điều khiển chính, nhưng tốn công viết nhiều Nút trám (Stubs).
+- Tích hợp từ dưới lên (Bottom-up): ít/không tốn Nút trám (vì mô-đun lá đã có thật, chỉ viết Driver), nhưng xác định lỗi kiến trúc tổng thể TRỄ hơn.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1300,
-    questionText: 'Trong các kỹ thuật thiết kế ca kiểm thử dưới đây, kỹ thuật nào **KHÔNG** thuộc nhóm Kiểm thử hộp đen (`Black-box Testing`)?',
+    difficultyRating: 1310,
+    questionText: 'Trong kỹ thuật Kiểm thử giá trị biên (Boundary Value Analysis) của bài giảng Kiểm thử hộp đen, đối với một biến đầu vào nhận giá trị trong một đoạn liên tục và đối với một danh sách có thứ tự, cần ưu tiên chọn những giá trị nào?',
     options: [
-      'Phân vùng tương đương (Equivalence Partitioning).',
+      'Với đoạn: chỉ lấy duy nhất giá trị trung bình cộng nằm chính giữa đoạn; với danh sách: chỉ lấy phần tử nằm chính giữa.',
+      'Với đoạn: lấy nhỏ nhất, kề trên nhỏ nhất, bình thường, kề dưới lớn nhất, lớn nhất; với danh sách: lấy đầu, thứ hai, kế cuối, cuối.',
+      'Với đoạn: chỉ lấy hai giá trị không hợp lệ nằm hẳn bên ngoài biên trên và biên dưới; với danh sách: chỉ xét danh sách rỗng.',
+      'Với đoạn và danh sách: sinh ngẫu nhiên các phần tử bất kỳ bên trong miền hợp lệ mà không cần kiểm tra các điểm ranh giới.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm thử giá trị biên - SE7 Kiểm thử):
+Lỗi lập trình thường tập trung ở ranh giới miền đầu vào (nhầm < với <=, lệch chỉ số 1 đơn vị). Do đó slide hướng dẫn:
+- Trên miền giá trị: chọn 5 mốc chuẩn (min, min+, bình thường, max-, max) hoặc mở rộng biên ± sai số nhỏ nhất.
+- Trên cấu trúc danh sách/mảng: tập trung kiểm thử phần tử thứ nhất, thứ hai, kế cuối và phần tử cuối.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1295,
+    questionText: 'Trong các kỹ thuật thiết kế ca kiểm thử sau đây, kỹ thuật nào KHÔNG thuộc nhóm Kiểm thử hộp đen (Black-box Testing)?',
+    options: [
+      'Kiểm thử điều kiện (Condition Testing).',
       'Phân tích giá trị biên (Boundary Value Analysis).',
-      'Đồ thị nhân – quả (Cause-Effect Graphing) và Bảng quyết định.',
-      'Kiểm thử điều kiện và đường dẫn cơ sở luồng điều khiển (Condition & Basis Path Testing).'
+      'Phân lớp tương đương (Equivalence Partitioning).',
+      'Đồ thị nhân – quả (Cause-Effect Graphing).'
     ],
-    correctAnswerIndex: 3,
-    explanation: `💡 Phân loại rạch ròi các kỹ thuật Hộp đen vs Hộp trắng hay ra câu hỏi loại trừ:
-• **Hộp đen (Black-box / Behavioral)**: Dựa trên đặc tả I/O không nhìn code — gồm Phân lớp tương đương (ECP), Phân tích giá trị biên (BVA), Đồ thị nhân-quả / Bảng quyết định, Chuyển trạng thái, Kiểm tra cú pháp, Đoán lỗi (Error guessing).
-• **Hộp trắng (White-box / Glass-box / Structural)**: Dựa trên cấu trúc code bên trong — gồm CFG, Phủ câu lệnh/nhánh/điều kiện/lộ trình, Đường cơ sở McCabe (Basis Path), Kiểm thử luồng dữ liệu (Def-Use), Kiểm thử vòng lặp (Loop testing), Kiểm thử đột biến (Mutation).`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7):
+5 kỹ thuật hộp đen trong bài giảng gồm: Giá trị biên, Lớp tương đương, Kiểm thử ngẫu nhiên, Đồ thị nhân-quả và Kiểm thử cú pháp (cùng Chuyển đổi trạng thái, Đoán lỗi). Kiểm thử điều kiện (Condition Testing) đòi hỏi nhìn vào các biểu thức logic bên trong mã nguồn nên thuộc nhóm Kiểm thử hộp trắng!`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1280,
-    questionText: 'Theo Nguyên lý Pareto (Quy tắc `80/20`) áp dụng trong quản lý chất lượng và kiểm thử phần mềm, sự phân bố các lỗi trong hệ thống tuân theo quy luật thực nghiệm nào?',
+    questionText: 'Kiểm thử luồng dữ liệu (Data Flow Testing) trong kiểm thử hộp trắng lựa chọn các đường dẫn kiểm thử dựa trên tiêu chí nào?',
     options: [
-      '80% lỗi chỉ xuất hiện ở giao diện và 20% xuất hiện ở cơ sở dữ liệu.',
-      'Khoảng **80% tổng số lỗi** được phát hiện trong hệ thống thường tập trung co cụm tại khoảng **20% số lượng các mô-đun** phức tạp hoặc hay thay đổi nhất (Defect clustering) — giúp đội kiểm thử ưu tiên dồn nguồn lực vào các mô-đun trọng điểm rủi ro cao.',
-      'Chỉ cần kiểm thử 20% yêu cầu là đạt 80% sự hài lòng của khách hàng.',
-      '80% lập trình viên không bao giờ gây ra lỗi.'
+      'Dựa trên tần suất tương tác thực tế của từng nhóm người dùng cuối trên các biểu mẫu nhập liệu giao diện hệ thống.',
+      'Dựa trên vị trí biến được định nghĩa/gán giá trị (Definition) và vị trí biến được sử dụng (Use) dọc chương trình.',
+      'Dựa trên sự phân hoạch miền dữ liệu đầu vào thành các lớp tương đương hợp lệ và không hợp lệ theo tài liệu đặc tả.',
+      'Dựa trên số lượng vùng khép kín của đồ thị phẳng mà không xét tới trạng thái khởi tạo hay đọc ghi biến dữ liệu.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Nguyên lý Hội tụ lỗi / Pareto 80-20 trong Kiểm thử):
-Lỗi không rải đều trên mọi tệp mã nguồn! Nếu một mô-đun đã phát hiện nhiều lỗi trong Unit Test, xác suất rất cao nó vẫn còn ẩn chứa nhiều lỗi khác -> cần kiểm thử sâu và tái cấu trúc mô-đun đó.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Đồ thị luồng dữ liệu SE7):
+Kiểm thử luồng dữ liệu theo dõi cặp định nghĩa – sử dụng (Def-Use pairs) của biến trên đồ thị chương trình nhằm phát hiện các bất thường dữ liệu như biến dùng khi chưa khởi tạo, hoặc gán giá trị xong bị ghi đè mà không bao giờ dùng.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1260,
-    questionText: 'Mục đích chính của **Kiểm thử hồi quy (`Regression Testing`)** và **Kiểm thử áp lực (`Stress Testing`)** lần lượt là gì?',
+    difficultyRating: 1265,
+    questionText: 'Khi thực hiện Kiểm thử vòng lặp (Loop Testing), người kiểm thử cần tập trung thiết kế các kịch bản kiểm tra tại những trường hợp nào?',
     options: [
-      'Regression Testing kiểm tra giao diện màu sắc; Stress Testing kiểm tra lỗi chính tả.',
-      '**Regression Testing** chạy lại tập ca kiểm thử sau mỗi lần sửa lỗi/nâng cấp mã nguồn nhằm đảm bảo thay đổi mới **không làm phát sinh lỗi phá hỏng các chức năng cũ đang chạy tốt**; còn **Stress Testing** cố tình đẩy tải vượt quá ngưỡng giới hạn thiết kế cực đại để kiểm tra cách hệ thống chịu đựng, báo lỗi và phục hồi khi quá tải.',
-      'Cả hai chỉ thực hiện một lần duy nhất trước khi viết mã nguồn.',
-      'Regression Testing chỉ kiểm tra lại đúng 1 dòng lệnh vừa sửa mà không kiểm tra các mô-đun liên quan.'
+      'Chỉ kiểm tra một giá trị lần lặp trung bình cố định duy nhất để xác nhận thân vòng lặp không rơi vào lặp vô hạn.',
+      'Kiểm tra các mốc biên số lần lặp: bỏ qua vòng lặp (0 lần), 1 lần, 2 lần, m lần trung gian và quanh biên tối đa (n-1, n, n+1).',
+      'Chỉ kiểm tra giá trị trả về cuối cùng của hàm chứa vòng lặp bằng kỹ thuật đoán lỗi hộp đen mà không quan tâm số vòng lặp.',
+      'Biến đổi toàn bộ cấu trúc vòng lặp sang hàm đệ quy tương đương trước khi chạy thử nhằm loại bỏ điều kiện dừng biên trên.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Phân biệt nhanh 4 khái niệm kiểm thử thực tế hay hỏi thi:
-• **Re-testing (Kiểm thử xác nhận lại)**: Chạy lại đúng ca kiểm thử từng bị lỗi để xác nhận bug đó đã được fix xong.
-• **Regression Testing (Kiểm thử hồi quy)**: Chạy lại bộ test rộng hơn để chắc chắn việc fix bug/thêm tính năng KHÔNG gây tác dụng phụ làm hỏng tính năng cũ!
-• **Smoke Testing (Kiểm thử khói)**: Kiểm tra lướt nhanh các luồng sống còn của bản build mới trong CI trước khi nhận test sâu.
-• **Stress Testing (Kiểm thử áp lực)**: Đẩy tải vượt ngưỡng cực đại để xem hệ thống suy giảm êm dịu (Graceful degradation) hay sập mất dữ liệu.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7):
+Lỗi vòng lặp thường xảy ra ở điều kiện khởi đầu (0 lần lặp, 1 lần lặp) và điều kiện dừng biên trên (off-by-one tại n-1, n, n+1 lần lặp), do đó Loop Testing tập trung kiểm tra các mốc biên này.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1240,
-    questionText: 'Lý do quan trọng nhất để các dự án phần mềm lớn tổ chức **Nhóm kiểm thử độc lập (`ITG - Independent Test Group`)** tách biệt với đội lập trình viên trực tiếp viết mã là gì, và thuộc tính thiết kế nào giúp việc Kiểm thử đơn vị (`Unit Testing`) dễ dàng nhất?',
+    difficultyRating: 1250,
+    questionText: 'Hoạt động kiểm thử nào cố tình đẩy hệ thống vượt quá giới hạn tải thiết kế cực đại (về lưu lượng, bộ nhớ, giao dịch đồng thời) để đánh giá hành vi chịu đựng và khả năng phục hồi sau sự cố?',
     options: [
-      'Vì lập trình viên không biết sử dụng máy tính; và High Coupling giúp Unit Test dễ nhất.',
-      'ITG giúp loại bỏ định kiến tâm lý "con hát mẹ khen hay" và xung đột lợi ích giữa người tạo ra mã nguồn và người tìm lỗi để kiểm thử khách quan hơn (lập trình viên vẫn tự làm Unit Test & Debug!); đồng thời thiết kế có **Độ ghép nối thấp (`Low Coupling`)** giúp cô lập từng mô-đun để chạy Unit Test dễ dàng nhất.',
-      'Có ITG nghĩa là lập trình viên không cần kiểm thử đơn vị và không cần sửa lỗi nữa.',
-      'ITG là nhóm viết toàn bộ tài liệu thiết kế chi tiết.'
+      'Kiểm thử hồi quy (Regression Testing).',
+      'Kiểm thử khả dụng (Usability Testing).',
+      'Kiểm thử áp lực / quá tải (Stress Testing).',
+      'Kiểm thử khói (Smoke Testing).'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Stress Testing đẩy hệ thống vượt ngưỡng thiết kế bình thường để xem hệ thống suy giảm có kiểm soát (graceful degradation) hay sập đột ngột làm hỏng dữ liệu, cũng như kiểm tra khả năng tự khôi phục.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1235,
+    questionText: 'Sự khác biệt chính giữa Kiểm thử Alpha (Alpha Testing) và Kiểm thử Beta (Beta Testing) trong giai đoạn kiểm thử chấp nhận là gì?',
+    options: [
+      'Alpha sử dụng kiểm thử hộp trắng thực hiện bởi lập trình viên; Beta sử dụng kiểm thử hộp đen bởi nhóm kiểm thử độc lập.',
+      'Alpha thực hiện tại môi trường nhà phát triển có theo dõi; Beta thực hiện tại môi trường thực của khách hàng không giám sát.',
+      'Alpha tiến hành trước khi thực hiện kiểm thử tích hợp mô-đun; Beta tiến hành song song ngay trong pha thiết kế kiến trúc.',
+      'Alpha kiểm chứng tính đúng đắn hình thức bằng tiên đề toán học; Beta chỉ rà soát tài liệu hướng dẫn sử dụng trước bàn giao.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi:
-1. Người viết code thường vô thức kiểm thử theo hướng chứng minh code mình chạy đúng -> ITG độc lập mang tư duy phản biện khách quan để săn lỗi ở mức Tích hợp & Hệ thống (nhưng Developer vẫn phải tự làm Unit Test và chịu trách nhiệm Debug sửa lỗi!).
-2. Nếu mô-đun bị **High Coupling** (phụ thuộc chằng chịt biến toàn cục và mô-đun khác), việc tách riêng nó ra để chạy Unit Test cực kỳ vất vả; ngược lại **Low Coupling + High Cohesion** giúp Unit Test độc lập rất nhẹ nhàng.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7 Quản lý dự án trang 43):
+Cả Alpha và Beta đều dành cho người dùng/khách hàng đánh giá sản phẩm với dữ liệu thực, nhưng:
+- Kiểm thử Alpha: thực hiện "trong xưởng" / môi trường có kiểm soát tại phía nhà phát triển.
+- Kiểm thử Beta: phát hành cho người dùng cuối tự vận hành trên môi trường thực tế đa dạng bên ngoài để thu thập lỗi phát sinh trước khi phát hành chính thức.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1220,
-    questionText: 'Trong kiểm thử hộp trắng, **Kiểm thử luồng dữ liệu (`Data Flow Testing`)** và **Kiểm thử vòng lặp (`Loop Testing`)** thiết kế ca kiểm thử tập trung vào yếu tố nào?',
+    questionText: 'Kiểm thử khói (Smoke Testing) đóng vai trò gì trong quy trình tích hợp phần mềm liên tục?',
     options: [
-      'Chỉ tập trung vào phông chữ và độ phân giải màn hình.',
-      '**Data Flow Testing** chọn các đường đi dựa trên cặp vị trí biến được gán giá trị định nghĩa (`Definition - Def`) tới vị trí biến được đem ra sử dụng (`Use`); còn **Loop Testing** tập trung kiểm tra tính hợp lệ của cấu trúc lặp tại các mốc biên số lần lặp (`0 lần, 1 lần, 2 lần, m lần điển hình, n-1, n, n+1 lần` với `n` là số lần lặp tối đa).',
-      'Cả hai đều không cần đọc mã nguồn của hàm.',
-      'Loop Testing chỉ chạy vòng lặp đúng 1 lần duy nhất.'
+      'Duyệt vét cạn toàn bộ tổ hợp các nhánh biểu thức điều kiện con bên trong từng hàm tính toán chi tiết của chương trình.',
+      'Kiểm tra nhanh các chức năng cốt lõi ngay sau mỗi bản dựng mới để phát hiện sớm lỗi nghiêm trọng gây tê liệt hệ thống.',
+      'Đánh giá khả năng chịu tải cực đại của máy chủ cơ sở dữ liệu khi số lượng kết nối vượt gấp nhiều lần giới hạn thiết kế.',
+      'Đối chiếu toàn diện sản phẩm hoàn chỉnh với hợp đồng kinh tế để đại diện khách hàng ký biên bản nghiệm thu bàn giao.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi:
-- Data Flow Testing bắt cực tốt các lỗi: dùng biến chưa khởi tạo, gán giá trị cho biến rồi ghi đè mà chưa từng sử dụng!
-- Loop Testing bắt gọn lỗi lệch 1 đơn vị (\`Off-by-one error\`: \`<\` nhầm thành \`<=\`), lặp vô tận hoặc lỗi khi bỏ qua vòng lặp 0 lần.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Smoke Testing là lớp kiểm tra "sức khỏe bản build" nhanh và rộng trên các luồng chính yếu nhất: nếu bản build mới vướng lỗi nghiêm trọng (showstopper) không khởi chạy nổi chức năng cơ bản thì trả lại sửa ngay, tránh lãng phí thời gian chạy toàn bộ bộ test chi tiết.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1205,
+    questionText: 'Thuộc tính thiết kế nào gây cản trở tiêu cực nhất đối với việc cô lập một mô-đun để thực hiện Kiểm thử đơn vị (Unit Testing) độc lập?',
+    options: [
+      'Tính gắn kết chức năng cao (High Cohesion).',
+      'Tính đa hình hướng đối tượng (Polymorphism).',
+      'Tính ghép nối chặt / liên kết cao (High Coupling).',
+      'Tính che giấu thông tin nội bộ (Information Hiding).'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Khi một mô-đun có độ ghép nối cao (High Coupling), nó phụ thuộc chằng chịt vào nhiều mô-đun và biến toàn cục bên ngoài, khiến người kiểm thử phải tốn rất nhiều công sức xây dựng các Stub/Mock phức tạp mới chạy thử riêng lẻ mô-đun đó được.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1190,
+    questionText: 'Trong quá trình Gỡ rối (Debugging), kỹ thuật xuất phát từ đúng vị trí phát hiện triệu chứng hỏng hóc rồi dò ngược lại luồng lệnh và trạng thái biến trước đó để tìm nguyên nhân gốc được gọi là gì?',
+    options: [
+      'Vét cạn bộ nhớ (Brute force).',
+      'Dò vết ngược (Backtracking).',
+      'Phân tích giá trị biên (Boundary analysis).',
+      'Kiểm thử hồi quy (Regression testing).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+3 chiến lược gỡ rối kinh điển gồm: Brute force (in log/dump bộ nhớ hàng loạt), Backtracking (dò vết ngược từ điểm xuất hiện lỗi ngược lên các câu lệnh trước đó — rất hiệu quả cho chương trình vừa và nhỏ), và Cause elimination (đặt giả thuyết và phân hoạch nhị phân để loại trừ dần nguyên nhân).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1175,
+    questionText: 'Khi kết thúc viết mã cho một mô-đun, hoạt động Duyệt / Thanh tra mã nguồn tĩnh (Code Walkthrough / Inspection) mang lại lợi ích trực tiếp nào?',
+    options: [
+      'Tự động tạo bộ ca kiểm thử chấp nhận hệ thống dựa trên hành vi chạy thực tế của chương trình.',
+      'Phát hiện trực tiếp nhiều lỗi logic và vi phạm chuẩn lập trình ngay trên mã nguồn trước khi chạy kiểm thử động.',
+      'Chứng minh bằng thực nghiệm rằng chương trình đạt độ phủ tất cả các lộ trình trên đồ thị luồng điều khiển.',
+      'Thay thế hoàn toàn nhu cầu thực hiện kiểm thử tích hợp giữa các phân hệ và kiểm thử hợp thức hóa.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Kiểm thử tĩnh SE7):
+Thanh tra mã nguồn (Code Inspection / Review) thuộc nhóm kiểm thử tĩnh, cho phép phát hiện trực tiếp chính vị trí lỗi (Fault) trong code (thay vì chỉ thấy triệu chứng Failure rồi phải mất công Debug như kiểm thử động), tiết kiệm đáng kể chi phí sửa lỗi.`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1010,
-    questionText: 'Sự khác biệt bản chất giữa hai hoạt động **Kiểm thử (`Testing`)** và **Gỡ lỗi (`Debugging`)** là gì?',
+    difficultyRating: 1050,
+    questionText: 'Sự khác biệt cơ bản giữa Kiểm thử (Testing) và Gỡ rối / Gỡ lỗi (Debugging) là gì?',
     options: [
-      'Testing và Debugging hoàn toàn là một hoạt động duy nhất.',
-      '**Testing (Kiểm thử)** là quá trình thực thi/đánh giá nhằm **phát hiện sự tồn tại của lỗi (triệu chứng hỏng hóc)**; còn **Debugging (Gỡ lỗi)** là quá trình kỹ thuật tiếp theo của lập trình viên nhằm **dò vết tìm nguyên nhân gốc rễ (`Fault`) trong mã nguồn và sửa chữa nó** (ví dụ dùng kỹ thuật dò ngược `Backtracking` hoặc loại trừ nguyên nhân).',
-      'Testing là sửa mã nguồn, còn Debugging là viết tài liệu SRS.',
-      'Debugging do khách hàng thực hiện, còn Testing chỉ do quản lý dự án thực hiện.'
+      'Kiểm thử xác định vị trí dòng lệnh sai và sửa mã nguồn; Gỡ rối thiết kế bộ dữ liệu thử từ tài liệu SRS.',
+      'Kiểm thử nhằm phát hiện sự tồn tại của lỗi; Gỡ rối xác định nguyên nhân, định vị lỗi trong mã nguồn và sửa lỗi.',
+      'Kiểm thử chỉ tiến hành tĩnh không chạy chương trình; Gỡ rối chỉ do đại diện khách hàng thực hiện lúc nghiệm thu.',
+      'Kiểm thử chứng minh phần mềm sạch lỗi tuyệt đối; Gỡ rối đánh giá mức độ hài lòng của người dùng về giao diện.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Nhớ gọn trong 1 dòng (Slide SE7):
-👉 **Testing = TÌM RA LỖI (chỉ ra có triệu chứng sai)** ≠ **Debugging = CHẨN ĐOÁN VỊ TRÍ & SỬA LỖI TRONG CODE**!`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7 trang đầu):
+Slide bài giảng nhấn mạnh "Kiểm thử ≠ Gỡ rối (debug)":
+- Kiểm thử (Testing): thực hiện để PHÁT HIỆN lỗi (cho thấy chương trình có hỏng hóc).
+- Gỡ rối (Debugging): tiến hành sau khi kiểm thử báo lỗi nhằm xác định bản chất nguyên nhân, định vị dòng mã gây lỗi và sửa chữa nó.`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 970,
-    questionText: 'Trong quy trình Phát triển hướng kiểm thử (`TDD - Test-Driven Development`: `Red → Green → Refactor`), bước **`Refactor` (Tái cấu trúc)** có ý nghĩa chính xác là gì?',
+    difficultyRating: 1025,
+    questionText: 'Theo định nghĩa chuẩn trong bài giảng, một "Ca kiểm thử" (Test Case) hoàn chỉnh bắt buộc bao gồm những thành phần cốt lõi nào?',
     options: [
-      'Xóa bỏ toàn bộ các bài kiểm thử tự động đã viết.',
-      'Làm sạch và tối ưu hóa cấu trúc thiết kế nội bộ của mã nguồn (khử trùng lặp, đặt tên rõ, tách hàm) MÀ KHÔNG LÀM THAY ĐỔI hành vi bên ngoài của phần mềm (đảm bảo mọi bài Unit Test vẫn xanh `Green`).',
-      'Bổ sung thêm 10 tính năng mới chưa có bài kiểm thử.',
-      'Đổi sang sử dụng hệ quản trị cơ sở dữ liệu khác.'
+      'Tập dữ liệu thử đầu vào, điều kiện thực thi và kết quả đầu ra mong đợi tương ứng.',
+      'Mã nguồn của hàm cần kiểm tra, trình biên dịch sử dụng và thời gian sửa lỗi dự kiến.',
+      'Sơ đồ luồng điều khiển, độ phức tạp Cyclomat và danh sách biến cục bộ của mô-đun.',
+      'Dữ liệu đầu vào sinh ngẫu nhiên và nhật ký lỗi hệ điều hành không cần kết quả kỳ vọng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các khái niệm cơ bản - SE7 Kiểm thử):
+Một Ca kiểm thử (Test case) = Tập dữ liệu thử (test data) + Điều kiện/môi trường thực thi + Kết quả mong đợi (expected result — để đối chiếu với kết quả thực tế qua phán xét kiểm thử).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1000,
+    questionText: 'Mục đích cốt lõi của hoạt động Kiểm thử hồi quy (Regression Testing) là gì?',
+    options: [
+      'Thẩm định xem các màn hình giao diện mới thiết kế có thân thiện với người dùng cuối hay không.',
+      'Đảm bảo các chỉnh sửa, nâng cấp mới không làm phát sinh lỗi ở những chức năng cũ vốn đang chạy đúng.',
+      'Đo lường ngưỡng chịu tải tối đa của hạ tầng mạng trước khi triển khai hệ thống lên môi trường thật.',
+      'Xác định nguyên nhân gốc rễ và sửa trực tiếp dòng lệnh gây hỏng hóc vừa phát hiện ở kiểm thử đơn vị.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Chu trình 3 bước của TDD:
-1. **Red**: Viết Unit Test tự động cho tính năng nhỏ sắp làm (chạy báo Đỏ vì chưa có code).
-2. **Green**: Viết mã tối thiểu vừa đủ để vượt qua bài test (báo Xanh).
-3. **Refactor**: Cải thiện cấu trúc mã nguồn bên trong cho sạch đẹp, dễ bảo trì mà không làm đổi hành vi bên ngoài (bộ test bảo vệ đảm bảo vẫn Xanh!).`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Kiểm thử hồi quy SE7):
+Khi phần mềm được sửa đổi hoặc thêm tính năng mới, hiệu ứng phụ rất dễ làm hỏng các phần đang chạy ổn định trước đó. Kiểm thử hồi quy chạy lại các bộ dữ liệu thử đã lưu để bảo đảm không có sự "thụt lùi" chất lượng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 975,
+    questionText: 'Hoạt động Kiểm thử chấp nhận (Acceptance Testing) ở cuối quá trình phát triển trước khi nghiệm thu bàn giao được thực hiện chủ yếu bởi đối tượng nào?',
+    options: [
+      'Đội ngũ lập trình viên trực tiếp cài đặt các mô-đun.',
+      'Người dùng cuối hoặc đại diện phía khách hàng đặt hàng.',
+      'Nhóm thiết kế kiến trúc và cơ sở dữ liệu nội bộ.',
+      'Bộ phận quản lý cấu hình và thư ký lưu trữ hồ sơ.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Kiểm thử chấp nhận (User Acceptance Testing - UAT) do chính khách hàng hoặc người dùng cuối chủ trì thực hiện nhằm xác nhận hệ thống đáp ứng yêu cầu nghiệp vụ và sẵn sàng đưa vào vận hành chính thức.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 950,
+    questionText: 'Trong giai đoạn Kiểm thử đơn vị (Unit Testing), cách sử dụng kỹ thuật thiết kế ca kiểm thử nào mang lại hiệu quả kiểm tra cao nhất?',
+    options: [
+      'Chỉ áp dụng duy nhất kỹ thuật hộp đen dựa trên tài liệu yêu cầu tổng thể của người sử dụng cuối.',
+      'Kết hợp kiểm thử hộp đen theo đặc tả mô-đun với kiểm thử hộp trắng và tĩnh trên cấu trúc nội bộ mô-đun.',
+      'Bỏ qua kiểm thử riêng từng mô-đun để ghép toàn bộ hệ thống lại rồi kiểm tra một lần duy nhất.',
+      'Chỉ sử dụng công cụ đo hiệu năng chịu tải mạng mà không cần đối chiếu với thiết kế chi tiết mô-đun.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Kiểm thử đơn vị SE7):
+Slide Kiểm thử đơn vị nêu rõ: kiểm thử từng mô-đun dựa trên tài liệu thiết kế, kết hợp kiểm thử hộp đen (đảm bảo đúng chức năng giao diện mô-đun) cùng kiểm thử hộp trắng và kiểm thử tĩnh (đảm bảo bao phủ các nhánh lệnh bên trong mô-đun).`
   }
 ];

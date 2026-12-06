@@ -1,279 +1,371 @@
-// Chuyên đề SE3B: Các kỹ thuật đặc tả phần mềm (Slide SE3b-Dac_ta_yeu_cau.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE3B: Kỹ thuật đặc tả yêu cầu (Bám sát 100% Slide SE3b-Dac_ta_yeu_cau.pdf - TS. Lê Thị Mỹ Hạnh)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
-    difficultyRating: 1690,
-    questionText: 'Cho một Mạng Petri (Petri Net) có chuyển tiếp `T1` nối nhận từ 2 nút đầu vào `P1` (đang có 2 thẻ/token), `P2` (đang có 1 thẻ) và phát cung đầu ra tới 3 nút `P3` (đang có 0 thẻ), `P4` (đang có 1 thẻ), `P5` (đang có 0 thẻ). Mọi cung đều có trọng số mặc định bằng 1. Hỏi `T1` có được phép kích hoạt/vượt qua (Firing) không, và sau khi `T1` nổ 1 lần thì phân bố số thẻ `(P1, P2, P3, P4, P5)` bằng bao nhiêu?',
+    difficultyRating: 1660,
+    questionText: 'Theo các nguyên tắc biểu diễn Mô hình luồng dữ liệu (DFD) trong bài giảng Kỹ thuật đặc tả, kết nối trực tiếp nào sau đây là HỢP LỆ?',
     options: [
-      'Không nổ được vì tổng số nút vào (2) khác tổng số nút ra (3).',
-      'Nổ được; sau khi `T1` nổ, trạng thái thẻ là `(P1=1, P2=0, P3=1, P4=2, P5=1)` (tổng số thẻ toàn mạng tăng từ 4 lên 5 thẻ).',
-      'Nổ được; sau khi `T1` nổ, toàn bộ thẻ ở `P1, P2` dồn sang `P3` nên trạng thái là `(0, 0, 3, 1, 0)`.',
-      'Nổ được; nhưng sau khi nổ lần 1 thì `T1` vẫn tiếp tục nổ ngay được lần 2 mà không cần thêm thẻ vào `P2`.'
+      'Luồng dữ liệu kết nối trực tiếp từ Thực thể ngoài vào thẳng Kho dữ liệu nội bộ.',
+      'Luồng dữ liệu kết nối trực tiếp giữa hai Kho dữ liệu lưu trữ khác nhau.',
+      'Luồng dữ liệu kết nối trực tiếp từ một Quá trình xử lý vào Kho dữ liệu.',
+      'Luồng dữ liệu kết nối trực tiếp giữa hai Thực thể ngoài không qua hệ thống.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi & Công thức giải bài tập Mạng Petri (Slide SE3b - Carl Adam Petri 1962):
-1. Quy tắc kích hoạt (Enabling rule): Chuyển tiếp \`T\` được kích hoạt khi và chỉ khi TẤT CẢ các nút đầu vào (Input Places) của \`T\` đều có ít nhất 1 thẻ (với cung đơn). Ở đây \`P1=2 ≥ 1\` và \`P2=1 ≥ 1\` -> \`T1\` ĐƯỢC KÍCH HOẠT!
-2. Quy tắc vượt qua / nổ (Firing rule): Khi \`T\` nổ:
-   - TRỪ đi 1 thẻ ở MỖI nút đầu vào: \`P1: 2 - 1 = 1\`, \`P2: 1 - 1 = 0\`.
-   - CỘNG thêm 1 thẻ vào MỖI nút đầu ra: \`P3: 0 + 1 = 1\`, \`P4: 1 + 1 = 2\`, \`P5: 0 + 1 = 1\`.
-👉 Kết quả mới: \`(1, 0, 1, 2, 1)\`! (Lúc này \`P2=0\` nên \`T1\` không thể nổ tiếp lần 2).
-⚠️ BẪY KINH ĐIỂN TRONG ĐỀ THI: Tổng số thẻ trong Mạng Petri KHÔNG bảo toàn (ở đây từ 4 tăng lên 5 thẻ) vì một chuyển tiếp sinh song song (Fork) tạo thẻ đồng thời cho mọi nhánh ra!`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc vẽ DFD - SE3b, trang 23):
+4 nguyên tắc bắt buộc khi xây dựng biểu đồ luồng dữ liệu (DFD):
+1. Mỗi tiến trình/quá trình xử lý phải có ít nhất một luồng dữ liệu vào và một luồng dữ liệu ra.
+2. CẤM kết nối trực tiếp giữa: Tác nhân (Thực thể ngoài) – Tác nhân; Tác nhân – Kho dữ liệu; Kho dữ liệu – Kho dữ liệu (mọi trao đổi dữ liệu bắt buộc phải đi qua một Quá trình xử lý!).
+3. Một luồng dữ liệu từ quá trình đi ra không được quay trở lại đúng nơi vừa xuất phát.
+4. Khi phân rã (làm mịn) mức dưới phải bảo toàn đầy đủ các luồng dữ liệu vào/ra ở mức trước.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1670,
-    questionText: 'Xét đoạn đặc tả đại số Kiểu dữ liệu trừu tượng `ADT Stack` theo đúng cú pháp bài giảng SE3b của TS. Lê Thị Mỹ Hạnh:\n```text\nsort Stack\nimports Integer, Boolean\noperations\n  New : -> Stack\n  Push : Stack x Integer -> Stack\n  Pop : Stack -> Stack\n  Top : Stack -> Integer\n  IsEmpty : Stack -> Boolean\nprecondition\n  Pop(s) is-defined-ifonlyif not(IsEmpty(s))\n  Top(s) is-defined-ifonlyif not(IsEmpty(s))\naxioms\n  IsEmpty(New()) = true\n  IsEmpty(Push(s, x)) = false\n  Pop(Push(s, x)) = s\n  Top(Push(s, x)) = x\nwith s : Stack; x : Integer\n```\nDựa hoàn toàn vào các tiên đề (`axioms`) và điều kiện xác định (`precondition`) trên, kết quả rút gọn của biểu thức `Top(Pop(Push(Push(New(), 10), 25)))` và `Pop(Pop(Push(New(), 7)))` lần lượt là gì?',
+    difficultyRating: 1645,
+    questionText: 'Trong kỹ thuật đặc tả hình thức bằng Kiểu trừu tượng (Abstract Data Type - ADT) theo bài giảng SE3b, phát biểu nào sau đây là ĐÚNG về quy ước cú pháp?',
     options: [
-      'Kết quả lần lượt là `25` và `New()`.',
-      'Kết quả lần lượt là `10` và Không xác định (Vi phạm `precondition` vì `Pop(New())` có `IsEmpty(New()) = true`).',
-      'Kết quả lần lượt là `10` và `0`.',
-      'Cả hai biểu thức đều không xác định.'
+      'Từ khóa axioms dùng để khai báo danh sách các kiểu dữ liệu cơ sở được kế thừa từ thư viện ngoài.',
+      'Hằng số được khai báo như phép toán không tham số và dấu "_" chỉ ra vị trí đặt tham số.',
+      'Từ khóa sort dùng để khai báo phép toán sắp xếp các phần tử dữ liệu theo thứ tự tăng dần.',
+      'Mục precondition dùng để định nghĩa hệ phương trình đại số ràng buộc ngữ nghĩa giữa các phép toán.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Cách giải từng bước bằng phép thế Tiên đề ADT (Slide SE3b - Kiểu dữ liệu trừu tượng):
-1. Biểu thức 1: \`Top(Pop(Push(Push(New(), 10), 25)))\`
-   - Đặt \`s1 = Push(New(), 10)\`. Biểu thức trong là \`Pop(Push(s1, 25))\`.
-   - Áp dụng tiên đề 3 \`Pop(Push(s, x)) = s\` -> rút gọn thành \`s1 = Push(New(), 10)\`.
-   - Thay vào ngoài: \`Top(Push(New(), 10))\`.
-   - Áp dụng tiên đề 4 \`Top(Push(s, x)) = x\` -> kết quả bằng \`10\`!
-2. Biểu thức 2: \`Pop(Pop(Push(New(), 7)))\`
-   - Trong ngoặc: \`Pop(Push(New(), 7)) = New()\` (theo tiên đề 3).
-   - Thay ra ngoài còn: \`Pop(New())\`.
-   - Kiểm tra \`precondition\`: \`Pop(s)\` chỉ xác định khi \`not(IsEmpty(s))\`, nhưng tiên đề 1 cho \`IsEmpty(New()) = true\` -> \`not(true) = false\` -> VI PHẠM ĐIỀU KIỆN TIÊN QUYẾT (Không xác định)!`
-  },
-  {
-    difficulty: 'hard',
-    difficultyRating: 1650,
-    questionText: 'Trong Biểu đồ luồng dữ liệu (DFD - Data Flow Diagram), theo quy tắc cú pháp nghiêm ngặt của bài giảng SE3b, nhóm các luồng kết nối trực tiếp nào sau đây ĐỀU BỊ CẤM (Bất hợp lệ) trên mọi mức DFD?',
-    options: [
-      'Tác nhân ngoài → Chức năng xử lý (Process) và Chức năng xử lý → Kho dữ liệu (Data Store).',
-      '(1) Tác nhân ngoài nối trực tiếp tới Tác nhân ngoài, (2) Tác nhân ngoài nối trực tiếp đọc/ghi Kho dữ liệu mà không qua Chức năng xử lý, và (3) Kho dữ liệu tự chảy dữ liệu trực tiếp sang Kho dữ liệu khác mà không có Chức năng xử lý ở giữa.',
-      'Chức năng xử lý A truyền luồng dữ liệu trực tiếp sang Chức năng xử lý B.',
-      'Kho dữ liệu truyền dữ liệu vào Chức năng xử lý để tính toán báo cáo.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Quy tắc VÀNG bắt lỗi sơ đồ DFD trong đề thi (Slide SE3b - Luật vẽ DFD):
-Chỉ có Chức năng / Tiến trình xử lý (Process — hình tròn hoặc chữ nhật bo góc) mới là thực thể chủ động biến đổi và vận chuyển dữ liệu bên trong hệ thống! Do đó 3 kết nối trực tiếp TUYỆT ĐỐI BỊ CẤM:
-❌ Tác nhân ngoài (External Entity)  ↔  Tác nhân ngoài (hệ thống không kiểm soát giao tiếp ngoài biên)
-❌ Tác nhân ngoài (External Entity)  ↔  Kho dữ liệu (Data Store) (tác nhân ngoài không được thọc thẳng vào DB không qua xử lý!)
-❌ Kho dữ liệu (Data Store)          ↔  Kho dữ liệu (Data Store) (2 kho thụ động không thể tự chép dữ liệu cho nhau!)
-✅ Mọi luồng dữ liệu hợp lệ BẮT BUỘC phải có ít nhất một đầu là Process!`
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểu trừu tượng - SE3b, trang 56-65):
+Cấu trúc đặc tả một Kiểu trừu tượng (ví dụ Boolean, Vector, Circle trong slide) gồm các từ khóa chuẩn:
+- sort: đặt tên kiểu dữ liệu trừu tượng đang định nghĩa;
+- import / imports: khai báo các kiểu dữ liệu đã có được sử dụng (như Real, Integer, Boolean);
+- operations: khai báo chữ ký các phép toán; trong đó hằng số là thao tác không có tham số (ví dụ true : -> Boolean), và dấu gạch dưới "_" đánh dấu vị trí đặt tham số cho toán tử tiền tố/trung tố (ví dụ "_ + _ : Vector, Vector -> Vector");
+- precondition (is-defined-ifonlyif): điều kiện xác định của phép toán bộ phận;
+- axioms (with ...): hệ các tiên đề/phương trình đại số định nghĩa ngữ nghĩa.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1630,
-    questionText: 'Khi phân rã Biểu đồ luồng dữ liệu (DFD) từ Mức 0 (Sơ đồ ngữ cảnh) xuống Mức 1 và từ một tiến trình `P2` ở Mức 1 xuống Mức 2, nguyên tắc "Bảo toàn / Cân bằng luồng dữ liệu" (DFD Balancing) và hai lỗi "Hố đen (Black Hole) / Phép màu (Miracle)" được hiểu như thế nào?',
+    questionText: 'Trong mô hình Mạng Petri (Petri Net), điều kiện cần và đủ để một chuyển tiếp (transition) ở trạng thái "vượt qua được" (enabled / có thể kích hoạt) và quy tắc cập nhật thẻ sau khi vượt qua là gì?',
     options: [
-      'Càng xuống mức thấp hơn thì càng được tự do thêm mới các tác nhân ngoài và xóa bớt luồng dữ liệu vào/ra của tiến trình cha.',
-      'Bảo toàn luồng nghĩa là tổng các luồng dữ liệu đi vào và đi ra khỏi bản phân rã chi tiết Mức con PHẢI KHỚP CHÍNH XÁC với các luồng vào/ra của tiến trình cha ở mức ngay trên nó; tiến trình chỉ có luồng vào mà không có luồng ra là lỗi Hố đen (Black Hole), còn không có luồng vào mà tự sinh luồng ra là lỗi Phép màu (Miracle).',
-      'Mỗi tiến trình trong DFD bắt buộc phải có đúng 1 luồng vào và 1 luồng ra.',
-      'DFD Mức 0 phải vẽ đầy đủ tất cả các Kho dữ liệu nội bộ của hệ thống.'
+      'Ít nhất một nút vào chứa thẻ; khi vượt qua sẽ giữ nguyên số thẻ ở nút vào và đặt thêm 1 thẻ vào mỗi nút ra.',
+      'Mọi nút vào đều có ít nhất một thẻ; khi vượt qua sẽ bớt 1 thẻ ở mỗi nút vào và thêm 1 thẻ vào mỗi nút ra.',
+      'Mọi nút vào có thẻ đồng thời mọi nút ra đang rỗng; khi vượt qua sẽ dồn toàn bộ thẻ từ các nút vào sang nút ra.',
+      'Tổng số thẻ ở các nút vào lớn hơn số nút ra; khi vượt qua sẽ bảo toàn tổng số thẻ không đổi trên toàn mạng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Phân rã DFD & Kiểm tra cân bằng - SE3b):
-1. DFD Mức 0 (Context Diagram): Coi toàn bộ hệ thống là 1 Process duy nhất giao tiếp với các Tác nhân ngoài (KHÔNG vẽ Kho dữ liệu nội bộ ở Mức 0!).
-2. Luật bảo toàn (Balancing): Khi nổ Process \`P\` thành các Process con \`P.1, P.2, ...\`, mọi luồng dữ liệu vào/ra \`P\` phải xuất hiện bảo toàn ở biên của sơ đồ con!
-3. Ba lỗi logic kinh điển trên DFD:
-   - Black Hole (Hố đen): Process có dữ liệu vào nhưng KHÔNG có dữ liệu ra.
-   - Miracle / Spontaneous Generation (Phép màu): Process KHÔNG có đầu vào mà tự xuất đầu ra.
-   - Gray Hole (Lỗ xám): Dữ liệu đầu vào không đủ thông tin để tạo ra dữ liệu đầu ra.`
+    explanation: `💡 Kiến thức giáo trình (Slide Mạng Petri - SE3b, trang 66-74):
+Mạng Petri (Carl Adam Petri, 1962) gồm 4 thành phần: nút/vị trí (O), chuyển tiếp (□), cung có hướng (→) và thẻ/token (●).
+- Quy tắc kích hoạt: Một chuyển tiếp t vượt qua được khi và chỉ khi MỌI nút vào của t đều chứa ít nhất 1 thẻ (với cung trọng số 1).
+- Khi t vượt qua (nổ): lấy bớt 1 thẻ ở TẤT CẢ các nút vào của t và đặt thêm 1 thẻ vào TẤT CẢ các nút ra của t (lưu ý: tổng số thẻ của mạng không nhất thiết bảo toàn nếu số nút vào khác số nút ra!).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1610,
-    questionText: 'Trong Từ điển dữ liệu (Data Dictionary) đi kèm DFD, một mục dữ liệu `KhachHang` được đặc tả bằng ký pháp BNF mở rộng như sau:\n```text\nKhachHang = MaKH + HoTen + (SoDienThoai) + [ CaNhan | DoanhNghiep ] + { DiaChiGiaoHang }1..3\n```\nÝ nghĩa chính xác của các ký hiệu `+`, `( )`, `[ | ]` và `{ }1..3` trong biểu thức đặc tả trên là gì?',
+    difficultyRating: 1615,
+    questionText: 'Tại sao Máy trạng thái hữu hạn (FSM) gặp hạn chế lớn khi đặc tả các hệ thống không đồng bộ, phân tán hoặc có nhiều tiến trình hoạt động song song, và kỹ thuật nào trong bài giảng khắc phục tốt hạn chế này?',
     options: [
-      '`+` là phép cộng số học, `( )` là ưu tiên nhân chia, `[ | ]` là mảng một chiều, `{ }` là chú thích.',
-      '`KhachHang` bao gồm (`=`) nối tiếp (`+`): `MaKH` VÀ `HoTen`, kèm `SoDienThoai` là thành phần TÙY CHỌN (có hoặc không `( )`), chọn ĐÚNG MỘT trong hai loại `CaNhan` HOẶC `DoanhNghiep` (`[ | ]`), và lặp lại từ 1 đến 3 `DiaChiGiaoHang` (`{ }1..3`).',
-      '`SoDienThoai` là bắt buộc, còn `MaKH` và `HoTen` là tùy chọn.',
-      '`KhachHang` đồng thời vừa là `CaNhan` vừa là `DoanhNghiep` và có đúng 1 địa chỉ.'
+      'FSM không biểu diễn được sự kiện kích hoạt chuyển trạng thái hệ thống; khắc phục bằng Sơ đồ phân rã chức năng FDD.',
+      'FSM chỉ biểu diễn trạng thái toàn cục tuần tự nên khó mô tả đồng bộ, cạnh tranh; khắc phục bằng Mạng Petri.',
+      'FSM thiếu định nghĩa toán học chặt chẽ cho hàm chuyển tiếp trạng thái; khắc phục bằng Từ điển dữ liệu ký pháp BNF.',
+      'FSM không hỗ trợ phân tích hành vi điều khiển theo sự kiện thời gian thực; khắc phục bằng Mô hình thực thể ERD.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Bảng ký pháp BNF trong Từ điển dữ liệu bắt buộc nhớ khi thi SE3b:
-• \`=\` : Được định nghĩa là / Bao gồm (is composed of)
-• \`+\` : Và / Nối kết tuần tự (AND / concatenation)
-• \`( X )\` : Tùy chọn — xuất hiện 0 hoặc 1 lần (Optional)
-• \`[ A | B ]\` : Lựa chọn — chọn đúng 1 trong các phương án phân cách bởi dấu \`|\` (Either/Or)
-• \`{ X }m..n\` : Lặp lại phần tử \`X\` tối thiểu \`m\` lần và tối đa \`n\` lần (Iteration)
-• \`* ... *\` : Lời giải thích / Chú thích (Comment).`
+    explanation: `💡 Kiến thức giáo trình (Slide Máy trạng thái hữu hạn & Mạng Petri - SE3b, trang 43-47 & 66):
+Slide 47 chỉ rõ nhược điểm của Máy trạng thái hữu hạn (S, I, T: S x I -> S): không thích hợp cho các hệ thống không đồng bộ, song song hoặc có sự cạnh tranh tài nguyên. Slide 66 giới thiệu Mạng Petri chính là mô hình toán học hình thức chuyên trị các hệ thống không đồng bộ, hoạt động đồng thời và phân tán.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1590,
-    questionText: 'Một lập trình viên viết đặc tả hình thức Tiền điều kiện / Hậu điều kiện (`Pre-condition / Post-condition`) bằng logic vị từ cho thủ tục sắp xếp mảng tăng dần `Sort(A, n)` (với `n >= 1`) như sau:\n```text\nPre:  n >= 1\nPost: ∀i ∈ [1..n-1] : A[i] <= A[i+1]\n```\nTại sao đặc tả Hậu điều kiện (`Post`) trên vẫn CHƯA ĐẦY ĐỦ (bị hổng nghiêm trọng) dù đảm bảo mảng đầu ra tăng dần?',
+    difficultyRating: 1600,
+    questionText: 'Trong Từ điển dữ liệu (Data Dictionary), dòng định nghĩa ký pháp: KhachHang = HoTen + (SoDienThoai) + {DonHang} + [CaNhan | DoanhNghiep] có ý nghĩa chính xác là gì?',
     options: [
-      'Vì ký hiệu `<=` không được phép dùng trong logic vị từ.',
-      'Vì nếu một hàm xóa sạch dữ liệu gốc rồi gán tất cả phần tử `A[1] = A[2] = ... = A[n] = 0` thì vẫn thỏa mãn `A[i] <= A[i+1]`! Hậu điều kiện bắt buộc phải bổ sung thêm mệnh đề: mảng `A` sau khi chạy phải là một HOÁN VỊ (`Permutation`) bảo toàn đúng các phần tử của mảng gốc `A_old` ban đầu.',
-      'Vì Tiền điều kiện phải yêu cầu mảng `A` đã được sắp xếp sẵn trước khi gọi `Sort`.',
-      'Vì đặc tả hình thức bắt buộc phải viết mã vòng lặp `for` lồng nhau.'
+      'Gồm HoTen, lặp lại SoDienThoai nhiều lần, tùy chọn DonHang và đồng thời mang cả hai giá trị CaNhan, DoanhNghiep.',
+      'Gồm HoTen kết hợp tùy chọn SoDienThoai, lặp từ 0 lần trở lên DonHang và chọn một trong hai CaNhan hoặc DoanhNghiep.',
+      'Gồm HoTen kết hợp bắt buộc SoDienThoai, tối đa một phần tử DonHang và tùy chọn thêm nhãn CaNhan hoặc DoanhNghiep.',
+      'Gồm HoTen, phần chú thích SoDienThoai, tập hợp rỗng DonHang và danh sách mảng hai chiều CaNhan, DoanhNghiep.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Bài học kinh điển trong Slide SE3b (Đặc tả Pre/Post-condition bằng logic vị từ):
-Nếu chỉ ghi \`Post: ∀i ∈ [1..n-1], A[i] <= A[i+1]\`, một chương trình gian lận gán toàn số \`0\` vào mảng cũng vượt qua đặc tả một cách hợp lệ!
-✅ Đặc tả ĐẦY ĐỦ cho bài toán Sort phải gồm 2 vế đồng thời (AND):
-1. Thứ tự tăng dần: \`∀i ∈ [1..n-1], A'[i] <= A'[i+1]\`
-2. Bảo toàn phần tử: \`Permutation(A', A)\` (mảng kết quả \`A'\` là một hoán vị của mảng đầu vào \`A\`).`
+    explanation: `💡 Kiến thức giáo trình (Slide Từ điển dữ liệu - Các ký pháp - SE3b, trang 31-33):
+Bảng ký hiệu chuẩn trong Từ điển dữ liệu (BNF mở rộng):
+- "=" : được định nghĩa là / bao gồm
+- "+" : nối kết (và)
+- "( ... )" : tùy chọn (optional — có thể có hoặc không)
+- "{ ... }" : lặp lại (iteration — lặp 0, 1 hoặc nhiều lần)
+- "[ A | B ]" : lựa chọn một trong các phương án (selection — chọn A hoặc B)
+- "* ... *" : lời chú thích.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1585,
+    questionText: 'Khi phân rã (làm mịn) một quá trình xử lý từ DFD mức 0 xuống DFD mức 1, nguyên tắc "bảo toàn" (balancing) yêu cầu điều gì?',
+    options: [
+      'Tổng số quá trình con ở mức 1 phải bằng đúng tổng số luồng dữ liệu đi vào quá trình cha ở mức 0.',
+      'Mọi luồng dữ liệu vào và ra của quá trình cha ở mức 0 phải được bảo toàn khớp với tổng thể biểu đồ mức 1.',
+      'Tất cả các kho dữ liệu nội bộ xuất hiện ở mức 1 bắt buộc phải được đưa ngược lên sơ đồ ngữ cảnh mức 0.',
+      'Mỗi quá trình con sau khi phân rã ở mức 1 chỉ được phép nối với duy nhất một thực thể ngoài từ mức 0.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc DFD - SE3b, trang 22-23):
+Nguyên tắc làm mịn (phân rã theo mức) trong DFD yêu cầu "bảo toàn các yếu tố ở mức trước": tổng hợp các luồng dữ liệu vào và ra của biểu đồ chi tiết mức dưới phải khớp hoàn toàn (cân bằng) với các luồng dữ liệu vào/ra của quá trình cha ở mức trên.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1570,
-    questionText: 'Khi so sánh Máy trạng thái hữu hạn (FSM - Finite State Machine) và Mạng Petri (Petri Net) trong đặc tả hành vi hệ thống (bài giảng SE3b), hạn chế lớn nhất của FSM mà Mạng Petri khắc phục xuất sắc là gì?',
+    questionText: 'Theo bài giảng SE3b, hoạt động đặc tả xuất hiện ở ba giai đoạn khác nhau nhằm làm cầu nối giao tiếp giữa những cặp đối tượng tương ứng nào?',
     options: [
-      'FSM không biểu diễn được trạng thái ban đầu của một đối tượng đơn lẻ.',
-      'FSM chỉ biểu diễn tại mỗi thời điểm một trạng thái toàn cục duy nhất nên gặp hiện tượng bùng nổ trạng thái và rất khó đặc tả các hệ thống KHÔNG ĐỒNG BỘ, XỬ LÝ SONG SONG / ĐỒNG THỜI (Asynchronous & Concurrent systems); trong khi Mạng Petri dùng các thẻ (Tokens) phân tán trên nhiều nút (Places) để đặc tả tự nhiên sự đồng bộ hóa, tương tranh và loại trừ tương hỗ.',
-      'Mạng Petri chỉ dùng cho hệ tuần tự một luồng, còn FSM dùng cho hệ phân tán.',
-      'Mạng Petri cho phép nối cung trực tiếp từ Nút (Place) sang Nút (Place) để giảm số phần tử.'
+      'Đặc tả yêu cầu (người dùng & người thiết kế); Đặc tả kiến trúc (người thiết kế & người cài đặt); Đặc tả mô-đun (người cài đặt & người dùng mô-đun).',
+      'Đặc tả yêu cầu (khách hàng & người quản lý); Đặc tả kiến trúc (người dùng & người kiểm thử); Đặc tả mô-đun (người thiết kế & nhân viên vận hành).',
+      'Đặc tả yêu cầu (phân tích viên & kiểm thử viên); Đặc tả kiến trúc (khách hàng & lập trình viên); Đặc tả mô-đun (hai nhóm kiểm thử độc lập).',
+      'Đặc tả yêu cầu (nhà tài trợ & ban giám đốc); Đặc tả kiến trúc (kiến trúc sư & khách hàng); Đặc tả mô-đun (lập trình viên & người dùng cuối).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide FSM vs Mạng Petri - SE3b):
-• FSM \`(S, I, T)\`: Rất tốt cho hệ điều khiển tuần tự hướng sự kiện đơn luồng (đồng hồ điện tử, bộ phân tích từ vựng), nhưng với hệ song song nhiều tiến trình độc lập sẽ bị bùng nổ tổ hợp trạng thái và không diễn tả tốt hoạt động bất đồng bộ.
-• Mạng Petri: Đồ thị có hướng lưỡng phân (Bipartite graph) gồm Place ○ và Transition □ (TUYỆT ĐỐI KHÔNG nối cung giữa 2 Place hoặc giữa 2 Transition!). Đặc tả cực mạnh các hệ thống đồng thời, phân tán, giao thức mạng, bài toán đèn giao thông an toàn và Producer-Consumer.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Đặc tả ở các pha - SE3b, trang 4-6):
+Giáo trình phân định rất rõ 3 cấp độ đặc tả trong vòng đời phần mềm:
+1. Đặc tả yêu cầu: giao tiếp giữa người sử dụng tương lai (khách hàng) và người thiết kế.
+2. Đặc tả kiến trúc hệ thống: giao tiếp giữa người thiết kế kiến trúc và người cài đặt.
+3. Đặc tả mô-đun: giao tiếp giữa người cài đặt thân mô-đun và người sử dụng mô-đun đó (qua giao diện mô-đun).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1540,
-    questionText: 'Theo biểu đồ so sánh phân bổ chi phí qua các pha phát triển giữa "Quy trình thông thường" và "Quy trình áp dụng Đặc tả hình thức (Formal Specification)" trong bài giảng SE3b, cơ cấu chi phí thay đổi như thế nào?',
+    difficultyRating: 1555,
+    questionText: 'Khi sử dụng kỹ thuật "Làm bản mẫu trong phân tích" (Prototyping in Analysis), phát biểu nào sau đây là hạn chế ĐÚNG được cảnh báo trong bài giảng Kỹ thuật đặc tả?',
     options: [
-      'Đặc tả hình thức làm chi phí ở mọi pha (từ Đặc tả, Thiết kế, Cài đặt đến Kiểm thử) đều tăng gấp ba lần.',
-      'Khi dùng Đặc tả hình thức, chi phí và thời gian dành cho pha Đặc tả & Thiết kế đầu dự án TĂNG CAO HƠN rõ rệt, nhưng đổi lại chi phí Cài đặt và đặc biệt là chi phí Kiểm thử / Thẩm định & Sửa lỗi ở nửa sau dự án GIẢM MẠNH nhờ đã triệt tiêu sự nhập nhằng và lỗi tiềm ẩn ngay từ đặc tả.',
-      'Đặc tả hình thức tốn 0 đồng ở pha Đặc tả nhưng tốn gấp 10 lần ở pha Kiểm thử.',
-      'Hai quy trình có phân bổ chi phí giống hệt nhau ở từng giai đoạn.'
+      'Bản mẫu làm giảm khả năng phát hiện sớm rủi ro hiểu sai nghiệp vụ giữa phân tích viên và người dùng cuối.',
+      'Yêu cầu phi chức năng khó thể hiện đầy đủ, tăng chi phí đầu và nếu yêu cầu đổi quá nhanh bản mẫu dễ vô nghĩa.',
+      'Người sử dụng cuối không thể trực tiếp đánh giá bản mẫu mà phải thông qua đội ngũ kiểm thử hộp trắng.',
+      'Bản mẫu luôn áp đặt cấu trúc mô-đun quá chặt chẽ khiến hệ thống khó điều chỉnh giao diện ở bước sau.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Biểu đồ chi phí Đặc tả hình thức - SE3b):
-Đầu tư công sức toán học chặt chẽ ngay ở đầu nguồn (Specification) làm phình phần đầu của thanh chi phí ("front-loading"), nhưng phát hiện hết mâu thuẫn/thiếu sót từ sớm nên giai đoạn Cài đặt trơn tru và giai đoạn Kiểm thử/Tích hợp rút ngắn đáng kể.`
+    explanation: `💡 Kiến thức giáo trình (Slide Làm bản mẫu trong phân tích - SE3b, trang 35-38):
+- Ưu điểm: là kỹ thuật tránh rủi ro hiệu quả, giúp người dùng trực tiếp đánh giá (bước 5 là bước rất quan trọng).
+- 4 nhược điểm nêu rõ trên slide 38: (1) Yêu cầu phi chức năng không thể hiện đầy đủ; (2) Tăng chi phí ban đầu; (3) Nếu yêu cầu thay đổi quá nhanh làm bản mẫu trở nên vô nghĩa; (4) Tính cấu trúc không cao nên khó bảo trì nếu giữ lại làm sản phẩm thật.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1535,
+    questionText: 'Xét đặc tả hàm tìm vị trí phần tử bằng Điều kiện trước / Điều kiện sau (Pre/Post-condition) trên mảng A[1..n] để tìm chỉ số k sao cho A[k] = x. Nếu điều kiện trước cho phép mảng A bất kỳ chưa chắc chứa x, điều kiện sau (Post-condition) đầy đủ phải biểu diễn như thế nào?',
+    options: [
+      'Chỉ cần nêu mệnh đề tìm thấy vị trí hợp lệ duy nhất: tồn tại chỉ số k thuộc 1..n sao cho phần tử A[k] = x.',
+      'Hoặc tìm được k thuộc 1..n thỏa A[k] = x, hoặc mọi i thuộc 1..n đều có A[i] <> x và trả về giá trị báo vắng mặt.',
+      'Bổ sung thêm ràng buộc yêu cầu mảng đầu vào A[1..n] bắt buộc phải được sắp xếp tăng dần trước khi trả về chỉ số k.',
+      'Trình bày cụ thể cấu trúc vòng lặp duyệt tuần tự biến đếm i chạy từ 1 đến n để đối chiếu từng phần tử A[i] với x.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Điều kiện trước/sau - SE3b, trang 48-55):
+Đặc tả bằng Pre/Post-condition là đặc tả mô tả (descriptive - nêu mối quan hệ logic giữa đầu vào và đầu ra bằng lượng từ với mọi ∀, tồn tại ∃ chứ KHÔNG viết vòng lặp thuật toán). Nếu Pre-condition chỉ là n >= 1 (chưa đảm bảo x có trong A), Post-condition bắt buộc phải bao quát cả 2 trường hợp loại trừ nhau: ((1 <= k <= n) ∧ (A[k] = x)) ∨ ((∀i ∈ [1..n], A[i] ≠ x) ∧ (k = 0)).`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
-    difficultyRating: 1370,
-    questionText: 'Hãy phân biệt chính xác 3 mức độ hình thức hóa của Kỹ thuật đặc tả phần mềm kèm ví dụ công cụ điển hình của từng mức:',
+    difficultyRating: 1380,
+    questionText: 'Các công cụ mô hình hóa như Sơ đồ luồng dữ liệu (DFD), Mô hình thực thể - quan hệ (ERD) hay Sơ đồ Use Case thuộc nhóm kỹ thuật đặc tả nào?',
     options: [
-      'Phi hình thức (UML, ERD) | Bán hình thức (Văn xuôi tiếng Việt) | Hình thức (Lưu đồ khối)',
-      'Phi hình thức (Informal: Ngôn ngữ tự nhiên viết tự do) | Bán hình thức (Semi-formal: Sơ đồ có cú pháp chuẩn như FDD, DFD, ERD, UML Use Case/Statechart, Bảng quyết định) | Hình thức (Formal: Ngôn ngữ dựa trên nền tảng toán học/logic chặt chẽ như Logic vị từ Pre/Post, Đại số ADT, Z, VDM, Mạng Petri).',
-      'Cả DFD, ERD và văn xuôi đều là Đặc tả hình thức thuần toán học.',
-      'Chỉ mã nguồn hợp ngữ mới được coi là Đặc tả bán hình thức.'
+      'Đặc tả hình thức (Formal specification).',
+      'Đặc tả phi hình thức (Informal specification).',
+      'Đặc tả nửa hình thức (Semi-formal specification).',
+      'Đặc tả hướng mô hình đại số (Algebraic specification).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 3 mức độ đặc tả - SE3b):
-1. Phi hình thức (Informal): Ngôn ngữ tự nhiên -> dễ đọc với khách hàng nhưng dễ mơ hồ, mâu thuẫn.
-2. Bán hình thức (Semi-formal): Kết hợp đồ họa/bảng có quy tắc ký pháp chuẩn (FDD, DFD, ERD, UML) -> cân bằng tốt giữa tính trực quan và tính chặt chẽ, dùng phổ biến nhất trong công nghiệp!
-3. Hình thức (Formal): Cú pháp & ngữ nghĩa định nghĩa hoàn toàn bằng toán học (Tập hợp, Logic vị từ, ADT, Z, Mạng Petri) -> không nhập nhằng, kiểm chứng tự động được, dùng cho hệ thống an toàn cao.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3b trang 10-12, 77):
+- Phi hình thức (Informal): ngôn ngữ tự nhiên thuần túy (dễ hiểu với khách hàng nhưng dễ nhập nhằng).
+- Nửa hình thức / Bán hình thức (Semi-formal): ERD, DFD, FDD, UML (có ký pháp đồ họa và quy tắc cú pháp rõ ràng, trực quan, vừa đủ chặt chẽ).
+- Hình thức (Formal): FSM, Mạng Petri, Pre/Post-condition, Kiểu trừu tượng ADT, ngôn ngữ Z (cú pháp & ngữ nghĩa toán học chặt chẽ tuyệt đối).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1365,
+    questionText: 'Kỹ thuật đặc tả hình thức (Formal Specification) sử dụng ký pháp toán học chặt chẽ phù hợp nhất với loại dự án phần mềm nào?',
+    options: [
+      'Website giới thiệu thông tin sự kiện truyền thông vận hành ngắn hạn với nội dung tĩnh.',
+      'Phần mềm quản lý bán lẻ quy mô cửa hàng nhỏ với các thao tác nhập xuất đơn giản.',
+      'Hệ thống đòi hỏi độ an toàn và tin cậy cực cao như y tế, hàng không hoặc hạt nhân.',
+      'Ứng dụng thử nghiệm ý tưởng giao diện người dùng cần thay đổi mẫu hàng ngày.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3b trang 75-77):
+Đặc tả hình thức loại bỏ triệt để sự nhập nhằng và cho phép chứng minh/kiểm chứng toán học tính đúng đắn, rất cần thiết cho các hệ thống an toàn sinh mạng hoặc tài sản lớn (y tế, hàng không, quân sự).`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1350,
-    questionText: 'Ba bộ ký pháp cổ điển nổi tiếng nhất được giới thiệu trong bài giảng SE3b để vẽ Biểu đồ luồng dữ liệu (DFD) là gì, và chúng khác nhau ở điểm nào?',
+    questionText: 'Theo bài giảng SE3b, bốn mục đích chính giải thích "Tại sao phải đặc tả?" trong Công nghệ phần mềm bao gồm những yếu tố nào?',
     options: [
-      'UML, SQL và HTML — khác nhau ở ngôn ngữ lập trình.',
-      'Ký pháp Gane & Sarson, Ký pháp DeMarco & Yourdon, và Ký pháp Merise — về bản chất ngữ nghĩa các thành phần là tương đương (Process, Data Store, External Entity, Data Flow), chỉ khác hình vẽ ký hiệu (ví dụ Process vẽ hình chữ nhật bo góc hay hình tròn).',
-      'Ký pháp Booch, Kruchten và Myers — dùng để vẽ cây thư mục ổ cứng.',
-      'Ký pháp PERT, CPM và Gantt — dùng để vẽ tiến độ thời gian.'
+      'Làm hợp đồng, làm cơ sở hợp thức hóa, làm phương tiện trao đổi và phục vụ tái sử dụng.',
+      'Làm hồ sơ đấu thầu, tính định mức lương, tự động sinh mã máy và tối ưu hóa phần cứng.',
+      'Đóng gói dữ liệu nội bộ, kế thừa cấu trúc lớp, đa hình giao diện và trừu tượng hóa thủ tục.',
+      'Loại bỏ bước kiểm thử hệ thống, thay thế tài liệu thiết kế và rút ngắn thời gian biên dịch.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 3 chuẩn ký pháp DFD - SE3b):
-Bài giảng SE3b đối chiếu trực tiếp bảng ký hiệu của 3 trường phái:
-• DeMarco & Yourdon: Process là Hình tròn (Bubble), Data Store là 2 vạch ngang song song, Entity là Hình chữ nhật.
-• Gane & Sarson: Process là Hình chữ nhật bo tròn góc có vạch tiêu đề, Data Store là Hình chữ nhật hở bên phải.
-• Merise (Pháp): dùng rộng rãi trong phân tích hệ thống thông tin quản lý.
-👉 Lưu ý vàng khi vẽ thi: Chọn 1 chuẩn ký pháp duy nhất, KHÔNG trộn lẫn ký hiệu của 2 chuẩn trên cùng 1 sơ đồ!`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Tại sao phải đặc tả? - SE3b, trang 7-9):
+Slide 7-9 nêu rõ 4 vai trò cốt lõi của đặc tả: (1) Hợp đồng (giữa khách hàng và người phát triển, hoặc giữa người dùng mô-đun và người viết mô-đun), (2) Hợp thức hóa (đối chiếu kiểm tra sản phẩm), (3) Trao đổi (phương tiện giao tiếp giữa các thành viên), và (4) Tái sử dụng (hiểu mô-đun để dùng lại mà không cần đọc mã nguồn bên trong).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1330,
-    questionText: 'Sự khác biệt cốt lõi về mục đích biểu diễn giữa Biểu đồ phân rã chức năng (FDD - Functional Decomposition Diagram) và Biểu đồ luồng dữ liệu (DFD - Data Flow Diagram) là gì?',
+    difficultyRating: 1335,
+    questionText: 'Vai trò chính của Sơ đồ phân rã chức năng (FDD - Functional Decomposition Diagram) trong phân tích hệ thống là gì?',
     options: [
-      'FDD biểu diễn chi tiết các kho dữ liệu và tác nhân ngoài, còn DFD chỉ biểu diễn cây phân cấp.',
-      'FDD là sơ đồ hình cây chỉ thể hiện cấu trúc phân cấp "cha – con" từ chức năng tổng quát xuống các chức năng con (KHÔNG thể hiện dữ liệu truyền qua lại hay tác nhân ngoài); còn DFD thể hiện rõ các luồng dữ liệu di chuyển, biến đổi giữa các chức năng, kho dữ liệu và tác nhân ngoài.',
-      'FDD biểu diễn thứ tự thời gian rẽ nhánh `if-else`, còn DFD biểu diễn kế thừa lớp.',
-      'FDD và DFD là hai tên gọi của cùng một sơ đồ.'
+      'Mô tả trình tự thời gian các thông điệp trao đổi giữa các đối tượng và luồng dữ liệu qua các kho lưu trữ.',
+      'Xác định phạm vi hệ thống, phân hoạch chức năng thành cây phân cấp và làm nền tảng cho thiết kế kiến trúc.',
+      'Biểu diễn các tập thực thể dữ liệu, thuộc tính khóa định danh cùng bản số liên kết giữa các bảng quan hệ.',
+      'Đặc tả hành vi chuyển đổi trạng thái của hệ thống thời gian thực dưới tác động của các sự kiện bên ngoài.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide FDD vs DFD - SE3b):
-- FDD (Sơ đồ phân rã chức năng): Cây phân cấp Top-down trả lời "Hệ thống gồm những nhóm chức năng lớn/nhỏ nào?".
-- DFD (Sơ đồ luồng dữ liệu): Biến các nút chức năng trên FDD thành các Process và bổ sung Luồng dữ liệu + Kho dữ liệu + Tác nhân ngoài để trả lời "Dữ liệu đi từ đâu, qua xử lý nào, lưu ở đâu?".
-⚠️ Lưu ý: Cả FDD và DFD đều KHÔNG phải Lưu đồ thuật toán (Flowchart — luồng điều khiển)!`
+    explanation: `💡 Kiến thức giáo trình (Slide Sơ đồ phân rã chức năng FDD - SE3b, trang 14-16):
+FDD chia nhỏ chức năng tổng thể của hệ thống theo hình cây phân cấp từ trên xuống, giúp xác định rõ phạm vi bài toán, phân hoạch chức năng dễ hiểu cho cả khách hàng và làm nền tảng ban đầu cho thiết kế kiến trúc (lưu ý: FDD chưa thể hiện luồng dữ liệu luân chuyển giữa các chức năng — việc đó do DFD đảm nhận).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1310,
-    questionText: 'Khi xây dựng Mô hình Thực thể – Kết hợp (ERD - Entity Relationship Diagram) từ bản mô tả bài toán bằng ngôn ngữ tự nhiên, quy tắc ánh xạ ngữ pháp cơ bản nào được sử dụng?',
+    difficultyRating: 1320,
+    questionText: 'Ba phương pháp ký pháp kinh điển thường dùng để biểu diễn Sơ đồ luồng dữ liệu (DFD) được giới thiệu trong bài giảng SE3b là gì?',
     options: [
-      'Động từ làm Thực thể (Entity), Danh từ làm Mối quan hệ (Relationship).',
-      'Danh từ (chỉ đối tượng cần lưu trữ quản lý như Sinh viên, Môn học) thường ánh xạ thành Thực thể/Thuộc tính, còn Động từ nối giữa các đối tượng (như Đăng ký, Giảng dạy) ánh xạ thành Mối quan hệ (Relationship) kèm bản số (`1-1`, `1-n`, `n-m`).',
-      'Mọi tính từ đều ánh xạ thành Tác nhân ngoài.',
-      'ERD dùng để mô tả chi tiết thứ tự các bước bấm nút trên màn hình.'
+      'Gane-Sarson, DeMarco-Yourdon và Merise.',
+      'Booch, Rumbaugh (OMT) và Jacobson (OOSE).',
+      'Chen, Crow-Foot (Martin) và chuẩn IDEF1X.',
+      'Kruchten (4+1), Shneiderman và Boehm.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình luồng dữ liệu DFD - SE3b, trang 18-19):
+3 hệ ký pháp vẽ DFD kinh điển trong bài giảng gồm: Gane-Sarson, DeMarco-Yourdon và Merise (cùng biểu diễn 4 thành tố: Quá trình, Thực thể ngoài, Kho dữ liệu và Dòng dữ liệu nhưng khác hình dạng ký hiệu hình học).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1305,
+    questionText: 'Trong Mô hình thực thể - quan hệ (ERD), quy tắc ánh xạ ngôn ngữ tự nhiên cơ bản nào thường dùng để nhận diện Thực thể và Mối quan hệ?',
+    options: [
+      'Thực thể tương ứng với động từ chỉ hành động xử lý; mối quan hệ tương ứng với tính từ mô tả ràng buộc.',
+      'Thực thể tương ứng với danh từ có thuộc tính định danh; mối quan hệ tương ứng với động từ liên kết thực thể.',
+      'Thực thể tương ứng với luồng thông tin di chuyển; mối quan hệ tương ứng với kho lưu trữ dữ liệu tĩnh.',
+      'Thực thể tương ứng với sự kiện kích hoạt bên ngoài; mối quan hệ tương ứng với trạng thái dừng của hệ thống.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô hình thực thể quan hệ ERD - SE3b):
-- Thực thể (Entity - hình chữ nhật): Tập đối tượng dữ liệu có thuộc tính chung -> nhận diện qua DANH TỪ.
-- Quan hệ (Relationship - hình thoi): Sự liên kết nghiệp vụ giữa các thực thể -> nhận diện qua ĐỘNG TỪ, đi kèm Bản số (Cardinality: 1-1, 1-n, n-m).
-- Thuộc tính (Attribute - hình bầu dục): Đặc trưng của thực thể hoặc quan hệ (gạch chân thuộc tính khóa định danh).`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình thực thể quan hệ ERD - SE3b, trang 25-29):
+ERD mô hình hóa dữ liệu ở mức quan niệm gồm: Thực thể (danh từ quản lý thông tin có khóa định danh, vd: SinhVien, MonHoc), Quan hệ (động từ nối các thực thể kèm bản số 1-1, 1-n, n-n, vd: Đăng ký), Thuộc tính và quan hệ Kế thừa.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1290,
-    questionText: 'Theo bài giảng SE3b, Từ điển dữ liệu (Data Dictionary) trong phân tích hệ thống có vai trò gì và thường lưu trữ 6 thông tin cơ bản nào của mỗi phần tử dữ liệu?',
+    questionText: 'Theo bài giảng Kỹ thuật đặc tả, một mục mô tả đầy đủ trong Từ điển dữ liệu (Data Dictionary) thường bao gồm sáu khoản mục thông tin nào?',
     options: [
-      'Là tài liệu hướng dẫn người dùng cuối cách gõ văn bản tiếng Việt.',
-      'Là danh mục trung tâm định nghĩa chính xác mọi phần tử dữ liệu/luồng dữ liệu/kho dữ liệu xuất hiện trên DFD & ERD; 6 mục thông tin chuẩn gồm: Tên dữ liệu, Tên gọi khác (Alias), Nơi/Cách sử dụng, Mô tả nội dung (ký pháp cấu trúc), Thông tin bổ sung (miền giá trị, giá trị mặc định, độ dài...) và Ghi chú.',
-      'Là bảng chứa toàn bộ mật khẩu của lập trình viên.',
-      'Là trình biên dịch kiểm tra lỗi cú pháp mã nguồn C.'
+      'Tên dữ liệu, Bí danh (Alias), Vị trí xuất hiện, Cách thức sử dụng, Ký pháp cấu trúc và Định dạng (Format).',
+      'Tên thủ tục, Kiểu trả về, Danh sách tham số hình thức, Biến cục bộ, Tiền điều kiện và Hậu điều kiện.',
+      'Tên thực thể, Khóa ngoại tham chiếu, Chỉ mục vật lý, Không gian bảng, Quyền truy cập và Chuẩn hóa 3NF.',
+      'Mã yêu cầu, Mức độ ưu tiên, Người đề xuất, Trạng thái thẩm định, Ca kiểm thử liên kết và Phiên bản phát hành.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Từ điển dữ liệu - SE3b):
-Sơ đồ DFD/ERD chỉ ghi nhãn tên ngắn gọn trên hình vẽ; muốn biết chính xác "Hóa đơn gồm những trường gì, kiểu gì, tiến trình nào đọc/ghi?" thì phải tra Từ điển dữ liệu! Đặc biệt mục Alias (Bí danh) giúp ngăn chặn lỗi 2 phòng ban gọi cùng 1 dữ liệu bằng 2 tên khác nhau.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Từ điển dữ liệu - SE3b, trang 30):
+Từ điển dữ liệu giải thích chi tiết mọi phần tử dữ liệu xuất hiện trên DFD/ERD thông qua 6 khoản mục: (1) Tên dữ liệu, (2) Bí danh (tên gọi khác), (3) Vị trí (xuất hiện ở quá trình/luồng nào), (4) Cách thức sử dụng, (5) Ký pháp mô tả cấu trúc, và (6) Format (kiểu, độ dài, miền giá trị).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1275,
+    questionText: 'Sáu bước thực hiện "Làm bản mẫu trong phân tích" theo bài giảng SE3b diễn ra theo trình tự nào và bước nào đóng vai trò then chốt để xác nhận yêu cầu?',
+    options: [
+      'Xác định yêu cầu sơ bộ → Phát triển bản mẫu đầu → Xem xét → Sửa đổi → Người dùng đánh giá (rất quan trọng) → Tinh chỉnh.',
+      'Đặc tả yêu cầu đầy đủ → Thiết kế kiến trúc chuẩn → Mã hóa bản mẫu → Kiểm thử hộp trắng (rất quan trọng) → Bàn giao.',
+      'Phân tích thành phần sẵn có → Điều chỉnh yêu cầu (rất quan trọng) → Thiết kế tái sử dụng → Tích hợp mẫu → Vận hành.',
+      'Xác định mục tiêu vòng lặp → Chứng minh hình thức (rất quan trọng) → Cài đặt mẫu thử → Đóng băng mã nguồn → Bảo trì.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Làm bản mẫu trong phân tích - SE3b, trang 36-37):
+Quy trình làm bản mẫu phân tích nhấn mạnh bước "Người dùng đánh giá" (bước 5 trên sơ đồ slide) là khâu cốt lõi nhất để phát hiện hiểu lầm giữa người phân tích và người sử dụng thực tế.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1260,
-    questionText: 'Trong cấu trúc đặc tả Đại số của một Kiểu dữ liệu trừu tượng (ADT) theo bài giảng SE3b, các từ khóa `sort`, `imports`, `operations`, `precondition` và `axioms` lần lượt dùng để khai báo điều gì?',
+    questionText: 'Một Máy trạng thái hữu hạn (FSM) dùng trong đặc tả hành vi hệ thống được định nghĩa toán học bởi bộ các thành phần cơ bản nào?',
     options: [
-      'Khai báo biến toàn cục, thư viện đồ họa, vòng lặp, câu lệnh rẽ nhánh và hàm xuất màn hình.',
-      '`sort` (tên kiểu dữ liệu đang định nghĩa), `imports` (các kiểu cơ sở kế thừa/sử dụng như Boolean, Integer), `operations` (chữ ký tên miền vào → miền ra của các phép toán), `precondition` (điều kiện để phép toán xác định hợp lệ), và `axioms` (các phương trình tiên đề định nghĩa ngữ nghĩa của các phép toán).',
-      '`sort` là hàm sắp xếp mảng tăng dần trong thư viện chuẩn.',
-      '`axioms` là danh sách các ca kiểm thử hộp đen.'
+      'Tập hữu hạn trạng thái S, tập sự kiện đầu vào I và hàm chuyển tiếp T: S × I → S (kèm trạng thái đầu, cuối).',
+      'Tập nút vị trí P, tập chuyển tiếp T, hàm cung có hướng F và phân bố thẻ đánh dấu trạng thái ban đầu M0.',
+      'Tập tên kiểu dữ liệu sort, tập chữ ký phép toán operations, điều kiện xác định và hệ phương trình tiên đề axioms.',
+      'Tập quá trình biến đổi P, tập kho dữ liệu tĩnh D, tập thực thể ngoài E và các luồng dữ liệu di chuyển F.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Máy trạng thái hữu hạn - SE3b, trang 40-44):
+FSM mô hình hóa hành vi hệ thống điều khiển qua bộ (S, I, T) trong đó S là tập hữu hạn trạng thái, I là tập sự kiện tác động đầu vào, và T: S × I → S xác định trạng thái kế tiếp khi nhận sự kiện tại trạng thái hiện hành.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1245,
+    questionText: 'Trong đặc tả bằng Điều kiện trước và Điều kiện sau (Pre/Post-condition) cho một mô-đun hoặc hàm, ý nghĩa hợp đồng giữa người gọi và người cài đặt hàm được hiểu như thế nào?',
+    options: [
+      'Nếu người gọi thỏa mãn Điều kiện trước lúc gọi hàm, thì người cài đặt cam kết Điều kiện sau thỏa mãn khi hàm kết thúc.',
+      'Người cài đặt hàm có nghĩa vụ đảm bảo Điều kiện trước luôn đúng với mọi đầu vào bất kỳ do người gọi truyền vào.',
+      'Điều kiện trước mô tả trạng thái dữ liệu trả về của hàm, còn Điều kiện sau mô tả ràng buộc miền tham số đầu vào.',
+      'Người gọi chịu trách nhiệm kiểm chứng Điều kiện sau trước khi gọi hàm, còn người cài đặt viết thuật toán trong Điều kiện trước.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Điều kiện trước/sau - SE3b, trang 48-52):
+Đặc tả Pre/Post-condition đóng vai trò như một bản hợp đồng toán học:
+- Pre-condition (Điều kiện trước): ràng buộc mà dữ liệu đầu vào phải thỏa mãn trước khi gọi hàm (nghĩa vụ của người gọi).
+- Post-condition (Điều kiện sau): tính chất kết quả đầu ra được bảo đảm sau khi hàm kết thúc, với giả thiết Pre-condition đã thỏa (nghĩa vụ của người cài đặt).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1230,
+    questionText: 'Khi so sánh ba nhóm kỹ thuật đặc tả (Phi hình thức, Nửa hình thức, Hình thức) ở phần tổng kết bài giảng Kỹ thuật đặc tả, nhận định nào sau đây là ĐÚNG?',
+    options: [
+      'Đặc tả hình thức gần gũi dễ đọc hiểu nhất đối với khách hàng phổ thông và tốn ít thời gian, kinh phí đào tạo nhất.',
+      'Đặc tả phi hình thức dễ hiểu với khách hàng nhưng dễ nhập nhằng; đặc tả hình thức chính xác toán học nhưng chi phí cao.',
+      'Đặc tả nửa hình thức loại bỏ triệt để mọi sự nhập nhằng ngữ nghĩa và cho phép chứng minh định lý hoàn toàn tự động.',
+      'Đặc tả phi hình thức chỉ áp dụng cho thiết kế mô-đun nội bộ, còn đặc tả hình thức bắt buộc dùng cho mọi dự án nhỏ.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Mẹo tránh bẫy từ vựng cực hay trong đề thi SE3b:
-Trong đặc tả đại số ADT, từ khóa \`sort\` KHÔNG PHẢI là "sắp xếp", mà \`sort\` có nghĩa toán học là **Tên kiểu dữ liệu trừu tượng** (ví dụ \`sort Vector\`, \`sort Circle\`, \`sort Boolean\`)!
-- Phần Cú pháp (Signature): \`sort\`, \`imports\`, \`operations\`.
-- Phần Ngữ nghĩa (Semantics): \`precondition\` (\`is-defined-ifonlyif\`) + \`axioms\` + \`with\` (khai báo biến dùng trong tiên đề).`
+    explanation: `💡 Kiến thức giáo trình (Slide Tổng kết so sánh các kỹ thuật đặc tả - SE3b, trang 77):
+- Phi hình thức (NNTN): dễ hiểu với người dùng, chi phí thấp, nhưng nhập nhằng, khó kiểm chứng tự động.
+- Nửa hình thức (DFD, ERD, UML): cân bằng tốt giữa tính trực quan giao tiếp và tính có cấu trúc.
+- Hình thức (FSM, Petri, Pre/Post, ADT, Z): loại bỏ hoàn toàn nhập nhằng, chứng minh được tính nhất quán/đầy đủ, nhưng tốn kém và khách hàng khó thẩm định trực tiếp.`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1010,
-    questionText: 'Bốn thành phần cấu tạo cơ bản của một Mạng Petri (Petri Net) tiêu chuẩn là gì?',
+    difficultyRating: 1050,
+    questionText: 'Bốn thành phần cơ bản cấu tạo nên một Sơ đồ luồng dữ liệu (DFD) là gì?',
     options: [
-      'Lớp (Class), Thuộc tính (Attribute), Phương thức (Method) và Kế thừa.',
-      'Nút / Vị trí (Places — hình tròn ○), Chuyển tiếp (Transitions — hình chữ nhật/thanh □), Cung có hướng (Arcs — mũi tên →) và Thẻ dấu (Tokens — chấm đen ●).',
-      'Thực thể (Entity), Quan hệ (Relationship), Khóa chính và Khóa ngoại.',
-      'Tác nhân ngoài, Kho dữ liệu, Luồng dữ liệu và Từ điển dữ liệu.'
+      'Quá trình xử lý (Process), Thực thể ngoài (External Entity), Kho dữ liệu (Data Store) và Dòng dữ liệu (Data Flow).',
+      'Thực thể dữ liệu (Entity), Thuộc tính mô tả (Attribute), Mối quan hệ (Relationship) và Bản số liên kết (Cardinality).',
+      'Nút vị trí (Place), Chuyển tiếp sự kiện (Transition), Cung định hướng (Directed Arc) và Thẻ đánh dấu (Token).',
+      'Tác nhân tương tác (Actor), Ca sử dụng chức năng (Use Case), Ranh giới hệ thống (Boundary) và Quan hệ mở rộng.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mạng Petri - SE3b):
-4 phần tử chuẩn của Mạng Petri \`C = (P, T, I, O)\` kèm đánh dấu \`M\`:
-1. Places (P - Nút/Chỗ ○): biểu diễn điều kiện hoặc trạng thái cục bộ / tài nguyên.
-2. Transitions (T - Chuyển tiếp □): biểu diễn sự kiện / hành động chuyển đổi.
-3. Directed Arcs (Cung có hướng →): chỉ nối giữa Place → Transition hoặc Transition → Place (không bao giờ nối cùng loại!).
-4. Tokens (Thẻ ● nằm trong Place): biểu diễn trạng thái động hiện thời của hệ thống.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các thành tố của DFD - SE3b, trang 18-21):
+Mọi sơ đồ DFD đều được tạo nên từ đúng 4 thành tố: Quá trình (biến đổi dữ liệu), Thực thể ngoài (nguồn/đích thông tin bên ngoài hệ thống), Kho dữ liệu (lưu trữ dữ liệu tĩnh) và Dòng dữ liệu (mũi tên mang thông tin di chuyển).`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 970,
-    questionText: 'Một Máy trạng thái hữu hạn (FSM - Finite State Machine) mô hình hóa hành vi của hệ thống thông qua ba khái niệm cơ bản nào?',
+    difficultyRating: 1020,
+    questionText: 'Trong Sơ đồ ngữ cảnh (DFD mức 0 / Context Diagram), toàn bộ hệ thống phần mềm cần xây dựng được biểu diễn bằng mấy quá trình xử lý?',
     options: [
-      'Tập hữu hạn các Trạng thái (States), Tập các Sự kiện/Tín hiệu đầu vào (Inputs/Events) và Hàm/Quy tắc chuyển tiếp trạng thái (Transitions — kèm hành động đầu ra nếu có).',
-      'Bảng dữ liệu, Câu truy vấn SQL và Chỉ mục B-Tree.',
-      'Chi phí kế hoạch, Chi phí thực tế và Giá trị thu được.',
-      'Mã nguồn, Trình biên dịch và Trình gỡ lỗi.'
+      'Một quá trình xử lý tổng quát duy nhất ở trung tâm trao đổi dữ liệu với các thực thể ngoài.',
+      'Từ ba đến bảy quá trình xử lý chính nối với nhau thông qua các kho dữ liệu nội bộ của hệ thống.',
+      'Chỉ bao gồm các thực thể ngoài trao đổi luồng thông tin trực tiếp mà chưa vẽ quá trình xử lý nào.',
+      'Mỗi phân hệ chức năng con tương ứng với một quá trình riêng biệt kèm đầy đủ từ điển dữ liệu.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Máy trạng thái hữu hạn FSM - SE3b):
-FSM đặc tả hệ thống phản ứng theo sự kiện bằng bộ \`(S, I, T)\`: Hệ thống đang ở trạng thái \`s ∈ S\`, khi nhận sự kiện đầu vào \`i ∈ I\` sẽ chuyển sang trạng thái kế tiếp \`s' = T(s, i)\`.`
+    explanation: `💡 Kiến thức giáo trình (Slide Phân mức DFD - SE3b, trang 21-22):
+Biểu đồ ngữ cảnh (Context Diagram) là mức trừu tượng cao nhất của DFD, biểu diễn toàn bộ hệ thống như 1 quá trình duy nhất nhằm xác định ranh giới hệ thống và các luồng thông tin trao đổi với các tác nhân bên ngoài (chưa hiển thị các kho dữ liệu nội bộ).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 990,
+    questionText: 'Phương pháp đặc tả nào sau đây KHÔNG phù hợp để mô tả yêu cầu trong giai đoạn Phân tích hệ thống?',
+    options: [
+      'Đặc tả các chức năng dịch vụ của hệ thống.',
+      'Đặc tả thông tin bằng mô hình mức quan niệm.',
+      'Đặc tả luồng thông tin bằng biểu đồ DFD.',
+      'Đặc tả chi tiết thuật toán cài đặt của hàm.'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Giai đoạn Phân tích chỉ mô tả hệ thống cần làm gì (WHAT). Đặc tả chi tiết thuật toán mô tả cách giải quyết từng bước ở mức mã lệnh (HOW), thuộc về giai đoạn Thiết kế chi tiết.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 960,
+    questionText: 'Bốn thành phần đồ họa cơ bản của một Mạng Petri tiêu chuẩn gồm những gì?',
+    options: [
+      'Nút vị trí (hình tròn), Chuyển tiếp (hình vuông/chữ nhật), Cung có hướng (mũi tên) và Thẻ (chấm đen).',
+      'Thực thể (hình chữ nhật), Quan hệ (hình thoi), Thuộc tính (hình bầu dục) và Khóa định danh (gạch chân).',
+      'Quá trình xử lý (hình tròn), Thực thể ngoài (hình chữ nhật), Kho dữ liệu (hai vạch song song) và Luồng dữ liệu.',
+      'Trạng thái (hình tròn), Sự kiện đầu vào (nhãn cung), Trạng thái khởi đầu (mũi tên vào) và Trạng thái kết thúc.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mạng Petri - SE3b, trang 67-68):
+Ký hiệu đồ họa chuẩn của Mạng Petri gồm: các nút / vị trí (Places - ký hiệu hình tròn O), các chuyển tiếp (Transitions - ký hiệu hình vuông/chữ nhật □), các cung có hướng nối giữa nút với chuyển tiếp (→), và các thẻ đánh dấu trạng thái (Tokens - chấm tròn đặc ● đặt trong nút).`
   }
 ];

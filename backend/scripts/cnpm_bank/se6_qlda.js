@@ -1,237 +1,388 @@
-// Chuyên đề SE6: Quản lý dự án phần mềm, Tổ chức nhóm, SQA, EVM, Rủi ro & Cấu hình SCM (Slide SE7-ProjectManagement.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE6: Quản lý dự án phần mềm & Quản lý cấu hình SCM (Bám sát 100% Slide SE7-ProjectManagement.pdf - TS. Lê Thị Mỹ Hạnh)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
-    difficultyRating: 1700,
-    questionText: 'Trong Quản lý cấu hình phần mềm (`SCM - Software Configuration Management`, chuẩn IEEE 610.12-1990) ở bài giảng Quản lý dự án SE7, hãy phân biệt chính xác ba khái niệm cốt lõi rất dễ nhầm lẫn: **Phiên bản (`Version`)**, **Biến thể (`Variant`)** và **Bản phát hành (`Release`)**!',
-    options: [
-      '`Version` là bản cài trên Windows, `Variant` là bản sửa lỗi, `Release` là bản nháp nội bộ.',
-      '**`Version` (Phiên bản)** là một thể hiện của hệ thống tiến hóa theo thời gian có **khác biệt về chức năng** hoặc sửa lỗi so với bản trước (`v1.0 → v2.0`); **`Variant` (Biến thể)** là các thể hiện **giống nhau về mặt chức năng nghiệp vụ nhưng khác nhau về đặc tính phi chức năng / nền tảng môi trường** dự định cùng tồn tại song song (ví dụ bản cho Windows vs macOS vs Linux, hoặc bản tiếng Việt vs tiếng Anh); còn **`Release` (Bản phát hành)** là một `Version` đã được kiểm định và **phân phối chính thức ra bên ngoài cho khách hàng sử dụng**.',
-      'Ba thuật ngữ hoàn toàn đồng nghĩa và thay thế được cho nhau.',
-      '`Variant` là phiên bản đã bị hủy bỏ không còn lưu trong kho cấu hình.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Cặp phân biệt ĐẮT GIÁ NHẤT trong đề thi chương Quản lý cấu hình (SCM - Slide SE7):
-• **Version (Phiên bản)**: Tiến hóa theo trục THỜI GIAN — thêm/sửa chức năng hoặc nâng cấp hiệu năng so với bản cũ (\`v1.0 -> v1.1 -> v2.0\`).
-• **Variant (Biến thể)**: Tồn tại SONG SONG cùng lúc — CÙNG CHỨC NĂNG nhưng tùy biến cho các nền tảng phần cứng / HĐH / ngôn ngữ / cấu hình khác nhau (vd: biến thể iOS & biến thể Android).
-• **Release (Bản phát hành)**: Một \`Version\` chính thức được đóng gói kèm tài liệu/cấu hình chuyển giao tới tay khách hàng (không phải mọi Version nội bộ đều trở thành Release!).`
-  },
-  {
-    difficulty: 'hard',
     difficultyRating: 1680,
-    questionText: 'Một dự án phần mềm kiểm soát chi phí và tiến độ bằng phương pháp **Giá trị thu được (`EVM - Earned Value Management`)** dựa trên 3 nhân tố cơ sở tại thời điểm kiểm tra cuối tháng thứ 3:\n• Ngân sách kế hoạch cho khối lượng dự kiến (`PV / BCWS`) = **100 triệu đồng**\n• Chi phí thực tế đã chi tiêu (`AC / ACWP`) = **120 triệu đồng**\n• Giá trị thu được của phần công việc thực sự hoàn thành (`EV / BCWP`) = **80 triệu đồng**\nHãy tính độ lệch tiến độ `SV`, độ lệch chi phí `CV` và kết luận chính xác tình trạng dự án!',
+    questionText: 'Theo bài giảng Quản lý dự án (SE7), rủi ro phần mềm được chia thành 3 nhóm là Rủi ro dự án, Rủi ro sản phẩm và Rủi ro nghiệp vụ. Hãy phân loại ĐÚNG ba rủi ro cụ thể trong bảng rủi ro của giáo trình:\n(1) Đội ngũ suy giảm (nhân viên có kinh nghiệm rời dự án) hoặc phần cứng bàn giao trễ lịch.\n(2) Khả năng công cụ CASE yếu kém không thực hiện được công việc như dự kiến.\n(3) Công nghệ sử dụng bị lạc hậu hoặc sản phẩm cạnh tranh khác ra thị trường trước.',
     options: [
-      '`SV = +20` triệu, `CV = +40` triệu → Dự án đang vượt tiến độ và tiết kiệm ngân sách.',
-      '`SV = EV - PV = -20` triệu đồng (`SPI = 0.8 < 1`) và `CV = EV - AC = -40` triệu đồng (`CPI = 0.67 < 1`) → Dự án đang **VỪA CHẬM TIẾN ĐỘ, VỪA VƯỢT NGÂN SÁCH (Đội vốn)**!',
-      '`SV = -20` triệu, `CV = +20` triệu → Dự án chậm tiến độ nhưng đang tiết kiệm chi phí.',
-      '`SV = +20` triệu, `CV = -20` triệu → Dự án nhanh hơn tiến độ nhưng bị vượt chi phí.'
+      '(1) Rủi ro sản phẩm; (2) Rủi ro nghiệp vụ; (3) Rủi ro dự án.',
+      '(1) Rủi ro dự án; (2) Rủi ro sản phẩm; (3) Rủi ro nghiệp vụ.',
+      '(1) Rủi ro nghiệp vụ; (2) Rủi ro dự án; (3) Rủi ro sản phẩm.',
+      '(1) Rủi ro dự án; (2) Rủi ro nghiệp vụ; (3) Rủi ro sản phẩm.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Công thức EVM 3 nhân tố cơ sở cực dễ nhớ (Mọi công thức đều lấy **\`EV\` ĐỨNG ĐẦU**!):
-1. Ba nhân tố cơ sở trong slide SE7:
-   • \`PV\` (\`BCWS\` - Budgeted Cost of Work Scheduled): Kế hoạch định làm bao nhiêu? (= 100)
-   • \`AC\` (\`ACWP\` - Actual Cost of Work Performed): Thực tế đã tiêu hết bao nhiêu tiền? (= 120)
-   • \`EV\` (\`BCWP\` - Budgeted Cost of Work Performed / Earned Value): Giá trị phần việc ĐÃ LÀM XONG tính theo đơn giá ngân sách là bao nhiêu? (= 80)
-2. Tính sai lệch (cứ âm \`< 0\` là XẤU, dương \`> 0\` là TỐT!):
-   • **Tiến độ**: \`SV = EV - PV = 80 - 100 = -20 < 0\` (\`SPI = EV/PV = 0.8 < 1\`) => **Chậm tiến độ**!
-   • **Chi phí**: \`CV = EV - AC = 80 - 120 = -40 < 0\` (\`CPI = EV/AC = 80/120 = 0.67 < 1\`) => **Vượt ngân sách (thâm hụt 40 triệu)**!`
+    explanation: `💡 Kiến thức giáo trình (Slide Quản lý rủi ro - SE7 Quản lý dự án, trang 52-55):
+Định nghĩa & bảng phân loại nguyên văn từ slide 52–55 của TS. Lê Thị Mỹ Hạnh:
+- Rủi ro dự án (tác động lên lịch trình, nguồn lực): Đội ngũ suy giảm, Thay đổi quản lý, Phần cứng không sẵn sàng.
+- Rủi ro sản phẩm (tác động lên chất lượng và hiệu năng của sản phẩm): Khả năng CASE yếu kém.
+- Rủi ro nghiệp vụ (tác động lên tổ chức phát triển hay khách hàng): Thay đổi công nghệ (công nghệ lạc hậu), Tính cạnh tranh sản phẩm kém (đối thủ ra thị trường trước).
+*(Lưu ý thêm trên slide 54-55: các rủi ro "Thay đổi yêu cầu", "Đặc tả chậm trễ", "Ước lượng sai" tác động kép lên cả Dự án và Sản phẩm!).*`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1660,
-    questionText: 'Trong bài giảng Quản lý dự án SE7 về **3 mô hình tổ chức nhóm lập trình**: (1) Nhóm dân chủ phi tập trung (`Democratic Decentralized`), (2) Nhóm lập trình viên trưởng (`Chief Programmer Team`) và (3) Nhóm lập trình cực hạn (`XP Team`), hãy chọn ghép nối ĐÚNG bản chất và hoàn cảnh áp dụng của từng mô hình!',
+    difficultyRating: 1665,
+    questionText: 'Trong bảng phân loại rủi ro của bài giảng Quản lý dự án phần mềm, những rủi ro nào được xếp vào nhóm tác động kép lên cả "Dự án và Sản phẩm"?',
     options: [
-      'Nhóm `Chief Programmer` không có người lãnh đạo kỹ thuật; Nhóm `Democratic` chỉ có 1 người ra lệnh tuyệt đối.',
-      '**`Democratic Decentralized`** (không có sếp cố định, các kỹ sư ngang hàng thảo luận tự do nhiều chiều — hợp bài toán khó chưa rõ giải pháp cần sáng tạo cao, quy mô nhỏ) | **`Chief Programmer Team`** (phân cấp chặt như kíp mổ phẫu thuật quanh 1 Kỹ sư trưởng xuất sắc + kỹ sư dự phòng + thư ký công cụ, giảm tối đa kênh giao tiếp — hợp bài toán đã rõ đặc tả hoặc có nhiều LTV mới) | **`XP Team`** (lập trình đôi `Pair programming`, sở hữu mã chung `Collective code ownership`, tích hợp liên tục).',
-      'Nhóm `Democratic` phù hợp nhất cho dự án 200 người vì số kênh giao tiếp bằng 0.',
-      'Nhóm `XP Team` cấm các lập trình viên trao đổi trực tiếp với nhau.'
+      'Đội ngũ suy giảm, Thay đổi quản lý và Phần cứng không sẵn sàng.',
+      'Thay đổi yêu cầu, Đặc tả chậm trễ và Ước lượng sai kích cỡ sản phẩm.',
+      'Thay đổi công nghệ lạc hậu và Tính cạnh tranh của sản phẩm kém.',
+      'Khả năng công cụ CASE yếu kém và Đối thủ ra mắt sản phẩm trước.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Bảng so sánh 3 Mô hình Tổ chức Nhóm Lập trình trong Slide SE7:
-1. **Democratic Decentralized (Dân chủ phi tập trung)**: Mạng giao tiếp đầy đủ \`n(n-1)/2\` cạnh, tinh thần đồng đội & sáng tạo rất cao -> Rất hợp bài toán nghiên cứu khó, mới; nhược: nếu nhóm đông sẽ tốn quá nhiều thời gian họp hành tranh luận!
-2. **Chief Programmer Team (Harlan Mills / Brooks - Mô hình kíp mổ)**: Cấu trúc hình sao tập trung vào 1 Lập trình viên trưởng (kiến trúc sư + code phần lõi), có 1 Trợ lý dự phòng (Backup engineer) và Quản trị viên thư viện/cấu hình -> Giảm mạnh số kênh giao tiếp, quyết định nhanh; nhược: rủi ro phụ thuộc quá lớn vào cá nhân Chief Programmer!
-3. **Extreme Programming (XP) Team**: Linh hoạt, lập trình cặp 2 người 1 máy (review tức thì), mọi người cùng sở hữu mã nguồn, chu kỳ phát hành ngắn.`
+    explanation: `💡 Kiến thức giáo trình (Slide Bảng Quản lý rủi ro - SE7 Quản lý dự án, trang 54-55):
+Câu hỏi bẫy rất hay trong slide 54–55:
+- Chỉ thuộc "Dự án": Đội ngũ suy giảm, Thay đổi quản lý, Phần cứng không sẵn sàng.
+- Chỉ thuộc "Sản phẩm": Khả năng CASE yếu kém.
+- Chỉ thuộc "Nghiệp vụ": Thay đổi công nghệ, Tính cạnh tranh sản phẩm kém.
+- Thuộc CẢ "Dự án & Sản phẩm": Thay đổi yêu cầu, Đặc tả chậm trễ, Ước lượng sai (vừa làm trễ lịch/đội chi phí dự án, vừa làm suy giảm chất lượng kiến trúc sản phẩm!).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1640,
-    questionText: 'Một nhóm phát triển phần mềm ban đầu có **4 thành viên** giao tiếp trực tiếp ngang hàng với nhau. Vì dự án bị chậm tiến độ ở tháng cuối, giám đốc quyết định bổ sung thêm **4 lập trình viên mới** nâng tổng quy mô lên **8 thành viên**. Hỏi số kênh giao tiếp hai chiều trực tiếp tăng lên gấp mấy lần, và theo **Luật Brooks (`Brooks\'s Law`)** kết quả ngắn hạn sẽ ra sao?',
+    difficultyRating: 1650,
+    questionText: 'Trong Quản lý cấu hình phần mềm (SCM), ba khái niệm quản lý phiên bản gồm Version, Variant và Release được định nghĩa tương ứng trong giáo trình như thế nào?',
     options: [
-      'Số kênh giao tiếp tăng từ 4 lên 8 kênh (gấp 2 lần) và dự án chắc chắn xong sớm gấp đôi.',
-      'Theo công thức `n(n - 1) / 2`, số kênh giao tiếp vọt từ `4×3/2 = 6` kênh lên `8×7/2 = 28` kênh (tăng **hơn 4,6 lần**!); cộng thêm thời gian người cũ phải dừng việc để đào tạo người mới và phân tách lại công việc nên theo **Luật Brooks**: *"Thêm nhân lực vào một dự án phần mềm đang trễ hạn chỉ làm cho nó CÀNG TRỄ HƠN"*!',
-      'Số kênh giao tiếp giảm từ 12 xuống 6 kênh.',
-      'Số kênh giao tiếp là `8^2 = 64` kênh.'
+      'Version là những thay đổi bộ phận tùy biến; Variant là xuất phẩm phát hành; Release là phiên bản hoàn thành nội bộ.',
+      'Version là phiên bản hoàn thành; Variant là những thay đổi bộ phận/biến thể; Release là xuất phẩm phát hành cho khách hàng.',
+      'Version là xuất phẩm đóng gói bàn giao; Variant là phiên bản tiến hóa theo thời gian; Release là nhánh sửa lỗi tạm thời.',
+      'Version là bản đặc tả cơ sở đóng băng; Variant là bộ công cụ biên dịch lưu trữ; Release là hồ sơ kiểm toán cấu hình.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Hai quy luật nhân sự & giao tiếp kinh điển trong Slide SE7 (Quản lý dự án):
-1. **Công thức số kênh giao tiếp đôi một**: \`K = n × (n - 1) / 2\`
-   - \`n = 4\` -> \`4 × 3 / 2 = 6\` kênh.
-   - \`n = 5\` -> \`5 × 4 / 2 = 10\` kênh.
-   - \`n = 8\` -> \`8 × 7 / 2 = 28\` kênh!
-   👉 Chính vì độ phức tạp giao tiếp tăng bậc hai \`O(n^2)\` nên bài giảng quy định **quy mô một nhóm lập trình tối ưu chỉ từ \`3 ~ 8\` người**!
-2. **Luật Brooks (Fred Brooks - The Mythical Man-Month)**: Đơn vị "người-tháng" (Man-month) KHÔNG thể hoán đổi tuyến tính giữa số người và số tháng; thêm người vào cuối dự án đang trễ sẽ làm dự án trễ nặng hơn!`
+    explanation: `💡 Kiến thức giáo trình (Slide Quản lý cấu hình (4) - Quản lý phiên bản - SE7, trang 67):
+Slide 67 định nghĩa nguyên văn 3 khái niệm phiên bản phần mềm cần đặt tiêu chí định danh rõ ràng:
+- Version: Phiên bản hoàn thành (tiến hóa theo trục thời gian phát triển).
+- Variant: Những thay đổi bộ phận / biến thể (cùng chức năng cốt lõi nhưng tùy biến bộ phận cho môi trường/cấu hình khác nhau).
+- Release: Xuất phẩm (phiên bản đóng gói chính thức chuyển giao ra ngoài cho khách hàng sử dụng).`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1635,
+    questionText: 'Theo bài giảng Quản lý dự án phần mềm, công cụ "Kiểm soát chi phí theo giá trị kiếm được" (Earned Value) đánh giá tình hình chi phí và tiến độ dựa trên ba nhân tố cơ sở nào?',
+    options: [
+      'Đơn giá nhân công lập trình, chi phí khấu hao hạ tầng thiết bị và quỹ dự phòng rủi ro của dự án.',
+      'Chi phí ngân sách của công việc theo lịch, chi phí ngân sách của công việc đã làm và chi phí thực của công việc đã làm.',
+      'Tổng mức đầu tư được duyệt ban đầu, doanh thu thương mại kỳ vọng và tổng chi phí bảo trì sau bàn giao.',
+      'Kích cỡ phần mềm ước lượng theo điểm chức năng, tổng số giờ làm thêm thực tế và tỷ lệ lỗi phát hiện khi kiểm thử.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểm soát chi phí - SE7 Quản lý dự án, trang 49):
+Slide 49 nêu chính xác 3 nhân tố cơ sở của công cụ kiểm soát chi phí giá trị kiếm được (Earned Value Management):
+1. Chi phí theo ngân sách của công việc theo lịch (PV / BCWS),
+2. Chi phí theo ngân sách của công việc đã làm (EV / BCWP — giá trị kiếm được),
+3. Chi phí thực của công việc đã làm (AC / ACWP).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1620,
-    questionText: 'Theo phân loại Quản lý rủi ro của Ian Sommerville trong bài giảng Quản lý dự án SE7, rủi ro được chia thành 3 nhóm: **Rủi ro dự án (`Project risks`)**, **Rủi ro sản phẩm (`Product risks`)** và **Rủi ro nghiệp vụ / kinh doanh (`Business risks`)**. Hãy phân loại ĐÚNG 3 sự kiện rủi ro sau:\n(1) Kỹ sư trưởng kiến trúc bị ốm nghỉ việc dài hạn làm chậm lịch trình.\n(2) Thư viện công cụ CASE hoặc bộ máy CSDL mua về chạy chậm hơn thiết kế khiến phần mềm không đạt thông lượng cam kết.\n(3) Ngay trước ngày ra mắt, đối thủ cạnh tranh tung ra sản phẩm tương tự miễn phí làm sản phẩm mất thị trường.',
+    questionText: 'Khi so sánh các cách tổ chức nhóm phát triển trong bài giảng Quản lý dự án, sự khác biệt cốt lõi giữa "Nhóm ngang quyền" (Democratic team) và "Nhóm quyền lực tập trung" (Chief programmer team) là gì?',
     options: [
-      '(1) Rủi ro sản phẩm | (2) Rủi ro kinh doanh | (3) Rủi ro dự án',
-      '(1) **Rủi ro dự án** (ảnh hưởng lịch biểu hoặc tài nguyên dự án) | (2) **Rủi ro sản phẩm** (ảnh hưởng chất lượng hoặc hiệu năng của phần mềm đang xây dựng) | (3) **Rủi ro nghiệp vụ / kinh doanh** (ảnh hưởng khả năng thương mại hoặc tổ chức phát triển/mua phần mềm).',
-      'Cả 3 sự kiện trên đều chỉ thuộc Rủi ro sản phẩm.',
-      '(1) Rủi ro kinh doanh | (2) Rủi ro dự án | (3) Rủi ro sản phẩm.'
+      'Nhóm ngang quyền giao toàn quyền thiết kế kiến trúc cho một trưởng nhóm; nhóm quyền lực tập trung biểu quyết tập thể mọi chi tiết.',
+      'Nhóm ngang quyền gồm các thành viên giàu kinh nghiệm cùng bàn bạc thống nhất giải pháp; nhóm quyền lực tập trung do trưởng nhóm giỏi thiết kế chính.',
+      'Nhóm ngang quyền phù hợp cho nhân sự mới ít kinh nghiệm làm việc theo chỉ đạo; nhóm quyền lực tập trung bắt buộc mọi thành viên lập trình theo cặp.',
+      'Nhóm ngang quyền tách biệt cứng người thiết kế và người lập trình theo cấp bậc hành chính; nhóm quyền lực tập trung không phân định trưởng nhóm.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Mẹo phân loại 3 nhóm Rủi ro chuẩn Sommerville (Slide Quản lý rủi ro - SE7):
-• **Rủi ro Dự án (Project risks)**: Đánh vào **Lịch trình & Tài nguyên** (thiếu người, người chủ chốt nghỉ, cắt ngân sách, chậm giao phần cứng).
-• **Rủi ro Sản phẩm (Product risks)**: Đánh vào **Chất lượng & Hiệu năng kỹ thuật của phần mềm** (thành phần COTS lỗi, DB không đủ tốc độ, phát sinh yêu cầu thay đổi lớn làm hỏng thiết kế).
-• **Rủi ro Nghiệp vụ / Kinh doanh (Business risks)**: Đánh vào **Giá trị tồn tại thương mại của sản phẩm / tổ chức** (xây xong sản phẩm rất tốt nhưng không ai mua, thay đổi chiến lược lãnh đạo cấp cao, đối thủ ra mắt trước).
-*(Lưu ý: Một rủi ro thực tế có thể tác động kép lên cả Dự án và Sản phẩm).*`
+    explanation: `💡 Kiến thức giáo trình (Slide Một số cách tổ chức nhóm - SE7 Quản lý dự án, trang 35):
+Slide 35 phân biệt 3 mô hình tổ chức nhóm:
+1. Nhóm ngang quyền (Democratic team): công việc được thảo luận và thống nhất giải pháp chung, đòi hỏi các thành viên đều có kinh nghiệm và năng lực tốt.
+2. Nhóm XP: một dạng của ngang quyền, lập trình đội/theo cặp và chịu trách nhiệm chung.
+3. Nhóm quyền lực tập trung (Chief programmer team): nhóm trưởng có năng lực vượt trội đóng vai trò người thiết kế chính, các thành viên khác thực hiện công việc chi tiết theo phân công.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1595,
-    questionText: 'Khi sử dụng **Cây quyết định (`Decision Tree`)** để phân tích định lượng rủi ro chọn giải pháp kỹ thuật trong Quản lý dự án SE7:\n• Giải pháp 1 (Tái sử dụng mô-đun cũ): có xác suất `40%` phải viết lại tốn `100.000$`, và xác suất `60%` chỉ cần chỉnh sửa nhẹ tốn `25.000$`.\n• Giải pháp 2 (Xây dựng mới từ đầu): có xác suất `20%` gặp sự cố phức tạp tốn `90.000$`, và xác suất `80%` suôn sẻ tốn `50.000$`.\nDựa trên **Chi phí kỳ vọng (`Expected Cost / EMV`)**, người quản lý dự án nên chọn giải pháp nào?',
+    difficultyRating: 1600,
+    questionText: 'Theo biểu đồ "Giá trả cho tìm và sửa lỗi" trong phần Đảm bảo chất lượng phần mềm (SQA), nếu chi phí tìm và sửa lỗi ở pha Yêu cầu là 0.75 và pha Thiết kế là 1.00, thì khi lỗi lọt sang pha Kiểm thử hệ thống và pha Vận hành thực tế (Field use), hệ số chi phí tăng lên tương ứng khoảng bao nhiêu?',
     options: [
-      'Chọn Giải pháp 2 vì chi phí xấu nhất (`90.000$`) thấp hơn `100.000$`.',
-      'Tính Chi phí kỳ vọng: `E(1) = 0.4 × 100.000 + 0.6 × 25.000 = 55.000$`, trong khi `E(2) = 0.2 × 90.000 + 0.8 × 50.000 = 58.000$` → Chọn **Giải pháp 1 (Tái sử dụng)** vì có chi phí kỳ vọng thấp hơn (`55.000$ < 58.000$`).',
-      'Hai giải pháp có chi phí kỳ vọng bằng nhau là `62.500$`.',
-      'Chọn Giải pháp 2 vì `E(2) = 40.000$`.'
+      'Kiểm thử hệ thống khoảng 1.50 và Vận hành thực tế khoảng 3.00 – 5.00.',
+      'Kiểm thử hệ thống khoảng 10.00 và Vận hành thực tế lên tới 60.00 – 100.00.',
+      'Kiểm thử hệ thống khoảng 3.00 và Vận hành thực tế khoảng 10.00 – 15.00.',
+      'Kiểm thử hệ thống khoảng 0.75 và Vận hành thực tế giữ ở mức 1.00 – 1.50.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Công thức tính Giá trị / Chi phí kỳ vọng trên Cây quyết định (Slide Quản lý rủi ro - SE7):
-👉 \`EMV = Σ (Xác suất nhánh i  ×  Giá trị/Chi phí nhánh i)\` (với tổng xác suất các nhánh tại 1 nút cơ hội bằng \`100% = 1.0\`):
-• Giải pháp 1: \`0.4 × 100.000$ + 0.6 × 25.000$ = 40.000$ + 15.000$ = 55.000$\`.
-• Giải pháp 2: \`0.2 × 90.000$ + 0.8 × 50.000$ = 18.000$ + 40.000$ = 58.000$\`.
-Vì đang xét **Chi phí** nên chọn giải pháp có kỳ vọng chi phí **nhỏ hơn** -> Chọn Giải pháp 1 (\`55.000$\`).`
+    explanation: `💡 Kiến thức giáo trình (Slide Giám sát và điều chỉnh: Giá trả cho tìm và sửa lỗi - SE7, trang 41):
+Biểu đồ thang logarit nguyên bản trên slide 41 chỉ rõ hệ số nhân chi phí sửa lỗi qua 6 mốc:
+Req (0.75) -> Design (1.00) -> Code (1.50) -> Test (3.00) -> System test (10.00) -> Field use / Vận hành thực tế (60.00 – 100.00)!
+Đây là lý do cốt tử phải thực hiện SQA và họp xét duyệt tài liệu (review) ngay tại mỗi pha công việc.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1570,
-    questionText: 'Tại sao hệ thống Quản lý cấu hình phần mềm (`SCM`) chuẩn công nghiệp bắt buộc phải lưu trữ không chỉ mã nguồn và tài liệu SRS/Thiết kế, mà còn phải lưu giữ cả **phiên bản trình biên dịch (`Compiler`), thư viện liên kết và bộ dữ liệu kiểm thử cũ** của từng bản phát hành (`Release`)?',
+    difficultyRating: 1580,
+    questionText: 'Tại sao trong Quản lý cấu hình phần mềm (SCM), kho cấu hình cần lưu trữ cả "Các công cụ phát triển" (như trình biên dịch) bên cạnh tài liệu, mã nguồn và các bộ dữ liệu kiểm thử?',
     options: [
-      'Để làm tăng dung lượng ổ cứng lưu trữ nhằm tính thêm phí bảo trì với khách hàng.',
-      'Vì một hệ thống lớn có vòng đời vận hành 5–15 năm; khi khách hàng đang chạy một bản `Release` cũ gặp sự cố khẩn cấp, trình biên dịch hoặc thư viện đời mới hiện tại có thể không còn tương thích hoặc biên dịch ra mã máy khác hành vi — lưu đủ môi trường công cụ & dữ liệu test giúp **tái tạo chính xác 100% bản phát hành lịch sử đó để sửa lỗi an toàn**!',
-      'Vì trình biên dịch chỉ dùng được đúng một lần rồi tự xóa.',
-      'SCM thực chất chỉ lưu tệp thực thi `.exe` chứ không lưu mã nguồn.'
+      'Để kiểm tra tự động bản quyền phần mềm của từng máy trạm lập trình viên trong suốt dự án.',
+      'Để đảm bảo có thể biên dịch lại chính xác các mã nguồn phiên bản cũ phục vụ công tác bảo trì.',
+      'Để thay thế hoàn toàn hệ thống quản lý phiên bản mã nguồn và cơ sở dữ liệu kiểm thử hồi quy.',
+      'Để đóng gói kèm toàn bộ trình biên dịch vào bên trong xuất phẩm bàn giao cho người dùng cuối.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Chi tiết cực hay trong Slide Quản lý cấu hình (SE7-ProjectManagement):
-Khi định nghĩa một **Bản phát hành (Release)** bàn giao cho khách hàng, gói cấu hình phải ghi nhận đầy đủ:
-1. Mã nguồn các thành phần + tệp cấu hình/kịch bản cài đặt,
-2. Tài liệu đặc tả, thiết kế và hướng dẫn sử dụng tương ứng,
-3. Dữ liệu kiểm thử đã dùng để chứng nhận bản đó,
-4. Chính xác phiên bản **Trình biên dịch (Compiler), Linker và Thư viện hệ thống** đã tạo ra bản thực thi đó!`
+    explanation: `💡 Kiến thức giáo trình (Slide Quản lý cấu hình (6) - Nội dung lưu trữ - SE7, trang 69):
+4 nhóm nội dung bắt buộc lưu trữ trong SCM trên slide 69 gồm:
+1. Tài liệu (phân tích, thiết kế, tài liệu người dùng...),
+2. Mã nguồn,
+3. Công cụ phát triển (slide giải thích rõ: "cần để biên dịch lại các mã nguồn cũ, cần cho việc bảo trì"),
+4. Các bộ dữ liệu test.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1560,
+    questionText: 'Theo bài giảng Quản lý dự án phần mềm, đối với rủi ro "Khách hàng thay đổi yêu cầu liên tục" trong quá trình thực hiện dự án, bộ biện pháp phòng ngừa và ứng phó phù hợp nhất là gì?',
+    options: [
+      'Bổ sung nhân sự lập trình vào giai đoạn cuối dự án và chuyển sang áp dụng mô hình thác nước tuần tự.',
+      'Áp dụng thiết kế hướng đối tượng (che giấu thông tin), phát triển theo mô hình xoắn ốc và ký hợp đồng chặt chẽ.',
+      'Đóng băng hoàn toàn kho quản lý cấu hình và lược bỏ bước thẩm định yêu cầu để rút ngắn thời gian mã hóa.',
+      'Chuyển toàn bộ đặc tả sang ký pháp toán học hình thức và chỉ bàn giao sản phẩm một lần duy nhất cuối dự án.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Một số rủi ro và biện pháp - SE7 Quản lý dự án, trang 59-61):
+Bảng ghép nối "Rủi ro ↔ Biện pháp" cực sát thực tế ở trang 59–61:
+- Thiếu nhân sự -> Sử dụng người tốt nhất, làm việc nhóm, đào tạo người mới.
+- Ước lượng không sát thực tế -> Ước lượng nhiều lần, phân loại và lọc bỏ các yêu cầu thứ yếu.
+- Phát triển sai chức năng -> Phân tích mô hình nghiệp vụ khách hàng, làm bản mẫu.
+- Phát triển sai giao diện -> Phân tích thao tác, tạo kịch bản sử dụng, làm bản mẫu giao diện.
+- Khách hàng thay đổi yêu cầu liên tục -> Áp dụng thiết kế hướng đối tượng (giấu thông tin để cô lập thay đổi), phát triển theo mô hình xoắn ốc (tiến hóa) và ký hợp đồng chặt chẽ.`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
-    difficultyRating: 1375,
-    questionText: 'Theo biểu đồ leo thang **Chi phí tương đối để sửa một lỗi phần mềm** qua các giai đoạn vòng đời trong phần Đảm bảo chất lượng phần mềm (`SQA` - bài giảng SE7), nếu chuẩn hóa chi phí phát hiện và sửa 1 lỗi ở giai đoạn Phân tích yêu cầu / Thiết kế đầu dự án xấp xỉ `1` đơn vị, thì khi lỗi đó bị lọt sang giai đoạn Kiểm thử và giai đoạn Bảo trì/Vận hành thực tế, chi phí khắc phục tăng lên khoảng bao nhiêu lần?',
+    difficultyRating: 1385,
+    questionText: 'Theo bài giảng Quản lý dự án phần mềm, bên cạnh kế hoạch chính về lịch trình và ngân sách, năm loại kế hoạch dự án bổ trợ cần được xây dựng bao gồm những kế hoạch nào?',
     options: [
-      'Giữ nguyên bằng `1` đơn vị ở mọi giai đoạn.',
-      'Giảm dần xuống `0.5` đơn vị khi sang giai đoạn vận hành.',
-      'Tăng theo cấp số nhân: khoảng `1.5 – 3` lần ở Thiết kế/Mã hóa, vọt lên `10 – 20` lần ở Kiểm thử tích hợp/hệ thống, và lên tới **`60 – 100` lần** ở giai đoạn Vận hành / Bảo trì sau bàn giao!',
-      'Chỉ tăng tối đa `2` lần ở giai đoạn vận hành.'
+      'Kế hoạch chất lượng, Kế hoạch thẩm định, Kế hoạch quản lý cấu hình, Kế hoạch bảo trì và Kế hoạch phát triển đội ngũ.',
+      'Kế hoạch đấu thầu, Kế hoạch tiếp thị thương mại, Kế hoạch mua sắm phần cứng, Kế hoạch tài chính và Kế hoạch thanh lý.',
+      'Kế hoạch đặc tả hình thức, Kế hoạch thiết kế giao diện, Kế hoạch tối ưu thuật toán, Kế hoạch biên dịch và Kế hoạch cài đặt.',
+      'Kế hoạch khảo sát thị trường, Kế hoạch phân phối đại lý, Kế hoạch quảng bá sản phẩm, Kế hoạch pháp chế và Kế hoạch hậu mãi.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Biểu đồ Boehm / Pressman trong Slide SQA (SE7-ProjectManagement):
-Chi phí tìm & sửa 1 lỗi tăng vọt theo hàm mũ:
-\`Yêu cầu (0.75 ~ 1) → Thiết kế (1.5 ~ 3) → Mã hóa (3 ~ 6) → Kiểm thử (10 ~ 20) → Bảo trì sau phát hành (60 ~ 100 lần)!\`
-👉 Đây chính là cơ sở kinh tế giải thích vì sao Đảm bảo chất lượng phần mềm (SQA) và Thanh tra kỹ thuật sớm (Reviews/Inspections) lại tiết kiệm tiền lớn nhất cho dự án!`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập kế hoạch - Các loại kế hoạch dự án khác - SE7, trang 16):
+Bảng trang 16 liệt kê đúng 5 kế hoạch bổ trợ cho kế hoạch dự án chính:
+1. Kế hoạch chất lượng (thủ tục & chuẩn chất lượng áp dụng),
+2. Kế hoạch thẩm định (cách thức, nguồn lực & lịch trình thẩm định),
+3. Kế hoạch quản lý cấu hình (thủ tục & cấu trúc quản lý cấu hình),
+4. Kế hoạch bảo trì (yêu cầu, chi phí & nguồn lực bảo trì),
+5. Kế hoạch phát triển đội ngũ (kỹ năng & kinh nghiệm nhân sự cần đào tạo).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1370,
+    questionText: 'Theo bài giảng Quản lý dự án phần mềm, năm bước xây dựng "Bảng cấu trúc phân đoạn công việc" (WBS) diễn ra theo trình tự nào?',
+    options: [
+      'Đánh mã công việc → Lập biểu đồ lịch trình Gantt → Phân bổ nhân sự thực hiện → Viết đề án → Xét duyệt ngân sách.',
+      'Viết sản phẩm chung nhất → Tạo danh sách sản phẩm con → Mô tả công việc dưới sản phẩm mức thấp nhất → Đánh mã ô → Xét duyệt lại.',
+      'Liệt kê danh sách thành viên nhóm → Chia đều quỹ thời gian → Ước lượng chi phí từng tuần → Đánh mã công việc → Kiểm thử.',
+      'Phân tích rủi ro dự án → Xác định đường găng tiến độ → Viết mô tả chi tiết công việc → Tạo danh sách sản phẩm → Nghiệm thu.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Nội dung lập kế hoạch: Phân đoạn công việc WBS - SE7, trang 20):
+5 bước xây dựng WBS chuẩn trong giáo trình:
+- Bước 1: Viết ra sản phẩm chung nhất (tổng thể dự án)
+- Bước 2: Tạo danh sách các sản phẩm thành phần
+- Bước 3: Tạo lập danh sách công việc và mô tả công việc ở dưới mỗi sản phẩm mức thấp nhất
+- Bước 4: Đánh mã phân cấp cho mỗi ô của bảng công việc
+- Bước 5: Xét duyệt lại bảng công việc.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1355,
-    questionText: 'Theo bài giảng Quản lý dự án SE7, khi lập **Đề án dự án / Kế hoạch dự án (`Project Plan`)**, ngoài thân kế hoạch chính (tiến độ, nhân sự, WBS, ngân sách kèm mức **dự phòng phí thông thường khoảng `~10%`**), kế hoạch dự án thường liên kết với 5 kế hoạch bổ trợ chuyên biệt nào?',
+    questionText: 'Khi thực hiện Lập lịch dự án, mỗi nhiệm vụ công việc được giao xuống cho thành viên cần thỏa mãn bốn tính chất nào để quản lý và kiểm soát được?',
     options: [
-      'Kế hoạch quảng cáo, Kế hoạch du lịch, Kế hoạch thuê văn phòng, Kế hoạch mua xe và Kế hoạch ăn trưa.',
-      '(1) Kế hoạch Chất lượng (Quality plan), (2) Kế hoạch Thẩm định (Validation plan), (3) Kế hoạch Quản lý cấu hình (Configuration management plan), (4) Kế hoạch Bảo trì (Maintenance plan), và (5) Kế hoạch Phát triển nhân sự (Staff development plan).',
-      'Chỉ có duy nhất lịch biểu Gantt Chart mà không có kế hoạch phụ nào.',
-      '5 bản sao giống hệt nhau của tài liệu SRS.'
+      'Linh hoạt không ấn định hạn chót, giao chung cho cả tập thể cùng chịu trách nhiệm, tối giản báo cáo và tự đánh giá nội bộ.',
+      'Có kết quả bàn giao cụ thể, quy trách nhiệm rõ cho một cá nhân, có hạn định thời gian và đo lường được tiến độ, chất lượng.',
+      'Phụ thuộc nối tiếp chặt chẽ vào mọi công việc trước đó, không thực hiện song song và chỉ nghiệm thu vào cuối dự án.',
+      'Chia nhỏ đến mức từng dòng lệnh lập trình, cố định cứng công cụ thực hiện và do trưởng dự án trực tiếp kiểm thử hộp trắng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi trực tiếp từ Slide Kế hoạch dự án & Đề án dự án (SE7):
-- Khi ước lượng kinh phí trong Đề án dự án (Project Proposal), luôn cộng thêm khoản **dự phòng rủi ro/trượt chi phí khoảng ~10%**.
-- 5 kế hoạch phụ trợ đi kèm Kế hoạch dự án tổng thể: Chất lượng (SQA), Thẩm định (V&V), Quản lý cấu hình (SCM), Bảo trì, và Đào tạo/Phát triển nhân sự.`
+    explanation: `💡 Kiến thức giáo trình (Slide Lập kế hoạch - Lập lịch (3) - SE7, trang 26):
+Slide 26 quy định rõ 4 tiêu chuẩn của một nhiệm vụ được giao: (1) Có kết quả bàn giao (deliverable), (2) Quy trách nhiệm rõ cho một cá nhân, (3) Có hạn định thời gian bắt đầu/kết thúc, và (4) Có thể đo lường được tiến độ và chất lượng. Đồng thời khi lập lịch cần giảm tối đa sự phụ thuộc chéo và tổ chức thực hiện song song khi có thể.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1335,
-    questionText: 'Quy trình xây dựng **Cấu trúc phân rã công việc (`WBS - Work Breakdown Structure`)** và phân bổ lịch trình trong bài giảng SE7 tuân theo các nguyên tắc thực hành nào để kiểm soát tiến độ hiệu quả?',
+    difficultyRating: 1340,
+    questionText: 'Theo khuyến nghị tổ chức dự án trong bài giảng Quản lý dự án, quy mô hợp lý cho một nhóm phát triển phần mềm là bao nhiêu người và vì sao không nên tổ chức một nhóm quá lớn?',
     options: [
-      'Chia các gói công việc kéo dài 6 tháng không có sản phẩm đầu ra trung gian để đỡ phải kiểm tra.',
-      'Phân rã hệ thống từ mục tiêu tổng thể xuống các gói công việc nhỏ (Work Packages — thường kéo dài khoảng 1 đến vài tuần), mỗi gói phải gắn với **một xuất phẩm bàn giao / cột mốc (`Milestone` — kết quả kiểm chứng được rõ ràng chứ không phải báo cáo "đã xong 80%" cảm tính)**, xác định quan hệ phụ thuộc tiền nhiệm để tìm **Đường găng (`Critical Path`)** và phân công rõ người chịu trách nhiệm.',
-      'Giao tất cả các công việc nằm trên Đường găng cho nhân viên thực tập chưa có kinh nghiệm làm một mình không cần giám sát.',
-      'Không cần xác định sự phụ thuộc giữa các công việc khi lập lịch.'
+      'Từ 20 đến 40 người; vì nhóm càng đông thì năng suất lập trình luôn tăng tuyến tính theo số người thêm vào.',
+      'Từ 3 đến 8 người; vì nhóm quá lớn làm thời gian giao tiếp tăng cao và khó tăng tốc độ bằng cách thêm người.',
+      'Từ 12 đến 25 người; vì nhóm dưới 10 người không đủ nhân lực tách riêng vai trò lãnh đạo nhóm và lãnh đạo kỹ thuật.',
+      'Chỉ từ 1 đến 2 người; vì mọi dự án phần mềm lớn đều không nên phân rã thành các nhóm phát triển song song.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide WBS, Lập lịch & Cột mốc Milestone - SE7):
-• Bẫy "Hoàn thành 90% mãi không xong": Mốc dự án (Milestone) BẮT BUỘC phải gắn với một xuất phẩm cụ thể kiểm duyệt được (vd: "Bản SRS đã ký duyệt", "Báo cáo vượt qua Unit Test mô-đun Thanh toán"), không dùng % ước chừng chủ quan!
-• Đường găng (Critical Path): Chuỗi công việc phụ thuộc dài nhất quyết định thời gian ngắn nhất hoàn thành dự án (độ dự trữ \`Float = 0\`) — trễ 1 ngày trên đường găng là trễ cả dự án 1 ngày!`
+    explanation: `💡 Kiến thức giáo trình (Slide Tổ chức dự án: Nhóm và đặc trưng - SE7, trang 33-34):
+- Slide 33: Quy mô nhóm tối ưu là 3 ~ 8 người (có lãnh đạo nhóm team leader và lãnh đạo kỹ thuật technical leader).
+- Slide 34: Khuyến cáo không nên tổ chức nhóm quá lớn vì thời gian cho giao tiếp sẽ tăng vọt và khó tăng tốc độ bằng cách thêm người; với dự án lớn cần phân rã thành các dự án/nhóm nhỏ.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1325,
+    questionText: 'Tiến trình Quản lý rủi ro là một quá trình lặp xuyên suốt dự án bao gồm 4 hoạt động nối tiếp nhau theo thứ tự nào?',
+    options: [
+      'Xác định rủi ro → Phân tích rủi ro → Lập kế hoạch rủi ro → Kiểm soát / Giám sát rủi ro.',
+      'Phân tích rủi ro → Lập kế hoạch rủi ro → Xác định rủi ro → Kiểm toán cấu hình rủi ro.',
+      'Lập kế hoạch rủi ro → Xác định rủi ro → Kiểm soát rủi ro → Đóng băng danh mục rủi ro.',
+      'Xác định rủi ro → Kiểm soát rủi ro → Phân tích chi phí thực → Xóa bỏ hoàn toàn rủi ro.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Tiến trình quản lý rủi ro - SE7, trang 56-57):
+Sơ đồ 4 bước lặp trên slide 57 cùng xuất phẩm tương ứng:
+1. Xác định rủi ro -> Danh sách rủi ro tiềm tàng;
+2. Phân tích rủi ro (đánh giá khả năng xảy ra & thiệt hại) -> Danh sách rủi ro xếp thứ tự ưu tiên;
+3. Lập kế hoạch rủi ro -> Kế hoạch tránh hoặc hạn chế tác động;
+4. Kiểm soát / Giám sát rủi ro -> Đánh giá rủi ro & áp dụng biện pháp xử lý trong suốt dự án.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1310,
-    questionText: 'Trong quy trình **Quản lý thay đổi (`Change Management`)** thuộc Quản lý cấu hình phần mềm (`SCM`), khi khách hàng hoặc người dùng gửi một **Yêu cầu thay đổi (`Change Request`)** đối với một thành phần đã chốt đường cơ sở (`Baseline`), bước xử lý chuẩn tắc tiếp theo là gì?',
+    questionText: 'Theo chuẩn IEEE Std 610.12-1990 được trích dẫn trong bài giảng Quản lý dự án, Quản lý cấu hình phần mềm (SCM) bao gồm bốn hoạt động chính nào?',
     options: [
-      'Lập trình viên nhận điện thoại tự ý mở mã nguồn trên máy chủ sản xuất ra sửa ngay lập tức mà không cần ghi chép.',
-      'Từ chối thẳng thừng mọi yêu cầu thay đổi trong suốt vòng đời dự án.',
-      'Ghi nhận chính thức Phiếu yêu cầu thay đổi → **Phân tích tác động kỹ thuật & ước lượng chi phí/tiến độ (`Impact & Cost Analysis`)** → Trình Ban kiểm soát thay đổi (`CCB - Change Control Board` / Quản lý dự án & Khách hàng) phê duyệt → Thực hiện sửa đổi trên nhánh kiểm soát phiên bản, kiểm thử hồi quy và phát hành phiên bản mới.',
-      'Xóa toàn bộ phiên bản cũ trước khi xem xét yêu cầu thay đổi.'
+      'Lập đề án khả thi ban đầu, ước lượng tổng kinh phí đầu tư, phân bổ nguồn lực nhân sự và theo dõi giá trị kiếm được định kỳ.',
+      'Nhận diện và làm tư liệu khoản mục cấu hình, kiểm soát thay đổi, ghi nhận báo cáo tình trạng thay đổi và kiểm chứng tuân thủ.',
+      'Xác định danh mục rủi ro tiềm tàng, phân tích mức độ thiệt hại, lập kế hoạch ứng phó và giám sát rủi ro xuyên suốt vòng đời.',
+      'Phân rã cấu trúc công việc WBS, thiết lập các cột mốc bàn giao, tổ chức họp xét duyệt kỹ thuật và thực hiện kiểm thử chấp nhận.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Quy trình Kiểm soát thay đổi chuẩn trong Slide SCM (SE7):
-\`Gửi Change Request -> Kiểm tra tính hợp lệ -> Phân tích tác động & Chi phí/Lịch biểu -> CCB xem xét Phê duyệt/Từ chối/Hoãn -> Thực hiện thay đổi + Kiểm thử chất lượng -> Cập nhật Baseline mới\`.
-Bước **Phân tích tác động & chi phí** giúp khách hàng cân nhắc xem lợi ích của thay đổi có đáng với chi phí và thời gian phát sinh hay không.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Quản lý cấu hình - Định nghĩa IEEE 610.12.1990 - SE7, trang 64 & 68):
+SCM là xác định, kiểm soát, kiểm toán và báo cáo những thay đổi thường xuyên xuất hiện khi phát triển và sau khi bàn giao. Phương thức hoạt động của SCM (trang 68): lưu trữ tập trung, tạo điểm truy cập logic duy nhất, quản lý sửa đổi chặt chẽ (không cho sửa đổi đè đồng thời tự do, lưu phiên bản cũ và ghi rõ lý do, người thực hiện, thời điểm sửa đổi).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1295,
+    questionText: 'Trong tiến trình Giám sát và Kiểm soát dự án phần mềm, năm đối tượng cốt lõi mà người quản lý dự án phải thường xuyên kiểm soát là gì?',
+    options: [
+      'Kiểm soát tiến độ, Kiểm soát nguồn lực, Kiểm soát chi tiêu, Kiểm soát chất lượng và Kiểm soát rủi ro.',
+      'Kiểm soát cú pháp mã nguồn, Kiểm soát kiểu dữ liệu, Kiểm soát độ phức tạp hàm, Kiểm soát bộ nhớ và Kiểm soát giao diện.',
+      'Kiểm soát thị trường tiêu thụ, Kiểm soát đối thủ cạnh tranh, Kiểm soát chiến dịch quảng bá, Kiểm soát giá bán và Kiểm soát thuế.',
+      'Kiểm soát sơ đồ ngữ cảnh, Kiểm soát từ điển dữ liệu, Kiểm soát tiên đề đại số, Kiểm soát mạng Petri và Kiểm soát đột biến.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Tóm lại: Kiểm soát - SE7 Quản lý dự án, trang 45):
+Kiểm soát dự án là các quyết định và hành động tiến hành dựa trên tình trạng thực tế của dự án trên 5 đối tượng: Tiến độ, Nguồn lực, Chi tiêu (chi phí), Chất lượng và Rủi ro.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1280,
-    questionText: 'Năm chức năng quản trị cốt lõi của Quản lý dự án và 6 hoạt động chính của người Quản lý dự án phần mềm (Project Manager) theo bài giảng SE7 bao gồm những nội dung nào?',
+    questionText: 'Khi lập dự kiến kinh phí phác thảo trong Đề án xác định dự án ban đầu, ngoài kinh phí làm phần mềm, làm dữ liệu, thiết bị, đào tạo và quản lý, bài giảng khuyến nghị bố trí khoản "Kinh phí dự phòng" thường ở mức cỡ bao nhiêu?',
     options: [
-      'Chỉ ngồi viết mã nguồn tất cả các mô-đun thay cho cả nhóm.',
-      '5 chức năng quản trị chung: **Lập kế hoạch (Planning), Tổ chức (Organizing), Định biên nhân sự (Staffing), Chỉ đạo/Điều hành (Directing), Kiểm soát (Controlling)**; gắn với các hoạt động đặc thù PM: Viết đề án (Proposal), Lập kế hoạch & lịch trình, Ước lượng chi phí, Giám sát & đánh giá tiến độ, Tuyển chọn & tổ chức nhân sự, Viết báo cáo & trình bày.',
-      'Chỉ làm công tác kế toán thuế và mua sắm bàn ghế văn phòng.',
-      'Chỉ kiểm tra giờ chấm công mà không quan tâm đến rủi ro kỹ thuật hay tiến độ.'
+      'Cỡ khoảng 10%.',
+      'Cỡ khoảng 35%.',
+      'Cỡ khoảng 50%.',
+      'Cỡ khoảng 75%.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Xác định dự án - Viết đề án - SE7, trang 13):
+Trong ví dụ Đề cương dự án mẫu tại Trường ĐHBK trên slide 13, mục Dự kiến kinh phí bao gồm: cơ sở dự toán, kinh phí làm phần mềm, kinh phí làm dữ liệu, kinh phí thiết bị/mạng, kinh phí đào tạo, kinh phí quản lý (tư vấn, giám sát, nghiệm thu) và Kinh phí dự phòng (cỡ 10%).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1265,
+    questionText: 'Để xây dựng mô hình và kế hoạch dự án sát thực tế, hai khái niệm "Ràng buộc" (Constraints) và "Rủi ro" (Risks) được phân biệt như thế nào?',
+    options: [
+      'Ràng buộc là sự kiện ngẫu nhiên có xác suất chưa chắc xảy ra; Rủi ro là điều kiện giới hạn cố định chắc chắn phải tuân thủ.',
+      'Ràng buộc là giới hạn cố định đã biết chắc chắn phải tuân thủ; Rủi ro là biến cố không chắc chắn nếu xảy ra sẽ gây bất lợi.',
+      'Ràng buộc chỉ tác động lên chất lượng kiến trúc kỹ thuật của sản phẩm; Rủi ro chỉ tác động lên ngân sách tài chính của khách hàng.',
+      'Ràng buộc xuất hiện đột xuất ở giai đoạn vận hành bảo trì; Rủi ro được cố định bất biến ngay trong điều khoản hợp đồng đầu dự án.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mở đầu Quản lý dự án SE7):
-Quản lý dự án phần mềm khó hơn quản lý dự án xây dựng/cơ khí truyền thống vì 3 đặc thù của PM:
-1. Sản phẩm **vô hình (Intangible)** — không nhìn thấy tiến độ bằng mắt thường như xây tòa nhà!
-2. Không có quy trình chuẩn cứng cố định cho mọi loại dự án.
-3. Các dự án phần mềm lớn thường mang tính **độc bản ("One-off" projects)** kèm công nghệ thay đổi cực nhanh.`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide Quản lý dự án):
+- Ràng buộc (Constraints): giới hạn thực tế đã xác định trước phải tuân theo (ngân sách cấp tối đa, thời hạn bàn giao cố định, nhân lực/thiết bị hiện có).
+- Rủi ro (Risks): hoàn cảnh bất lợi tiềm tàng CÓ THỂ xảy ra (mang tính xác suất < 100%) tác động xấu lên dự án, sản phẩm hoặc nghiệp vụ.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1245,
+    questionText: 'Theo bài giảng Quản lý dự án phần mềm, bốn yếu tố đầu vào cốt lõi cần được xác định trong bước "Ước lượng công việc" để làm cơ sở cho việc lập lịch dự án là gì?',
+    options: [
+      'Kích cỡ phần mềm, Thời gian thực hiện, Số người tham gia và Chi phí.',
+      'Ngôn ngữ lập trình, Mẫu kiến trúc hệ thống, Hệ quản trị CSDL và Chuẩn giao diện.',
+      'Độ phức tạp McCabe, Số lớp tương đương, Số ca kiểm thử biên và Tỷ lệ đột biến.',
+      'Phiên bản Version, Biến thể Variant, Xuất phẩm Release và Hồ sơ cấu hình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Nội dung lập kế hoạch (3) - Ước lượng công việc - SE7, trang 23):
+Ước lượng công việc xác định 4 đại lượng liên hệ mật thiết làm đầu vào trực tiếp cho lập lịch: Kích cỡ phần mềm (Software size), Thời gian (Duration), Số người (Effort/Staff) và Chi phí (Cost).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1225,
+    questionText: 'Trong Quản lý dự án phần mềm, công tác phân loại, bổ sung và bảo quản "Hồ sơ dự án" do vai trò nào đảm nhận và mang lại tác dụng quan trọng gì?',
+    options: [
+      'Do đại diện khách hàng lưu giữ độc lập; giúp bên đặt hàng trực tiếp điều phối phân công nhiệm vụ hàng ngày cho lập trình viên.',
+      'Do Thư ký dự án đảm nhận; giúp theo dõi dự án, lập báo cáo, chia sẻ thông tin và làm chỗ dựa bảo vệ Người quản lý dự án.',
+      'Do từng lập trình viên tự bảo quản riêng trên máy cá nhân; giúp giữ bí mật các biên bản họp nội bộ đối với trưởng dự án.',
+      'Do nhóm kiểm thử độc lập nắm giữ; chỉ lưu lại kết quả chạy thử nghiệm cuối kỳ và hủy bỏ các thư từ, ước lượng ban đầu.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Hồ sơ dự án (1, 2) - SE7 Quản lý dự án, trang 70-71):
+Hồ sơ dự án gồm toàn bộ thư từ trao đổi, ước lượng, biểu mẫu, biên bản họp, báo cáo, quy định trách nhiệm và cập nhật lịch biểu, do Thư ký dự án phân loại và bảo quản. Slide 71 nhấn mạnh 6 tác dụng thực tế, trong đó có: "Mất thời gian một lần, tiết kiệm nhiều lần" và "Là chỗ dựa để Người quản lý dự án tự bảo vệ mình" khi có tranh chấp!`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1010,
-    questionText: 'Theo khuyến nghị thực tiễn trong bài giảng Quản lý dự án phần mềm SE7, quy mô tối ưu cho một nhóm lập trình làm việc trực tiếp cùng nhau là bao nhiêu thành viên để vừa đủ kỹ năng đa dạng vừa tránh quá tải chi phí giao tiếp?',
+    difficultyRating: 1050,
+    questionText: 'Theo phần mở đầu bài giảng Quản lý dự án phần mềm, ba vấn đề thất bại thường gặp nhất của dự án phần mềm mà công tác quản lý dự án hướng tới khắc phục là gì?',
     options: [
-      'Từ 3 đến 8 người.',
-      'Từ 50 đến 100 người trong cùng một nhóm phẳng không chia tổ.',
-      'Chỉ đúng 1 người duy nhất cho mọi dự án cấp quốc gia.',
-      'Tối thiểu 30 người trở lên.'
+      'Không hoàn thành đúng thời hạn, vượt quá dự toán chi phí và chất lượng sản phẩm không đảm bảo.',
+      'Tài liệu đặc tả yêu cầu quá chi tiết, quy trình kiểm soát cấu hình quá chặt và họp xét duyệt định kỳ.',
+      'Sử dụng lại các thành phần phần mềm có sẵn, tách biệt nhóm kiểm thử độc lập và lập kế hoạch dự phòng.',
+      'Phân rã công việc theo cấu trúc WBS, thiết lập các cột mốc nghiệm thu rõ ràng và lưu trữ hồ sơ dự án.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Con số vàng cần nhớ trong Slide Tổ chức nhóm (SE7):
-Quy mô 1 nhóm lập trình trực tiếp hiệu quả nhất là **\`3 ~ 8\` thành viên**! Với dự án lớn cần hàng chục người, ta chia thành nhiều nhóm nhỏ độc lập (mỗi nhóm 3–8 người phụ trách 1 phân hệ có giao diện ghép nối lỏng), các trưởng nhóm mới họp điều phối với nhau.`
+    explanation: `💡 Kiến thức giáo trình (Slide Vai trò, mục tiêu quản lý dự án - SE7, trang 3-4):
+Dự án là tập hợp các công việc thực hiện bởi một tập thể nhằm đạt kết quả dự kiến trong thời gian dự kiến với kinh phí dự kiến. Ba vấn đề kinh điển mà quản lý dự án phải khắc phục là: trễ hạn, vượt dự toán kinh phí và không đảm bảo chất lượng/chức năng yêu cầu.`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 970,
-    questionText: 'Trong Quản lý cấu hình phần mềm (`SCM`), thuật ngữ **"Đường cơ sở" (`Baseline`)** dùng để chỉ điều gì?',
+    difficultyRating: 1025,
+    questionText: 'Năm nhóm trách nhiệm chính của Người quản lý dự án (Project Manager) trong bài giảng Quản lý dự án phần mềm là gì?',
     options: [
-      'Dòng mã lệnh đầu tiên của hàm `main()`.',
-      'Một phiên bản đặc tả hoặc sản phẩm phần mềm đã được **xem xét, thẩm định và phê duyệt chính thức**, đóng vai trò làm nền tảng chuẩn chung cho các bước phát triển tiếp theo và chỉ có thể được sửa đổi thông qua thủ tục kiểm soát thay đổi chính thức.',
-      'Tốc độ truyền mạng tối thiểu của phòng máy chủ.',
-      'Ngân sách chi tiêu trong ngày đầu tiên của dự án.'
+      'Quản lý thời gian, Quản lý tài nguyên, Quản lý sản phẩm, Quản lý rủi ro và Tổ chức cách làm việc.',
+      'Trực tiếp viết mã nguồn chính, Thiết kế cơ sở dữ liệu vật lý, Viết ca kiểm thử hộp trắng và Gỡ rối mã máy.',
+      'Đàm phán thương mại vĩ mô, Phân phối bán lẻ sản phẩm, Quản trị hạ tầng mạng viễn thông và Bảo hành phần cứng.',
+      'Đặc tả tiên đề toán học hình thức, Tối ưu hóa trình biên dịch, Thiết kế đồ họa nhận diện và Kiểm toán tài chính.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Trách nhiệm người quản lý - SE7, trang 6):
+5 trách nhiệm cốt lõi của Người quản lý dự án trên slide 6: Quản lý thời gian, Quản lý tài nguyên, Quản lý sản phẩm, Quản lý rủi ro và Tổ chức cách làm việc cho tập thể.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1000,
+    questionText: 'Khái niệm "Cột mốc" (Milestone) của dự án phần mềm được định nghĩa trong bài giảng Quản lý dự án là gì?',
+    options: [
+      'Thời điểm bất kỳ khi nhóm phát triển tự ước chừng đã hoàn thành khoảng một nửa khối lượng dòng lệnh mã nguồn dự kiến.',
+      'Điểm xác định tại đó các báo cáo hoặc xuất phẩm chính thức về tiến trình dự án được trình báo để xét duyệt quản lý.',
+      'Khoảng thời gian dự phòng cộng thêm vào cuối mỗi giai đoạn nhằm bù đắp cho những hạng mục công việc bị trễ lịch trình.',
+      'Phiên bản phần mềm thử nghiệm nội bộ chưa kèm báo cáo dùng để từng lập trình viên tự thực hiện gỡ rối trên máy cá nhân.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (SCM - IEEE 610.12):
-Trước khi chốt \`Baseline\`, tác giả có thể chỉnh sửa bản nháp linh hoạt; nhưng một khi tài liệu SRS, Thiết kế hoặc Mã nguồn đã được đóng dấu thành **Baseline**, mọi thay đổi bắt buộc phải đi qua quy trình kiểm soát thay đổi chính thức (Change Control) để giữ sự đồng bộ toàn dự án.`
+    explanation: `💡 Kiến thức giáo trình (Slide Tổng kết: Quản lý dự án - SE7, trang 73):
+"Cột mốc (milestone) của dự án là điểm tại đó một số các báo cáo chính thức về tiến trình dự án được trình báo để quản lý" — gắn liền với kết quả/xuất phẩm kiểm tra được chứ không đánh giá mơ hồ.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 975,
+    questionText: 'Tính chất đặc thù nào của bản thân phần mềm là nguyên nhân căn bản khiến việc theo dõi tiến độ và quản lý dự án phần mềm khó khăn hơn các dự án xây dựng vật lý?',
+    options: [
+      'Bản chất vô hình (intangible) khó quan sát trực quan tiến độ của phần mềm.',
+      'Sự hao mòn cơ học nhanh chóng của mã nguồn theo thời gian vận hành thực tế.',
+      'Quy trình lắp ráp phần mềm hoàn toàn rập khuôn từ danh mục linh kiện tiêu chuẩn.',
+      'Tính cố định bất biến của các yêu cầu nghiệp vụ xuyên suốt vòng đời phát triển.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Tổng kết: Quản lý dự án - SE7, trang 72):
+Trong xây dựng cầu đường, nhìn vào công trường thấy ngay cầu đã xây tới nhịp nào; ngược lại phần mềm mang "bản chất vô hình (intangible)" nên nếu không chuẩn hóa thành tài liệu, cột mốc xuất phẩm và độ đo quản lý thì rất khó nhìn thấy tiến độ thực chất.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 950,
+    questionText: 'Xét trên phạm vi diện hẹp trong hoạt động phát triển hàng ngày, Quản lý cấu hình phần mềm (SCM) thường được gọi là gì?',
+    options: [
+      'Quản lý mã nguồn (Source code management).',
+      'Quản lý nhân sự dự án (Staffing management).',
+      'Quản lý ngân sách dự toán (Cost management).',
+      'Quản lý giao diện người dùng (UI management).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Quản lý cấu hình (2) - SE7, trang 65):
+Nhiệm vụ của quản lý cấu hình là quản lý phiên bản phần mềm, lưu trữ tài liệu/mã nguồn/dữ liệu và tạo điểm truy cập thống nhất duy nhất; slide 65 ghi rõ: "Trên diện hẹp, còn gọi là quản lý mã nguồn".`
   }
 ];

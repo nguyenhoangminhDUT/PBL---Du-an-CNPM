@@ -1,350 +1,470 @@
-// Chuyên đề SE1: Tổng quan về Công nghệ phần mềm (Slide SE1-Tong_quan.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE1: Tổng quan về Công nghệ phần mềm (Bám sát 100% Slide SE1-Tong_quan.pdf - TS. Lê Thị Mỹ Hạnh & Đề thi chuẩn DUT)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
-    difficultyRating: 1660,
-    questionText: 'Theo báo cáo điều tra nổi tiếng của Cơ quan Kiểm toán Chính phủ Mỹ (GAO - 1982) trên các dự án phần mềm trị giá 68 triệu USD được trích dẫn trong bài giảng Tổng quan CNPM, tỷ lệ phần mềm "được trả tiền nhưng KHÔNG bao giờ được đưa vào sử dụng" và tỷ lệ "dùng tốt ngay như bàn giao" lần lượt là bao nhiêu?',
+    difficultyRating: 1650,
+    questionText: 'Theo số liệu điều tra của General Accounting Office (GAO, 1982) trên các dự án phần mềm được trích dẫn trong bài giảng Tổng quan CNPM, nhóm dự án "không được sử dụng" và "không giao được sản phẩm" chiếm tỷ lệ lần lượt là bao nhiêu?',
     options: [
-      '29% không được sử dụng và 19% dùng tốt ngay.',
-      '47% được giao nhưng không bao giờ được sử dụng và chỉ có 2% dùng tốt nguyên bản (thêm 3% dùng được sau khi sửa đổi).',
-      '19% không được sử dụng và 47% dùng tốt ngay sau nghiệm thu.',
-      '80% không được sử dụng và 20% dùng tốt ngay.'
+      'Không được sử dụng chiếm 29%, không giao sản phẩm chiếm 47%.',
+      'Không được sử dụng chiếm 47%, không giao sản phẩm chiếm 29%.',
+      'Không được sử dụng chiếm 19%, không giao sản phẩm chiếm 47%.',
+      'Không được sử dụng chiếm 47%, không giao sản phẩm chiếm 3%.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Khủng hoảng phần mềm - Số liệu GAO 1982, 68 triệu USD):
-Đây là bộ con số kinh điển rất hay hỏi trong đề trắc nghiệm CNPM của Khoa CNTT - ĐHBK Đà Nẵng:
-• 47%: Đã bàn giao & thanh toán nhưng KHÔNG BAO GIỜ được sử dụng!
-• 29%: Đã trả tiền nhưng KHÔNG bàn giao được sản phẩm!
-• 19%: Bị hủy bỏ hoặc phải làm lại hoàn toàn!
-• 3%: Chỉ dùng được sau khi phải sửa đổi thêm!
-• 2%: Dùng tốt đúng như khi bàn giao!
-✅ Đáp án đúng: 47% không được sử dụng và chỉ 2% dùng tốt nguyên bản.`
+    explanation: `💡 Kiến thức giáo trình (Slide Khủng hoảng phần mềm - SE1, trang 7):
+Khảo sát kinh điển của General Accounting Office (1982) trên tổng vốn đầu tư 68 triệu USD cho thấy mức độ nghiêm trọng của khủng hoảng phần mềm:
+- Không được sử dụng: 47% (chiếm tỷ lệ lớn nhất — làm xong nhưng sai yêu cầu thực tế!)
+- Không giao sản phẩm: 29%
+- Bỏ cuộc: 19%
+- Được sử dụng sau khi chỉnh sửa: 3%
+- Tốt (dùng được ngay): chỉ vỏn vẹn 2%!`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1640,
-    questionText: 'Sự kiện thảm họa tên lửa đẩy Ariane 5 của Châu Âu phát nổ chỉ sau 37 giây phóng vào năm 1996 (gây thiệt hại khoảng 500 triệu USD) bắt nguồn từ lỗi phần mềm nào dưới đây?',
+    difficultyRating: 1630,
+    questionText: 'Trong hai sự cố phần mềm lịch sử được nêu ở bài giảng Chương 1, nguyên nhân kỹ thuật trực tiếp gây hỏng vệ tinh thăm dò sao Kim (1978) và tên lửa Ariane 5 (1996) lần lượt là gì?',
     options: [
-      'Viết nhầm dấu phẩy thay cho dấu chấm trong câu lệnh vòng lặp `DO/FOR` của ngôn ngữ Fortran.',
-      'Lỗi tràn số (Overflow exception) khi chuyển đổi kiểu dữ liệu số thực dấu phẩy động 64-bit sang số nguyên có dấu 16-bit trong mô-đun tái sử dụng viết bằng ngôn ngữ Ada.',
-      'Hệ thống điều khiển bị tấn công từ chối dịch vụ (DDoS) qua mạng Internet.',
-      'Thiếu bộ nhớ ổ cứng để lưu nhật ký hành trình bay.'
+      'Lỗi tràn bộ nhớ trong C và lỗi chia cho 0 trong Pascal.',
+      'Lỗi câu lệnh FOR trong ngôn ngữ Fortran và lỗi phép toán số thực trong ngôn ngữ Ada.',
+      'Lỗi phép toán số thực trong ngôn ngữ Ada và lỗi con trỏ trong ngôn ngữ C++.',
+      'Lỗi đồng bộ luồng trong Java và lỗi câu lệnh điều kiện trong hợp ngữ Assembly.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Các thảm họa lỗi phần mềm lịch sử):
-Cần phân biệt chính xác 3 ví dụ lịch sử trong slide bài giảng SE1:
-1. Dự án HĐH IBM OS/360 (1963–1966): >1 triệu dòng lệnh, 5.000 người-năm, 200 triệu USD, trễ hạn và hàng ngàn lỗi.
-2. Tàu thăm dò sao Kim (Mariner 1): thất bại do lỗi cú pháp vòng lặp \`FOR/DO\` trong ngôn ngữ Fortran (dấu chấm/phẩy).
-3. Tên lửa Ariane 5 (1996, thiệt hại 500 triệu USD): lỗi ép kiểu số thực 64-bit sang số nguyên 16-bit gây tràn số trong mã nguồn Ada tái sử dụng từ Ariane 4!
-✅ Đáp án đúng: Lỗi chuyển đổi số thực 64-bit sang số nguyên 16-bit trong ngôn ngữ Ada.`
+    explanation: `💡 Kiến thức giáo trình (Slide Ví dụ: tổn thất do lỗi phần mềm - SE1, trang 11):
+Hai thảm họa phần mềm kinh điển được nêu trực tiếp trên slide:
+1. Vệ tinh phóng lên sao Kim bị hỏng do lỗi của câu lệnh FOR viết bằng ngôn ngữ Fortran.
+2. Vệ tinh/tên lửa Ariane 5 (1996) bị nổ do lỗi phép toán chuyển đổi số thực trong ngôn ngữ Ada, gây thiệt hại 500 triệu USD.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1610,
-    questionText: 'Khi so sánh đường cong tỷ lệ hỏng hóc theo thời gian giữa Phần cứng (đường cong hình bồn tắm - Bathtub curve) và Phần mềm, tại sao phần mềm KHÔNG bị "hao mòn vật lý" (Wear out) nhưng lại bị "thoái hóa" (Deteriorate) theo thời gian?',
+    questionText: 'Theo bài giảng Chương 1 về chất lượng phần mềm, hai cặp tiêu chí chất lượng nào thường xảy ra sự xung đột và đòi hỏi kỹ sư phải thỏa hiệp (đánh đổi) khi thiết kế?',
     options: [
-      'Vì các tệp mã nguồn lưu trên đĩa từ tự động bị oxy hóa sau vài năm sử dụng.',
-      'Vì trong quá trình vận hành, mỗi lần sửa đổi/nâng cấp để đáp ứng yêu cầu mới hoặc môi trường mới lại vô tình cài thêm các lỗi tiềm ẩn mới (Side-effects), làm tỷ lệ lỗi tăng vọt hình răng cưa.',
-      'Vì trình biên dịch sẽ ngừng hỗ trợ các biến cục bộ sau 5 năm.',
-      'Vì phần mềm chỉ chạy đúng trong giai đoạn kiểm thử, còn khi giao cho khách hàng luôn tự động hỏng.'
+      'Tính đúng đắn với tính tin cậy; tính dễ hiểu với tính dễ bảo trì.',
+      'Tính thân thiện với tính bền vững; tính khả chuyển với tính hiệu quả.',
+      'Tính tái sử dụng với tính dễ hiểu; tính hợp tác với khả năng giao đúng hạn.',
+      'Tính dễ kiểm tra với tính đúng đắn; năng suất sản xuất với tính thân thiện.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Đặc trưng của phần mềm vs phần cứng):
-- Phần cứng: hỏng đầu đời -> ổn định -> HAO MÒN VẬT LÝ (bụi, nhiệt, lão hóa linh kiện) và thay thế dễ dàng bằng phụ tùng chuẩn hóa.
-- Phần mềm: là phần tử logic vô hình nên KHÔNG hao mòn vật lý. Tuy nhiên phần mềm bị THOÁI HÓA (Deteriorate) vì liên tục chịu các đợt bảo trì/thay đổi/nâng cấp; mỗi lần sửa mã nguồn lại có nguy cơ sinh lỗi hồi quy làm đường cong tỷ lệ lỗi nhảy vọt dạng răng cưa tăng dần!`
+    explanation: `💡 Kiến thức giáo trình (Slide Sự thỏa hiệp giữa các tiêu chí chất lượng - SE1, trang 25):
+Không phải mọi tiêu chí chất lượng đều đồng thuận với nhau. Slide 25 chỉ rõ 2 cặp tiêu chí thường phải thỏa hiệp (trade-off):
+1. Tính thân thiện (user friendliness) / Tính bền vững (robustness).
+2. Tính khả chuyển (portability) / Tính hiệu quả (efficiency) — ví dụ dùng lớp trung gian đa nền tảng tăng tính khả chuyển nhưng tốn thêm tài nguyên CPU/RAM hơn mã tối ưu sát phần cứng.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1590,
-    questionText: 'Trong 12 tiêu chí đánh giá chất lượng phần mềm, kỹ sư phần mềm thường phải đối mặt với sự thỏa hiệp / xung đột (Trade-off) giữa các cặp tiêu chí nào sau đây?',
+    questionText: 'Tại sao bài giảng Chương 1 khẳng định "bảo trì phần mềm phức tạp hơn hẳn so với bảo trì phần cứng"?',
     options: [
-      'Tính đúng đắn (Correctness) luôn xung đột hoàn toàn với Tính dễ hiểu (Understandability).',
-      'Tính thân thiện người dùng (User-friendliness) có thể xung đột với Tính bền vững/an toàn (Robustness/Security), và Tính khả chuyển đa nền tảng (Portability) thường phải đánh đổi với Hiệu suất tối ưu phần cứng (Efficiency).',
-      'Tính dễ bảo trì (Maintainability) luôn làm giảm Tính tái sử dụng (Reusability).',
-      'Mọi tiêu chí chất lượng luôn tỷ lệ thuận tuyệt đối với nhau mà không bao giờ cần đánh đổi.'
+      'Vì phần mềm chịu sự hao mòn vật lý theo thời gian nhanh hơn các linh kiện bán dẫn phần cứng.',
+      'Vì phần mềm thoái hóa khi nâng cấp theo môi trường mới và không lắp ráp từ linh kiện chuẩn sẵn có.',
+      'Vì phần mềm bàn giao chỉ gồm mã nhị phân thực thi mà không lưu giữ cấu trúc dữ liệu hay đặc tả.',
+      'Vì mọi lỗi phần mềm đều phát sinh ngẫu nhiên từ phần cứng nên không thể khoanh vùng theo mô-đun.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Tiêu chí chất lượng phần mềm & Sự thỏa hiệp):
-Không thể tối đa hóa đồng thời mọi tiêu chí chất lượng mà không đánh đổi:
-• Khả chuyển (Portability - dùng lớp trung gian/máy ảo chạy mọi HĐH) ↔ Hiệu quả/Hiệu năng (Efficiency - tối ưu sát phần cứng cụ thể).
-• Thân thiện, tiện lợi tối đa (ít bước xác thực) ↔ Bền vững / An toàn bảo mật chặt chẽ.
-✅ Đáp án đúng: Thân thiện vs Bền vững/An toàn, và Khả chuyển vs Hiệu quả.`
+    explanation: `💡 Kiến thức giáo trình (Slide Đặc trưng của phần mềm - SE1, trang 26-27):
+Phần mềm khác biệt căn bản với phần cứng ở chỗ:
+1. Phần mềm không bị mòn vật lý nhưng "thoái hóa theo thời gian" do môi trường sử dụng, nhu cầu thay đổi và lỗi mới sinh ra tăng lên sau mỗi lần nâng cấp sửa đổi.
+2. Phần mềm không được lắp ráp theo mẫu hay danh mục chi tiết tiêu chuẩn cho trước như linh kiện phần cứng, mà được đặt hàng sáng tạo riêng lẻ.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1570,
-    questionText: 'Theo bài giảng Tổng quan CNPM, "3 mặt đặc trưng cốt lõi của Công nghệ phần mềm" là Thủ tục (Procedures), Phương pháp (Methods) và Công cụ (Tools). Trong đó, một Phương pháp phát triển hướng cấu trúc hoàn chỉnh bao gồm 5 thành phần nào?',
+    questionText: 'Khi áp dụng nguyên tắc "Tổng quát hóa" (Generality) trong 7 nguyên tắc cơ bản của Công nghệ phần mềm, hệ quả đánh đổi nào cần được lưu ý?',
     options: [
-      'Phần cứng, Mạng máy tính, Hệ điều hành, Cơ sở dữ liệu và Giao diện.',
-      'Mô hình hệ thống, Ký pháp biểu diễn, Các quy tắc kiểm tra, Các đề xuất/gợi ý thiết kế và Hướng dẫn tiến trình thực hiện.',
-      'Khảo sát, Lập trình, Chạy thử, Bán hàng và Thu tiền.',
-      'Biến toàn cục, Hàm đệ quy, Con trỏ, Mảng và Tệp tin.'
+      'Giúp tái sử dụng dễ dàng và tận dụng công cụ sẵn có, nhưng chi phí ban đầu có thể tăng cao.',
+      'Giúp cắt giảm ngay chi phí phát triển ban đầu, nhưng làm giảm khả năng mở rộng về sau.',
+      'Giúp cố định hoàn toàn yêu cầu người dùng ban đầu, nhưng làm tăng độ ghép nối giữa các lớp.',
+      'Giúp bỏ qua bước thiết kế kiến trúc tổng thể, nhưng đòi hỏi kiểm thử hộp trắng phức tạp hơn.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 3 mặt đặc trưng của CNPM):
-1. Thủ tục (Procedures): chất kết dính quy định trình tự, mốc kiểm soát, xuất phẩm bàn giao.
-2. Phương pháp (Methods): chỉ ra kỹ thuật "làm như thế nào", gồm 5 thành phần chuẩn:
-   (1) Mô tả mô hình hệ thống, (2) Ký pháp (Notation - vd UML, DFD), (3) Quy tắc (Rules - vd luật cân bằng DFD), (4) Đề xuất/Khuyến nghị (Design heuristics - vd low coupling), (5) Hướng dẫn tiến trình.
-3. Công cụ (Tools): hỗ trợ tự động/bán tự động (CASE - Computer Aided Software Engineering).`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc Tổng quát hóa - SE1, trang 38):
+Nguyên tắc Tổng quát hóa (generality) xem xét bài toán trong ngữ cảnh tổng quát để giải quyết vấn đề lớn hơn.
+- Mục đích / Ưu điểm: tái sử dụng dễ dàng, có thể sử dụng các công cụ có sẵn (như design patterns).
+- Lưu ý hạn chế nêu rõ trên slide: "Chi phí có thể tăng cao" (trong ngắn hạn ban đầu).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1550,
-    questionText: 'Sự khác biệt bản chất nhất về "quyền kiểm soát đặc tả yêu cầu" giữa hai loại sản phẩm phần mềm: Sản phẩm chung (Generic Products) và Sản phẩm đặt hàng (Customized/Bespoke Products) là gì?',
+    difficultyRating: 1555,
+    questionText: 'Trong ba đặc trưng cơ bản của Công nghệ phần mềm (Thủ tục, Phương pháp, Công cụ), một "Phương pháp hướng cấu trúc" (structured method) thường bao gồm 5 yếu tố cấu thành nào?',
     options: [
-      'Ở Sản phẩm chung, khách hàng đơn lẻ kiểm soát đặc tả; còn ở Sản phẩm đặt hàng, nhà phát triển tự quyết định mọi tính năng.',
-      'Ở Sản phẩm chung (như MS Office, Photoshop), tổ chức phát triển phần mềm làm chủ và kiểm soát đặc tả theo nhu cầu thị trường; còn ở Sản phẩm đặt hàng (như hệ thống điều hành bay, quản lý đào tạo riêng), tổ chức khách hàng đặt mua nắm quyền kiểm soát đặc tả.',
-      'Cả hai loại đều không cần tài liệu đặc tả yêu cầu (SRS).',
-      'Sản phẩm đặt hàng luôn có giá bán mỗi bản rẻ hơn sản phẩm đóng gói đại trà.'
+      'Mã nguồn chương trình, mã máy thực thi, trình biên dịch, trình gỡ rối và môi trường vận hành.',
+      'Mô hình hệ thống, các ký pháp, các quy tắc, các đề xuất thiết kế và hướng dẫn về tiến trình.',
+      'Kế hoạch ngân sách, cấu trúc phân rã công việc, mốc thời gian, hồ sơ rủi ro và biên bản nghiệm thu.',
+      'Yêu cầu người dùng, yêu cầu hệ thống, yêu cầu miền ứng dụng, kịch bản kiểm thử và sổ tay bảo trì.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Phân loại phần mềm theo quan điểm phát triển - Sommerville):
-• Sản phẩm chung (Generic software): phát triển cho thị trường mở -> CÔNG TY PHẦN MỀM kiểm soát đặc tả (quyết định thêm/bớt tính năng gì).
-• Sản phẩm đặt hàng (Customized / Bespoke software): phát triển theo hợp đồng riêng cho 1 khách hàng -> KHÁCH HÀNG kiểm soát đặc tả yêu cầu!
-⚠️ Lưu ý: Ngày nay ranh giới thu hẹp nhờ hệ thống ERP cấu hình hóa từ khung có sẵn.`
+    explanation: `💡 Kiến thức giáo trình (Slide Các phương pháp - SE1, trang 43):
+Slide 43 chỉ rõ một phương pháp hướng cấu trúc bao gồm đúng 5 thành phần:
+1. Mô hình về hệ thống (thường mô tả bằng đồ thị),
+2. Các ký pháp (giúp mô tả các mô hình),
+3. Các quy tắc (các ràng buộc đặt lên mô hình),
+4. Các đề xuất (các lời khuyên cho thiết kế tốt),
+5. Hướng dẫn về tiến trình (các hoạt động cần thực hiện).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1530,
-    questionText: 'Hãy phân biệt chính xác hai tiêu chí chất lượng dễ gây nhầm lẫn: Tính đúng đắn (Correctness) và Tính bền vững / Vững chắc (Robustness) của phần mềm!',
+    difficultyRating: 1540,
+    questionText: 'Trong giai đoạn Nghiên cứu khả thi (Feasibility Study), khía cạnh nào sau đây KHÔNG được tách riêng thành một loại hình phân tích độc lập?',
     options: [
-      'Correctness là tốc độ chạy nhanh; Robustness là giao diện nhiều màu sắc.',
-      'Correctness là phần mềm cư xử đúng theo đặc tả với các đầu vào hợp lệ đã quy định; còn Robustness là khả năng phần mềm vẫn xử lý an toàn, không bị sập ngay cả trong những điều kiện bất thường ngoài đặc tả (như dữ liệu rác, mất mạng đột ngột, tràn bộ nhớ).',
-      'Correctness do khách hàng kiểm tra; Robustness chỉ áp dụng cho phần cứng.',
-      'Hai khái niệm hoàn toàn đồng nghĩa trong mọi tiêu chuẩn IEEE.'
+      'Khả thi về kinh tế.',
+      'Khả thi về thực hiện / vận hành.',
+      'Khả thi về kỹ thuật.',
+      'Khả thi về chất lượng.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 12 Tiêu chí chất lượng phần mềm - Ghezzi/Sommerville):
-• Đúng đắn (Correctness): Thỏa mãn chính xác đặc tả yêu cầu đã cam kết.
-• Tin cậy (Reliability): Xác suất hoạt động không hỏng hóc trong khoảng thời gian xác định (đánh giá thống kê).
-• Bền vững / Vững chắc (Robustness): Cư xử hợp lý ngay cả trong các tình huống bất thường KHÔNG được dự liệu trong đặc tả (nhập sai định dạng, lỗi phần cứng/mạng tạm thời) thay vì crash mất dữ liệu!`
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 58):
+Nghiên cứu khả thi trả lời câu hỏi "Có nên phát triển hệ thống hay không?" dựa trên 3 trụ cột độc lập: Khả thi về kinh tế (kinh phí/lợi ích), Khả thi về kỹ thuật (công nghệ), và Khả thi về vận hành/thực hiện (tổ chức, quy trình, thời gian). Chất lượng là mục tiêu xuyên suốt quy trình chứ không phải một nhánh nghiên cứu khả thi riêng.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1525,
+    questionText: 'Hãy ghép nối ĐÚNG định nghĩa lịch sử về Công nghệ phần mềm với tác giả tương ứng trong bài giảng Chương 1:',
+    options: [
+      'Parnas [1987]: xây dựng phần mềm nhiều phiên bản bởi nhiều người; Bauer [1969]: áp dụng nguyên lý công nghệ để tạo phần mềm kinh tế, tin cậy trên máy thực.',
+      'Bauer [1969]: xây dựng phần mềm nhiều phiên bản bởi nhiều người; Sommerville [1995]: thiết lập nguyên lý công nghệ để phần mềm chạy hiệu quả trên máy thực.',
+      'Sommerville [1995]: xây dựng phần mềm nhiều phiên bản bởi nhiều người; Parnas [1987]: nghiên cứu tất cả các mặt lý thuyết, phương pháp và công cụ sản xuất.',
+      'Bauer [1969]: nghiên cứu các mặt lý thuyết, phương pháp và công cụ sản xuất; Parnas [1987]: tối ưu thuật toán và cấu trúc dữ liệu cho máy tính cá nhân.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Công nghệ phần mềm - Các khái niệm - SE1, trang 30):
+Ba định nghĩa kinh điển cần phân biệt rõ từ khóa:
+- Bauer [1969]: thiết lập và sử dụng các nguyên lý công nghệ đúng đắn để thu được phần mềm kinh tế, tin cậy, làm việc hiệu quả trên các máy thực.
+- Parnas [1987]: xây dựng phần mềm nhiều phiên bản bởi nhiều người.
+- Sommerville [1995]: nguyên lý kỹ nghệ liên quan đến tất cả các mặt (lý thuyết, phương pháp và công cụ) của sản xuất phần mềm.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1510,
-    questionText: 'Trong 7 nguyên tắc nền tảng của Công nghệ phần mềm, nguyên tắc nào đòi hỏi kỹ sư khi giải quyết một bài toán cụ thể nên tìm kiếm bài toán tổng quát hơn ẩn đằng sau để giải pháp có thể tái sử dụng cho nhiều trường hợp tương lai?',
+    questionText: 'Theo phân loại phần mềm dựa trên mục đích sử dụng trong Chương 1, loại phần mềm nào được định nghĩa là "sự kết hợp giữa phần mềm hệ thống và phần mềm thời gian thực, chỉ đọc ra khi thiết bị khởi động để thực hiện chức năng điều khiển hạn chế"?',
     options: [
-      'Tính chặt chẽ và hình thức (Rigor and Formality).',
-      'Chia nhỏ mối quan tâm (Separation of Concerns).',
-      'Tổng quát hóa (Generality).',
-      'Giải quyết từng bước / Tăng trưởng (Incrementality).'
+      'Phần mềm khoa học kỹ thuật.',
+      'Phần mềm nhúng (Embedded software).',
+      'Phần mềm nghiệp vụ (Business software).',
+      'Phần mềm trí tuệ nhân tạo.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide 7 Nguyên tắc cơ bản của CNPM - Ghezzi et al.):
-1. Chặt chẽ & Hình thức (Rigor & Formality): tránh mơ hồ, dựa trên quy tắc/toán học.
-2. Chia nhỏ mối quan tâm (Separation of Concerns): tách theo thời gian, chất lượng, khung nhìn.
-3. Mô-đun hóa (Modularity): chia hệ thống thành mô-đun gắn kết cao (high cohesion), ghép nối lỏng (low coupling).
-4. Trừu tượng hóa (Abstraction): giữ bản chất cốt lõi, lược bỏ chi tiết phụ.
-5. Phòng ngừa sự thay đổi (Anticipation of Change): thiết kế sẵn cho nâng cấp/bảo trì.
-6. Tổng quát hóa (Generality): giải quyết bài toán tổng quát hơn để tăng tái sử dụng (ví dụ viết thư viện dùng chung).
-7. Giải quyết từng bước (Incrementality): tiến hóa qua từng phần nhỏ có kiểm chứng.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại phần mềm - SE1, trang 18):
+Phần mềm nhúng (embedded software) có 3 đặc điểm nhận diện nguyên văn trong slide:
+- Chỉ đọc ra khi thiết bị khởi động (lưu trong ROM/Flash),
+- Thực hiện chức năng hạn chế (điều khiển sản phẩm như máy giặt, lò vi sóng, ABS ô tô),
+- Là sự kết hợp giữa phần mềm hệ thống và phần mềm thời gian thực.`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
     difficultyRating: 1380,
-    questionText: 'Định nghĩa đầy đủ và chuẩn xác nhất về "Phần mềm" (Software) trong Công nghệ phần mềm bao gồm những thành phần nào?',
+    questionText: 'Khi tiến hành Nghiên cứu khả thi (Feasibility Study) cho một dự án phần mềm, những nhóm yếu tố cốt lõi nào cần được xem xét để quyết định dự án có thể thực hiện được hay không?',
     options: [
-      'Chỉ bao gồm các tệp thực thi nhị phân (`.exe`, `.dll`) chạy trực tiếp trên CPU.',
-      'Bao gồm 3 thành phần: (1) Các chương trình máy tính (mã nguồn & mã máy), (2) Các cấu trúc dữ liệu (trong bộ nhớ và lưu trữ ngoài), và (3) Các tài liệu liên quan (đặc tả, thiết kế, kiểm thử, hướng dẫn sử dụng).',
-      'Bao gồm máy chủ vật lý, thiết bị mạng và hệ điều hành.',
-      'Là việc chuyển đổi bản thiết kế thành mã nguồn chạy được.'
+      'Nghiệp vụ và tiếp thị thương mại.',
+      'Phạm vi, ràng buộc và thị hiếu thị trường.',
+      'Công nghệ, kinh phí và vận hành.',
+      'Kỹ năng lập trình cá nhân của từng thành viên.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Định nghĩa Phần mềm - SE1):
-Công thức bắt buộc phải thuộc lòng:
-👉 Phần mềm = Chương trình máy tính + Cấu trúc dữ liệu + Tài liệu (kỹ thuật & hướng dẫn sử dụng)!
-⚠️ Bẫy cần tránh:
-- Thiếu "Cấu trúc dữ liệu" hoặc thiếu "Tài liệu" là định nghĩa chưa đầy đủ (chỉ là "Chương trình").
-- "Chuyển đổi thiết kế thành hệ thống chạy được" là định nghĩa của giai đoạn Lập trình (Coding), không phải định nghĩa Phần mềm!`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 58, 67):
+Nghiên cứu khả thi tập trung vào 3 trụ cột cốt lõi: Khả thi về kỹ thuật (Công nghệ), Khả thi về kinh tế (Kinh phí) và Khả thi về vận hành (tổ chức sử dụng thực tế).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1360,
-    questionText: 'Thuật ngữ "Công nghệ phần mềm" (Software Engineering) chính thức ra đời tại sự kiện lịch sử nào nhằm tìm lời giải cho cuộc Khủng hoảng phần mềm?',
+    difficultyRating: 1365,
+    questionText: 'Theo định nghĩa đầy đủ trong bài giảng Chương 1, "Phần mềm" (Software) bao gồm ba thành phần cấu thành nào?',
     options: [
-      'Khi máy tính điện tử ENIAC ra đời năm 1946.',
-      'Hội thảo khoa học của khối NATO tổ chức tại Garmisch (Đức) năm 1968 (do F.L. Bauer chủ trì).',
-      'Khi ngôn ngữ lập trình Java ra mắt năm 1995.',
-      'Khi Tuyên ngôn Agile (Agile Manifesto) được ký năm 2001.'
+      'Phần cứng máy tính, hệ điều hành mạng cơ sở và giao diện đồ họa tương tác người dùng.',
+      'Chương trình máy tính, các cấu trúc dữ liệu và hệ thống tài liệu kỹ thuật, hướng dẫn sử dụng.',
+      'Mã nguồn chương trình, trình biên dịch ngôn ngữ bậc cao và bộ kịch bản kiểm thử tự động.',
+      'Hệ quản trị cơ sở dữ liệu, hạ tầng máy chủ triển khai và quy trình vận hành bảo trì hệ thống.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Lịch sử phát triển phần mềm):
-• 1946: Máy tính điện tử đầu tiên ra đời (chủ yếu tính toán quân sự/khoa học).
-• Thập niên 1950: Thương mại hóa máy tính, ngôn ngữ bậc cao đầu tiên (Fortran).
-• Thập niên 1960: Hệ thống lớn phức tạp bùng nổ -> xảy ra "Khủng hoảng phần mềm" (Software Crisis: trễ tiến độ, đội vốn, chất lượng kém, không bảo trì được).
-• Năm 1968: Hội thảo NATO đầu tiên chính thức khai sinh ngành "Software Engineering" (Công nghệ phần mềm).`
+    explanation: `💡 Kiến thức giáo trình (Slide Định nghĩa về phần mềm - SE1, trang 16):
+Một sản phẩm phần mềm hoàn chỉnh KHÔNG chỉ là code, mà bắt buộc gồm 3 phần:
+1. Chương trình máy tính (phần vận hành được là mã máy + không vận hành là mã nguồn),
+2. Các cấu trúc dữ liệu (cấu trúc làm việc ở bộ nhớ trong + cấu trúc lưu trữ),
+3. Tài liệu (hướng dẫn sử dụng, tham khảo kỹ thuật, tài liệu đặc tả, phân tích, thiết kế, kiểm thử).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1340,
-    questionText: 'Theo định nghĩa kinh điển của David Parnas (1987), bản chất phân biệt giữa "Lập trình thông thường" (Programming) và "Công nghệ phần mềm" (Software Engineering) là gì?',
+    difficultyRating: 1350,
+    questionText: 'Sự khác biệt giữa tiêu chí "Tính đúng đắn" (Correctness) và "Tính bền vững" (Robustness) trong các tiêu chí chất lượng phần mềm là gì?',
     options: [
-      'Công nghệ phần mềm là việc một lập trình viên giỏi tự viết chương trình ngắn trong vài giờ.',
-      'Công nghệ phần mềm là việc xây dựng phần mềm có nhiều phiên bản bởi nhiều người cùng tham gia ("Multi-person construction of multi-version software").',
-      'Công nghệ phần mềm là ngành chế tạo vi mạch bán dẫn cho máy tính cá nhân.',
-      'Công nghệ phần mềm chỉ tập trung vào kiểm thử giao diện đồ họa.'
+      'Tính đúng đắn là thỏa mãn đúng đặc tả chức năng; tính bền vững là hoạt động ổn định cả trong điều kiện bất thường.',
+      'Tính đúng đắn đo mức tiêu thụ tài nguyên phần cứng; tính bền vững đo khả năng chuyển đổi sang nền tảng hệ điều hành mới.',
+      'Tính đúng đắn đánh giá mức độ dễ đọc của mã nguồn; tính bền vững đánh giá khả năng kết nối với các hệ thống bên ngoài.',
+      'Tính đúng đắn kiểm tra tiến độ bàn giao đúng hạn; tính bền vững kiểm tra khả năng tái sử dụng thành phần ở dự án khác.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 3 định nghĩa kinh điển của CNPM):
-1. Fritz Bauer (1969): Thiết lập và sử dụng các nguyên lý công nghệ đúng đắn để thu được phần mềm kinh tế, tin cậy và chạy hiệu quả trên máy thực.
-2. David Parnas (1987): "Xây dựng phần mềm đa phiên bản bởi nhiều người" (nhấn mạnh làm việc nhóm & tiến hóa bảo trì!).
-3. Ian Sommerville (1995): Ngành kỹ thuật liên quan đến TẤT CẢ các khía cạnh sản xuất phần mềm từ đặc tả ban đầu đến bảo trì sau khi đưa vào sử dụng.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chất lượng phần mềm - SE1, trang 21):
+- Tính đúng đắn (correctness): thực hiện đúng các đặc tả về chức năng (functional specification), thuật toán đúng (với đầu vào hợp lệ).
+- Tính bền vững (robustness): hoạt động tốt trong những điều kiện sử dụng khác nhau (kể cả khi gặp dữ liệu ngoại lệ, tải cao hoặc thao tác bất thường ngoài đặc tả chuẩn).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1335,
+    questionText: 'Trong các tiêu chí chất lượng phần mềm, sự khác nhau giữa "Tính khả chuyển" (Portability) và "Tính hợp tác" (Interoperability) là gì?',
+    options: [
+      'Tính khả chuyển là dễ vận hành trong môi trường mới; tính hợp tác là dễ phối hợp với phần mềm khác.',
+      'Tính khả chuyển là dễ sửa đổi cấu trúc mã nguồn; tính hợp tác là dễ mở rộng thêm chức năng nghiệp vụ.',
+      'Tính khả chuyển là tiết kiệm tài nguyên xử lý; tính hợp tác là dễ hiểu đối với đội ngũ kỹ sư bảo trì.',
+      'Tính khả chuyển là dễ tái sử dụng mô-đun thư viện; tính hợp tác là đảm bảo bàn giao đúng mốc lịch trình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chất lượng phần mềm - SE1, trang 23-24):
+- Tính khả chuyển (portability): dễ đưa bản thân phần mềm đó sang sử dụng trong môi trường/nền tảng mới.
+- Tính hợp tác (interoperability): dễ hợp tác, kết nối và trao đổi thông tin với các hệ thống phần mềm khác.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1320,
-    questionText: 'Mục tiêu cốt lõi "FQCD" mà mọi dự án Công nghệ phần mềm hướng tới đại diện cho 4 yếu tố nào?',
+    questionText: 'Mục đích của Công nghệ phần mềm nhằm sản xuất và bảo trì các phần mềm bảo đảm 4 yêu cầu viết tắt là FQCD. Bốn chữ cái này đại diện cho những yếu tố nào?',
     options: [
-      'Fast (Nhanh), Quiet (Êm), Cheap (Rẻ), Dynamic (Động).',
-      'Functionality (Chức năng đầy đủ), Quality (Chất lượng cao), Cost (Chi phí hợp lý), Delivery (Bàn giao đúng hạn).',
-      'File (Tệp tin), Query (Truy vấn), Code (Mã lệnh), Debug (Gỡ lỗi).',
-      'Framework (Khung), Queue (Hàng đợi), Cache (Bộ đệm), Database (CSDL).'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mục đích của CNPM - FQCD):
-• F — Functionality: Đáp ứng đúng và đủ chức năng người dùng cần.
-• Q — Quality: Đạt các thuộc tính chất lượng (tin cậy, hiệu quả, dễ bảo trì...).
-• C — Cost: Nằm trong ngân sách kinh phí dự kiến.
-• D — Delivery: Bàn giao đúng tiến độ cam kết.`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1300,
-    questionText: 'Phần mềm quản lý đào tạo tín chỉ `http://sv.dut.udn.vn/` của Trường Đại học Bách khoa – Đại học Đà Nẵng được xếp vào nhóm nào trong 8 loại phần mềm theo mục đích ứng dụng?',
-    options: [
-      'Phần mềm hệ thống (System Software).',
-      'Phần mềm thời gian thực (Real-time Software).',
-      'Phần mềm nghiệp vụ / quản lý (Business / Management Information Software).',
-      'Phần mềm nhúng (Embedded Software).'
-    ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide 8 loại phần mềm theo mục đích ứng dụng):
-1. PM Hệ thống (HĐH, driver, trình biên dịch),
-2. PM Thời gian thực (giám sát/điều khiển phản hồi tức thì theo sự kiện thực: radar, dự báo/quan trắc tức thời, điều khiển bay),
-3. PM Nghiệp vụ / Kinh doanh (MIS, kế toán, ngân hàng, quản lý sinh viên \`sv.dut.udn.vn\` — xử lý cơ sở dữ liệu lớn & quy trình nghiệp vụ),
-4. PM Khoa học & Kỹ thuật (CAD, mô phỏng số),
-5. PM Nhúng (nằm trong ROM thiết bị như lò vi sóng, ABS ô tô),
-6. PM Máy tính cá nhân (Word, Excel),
-7. PM Trí tuệ nhân tạo (hệ chuyên gia, nhận dạng),
-8. PM Công cụ phát triển (CASE, IDE).`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1280,
-    questionText: 'Phần mềm thu thập liên tục tín hiệu cảm biến môi trường/radar, phân tích và phát lệnh phản ứng nghiêm ngặt trong giới hạn mili-giây định trước thuộc loại phần mềm nào?',
-    options: [
-      'Phần mềm thời gian thực (Real-time Software).',
-      'Phần mềm văn phòng cá nhân (Personal Computer Software).',
-      'Phần mềm kế toán theo lô (Batch Business Software).',
-      'Công cụ soạn thảo văn bản.'
+      'Đáp ứng chức năng (Functionality), đạt chất lượng (Quality), trong giới hạn chi phí (Cost) và đúng tiến độ (Delivery).',
+      'Tốc độ thực thi nhanh (Fast), đạt chất lượng (Quality), mã nguồn sạch (Clean) và kiến trúc chuẩn (Design).',
+      'Thích nghi linh hoạt (Flexible), đo lường định lượng (Quantifiable), đặc tả đầy đủ (Complete) và phân tán (Distributed).',
+      'Đặc tả hình thức (Formal), kiểm chứng sớm (Quick), hướng thành phần (Component) và hướng dữ liệu (Data).'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Phân loại phần mềm):
-Phần mềm thời gian thực (Real-time software) có đặc trưng sống còn là thu thập dữ liệu thế giới thực, phân tích và phản hồi trong ràng buộc thời gian cực kỳ nghiêm ngặt (nếu trả kết quả đúng logic nhưng trễ hạn thời gian thì vẫn tính là thất bại hệ thống!).`
+    explanation: `💡 Kiến thức giáo trình (Slide Công nghệ phần mềm - Mục đích - SE1, trang 31):
+4 yêu cầu mục tiêu (FQCD) của CNPM gồm:
+- F (Functionality): phần mềm tạo ra đáp ứng được yêu cầu người sử dụng,
+- Q (Quality): đạt được các tiêu chuẩn về chất lượng,
+- C (Cost): giá thành nằm trong giới hạn đặt ra,
+- D (Delivery / Timeliness): tiến độ xây dựng và bàn giao phần mềm được đảm bảo.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1305,
+    questionText: 'Bảy nguyên tắc cơ bản của Công nghệ phần mềm được trình bày trong bài giảng Chương 1 bao gồm những nguyên tắc nào?',
+    options: [
+      'Chặt chẽ, Chia nhỏ, Mô-đun hóa, Trừu tượng, Phòng ngừa sự thay đổi, Tổng quát hóa, Giải quyết từng bước.',
+      'Đóng gói, Kế thừa, Đa hình, Trừu tượng, Tuyến tính, Thử nghiệm nhanh, Kiểm thử vét cạn.',
+      'Phân tích, Thiết kế, Mã hóa, Kiểm thử, Triển khai, Bảo trì, Quản lý cấu hình.',
+      'Đúng đắn, Tin cậy, Bền vững, Hiệu quả, Thân thiện, Khả chuyển, Tái sử dụng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các nguyên tắc cơ bản - SE1, trang 32):
+7 nguyên tắc nền tảng của CNPM gồm: (1) Chặt chẽ (rigor and formality), (2) Chia nhỏ (separation of concerns), (3) Mô-đun hóa (modularity), (4) Trừu tượng (abstraction), (5) Phòng ngừa sự thay đổi (anticipation of change), (6) Tổng quát hóa (generality), và (7) Giải quyết từng bước (incrementality).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1290,
+    questionText: 'Việc thay thế cách diễn đạt bằng lời "chọn z là giá trị lớn nhất của x và y" bằng biểu thức toán học "z = max(x, y)" minh họa trực tiếp cho nguyên tắc nào của Công nghệ phần mềm?',
+    options: [
+      'Nguyên tắc Giải quyết từng bước (Incrementality).',
+      'Nguyên tắc Chặt chẽ và hình thức (Rigor and formality).',
+      'Nguyên tắc Phòng ngừa sự thay đổi (Anticipation of change).',
+      'Nguyên tắc Chia nhỏ mối quan tâm (Separation of concerns).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc Chặt chẽ - SE1, trang 33):
+Đây chính là ví dụ nguyên văn trên slide 33 cho nguyên tắc Chặt chẽ (rigor and formality): sử dụng mô hình lý thuyết và ký pháp toán học để loại bỏ sự mơ hồ ở các bước và sản phẩm phần mềm.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1275,
+    questionText: 'Trong ba đặc trưng cơ bản của Công nghệ phần mềm (Thủ tục, Phương pháp, Công cụ), yếu tố "Các thủ tục" (Procedures) đóng vai trò gì?',
+    options: [
+      'Cung cấp công cụ tự động hoặc bán tự động hỗ trợ biên dịch, gỡ rối và sinh mã chương trình.',
+      'Xác định trình tự thực hiện công việc, các tài liệu sản phẩm bàn giao và các mốc kiểm soát thời gian.',
+      'Cung cấp hệ thống ký pháp đồ họa và quy tắc xây dựng mô hình phân tích, thiết kế kỹ thuật.',
+      'Quy định cấu trúc lưu trữ dữ liệu trong bộ nhớ và giao thức truyền thông giữa các phân hệ.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Các đặc trưng cơ bản - SE1, trang 40-44):
+CNPM là quá trình kỹ nghệ gồm 3 mặt:
+- Thủ tục (procedures): quy trình quản lý xác định trình tự thực hiện công việc, tài liệu/sản phẩm bàn giao và các mốc thời gian (milestones).
+- Phương pháp (methods): cách làm kỹ thuật cụ thể ở từng công đoạn (phân tích, thiết kế, lập trình, kiểm thử).
+- Công cụ (tools): trợ giúp tự động/bán tự động cho từng phương pháp (CASE, compiler, debugger...).`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1260,
-    questionText: 'Trong vòng đời phần mềm thực tế, giai đoạn nào thường chiếm tỷ trọng chi phí lớn nhất (thường từ 60% đến 70% tổng chi phí toàn vòng đời)?',
+    questionText: 'Phần mềm quản lý đào tạo sinh viên (http://sv.dut.udn.vn/) của Trường Đại học Bách khoa thuộc loại phần mềm nào theo mục đích sử dụng?',
     options: [
-      'Giai đoạn khảo sát sơ bộ ban đầu.',
-      'Giai đoạn viết mã nguồn (Coding).',
-      'Giai đoạn bảo trì và tiến hóa phần mềm sau khi bàn giao (Maintenance & Evolution).',
-      'Giai đoạn cài đặt phần mềm lên máy khách.'
+      'Phần mềm hệ thống (System software).',
+      'Phần mềm nghiệp vụ (Business software).',
+      'Phần mềm thời gian thực (Real-time software).',
+      'Phần mềm trí tuệ nhân tạo (Artificial Intelligence software).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE1 trang 18):
+Phần mềm nghiệp vụ (Business software) xử lý các thông tin nghiệp vụ quản lý, thường gắn chặt với cơ sở dữ liệu (CSDL) và giao tác (như quản lý sinh viên, đăng ký tín chỉ, điểm số, bán hàng).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1245,
+    questionText: 'Phần mềm thu thập số liệu cảm biến nhiệt độ, độ ẩm từ thế giới thực và xử lý điều khiển với ràng buộc chặt chẽ về thời gian đáp ứng thuộc loại phần mềm nào?',
+    options: [
+      'Phần mềm thời gian thực (Real-time software).',
+      'Phần mềm máy tính cá nhân (PC software).',
+      'Phần mềm công cụ CASE.',
+      'Phần mềm văn phòng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE1 trang 17):
+Phần mềm thời gian thực (Real-time software) thu thập, phân tích và xử lý các dữ kiện thế giới thực đồng thời phải đáp ứng yêu cầu chặt chẽ về thời gian (deadline).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1230,
+    questionText: 'Đặc trưng riêng biệt của "Phần mềm trí tuệ nhân tạo" so với "Phần mềm khoa học kỹ thuật" theo bài giảng Chương 1 là gì?',
+    options: [
+      'Sử dụng thuật toán phi số (logic, suy luận, tìm kiếm) cho hệ chuyên gia, nhận dạng và trò chơi.',
+      'Sử dụng thuật toán giải tích số học độ chính xác cao để mô phỏng các quá trình vật lý phức tạp.',
+      'Tương tác trực tiếp ở mức thanh ghi phần cứng nhằm quản lý tiến trình và cấp phát tài nguyên máy.',
+      'Tập trung xử lý giao tác cơ sở dữ liệu quan hệ quy mô lớn cho hoạt động kế toán doanh nghiệp.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại phần mềm - SE1, trang 18-19):
+- Phần mềm khoa học kỹ thuật: đặc trưng bởi thuật toán tính toán số học/vật lý, mô phỏng đòi hỏi năng lực tính toán cao.
+- Phần mềm trí tuệ nhân tạo: dùng các thuật toán phi số (non-numerical / logic) để suy luận, tìm kiếm (hệ chuyên gia, nhận dạng, trò chơi...).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1215,
+    questionText: 'Trên quan điểm của người phát triển, phần mềm được phân thành hai loại nào và sự khác biệt chính giữa chúng là gì?',
+    options: [
+      'Phần mềm mã nguồn mở miễn phí cộng đồng và phần mềm thương mại đóng gói bản quyền.',
+      'Sản phẩm đặt hàng theo yêu cầu riêng của một khách hàng và sản phẩm chung cho thị trường rộng rãi.',
+      'Phần mềm hệ thống chạy nền trên máy chủ và phần mềm ứng dụng tương tác trực tiếp người dùng.',
+      'Phần mềm phát triển mới hoàn toàn từ đầu và phần mềm lắp ghép từ các thành phần thương mại sẵn có.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại phần mềm trên quan điểm người phát triển - SE1, trang 20):
+Trên góc nhìn nhà phát triển (và ai nắm quyền kiểm soát đặc tả yêu cầu):
+1. Sản phẩm đặt hàng (Customized/Bespoke): sản xuất theo đơn đặt hàng riêng (như HTTT quản lý), yêu cầu đặc thù do khách hàng đặt ra.
+2. Sản phẩm chung (Generic): bán rộng rãi trên thị trường, nhà phát triển định hình tính năng thỏa mãn nhu cầu chung của số đông người dùng.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1200,
+    questionText: 'Khái niệm "Nợ kỹ thuật" (Technical Debt) trong phát triển phần mềm phản ánh điều gì?',
+    options: [
+      'Khoản chi phí mua bản quyền công cụ CASE và hạ tầng máy chủ vượt quá dự toán ban đầu của dự án.',
+      'Công sức sửa đổi tăng thêm trong tương lai do chọn giải pháp thiết kế, lập trình làm nhanh tạm thời.',
+      'Khoản phạt hợp đồng phát sinh khi bàn giao sản phẩm trễ hơn cột mốc nghiệm thu đã cam kết.',
+      'Chi phí đào tạo người dùng cuối khi chuyển đổi từ hệ thống thủ công sang hệ thống phần mềm mới.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT):
+Technical Debt (Nợ kỹ thuật) là cái giá phải trả về công sức sửa đổi, bảo trì cao hơn trong tương lai do trước đó đội phát triển chọn giải pháp làm nhanh, tạm bợ (thiếu cấu trúc tốt) để kịp tiến độ ngắn hạn.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1185,
+    questionText: 'Trong quy trình phân tích hướng đối tượng (OOA), sơ đồ nào mô tả các chức năng của hệ thống dưới góc nhìn tương tác từ bên ngoài của người dùng?',
+    options: [
+      'Sơ đồ lớp (Class Diagram).',
+      'Sơ đồ trình tự (Sequence Diagram).',
+      'Sơ đồ trường hợp sử dụng (Use Case Diagram).',
+      'Sơ đồ thành phần (Component Diagram).'
     ],
     correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide Chi phí phần mềm - SE1):
-Trái với suy nghĩ phổ biến rằng viết code tốn nhiều tiền nhất (thực tế Coding chỉ chiếm ~10–15%), giai đoạn Bảo trì & Tiến hóa (sửa lỗi tồn đọng, thích nghi môi trường mới, nâng cấp chức năng mới — chiếm tới 60%–70% tổng chi phí vòng đời) mới là khoản chi lớn nhất! Vì vậy thiết kế dễ bảo trì là sống còn.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT):
+Use Case Diagram mô tả ranh giới hệ thống và sự tương tác giữa các tác nhân bên ngoài (Actors/người dùng) với các chức năng/dịch vụ (Use Cases) mà hệ thống cung cấp.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1240,
-    questionText: 'Khái niệm "Nợ kỹ thuật" (Technical Debt) trong phát triển phần mềm dùng để mô tả hiện tượng nào?',
+    difficultyRating: 1170,
+    questionText: 'Câu hỏi nào dưới đây phản ánh đúng trọng tâm công việc của giai đoạn Phân tích hệ thống?',
     options: [
-      'Khoản vay ngân hàng của công ty phần mềm để mua máy chủ.',
-      'Hệ quả tích lũy khi đội ngũ chọn giải pháp thiết kế/lập trình tạm bợ, làm tắt cho kịp tiến độ ngắn hạn, khiến việc sửa đổi và mở rộng về sau tốn kém gấp nhiều lần (như phải trả "lãi").',
-      'Chi phí bản quyền hệ điều hành chưa thanh toán.',
-      'Tổng tiền lương làm thêm giờ của nhóm kiểm thử.'
+      'Thời gian hoàn thành dự án có đủ theo ngân sách không?',
+      'Làm thế nào chuyển thiết kế dữ liệu logic sang thiết kế dữ liệu vật lý?',
+      'Các xử lý nào được tiến hành và các thông tin chi tiết liên quan là gì?',
+      'Nên lựa chọn cấu trúc chỉ mục cây nhị phân hay bảng băm cho bộ nhớ đệm?'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi:
-Nợ kỹ thuật (Ward Cunningham) là phép ẩn dụ chỉ việc đánh đổi chất lượng thiết kế/mã nguồn nội bộ để giao hàng nhanh trước mắt. Nếu không tái cấu trúc (Refactor) để "trả nợ", chi phí bảo trì về sau sẽ tăng theo cấp số nhân.`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1220,
-    questionText: 'Khi so sánh "Chương trình nhỏ cá nhân" và "Hệ thống phần mềm công nghiệp quy mô lớn", điểm khác biệt căn bản nào khiến ta bắt buộc phải áp dụng các nguyên lý Công nghệ phần mềm?',
-    options: [
-      'Chương trình nhỏ luôn chạy chậm hơn hệ thống lớn.',
-      'Hệ thống công nghiệp có độ phức tạp cao, tuổi thọ dài nhiều năm, nhiều người cùng phát triển/bảo trì qua nhiều phiên bản nên không một cá nhân nào nắm hết chi tiết trong đầu mà cần quy trình, đặc tả, kiến trúc và quản lý cấu hình chặt chẽ.',
-      'Chương trình nhỏ không dùng biến và vòng lặp.',
-      'Hệ thống lớn không cần kiểm thử trước khi bàn giao.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Chương trình nhỏ vs Dự án phần mềm lớn):
-Chương trình nhỏ do 1 người viết, dùng ngắn hạn, tác giả tự hiểu hết code nên ít cần tài liệu. Ngược lại, dự án công nghiệp có hàng trăm ngàn dòng lệnh, đội ngũ thay đổi nhân sự liên tục, nhiều bên liên quan -> bắt buộc phải có quy trình, tài liệu SRS/Thiết kế và công cụ quản lý cấu hình.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT):
+Phân tích hệ thống tập trung trả lời câu hỏi hệ thống "làm cái gì" (WHAT): xác định các quy trình xử lý nghiệp vụ và các dòng thông tin liên quan. Phương án A thuộc quản lý dự án; phương án B và D thuộc giai đoạn thiết kế (HOW).`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1020,
-    questionText: 'Trong các yếu tố cấu thành quy trình sản xuất phần mềm (Con người, Quy trình, Sản phẩm, Công cụ), yếu tố nào giữ vai trò quyết định nhất đến sự thành bại của dự án?',
+    difficultyRating: 1050,
+    questionText: 'Trong quá trình phát triển phần mềm, yếu tố nào được coi là quan trọng nhất và có tính quyết định thành công cao nhất?',
     options: [
-      'Cấu hình máy tính của văn phòng.',
-      'Con người (People — kỹ sư phân tích, thiết kế, lập trình, quản lý và khách hàng).',
-      'Phần mềm soạn thảo văn bản.',
-      'Dung lượng đường truyền mạng.'
+      'Con người.',
+      'Quy trình.',
+      'Sản phẩm.',
+      'Thời gian.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE1/SE7):
+Phần mềm là sản phẩm sáng tạo trí tuệ mang tính thủ công cao, nên Con người luôn là yếu tố quyết định hàng đầu (con người xây dựng quy trình và sử dụng công cụ để làm ra sản phẩm).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1030,
+    questionText: 'Hội thảo khoa học đầu tiên chính thức đưa ra thuật ngữ "Công nghệ phần mềm" (Software Engineering) nhằm giải quyết cuộc khủng hoảng phần mềm diễn ra vào năm nào?',
+    options: [
+      'Năm 1946.',
+      'Năm 1950.',
+      'Năm 1968.',
+      'Năm 1982.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Lịch sử phát triển phần mềm - SE1, trang 3-4):
+- 1946: Máy tính điện tử ra đời.
+- 1950: Máy tính được thương mại hóa, phần mềm bắt đầu phát triển.
+- Những năm 1960: Khủng hoảng phần mềm nổ ra.
+- Năm 1968: Hội thảo NATO đầu tiên về "Công nghệ phần mềm" được tổ chức.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1010,
+    questionText: 'Thuật ngữ CASE trong Công nghệ phần mềm là chữ viết tắt của cụm từ tiếng Anh nào?',
+    options: [
+      'Cost Aided Software Engineering.',
+      'Computer Aided Software Engineering.',
+      'Control Aided Software Engineering.',
+      'Computer Analyzing Software Engineering.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide SE1):
-Phần mềm là sản phẩm trí tuệ thuần túy được sáng tạo thủ công bởi trí óc con người (chứ không phải dây chuyền dập khuôn tự động như phần cứng). Do đó Con người luôn là nhân tố quyết định số 1.`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE1 trang 44):
+CASE là viết tắt của Computer Aided Software Engineering — các công cụ phần mềm được chuẩn hóa để trợ giúp tự động hoặc bán tự động các công đoạn trong quá trình phát triển phần mềm (ví dụ: Rational Rose, PowerDesigner, Oracle Designer...).`
   },
   {
     difficulty: 'easy',
     difficultyRating: 990,
-    questionText: 'Chữ viết tắt "CASE" trong Công nghệ phần mềm là ký hiệu của thuật ngữ tiếng Anh nào?',
+    questionText: 'Theo thống kê trong Công nghệ phần mềm, giai đoạn nào trong vòng đời phát triển thường là nguồn gốc phát sinh nhiều lỗi nhất và gây hậu quả tốn kém nhất nếu bỏ sót?',
     options: [
-      'Computer Aided Software Engineering (Công nghệ phần mềm có sự trợ giúp của máy tính).',
-      'Cost Analysis for System Execution.',
-      'Central Architecture for Software Environment.',
-      'Code Automation and Testing Engine.'
+      'Kiểm thử và bảo trì.',
+      'Phân tích và đặc tả yêu cầu.',
+      'Thiết kế chi tiết thuật toán.',
+      'Mã hóa chương trình.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Công cụ - CASE):
-CASE = Computer Aided Software Engineering: hệ thống các công cụ phần mềm hỗ trợ tự động/bán tự động các hoạt động trong quy trình CNPM (như vẽ UML/DFD, quản lý yêu cầu, sinh khung mã nguồn, kiểm thử tự động, quản lý cấu hình Git).`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 81):
+Sai lầm ở khâu Phân tích và đặc tả yêu cầu kéo theo sai lệch dây chuyền ở toàn bộ thiết kế và lập trình phía sau; chi phí sửa một lỗi yêu cầu sau khi giao sản phẩm có thể lớn gấp 60–100 lần lỗi cài đặt.`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 960,
-    questionText: 'Tiêu chí chất lượng nào phản ánh mức độ dễ dàng chuyển đổi một hệ thống phần mềm từ môi trường phần cứng / hệ điều hành này sang chạy trên một môi trường khác?',
+    difficultyRating: 970,
+    questionText: 'So với việc viết một chương trình nhỏ cá nhân, một dự án phần mềm lớn chuyên nghiệp có đặc điểm nào sau đây?',
     options: [
-      'Tính khả chuyển (Portability).',
-      'Tính thẩm định được (Verifiability).',
-      'Tính đúng giờ (Timeliness).',
-      'Tính toàn vẹn dữ liệu (Integrity).'
+      'Một cá nhân tự đảm nhiệm mọi khâu, người dùng đồng thời là người viết và chỉ tạo ra mã nguồn.',
+      'Nhiều người làm chuyên nghiệp, tách biệt khách hàng với nhà cung cấp, nhiều xuất phẩm và tiến trình phức tạp.',
+      'Tiến trình thực hiện linh hoạt tự phát, không tách pha thiết kế và không cần quản lý cấu hình phiên bản.',
+      'Người phát triển trực tiếp quyết định mọi yêu cầu nghiệp vụ mà không cần thẩm định với bên đặt hàng.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide 12 Tiêu chí chất lượng):
-• Portability (Tính khả chuyển): dễ mang sang chạy trên nền tảng phần cứng/HĐH khác.
-• Interoperability (Tính tương tác): dễ kết nối, trao đổi dữ liệu với hệ thống khác.
-• Reusability (Tính tái sử dụng): các thành phần có thể dùng lại ở dự án khác.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Từ thủ công đến công nghệ - SE1, trang 4):
+Slide 4 đối chiếu rõ Chương trình nhỏ (1 người làm, người dùng = người phát triển, 1 sản phẩm = mã nguồn, tiến trình đơn giản) với Dự án lớn (chuyên nghiệp, nhiều người làm, tách khách hàng & nhà cung cấp, nhiều sản phẩm bàn giao, tiến trình phức tạp).`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 930,
-    questionText: 'Theo thống kê thực nghiệm trong Công nghệ phần mềm, phần lớn các lỗi nghiêm trọng và tốn kém nhất của dự án bắt nguồn từ giai đoạn nào?',
+    difficultyRating: 950,
+    questionText: 'Trong quá trình phát triển phần mềm, cặp hoạt động kỹ thuật nền tảng nào có vai trò quan trọng nhất quyết định chất lượng kiến trúc và tính đúng đắn của sản phẩm?',
     options: [
-      'Giai đoạn Phân tích và Đặc tả yêu cầu (Requirements Analysis & Specification).',
-      'Giai đoạn biên dịch mã nguồn sang mã máy.',
-      'Giai đoạn đóng gói bộ cài đặt.',
-      'Giai đoạn đặt tên biến cục bộ.'
+      'Hoạt động kiểm thử và bảo hành.',
+      'Hoạt động đặc tả và thiết kế.',
+      'Hoạt động cài đặt môi trường và đóng gói.',
+      'Hoạt động lập trình giao diện.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Khủng hoảng PM & Yêu cầu):
-Khoảng hơn 50% lỗi gốc rễ của dự án xuất phát từ việc hiểu sai, bỏ sót hoặc đặc tả mâu thuẫn yêu cầu ngay từ đầu. Nếu để lọt sang giai đoạn vận hành mới sửa, chi phí khắc phục cao gấp 60–100 lần!`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT):
+Hoạt động Đặc tả (xác định đúng bài toán cần giải quyết) và Thiết kế (xây dựng cấu trúc giải pháp vững chắc) là hai hoạt động nền tảng quyết định sự thành bại và chất lượng lâu dài của phần mềm.`
   }
 ];

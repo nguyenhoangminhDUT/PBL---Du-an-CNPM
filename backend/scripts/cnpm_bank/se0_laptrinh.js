@@ -1,268 +1,317 @@
-// Chuyên đề SE0: Lập trình, Hệ thống kiểu & Các phương pháp lập trình (Slide SE5-Laptrinh.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE0: Lập trình và Ngôn ngữ lập trình (Bám sát 100% Slide SE5-Laptrinh.pdf - TS. Lê Thị Mỹ Hạnh)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
     difficultyRating: 1620,
-    questionText: 'Trong các ngôn ngữ lập trình có hỗ trợ tính đa hình (Polymorphism), khi viết một hàm xử lý mảng có kích thước khác nhau (ví dụ: hàm tính tổng mảng số nguyên có độ dài bất kỳ), thời điểm kiểm tra kiểu và kích thước mảng diễn ra như thế nào?',
+    questionText: 'Trong các ngôn ngữ lập trình định kiểu có hỗ trợ tính đa hình, khi viết hàm áp dụng cho các mảng có số phần tử khác nhau, việc kiểm tra kiểu mảng và số phần tử của mảng được thực hiện vào thời điểm nào?',
     options: [
-      'Cả kiểu phần tử của mảng và số lượng phần tử đều được kiểm tra tĩnh lúc biên dịch (Compile-time).',
-      'Kiểu dữ liệu của mảng được kiểm tra lúc biên dịch (Compile-time), còn số lượng phần tử thực tế được kiểm tra lúc thực thi (Run-time).',
-      'Kiểu dữ liệu của mảng được kiểm tra lúc thực thi (Run-time), còn số lượng phần tử cố định lúc biên dịch.',
-      'Cả kiểu phần tử lẫn kích thước mảng đều bị bỏ qua không kiểm tra để tăng tốc độ chạy.'
+      'Cả kiểu mảng và số phần tử của mảng đều được kiểm tra khi biên dịch.',
+      'Kiểu mảng được kiểm tra khi biên dịch, số phần tử của mảng được kiểm tra khi thực thi.',
+      'Kiểu mảng được kiểm tra khi thực thi, số phần tử của mảng được kiểm tra khi biên dịch.',
+      'Cả kiểu mảng và số phần tử của mảng đều chỉ được kiểm tra khi thực thi.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Lập trình - Đa hình mảng):
-Trong ngôn ngữ định kiểu tĩnh (như C/C++, Java), một hàm đa hình nhận mảng có độ dài khác nhau vẫn đảm bảo an toàn kiểu cho phần tử mảng ngay khi dịch, nhưng độ dài mảng truyền vào chỉ biết khi chạy.
-✅ Đáp án đúng: Kiểu mảng kiểm tra lúc biên dịch (Compile-time), còn số phần tử/kích thước thực tế kiểm tra lúc thực thi (Run-time).
-⚠️ Lưu ý tránh bẫy: Đừng nhầm với kiểm tra tĩnh hoàn toàn (vì kích thước mảng động truyền vào hàm thay đổi theo từng lời gọi lúc chạy).`
+    explanation: `💡 Kiến thức giáo trình (Slide Đa hình - SE5 Lập trình, trang 7-8):
+Một trong các tình huống đa hình điển hình là viết một hàm dùng chung cho các mảng có kích thước (số phần tử) khác nhau.
+✅ Giải thích đáp án đúng: Kiểu dữ liệu phần tử của mảng là cố định nên trình biên dịch kiểm tra tĩnh ngay khi biên dịch (compile-time), còn kích thước/số phần tử thực tế truyền vào chỉ xác định và kiểm tra khi thực thi chương trình (run-time).
+⚠️ Phân biệt các phương án nhiễu: Nếu kiểm tra số phần tử cứng ngay lúc biên dịch thì hàm sẽ mất tính đa hình (chỉ nhận được mảng có đúng một kích thước cố định).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1600,
-    questionText: 'Theo bài giảng Lập trình trong Công nghệ phần mềm, cơ chế suy diễn cốt lõi của ngôn ngữ lập trình Lô-gíc (tiêu biểu là Prolog) hoạt động dựa trên nguyên lý nào và phù hợp nhất cho miền ứng dụng nào?',
+    questionText: 'Theo bài giảng Lập trình và ngôn ngữ lập trình, phát biểu nào sau đây là SAI khi nói về nguyên tắc mô-đun hóa chương trình?',
     options: [
-      'Đánh giá hàm đệ quy trên danh sách (List evaluation) — dùng cho lập trình nhúng thời gian thực.',
-      'Thừa kế đa cấp và đóng gói trạng thái đối tượng — dùng cho phần mềm quản lý tài chính.',
-      'Phép hợp giải (Resolution) trên các biểu thức/mệnh đề lô-gíc — dùng cho Hệ chuyên gia (Expert Systems) và Xử lý ngôn ngữ tự nhiên (NLP).',
-      'Biến đổi tuần tự trạng thái bộ nhớ thông qua biến toàn cục — dùng cho hệ điều hành.'
+      'Mỗi mô-đun gồm hai phần tách biệt là phần giao diện và phần thân.',
+      'Phần thân chứa nội dung cài đặt cục bộ và được che giấu đối với các mô-đun khác.',
+      'Các mô-đun nên ưu tiên sử dụng biến toàn cục để trao đổi dữ liệu nhanh hơn qua phần giao diện.',
+      'Khi thay đổi phần thân của một mô-đun thì ít ảnh hưởng hoặc không ảnh hưởng đến các mô-đun khác.'
     ],
     correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide 4 phương pháp lập trình):
-• Lập trình Thủ tục (Fortran, Pascal, C): chuỗi lệnh tuần tự, khớp thiết kế hướng chức năng.
-• Lập trình Hướng đối tượng (Smalltalk, C++, Java, Delphi): lớp, đối tượng, đóng gói, kế thừa, đa hình.
-• Lập trình Hàm (LISP, Scheme): tính toán biểu thức hàm và danh sách (List).
-• Lập trình Lô-gíc (Prolog): biểu diễn tri thức bằng sự kiện & luật logic, suy diễn tự động bằng phép Hợp giải (Resolution).
-✅ Đáp án đúng: Phép hợp giải (Resolution) — chuyên dùng cho Hệ chuyên gia và Xử lý ngôn ngữ tự nhiên (NLP).`
+    explanation: `💡 Kiến thức giáo trình (Slide Mô-đun hóa - SE5 Lập trình, trang 10-11):
+Một mô-đun gồm 2 phần: Phần giao diện (giao tiếp với bên ngoài hoặc mô-đun khác) và Phần thân (cục bộ đối với mô-đun, che giấu đối với mô-đun khác).
+✅ Giải thích đáp án đúng (phát biểu SAI): Slide trang 11 khẳng định rõ quy tắc cốt lõi: "Các mô-đun chỉ trao đổi dữ liệu qua phần giao diện, KHÔNG sử dụng biến toàn cục". Dùng biến toàn cục gây ghép nối chung làm hỏng tính độc lập của mô-đun.
+⚠️ Phân biệt các phương án nhiễu: Cả 3 nhận định còn lại đều là nguyên văn đặc trưng đúng của thiết kế hướng mô-đun.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1580,
-    questionText: 'Khi thiết kế mô-đun hóa chương trình (xuất hiện từ thập niên 1970), nguyên tắc che giấu thông tin và giao tiếp chuẩn giữa các mô-đun quy định điều gì?',
+    questionText: 'Khái niệm "hợp giải" (resolution) nhằm tìm kiếm giá trị của các biến sao cho biểu thức có giá trị đúng là cơ chế cốt lõi của phương pháp lập trình nào?',
     options: [
-      'Các mô-đun giao tiếp nhanh nhất thông qua một tập biến toàn cục (Global variables) dùng chung và ẩn phần giao diện.',
-      'Mỗi mô-đun gồm Phần giao diện (tiếp xúc bên ngoài) và Phần thân (cục bộ, ẩn thông tin); các mô-đun CHỈ giao tiếp qua giao diện và tuyệt đối không dùng biến toàn cục.',
-      'Phần thân của mô-đun phải công khai toàn bộ cấu trúc dữ liệu nội bộ để các mô-đun khác dễ kiểm tra lỗi.',
-      'Trong lập trình cấu trúc thì mô-đun là Lớp (Class), còn trong lập trình hướng đối tượng thì mô-đun chỉ là Hàm tự do.'
+      'Lập trình thủ tục (Procedural programming).',
+      'Lập trình hướng đối tượng (Object-oriented programming).',
+      'Lập trình hàm (Functional programming).',
+      'Lập trình lô-gíc (Logic programming).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô-đun hóa chương trình):
-1. Cấu trúc 1 mô-đun gồm 2 phần tách biệt:
-   - Phần giao diện (Interface): khai báo những gì cung cấp ra bên ngoài.
-   - Phần thân (Body/Implementation): cài đặt chi tiết cục bộ bên trong (che giấu thông tin - Information Hiding).
-2. Quy tắc vàng: Chỉ giao tiếp qua giao diện, KHÔNG giao tiếp ngầm qua biến toàn cục (vì gây ghép nối chung Common Coupling rất khó bảo trì).
-⚠️ Phân biệt thêm: Trong lập trình cấu trúc, mô-đun là Hàm/Thủ tục; trong OOP, mô-đun là Lớp/Đối tượng/Phương thức.`
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình lô-gíc - SE5 Lập trình, trang 16):
+4 phương pháp lập trình cơ bản có cơ chế tính toán khác hẳn nhau:
+- Thủ tục: chuỗi câu lệnh điều khiển có cấu trúc (Fortran, Ada, Pascal, C).
+- Hướng đối tượng: đối tượng, lớp, đóng gói, thừa kế, đa hình (Smalltalk, C++, Java, Delphi).
+- Hàm: tính toán giá trị biểu thức dựa trên tham số, thao tác trên danh sách (LISP, Scheme).
+- Lô-gíc: thực hiện các biểu thức lô-gíc dựa trên khái niệm hợp giải (resolution) (Prolog).
+✅ Giải thích đáp án đúng: Hợp giải (resolution) là cơ chế suy diễn đặc trưng của lập trình lô-gíc (ứng dụng trong hệ chuyên gia và xử lý ngôn ngữ tự nhiên).`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1560,
-    questionText: 'Giả sử bạn cần xây dựng một hàm hoán vị `swap(a, b)` có thể làm việc với nhiều kiểu dữ liệu khác nhau (`int`, `float`, `Student`). Cách tiếp cận nào sau đây KHÔNG phải là cơ chế đa hình trên kiểu dữ liệu được nêu trong bài giảng?',
+    questionText: 'Khi xây dựng một hàm có thể áp dụng cho nhiều kiểu dữ liệu khác nhau trong ngôn ngữ định kiểu, cách tiếp cận nào sau đây KHÔNG thuộc các cơ chế đa hình nêu trong giáo trình?',
     options: [
-      'Nạp chồng hàm (Function Overloading): viết nhiều phiên bản hàm cùng tên nhưng khác kiểu tham số.',
-      'Sử dụng Khuôn mẫu hàm / Kiểu tổng quát (`template` trong C++ hoặc `generic` trong Java).',
-      'Sử dụng cơ chế kế thừa Lớp cha – Lớp con / Kiểu con (Subtyping) trong lập trình hướng đối tượng.',
-      'Ép toàn bộ dữ liệu về biến chuỗi toàn cục và dùng lệnh `goto` nhảy qua lại giữa các đoạn mã xử lý.'
+      'Xây dựng nhiều phiên bản của hàm tương ứng với từng kiểu dữ liệu khác nhau.',
+      'Xây dựng một phiên bản hàm duy nhất sử dụng cơ chế template (C++) hoặc generic (Java).',
+      'Sử dụng quan hệ kiểu con và lớp con trong ngôn ngữ lập trình hướng đối tượng.',
+      'Khai báo mọi dữ liệu dưới dạng biến toàn cục không kiểu để bỏ qua bước biên dịch.'
     ],
     correctAnswerIndex: 3,
-    explanation: `💡 Kiến thức cốt lõi (Slide Đa hình hàm nhiều kiểu dữ liệu):
-Bài giảng chỉ rõ 3 kỹ thuật hiện thực hóa hàm làm việc trên nhiều kiểu dữ liệu:
-1. Nạp chồng (Overloading): nhiều phiên bản hàm cho từng kiểu cụ thể.
-2. Khuôn mẫu / Tổng quát hóa: \`template\` (C++) hoặc \`generic\` (Java).
-3. Đa hình hướng đối tượng: dựa trên quan hệ kế thừa lớp con / kiểu con (Subtype polymorphism).
-✅ Đáp án đúng (phương án KHÔNG phải): Dùng biến toàn cục và \`goto\` — đây là phản mẫu vi phạm nghiêm trọng phong cách lập trình và tính mô-đun.`
+    explanation: `💡 Kiến thức giáo trình (Slide Đa hình - SE5 Lập trình, trang 8):
+Để áp dụng hàm cho các kiểu dữ liệu khác nhau mà vẫn giữ tính chặt chẽ của hệ thống kiểu, giáo trình nêu đúng 3 hướng:
+1. Xây dựng nhiều phiên bản của hàm tương ứng với các kiểu khác nhau (nạp chồng hàm - overloading).
+2. Chỉ xây dựng một phiên bản của hàm, xử lý khác nhau khi thực thi thông qua template (C++) hoặc generic (Java).
+3. Sử dụng kiểu con / lớp con (đa hình trong ngôn ngữ lập trình hướng đối tượng).
+✅ Giải thích đáp án đúng: Dùng biến toàn cục không kiểu vừa vi phạm hệ thống kiểu vừa vi phạm nguyên tắc mô-đun hóa.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1540,
-    questionText: 'Một khách hàng doanh nghiệp đặt hàng xây dựng hệ thống quản lý nội bộ với điều kiện sau khi nghiệm thu, đội ngũ IT của chính khách hàng sẽ tự vận hành và bảo trì mã nguồn lâu dài. Tiêu chí nào cần được ưu tiên hàng đầu khi lựa chọn ngôn ngữ lập trình?',
+    questionText: 'Phát biểu nào sau đây là ĐÚNG theo giáo trình về việc thiết lập và áp dụng phong cách lập trình (programming style) trong dự án phần mềm?',
     options: [
-      'Chọn ngôn ngữ mới ra mắt có cú pháp ngắn gọn nhất dù đội IT khách hàng chưa từng biết.',
-      'Chọn hợp ngữ (Assembly) để đạt tốc độ xử lý phần cứng tối đa.',
-      'Ưu tiên yêu cầu của khách hàng và năng lực/kinh nghiệm của đội ngũ bảo trì phía khách hàng, kết hợp công cụ và nền tảng phù hợp miền quản lý.',
-      'Luôn chọn Prolog vì mọi hệ thống quản lý đều là hệ chuyên gia.'
+      'Phong cách lập trình do từng lập trình viên tự đặt ra tùy theo sở thích cá nhân.',
+      'Phong cách lập trình do tổ chức, doanh nghiệp hoặc dự án đặt ra thành các luật và quy ước chung.',
+      'Phong cách lập trình khuyến khích dùng nhiều lệnh goto, break, continue để rút ngắn mã nguồn.',
+      'Phong cách lập trình chỉ ảnh hưởng đến tốc độ thực thi của mã máy, không ảnh hưởng đến bảo trì.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide Lựa chọn ngôn ngữ lập trình):
-Không có ngôn ngữ lập trình vạn năng. Khi chọn NNLT cần xét 6 yếu tố:
-(1) Yêu cầu của khách hàng (đặc biệt khi khách hàng tự bảo trì sau bàn giao!),
-(2) Sự sẵn có của trình biên dịch & công cụ hỗ trợ (IDE/CASE),
-(3) Kinh nghiệm của đội lập trình,
-(4) Tính khả chuyển (Portability),
-(5) Đặc thù miền ứng dụng (Nhúng: C/Assembly; Quản lý: .NET/VB/C++/Java; Hệ chuyên gia: Prolog; Web: PHP/ASP/JS...).
-✅ Đáp án đúng: Ưu tiên yêu cầu & khả năng tự bảo trì của đội ngũ khách hàng cùng sự phù hợp với miền ứng dụng quản lý.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Phong cách lập trình - SE5 Lập trình, trang 20-21):
+Giáo trình nhấn mạnh nguyên văn: "Phong cách lập trình không do lập trình viên tự đặt ra mà do tổ chức/doanh nghiệp/dự án đặt ra" dưới dạng các luật lập trình và các quy ước lập trình.
+✅ Giải thích đáp án đúng: Quy ước thống nhất giúp mã nguồn dễ hiểu, dễ kiểm thử, dễ bảo trì và ít lỗi khi làm việc nhóm.
+⚠️ Phân biệt các phương án nhiễu: Giáo trình yêu cầu hạn chế sử dụng các cấu trúc làm rối luồng điều khiển như break, continue, goto.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1520,
-    questionText: 'So sánh giữa ngôn ngữ định kiểu tĩnh mạnh (như Java, C++) và ngôn ngữ không định kiểu tĩnh khi phát triển hệ thống phần mềm lớn, ưu điểm cốt lõi nhất của Hệ thống kiểu (Type System) là gì?',
+    questionText: 'Trong trường hợp khách hàng yêu cầu tự đảm nhận việc bảo trì sản phẩm phần mềm sau khi bàn giao, yếu tố nào cần được đặc biệt lưu ý khi chọn ngôn ngữ lập trình?',
     options: [
-      'Cho phép trình biên dịch thực hiện kiểm tra tĩnh (Static checking) để phát hiện sớm hàng loạt lỗi không tương thích kiểu mà KHÔNG cần phải chạy chương trình.',
-      'Giúp chương trình không bao giờ còn lỗi logic nghiệp vụ hoặc lỗi chia cho 0 lúc chạy.',
-      'Làm giảm kích thước tệp mã nguồn xuống bằng 0 nhờ tự động sinh toàn bộ thuật toán.',
-      'Cho phép bỏ qua hoàn toàn giai đoạn kiểm thử đơn vị (Unit Testing).'
+      'Chọn ngôn ngữ bậc thấp như Assembly để tối ưu tối đa tốc độ xử lý của vi xử lý.',
+      'Chọn ngôn ngữ theo yêu cầu và khả năng nắm bắt công nghệ bảo trì của phía khách hàng.',
+      'Luôn chọn ngôn ngữ lập trình lô-gíc Prolog vì hỗ trợ suy diễn tự động.',
+      'Chọn ngôn ngữ mới nhất trên thị trường bất kể chất lượng trình biên dịch hiện tại.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Hệ thống kiểu & Kiểm tra kiểu):
-Ngôn ngữ định kiểu (Typed languages như C, C++, Java) gắn kiểu xác định cho biến, tham số và biểu thức. Nhờ đó trình biên dịch thực hiện Kiểm tra tĩnh (Static type checking) ngay lúc dịch mã mà không cần thực thi chương trình, phát hiện sớm lỗi truyền sai kiểu với chi phí sửa lỗi cực thấp.
-⚠️ Bẫy cần tránh: Kiểm tra kiểu tĩnh KHÔNG bắt được lỗi logic nghiệp vụ hoặc lỗi chia cho 0 phụ thuộc dữ liệu nhập lúc chạy.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Chọn NNLT - SE5 Lập trình, trang 18-19):
+Khi lựa chọn ngôn ngữ lập trình cần xét 6 yếu tố: (1) Yêu cầu của khách hàng (đặc biệt khi khách hàng tự bảo trì sản phẩm), (2) Chất lượng chương trình dịch, (3) Công cụ hỗ trợ lập trình và bảo trì, (4) Kinh nghiệm của lập trình viên, (5) Yêu cầu tính khả chuyển (portability), (6) Lĩnh vực ứng dụng.
+✅ Giải thích đáp án đúng: Khi khách hàng tự bảo trì sản phẩm sau chuyển giao, ngôn ngữ lập trình phải phù hợp với yêu cầu và năng lực đội ngũ kỹ thuật của khách hàng.`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
     difficultyRating: 1360,
-    questionText: 'Hãy ghép nối ĐÚNG cặp "Miền ứng dụng phần mềm — Ngôn ngữ lập trình đặc thù phù hợp" theo bài giảng Công nghệ phần mềm:',
+    questionText: 'Ưu điểm cốt lõi của các ngôn ngữ định kiểu (typed languages) như C, C++, Java trong công nghệ phần mềm là gì?',
     options: [
-      'Hệ thống nhúng: Prolog | Hệ chuyên gia AI: Assembly | Ứng dụng Web: Fortran',
-      'Hệ thống nhúng: C / Assembly | Hệ chuyên gia: Prolog | Phần mềm mạng & đa nền tảng: Java / .NET',
-      'Hệ thống nhúng: PHP | Quản lý nghiệp vụ: LISP | Hệ chuyên gia: Pascal',
-      'Phần mềm khoa học kỹ thuật: HTML | Hệ điều hành: Scheme | Hệ chuyên gia: COBOL'
+      'Cho phép kiểm tra tĩnh tính tương thích kiểu và phát hiện sớm lỗi kiểu trước khi thực thi.',
+      'Cho phép phát hiện tự động toàn bộ lỗi thuật toán và sai lệch nghiệp vụ ngay khi biên dịch.',
+      'Giúp mã nguồn thực thi trực tiếp trên phần cứng đích mà không cần trình biên dịch trung gian.',
+      'Cho phép bỏ qua giai đoạn đặc tả giao diện mô-đun và kiểm thử đơn vị trong dự án phần mềm.'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Lựa chọn ngôn ngữ theo lĩnh vực):
-• Hệ thống nhúng / điều khiển phần cứng: C, Assembly.
-• Hệ chuyên gia / Suy diễn tri thức: Prolog (hoặc LISP/Scheme cho AI).
-• Ứng dụng mạng / phân tán / đa nền tảng: Java, .NET.
-• Ứng dụng quản lý nghiệp vụ: .NET, VB, C++, Java.
-• Ứng dụng Web: PHP, ASP.NET, Java/JS.
-✅ Đáp án đúng: Nhúng (C/Assembly) — Hệ chuyên gia (Prolog) — Mạng (Java/.NET).`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểu - SE5 Lập trình, trang 4-5):
+Kiểm tra kiểu đảm bảo một toán tử hoặc hàm chỉ áp dụng cho những toán hạng/tham số có kiểu cho phép. Ngôn ngữ định kiểu (C, Java, C++...) có hệ thống kiểu cho phép kiểm tra tĩnh (static checking) mà không cần thực thi chương trình.
+✅ Giải thích đáp án đúng: Phát hiện sớm các lỗi liên quan đến kiểu ngay ở khâu biên dịch trước khi chạy chương trình.
+⚠️ Phân biệt các phương án nhiễu: Kiểm tra kiểu tĩnh không thể phát hiện các lỗi logic thuật toán hay sai lệch đặc tả nghiệp vụ.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1340,
-    questionText: 'Trong lịch sử các phương pháp lập trình, nhóm ngôn ngữ nào sau đây đại diện điển hình cho Phương pháp lập trình Hàm (Functional Programming)?',
+    questionText: 'Trong lịch sử công nghệ phần mềm, khái niệm mô-đun hóa xuất hiện vào thập niên nào và khái niệm "mô-đun" tương ứng với thành phần nào trong lập trình cấu trúc và lập trình hướng đối tượng?',
     options: [
-      'Fortran, Pascal, C, Ada',
-      'Smalltalk, C++, Java, Delphi',
-      'LISP, Scheme',
-      'Prolog, SQL'
+      'Những năm 1950; trong lập trình cấu trúc là tệp văn bản, trong hướng đối tượng là gói thư viện.',
+      'Những năm 1970; trong lập trình cấu trúc là hàm, trong hướng đối tượng là lớp hoặc phương thức.',
+      'Những năm 1990; trong lập trình cấu trúc là biến toàn cục, trong hướng đối tượng là hàm tự do.',
+      'Những năm 1960; trong cả hai phương pháp lập trình thì mô-đun chỉ tương ứng với câu lệnh điều kiện.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Slide 4 phương pháp lập trình - nhớ nhanh 4 nhóm đại diện hay hỏi thi):
-1. Thủ tục / Cấu trúc: Fortran, Ada, Pascal, C.
-2. Hướng đối tượng (OOP): Smalltalk, C++, Java, Delphi.
-3. Hàm (Functional): LISP, Scheme (xử lý biểu thức hàm, cấu trúc danh sách List, ứng dụng nhiều trong AI).
-4. Lô-gíc (Logic): Prolog.
-✅ Đáp án đúng: LISP, Scheme.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô-đun hóa - SE5 Lập trình, trang 9 & 11):
+- Mô-đun hóa xuất hiện vào những năm 1970 và đóng vai trò quan trọng để tạo ra phần mềm chất lượng.
+- Trong ngôn ngữ lập trình cấu trúc: mô-đun = hàm (hoặc thủ tục).
+- Trong ngôn ngữ lập trình hướng đối tượng: mô-đun = lớp / phương thức.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1320,
-    questionText: 'Phát biểu nào sau đây phản ánh ĐÚNG quy tắc về Phong cách lập trình (Programming Style) trong môi trường Công nghệ phần mềm chuyên nghiệp?',
+    questionText: 'Phương pháp lập trình nào phù hợp trực tiếp nhất khi cài đặt một bản thiết kế được xây dựng theo phương pháp thiết kế hướng chức năng?',
     options: [
-      'Mỗi lập trình viên trong nhóm nên tự sáng tạo một quy tắc đặt tên và thụt lề riêng để thể hiện dấu ấn cá nhân.',
-      'Phong cách lập trình do tổ chức, doanh nghiệp hoặc dự án quy định thống nhất nhằm giúp mã nguồn dễ đọc, dễ hiểu và dễ bảo trì cho cả tập thể.',
-      'Càng dùng nhiều lệnh nhảy không điều kiện `goto`, `break`, `continue` lồng nhau thì cấu trúc chương trình càng sáng sủa.',
-      'Không nên viết chú thích (comment) trong mã nguồn vì chú thích làm trình biên dịch chạy chậm hơn.'
+      'Lập trình thủ tục có cấu trúc (Fortran, Ada, Pascal, C).',
+      'Lập trình lô-gíc dựa trên hợp giải vị từ (Prolog).',
+      'Lập trình hàm thao tác trên danh sách (LISP, Scheme).',
+      'Lập trình hướng đối tượng thuần túy (Smalltalk, Java).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Phong cách lập trình):
-- Phong cách lập trình KHÔNG phải sở thích tùy hứng cá nhân mà phải tuân theo chuẩn chung của tổ chức/doanh nghiệp/dự án (Coding Convention).
-- Gồm: Đặt tên gợi nhớ có nghĩa, trình bày/thụt lề rõ cấu trúc, chú thích đầy đủ đúng chỗ, và HẠN CHẾ dùng \`goto, break, continue\` làm rối luồng điều khiển (khó kiểm thử & bảo trì).
-⚠️ Lưu ý: Chú thích bị trình biên dịch bỏ qua nên hoàn toàn không làm chậm chương trình khi chạy.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình thủ tục - SE5 Lập trình, trang 13):
+Lập trình thủ tục (lập trình có cấu trúc) phân rã chương trình thành các thủ tục/hàm thực hiện từng chức năng xử lý, do đó tương ứng trực tiếp và tự nhiên nhất với Thiết kế hướng chức năng (các ngôn ngữ đại diện: Fortran, Ada, Pascal, C).`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1300,
-    questionText: 'Nếu giai đoạn Thiết kế phần mềm được thực hiện theo chiến lược Thiết kế hướng chức năng (Function-oriented Design), phương pháp lập trình nào tương thích tự nhiên và trực tiếp nhất để chuyển đổi thiết kế sang mã nguồn?',
+    questionText: 'Cặp ngôn ngữ lập trình nào sau đây là đại diện điển hình của phương pháp lập trình hàm (Functional programming)?',
     options: [
-      'Lập trình thủ tục / hướng cấu trúc (như C, Pascal, Ada).',
-      'Lập trình lô-gíc thuần túy (Prolog).',
-      'Chỉ có thể cài đặt bằng ngôn ngữ thuần hướng đối tượng Smalltalk.',
-      'Ngôn ngữ đánh dấu văn bản HTML.'
+      'Fortran và Pascal.',
+      'Smalltalk và Delphi.',
+      'LISP và Scheme.',
+      'Ada và Prolog.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Phương pháp lập trình thủ tục):
-Thiết kế hướng chức năng phân rã hệ thống thành các chức năng/thủ tục con và luồng dữ liệu giữa chúng, do đó ánh xạ tự nhiên nhất sang các hàm/thủ tục trong Lập trình thủ tục/cấu trúc (Fortran, Ada, Pascal, C). Ngược lại, Thiết kế hướng đối tượng ánh xạ tự nhiên sang các ngôn ngữ OOP (Smalltalk, C++, Java, Delphi).`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình hàm - SE5 Lập trình, trang 15):
+Lập trình hàm tính toán các biểu thức dựa trên giá trị của tham số, mạnh về thao tác trên danh sách (list), ứng dụng trong lĩnh vực tính toán và trí tuệ nhân tạo. Hai ngôn ngữ đại diện nêu trong bài giảng là LISP và Scheme.
+⚠️ Phân biệt các phương án nhiễu: Fortran, Pascal, Ada thuộc lập trình thủ tục; Smalltalk, Delphi thuộc lập trình hướng đối tượng; Prolog thuộc lập trình lô-gíc.`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1280,
-    questionText: 'Sự khác biệt về đơn vị mô-đun hóa giữa Lập trình hướng cấu trúc (Structured Programming) và Lập trình hướng đối tượng (OOP) là gì?',
+    questionText: 'Theo bài giảng, cách ghép nối nào giữa "Lĩnh vực ứng dụng" và "Ngôn ngữ lập trình tiêu biểu" là ĐÚNG?',
     options: [
-      'Lập trình cấu trúc không có khái niệm mô-đun, chỉ OOP mới có mô-đun.',
-      'Trong lập trình cấu trúc đơn vị mô-đun chủ yếu là Hàm/Thủ tục, còn trong OOP đơn vị mô-đun hóa gắn liền dữ liệu và hành vi là Lớp (Class) / Đối tượng.',
-      'Trong lập trình cấu trúc đơn vị mô-đun là Biến toàn cục, còn trong OOP là Tệp văn bản.',
-      'Cả hai đều cấm chia chương trình thành các hàm nhỏ.'
+      'Hệ thống nhúng: Prolog; Hệ chuyên gia: Assembly; Website: Fortran.',
+      'Hệ thống nhúng: C, Assembly; Hệ chuyên gia: Prolog; Ứng dụng mạng: Java, .NET.',
+      'Hệ thống nhúng: PHP, ASP; Hệ thống quản lý: Prolog; Hệ chuyên gia: VB.',
+      'Hệ thống quản lý: Assembly; Ứng dụng mạng: Fortran; Website: Ada.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô-đun hóa):
-- Trong lập trình cấu trúc (C, Pascal): đơn vị mô-đun hóa cơ bản là Hàm / Thủ tục (tách riêng với cấu trúc dữ liệu).
-- Trong lập trình hướng đối tượng (C++, Java): Lớp (Class) đóng gói cả thuộc tính dữ liệu lẫn phương thức thao tác vào chung một mô-đun hoàn chỉnh.`
+    explanation: `💡 Kiến thức giáo trình (Slide Chọn NNLT - SE5 Lập trình, trang 19):
+Giáo trình liệt kê sự phù hợp theo lĩnh vực ứng dụng:
+- Hệ thống nhúng: C, Assembly...
+- Hệ thống quản lý: .NET, VB, C++...
+- Hệ chuyên gia: Prolog
+- Mạng: Java, .NET...
+- Website: PHP, ASP...
+Và kết luận quan trọng: "Không tồn tại ngôn ngữ đa năng cho mọi ứng dụng".`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1250,
-    questionText: 'Vì sao trong quy chuẩn lập trình công nghiệp, các câu lệnh nhảy như `goto` (và lạm dụng `break`, `continue` giữa nhiều tầng lặp) bị khuyến cáo hạn chế tối đa?',
+    difficultyRating: 1260,
+    questionText: 'Trong các ngôn ngữ lập trình định kiểu chặt chẽ, tại sao hệ thống kiểu vẫn cần hỗ trợ tính đa hình (polymorphism)?',
     options: [
-      'Vì các trình biên dịch hiện đại không còn hỗ trợ biên dịch từ khóa `break` và `continue`.',
-      'Vì chúng phá vỡ cấu trúc luồng điều khiển một điểm vào – một điểm ra (Single-entry, Single-exit), tạo "mã mì ống" (Spaghetti code) rất khó đọc hiểu, kiểm thử hộp trắng và bảo trì.',
-      'Vì mỗi lệnh `break` làm tốn gấp đôi dung lượng ổ cứng lưu trữ.',
-      'Vì chúng bắt buộc chương trình phải kết nối mạng Internet mới chạy được.'
+      'Để trình biên dịch tự động chuyển kiểm tra kiểu tĩnh sang kiểm tra động hoàn toàn khi chạy.',
+      'Để hệ thống kiểu vừa giữ được tính chặt chẽ dễ kiểm tra, vừa có tính mềm dẻo khi sử dụng.',
+      'Để bắt buộc người lập trình viết riêng từng hàm độc lập cho mỗi kiểu dữ liệu nguyên thủy.',
+      'Để cho phép các mô-đun chia sẻ dữ liệu trực tiếp qua biến toàn cục không cần khai báo kiểu.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Phong cách lập trình & Kiểm thử):
-Lập trình có cấu trúc hướng tới các khối điều khiển chuẩn (tuần tự, rẽ nhánh, lặp) có 1 điểm vào và 1 điểm ra rõ ràng. Lạm dụng \`goto\`, \`break\`, \`continue\` làm đồ thị luồng điều khiển (CFG) rối rắm, tăng độ phức tạp khi kiểm thử và bảo trì.`
+    explanation: `💡 Kiến thức giáo trình (Slide Đa hình - SE5 Lập trình, trang 6):
+Hệ thống kiểu chặt chẽ giúp dễ kiểm tra và phát hiện lỗi sớm, nhưng nếu quá cứng nhắc sẽ gây bất tiện khi viết các hàm tổng quát. Do đó hệ thống kiểu cần có tính mềm dẻo trong sử dụng thông qua tính đa hình.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1240,
+    questionText: 'Năm khái niệm cơ bản làm nền tảng cho phương pháp lập trình hướng đối tượng được nêu trong bài giảng là gì?',
+    options: [
+      'Thủ tục, hàm, biến toàn cục, con trỏ và nhãn nhảy.',
+      'Đối tượng, lớp, đóng gói, thừa kế và đa hình.',
+      'Biểu thức, danh sách, đệ quy, hàm bậc cao và hợp giải.',
+      'Tiến trình, luồng dữ liệu, kho dữ liệu, tác nhân và sự kiện.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình hướng đối tượng - SE5 Lập trình, trang 14):
+5 khái niệm cơ bản của lập trình hướng đối tượng (xu hướng phát triển của các NNLT hiện đại như Smalltalk, C++, Java, Delphi) gồm: Đối tượng, Lớp, Đóng gói, Thừa kế và Đa hình.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1220,
+    questionText: 'Nhóm ngôn ngữ nào sau đây đều thuộc nhóm ngôn ngữ lập trình hướng đối tượng theo phân loại trong giáo trình?',
+    options: [
+      'Fortran, Ada, Pascal, C.',
+      'Smalltalk, C++, Java, Delphi.',
+      'LISP, Scheme, Prolog, C.',
+      'Assembly, Fortran, Prolog, HTML.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình hướng đối tượng - SE5 Lập trình, trang 14):
+Giáo trình nêu rõ 4 ngôn ngữ đại diện của lập trình hướng đối tượng là Smalltalk, C++, Java và Delphi (trong khi Fortran, Ada, Pascal, C là các ngôn ngữ lập trình thủ tục).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1200,
+    questionText: 'Khi cân nhắc yếu tố "tính khả chuyển" (portability) để lựa chọn ngôn ngữ lập trình cho dự án, tiêu chí nào đang được xem xét?',
+    options: [
+      'Khả năng chương trình thực hiện được trên nhiều hệ máy tính và nền tảng (platform) khác nhau.',
+      'Khả năng tự động dịch tài liệu hướng dẫn sử dụng sang nhiều ngôn ngữ tự nhiên khác nhau.',
+      'Khả năng cho phép nhiều lập trình viên sửa đổi cùng một dòng mã nguồn tại cùng một thời điểm.',
+      'Khả năng chuyển đổi tự động từ cơ sở dữ liệu quan hệ sang hệ chuyên gia suy diễn.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chọn NNLT - SE5 Lập trình, trang 19):
+Yêu cầu tính khả chuyển (portability) khi chọn ngôn ngữ lập trình là khả năng phần mềm có thể biên dịch và thực hiện trên nhiều máy tính / nền tảng hệ điều hành (platform) khác nhau.`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1020,
-    questionText: 'Theo bài giảng Lập trình trong Công nghệ phần mềm, ba tiêu chí cốt lõi nhất để đánh giá một "chương trình tốt" là gì?',
+    difficultyRating: 1050,
+    questionText: 'Theo bài giảng, một lập trình viên tốt cần viết ra chương trình đạt được ba phẩm chất cốt lõi nào?',
     options: [
-      'Ngắn nhất, dùng nhiều kỹ xảo phức tạp nhất và ít chú thích nhất.',
-      'Đúng đắn (Correct), Dễ hiểu (Understandable) và Dễ bảo trì (Maintainable).',
-      'Chỉ cần giao diện đẹp, không cần chạy đúng với các trường hợp biên.',
-      'Viết xong nhanh nhất, dùng biến toàn cục nhiều nhất và không cần kiểm thử.'
+      'Ngắn gọn nhất, dùng nhiều kỹ xảo phức tạp và không cần chú thích.',
+      'Đúng đắn, dễ hiểu và dễ bảo trì.',
+      'Chạy nhanh nhất, dùng ít biến nhất và viết trên một tệp duy nhất.',
+      'Có giao diện bắt mắt, nhiều chức năng phụ và bảo mật phần cứng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide mở đầu SE5-Lập trình):
-Một chương trình tốt trong CNPM không phải là chương trình viết bằng mẹo đánh đố ngắn nhất, mà phải thỏa mãn 3 phẩm chất cốt lõi:
-1. Đúng đắn (chạy đúng đặc tả yêu cầu),
-2. Dễ hiểu (cho đồng đội đọc và review),
-3. Dễ bảo trì (dễ sửa lỗi và nâng cấp về sau — chiếm chi phí lớn nhất vòng đời!).`
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình - SE5 Lập trình, trang 2):
+Một lập trình viên tốt cần nắm vững nguyên tắc lập trình và kinh nghiệm để viết chương trình đạt 3 tiêu chuẩn cốt lõi: Đúng đắn, Dễ hiểu và Dễ bảo trì.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1020,
+    questionText: 'Mặc dù có nhiều phương pháp và ngôn ngữ lập trình khác nhau, điểm chung của các ngôn ngữ lập trình là hướng tới ba đặc tính nào?',
+    options: [
+      'Dễ diễn đạt, dễ hiểu và dễ thực thi trên máy tính.',
+      'Miễn phí bản quyền, chạy không cần biên dịch và tự động sửa lỗi.',
+      'Chỉ dùng ký hiệu toán học, không phụ thuộc phần cứng và đa luồng.',
+      'Không cần khai báo kiểu, không cần chú thích và hỗ trợ đồ họa.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Ngôn ngữ lập trình - SE5 Lập trình, trang 3):
+Điểm chung của các ngôn ngữ lập trình (NNLT) là hướng tới 3 tiêu chí: dễ diễn đạt (cho người viết), dễ hiểu (cho người đọc/bảo trì) và dễ thực thi trên máy tính (qua trình dịch).`
   },
   {
     difficulty: 'easy',
     difficultyRating: 990,
-    questionText: 'Ba đặc điểm chung quan trọng mà mọi ngôn ngữ lập trình bậc cao đều hướng tới để hỗ trợ con người và máy tính là gì?',
+    questionText: 'Trong quá trình phát triển phần mềm, giai đoạn lập trình (coding) có ý nghĩa chính là gì?',
     options: [
-      'Dễ diễn đạt thuật toán, dễ hiểu đối với con người và dễ dịch/thực thi trên máy tính.',
-      'Chỉ chạy được trên một dòng vi xử lý duy nhất.',
-      'Không có cú pháp cố định để lập trình viên viết như văn xuôi tự nhiên.',
-      'Tự động sửa mọi lỗi thiết kế kiến trúc của hệ thống.'
+      'Xây dựng không gian giải pháp kiến trúc cho vấn đề thực tế.',
+      'Xây dựng một hệ thống thực hiện được dựa vào tài liệu thiết kế.',
+      'Nhận biết vấn đề thực tế và thu thập các yêu cầu của người dùng.',
+      'Thẩm định sự hài lòng của khách hàng sau khi bàn giao sản phẩm.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Ngôn ngữ lập trình):
-Điểm chung của các ngôn ngữ lập trình bậc cao là đóng vai trò cầu nối giữa tư duy con người và máy tính thông qua 3 tính chất: Dễ diễn đạt ý tưởng/thuật toán, Dễ đọc hiểu và Dễ biên dịch/thực thi hiệu quả.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE2 trang 11):
+- Đặc tả / Phân tích yêu cầu: nhận biết vấn đề, xác định bài toán thực tế (WHAT).
+- Thiết kế: xây dựng không gian giải pháp cho vấn đề (HOW ở mức cấu trúc logic).
+- Lập trình (Mã hóa): cài đặt các thiết kế bằng ngôn ngữ lập trình để tạo ra hệ thống chương trình thực hiện được.`
   },
   {
     difficulty: 'easy',
     difficultyRating: 960,
-    questionText: 'Bốn đặc trưng nền tảng của phương pháp Lập trình hướng đối tượng (Object-Oriented Programming) bao gồm lớp/đối tượng cùng các tính chất nào?',
+    questionText: 'Nguyên tắc nào sau đây thuộc quy ước trình bày phong cách lập trình tốt trong giáo trình?',
     options: [
-      'Tuyến tính, Tuần tự, Toàn cục và Hợp giải.',
-      'Đóng gói (Encapsulation), Kế thừa (Inheritance) và Đa hình (Polymorphism) (cùng Trừu tượng hóa).',
-      'Sao chép mã nguồn, Nhảy không điều kiện `goto` và Biến dùng chung.',
-      'Phân rã luồng dữ liệu DFD và Bảng quyết định.'
+      'Đặt tên biến rút gọn tối đa bằng một ký tự để giảm dung lượng tệp mã nguồn lưu trữ.',
+      'Đặt tên gợi nhớ, trình bày rõ ràng, chú thích đầy đủ và hạn chế lệnh goto, break.',
+      'Gộp nhiều câu lệnh xử lý trên cùng một dòng để rút ngắn chiều dài thân chương trình.',
+      'Dùng lệnh nhảy goto thay cho cấu trúc lặp để kiểm soát trực tiếp luồng thực thi hàm.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Lập trình hướng đối tượng):
-OOP (đại diện: Smalltalk, C++, Java, Delphi, C#) xây dựng chương trình xoay quanh Đối tượng & Lớp với các trụ cột: Đóng gói & Che giấu thông tin (Encapsulation), Thừa kế (Inheritance), Đa hình (Polymorphism) và Trừu tượng hóa (Abstraction).`
+    explanation: `💡 Kiến thức giáo trình (Slide Phong cách lập trình - SE5 Lập trình, trang 21):
+4 nguyên tắc thực hành phong cách lập trình tốt gồm: (1) Đặt tên có ý nghĩa, gợi nhớ; (2) Trình bày rõ ràng, dễ hiểu; (3) Chú thích đầy đủ, dễ đọc; (4) Hạn chế sử dụng cấu trúc khó hiểu như break, continue, goto.`
   },
   {
     difficulty: 'easy',
     difficultyRating: 940,
-    questionText: 'Khái niệm "Mô-đun hóa chương trình" (Modular Programming) bắt đầu phát triển mạnh mẽ từ thập niên nào nhằm giải quyết độ phức tạp của phần mềm lớn?',
+    questionText: 'Trong quy trình TDD (Test-Driven Development), bước "Refactor" có ý nghĩa gì?',
     options: [
-      'Thập niên 1940 khi máy tính đèn chân không mới ra đời.',
-      'Thập niên 1970 (ngay sau cuộc Khủng hoảng phần mềm cuối thập niên 1960).',
-      'Năm 2015 khi điện toán đám mây phổ biến.',
-      'Chưa bao giờ được áp dụng trong thực tế.'
+      'Viết đoạn mã cài đặt tối thiểu vừa đủ để vượt qua ca kiểm thử đơn vị mới tạo.',
+      'Tái cấu trúc mã nguồn cho sạch và tối ưu hơn mà không làm thay đổi hành vi bên ngoài.',
+      'Loại bỏ các ca kiểm thử đơn vị cũ bị thất bại sau khi bổ sung chức năng nghiệp vụ mới.',
+      'Thiết kế bổ sung bộ ca kiểm thử hộp đen mới trước khi bắt đầu viết mã nguồn chức năng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Mô-đun hóa):
-Sau cuộc khủng hoảng phần mềm thập niên 1960 và hội thảo NATO 1968, bước sang thập niên 1970 các ngôn ngữ và phương pháp lập trình cấu trúc / mô-đun hóa (Modula, Pascal, C, nguyên lý Parnas 1972) ra đời để chia nhỏ hệ thống phức tạp thành các mô-đun độc lập có giao diện rõ ràng.`
+    explanation: `💡 Kiến thức giáo trình (Ngân hàng đề kiểm tra CNPM DUT):
+Chu trình TDD gồm 3 bước lặp ngắn Red -> Green -> Refactor: viết test trước (Red), viết code vừa đủ vượt qua test (Green), sau đó tái cấu trúc (Refactor) để làm sạch mã nguồn, tối ưu thiết kế bên trong mà vẫn giữ nguyên hành vi đúng đắn của phần mềm.`
   }
 ];

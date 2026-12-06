@@ -32,8 +32,6 @@ const se3bBase = require('./se3b_dacta');
 const se4Base = require('./se4_thietke');
 const se5Base = require('./se5_kiemthu');
 const se6Base = require('./se6_qlda');
-const extra1 = require('./se_extra_curated');
-const extra2 = require('./se_extra_part2');
 
 const SUBJECT_CNPM_ID = 'aaaa1111-aaaa-1111-aaaa-111111111111';
 const CREATOR_ID = '11111111-1111-1111-1111-111111111111';
@@ -42,42 +40,42 @@ const TOPICS = {
   SE0: {
     id: 'e0000000-0000-4000-8000-000000000000',
     name: 'SE0: Lập trình, Hệ thống kiểu & Phương pháp lập trình',
-    description: 'Chương trình tốt, kiểm tra kiểu tĩnh/động, đa hình, mô-đun hóa, 4 phương pháp lập trình (Thủ tục, OOP, Hàm, Lô-gíc Prolog) & phong cách lập trình.'
+    description: 'Chương trình tốt, kiểm tra kiểu tĩnh/động, đa hình, mô-đun hóa, 4 phương pháp lập trình (Thủ tục, Hướng đối tượng, Hàm, Lô-gíc) & phong cách lập trình.'
   },
   SE1: {
     id: 'eefca47e-d27e-4428-ab02-909b2a2f2064',
     name: 'SE1: Tổng quan CNPM, Khủng hoảng & Chất lượng phần mềm',
-    description: 'Lịch sử NATO 1968, thống kê GAO 1982, sự cố Ariane 5/Mariner 1/OS360, định nghĩa PM 3 phần, thoái hóa PM, 12 tiêu chí chất lượng, 7 nguyên tắc & 3 mặt CNPM.'
+    description: 'Lịch sử NATO 1968, khảo sát GAO 1982, sự cố Ariane 5 & sao Kim, định nghĩa phần mềm 3 phần, thoái hóa phần mềm, tiêu chí chất lượng, FQCD, 7 nguyên tắc & 3 đặc trưng CNPM.'
   },
   SE2: {
     id: '87d1f3c0-f4d4-4cae-992e-a8f93bdfaba2',
     name: 'SE2: Các mô hình tiến trình phát triển phần mềm',
-    description: 'Waterfall, Prototyping (Throwaway/Evolutionary), V-Model, Incremental, Spiral, WINWIN, Concurrent, CBSE/COTS, Formal/Cleanroom, RUP 4 pha & Agile/Scrum.'
+    description: 'Thác nước, Nguyên mẫu, Chữ V, Tiến hóa, Lặp lại tăng thêm, Xoắn ốc, WINWIN, Đồng thời, Dựa trên thành phần (CBSE), Hình thức (Cleanroom), Mô hình hợp nhất & Agile/Scrum.'
   },
   SE3A: {
     id: 'caf6f4cf-323d-4ab4-b7c9-3cfb0561cc62',
     name: 'SE3A: Phân tích, Thu thập & Thẩm định yêu cầu (SRS)',
-    description: 'WHAT vs HOW, User/System/Domain req, cây NFR 3 nhánh Sommerville, chuẩn SRS IEEE 830/29148, Nghiên cứu khả thi, kỹ thuật thu thập, Use Case & Thẩm định yêu cầu.'
+    description: 'Yêu cầu người dùng/hệ thống/miền, sơ đồ phân loại yêu cầu phi chức năng 3 nhánh, chuẩn SRS IEEE, Nghiên cứu khả thi, kỹ thuật thu thập, Use Case, 5 nguyên lý phân tích & 4 kỹ thuật thẩm định.'
   },
   SE3B: {
     id: 'e3b00000-0000-4000-8000-00000000003b',
-    name: 'SE3B: Kỹ thuật đặc tả (DFD, ERD, BNF, FSM, ADT & Mạng Petri)',
-    description: '3 mức đặc tả, FDD, luật cấm & cân bằng DFD, ERD, Từ điển dữ liệu BNF, Máy trạng thái FSM, Logic vị từ Pre/Post, Đại số ADT & quy tắc nổ Mạng Petri.'
+    name: 'SE3B: Kỹ thuật đặc tả (FDD, DFD, ERD, BNF, FSM, ADT & Mạng Petri)',
+    description: '3 pha đặc tả, FDD, nguyên tắc & bảo toàn luồng DFD, ERD, Từ điển dữ liệu BNF, Máy trạng thái hữu hạn FSM, Tiền/Hậu điều kiện, Kiểu trừu tượng ADT & Mạng Petri.'
   },
   SE4: {
     id: 'f655cf64-1859-4410-a6ef-1477f9e41d5b',
     name: 'SE4: Thiết kế mô-đun (Cohesion/Coupling), Kiến trúc & Giao diện UI',
-    description: '3 mức thiết kế, đường cong chữ U mô-đun, 7 mức Cohesion, 5 mức Coupling, mô hình 4+1 Views, 5 mẫu kiến trúc (MVC, Layered, Repository, Client-Server, Pipe&Filter) & 7 quy tắc vàng Shneiderman.'
+    description: '3 mức & 6 giai đoạn thiết kế, mô-đun tối ưu, 7 mức Gắn kết, 5 mức Ghép nối, mô hình 4+1 khung nhìn, 5 mẫu kiến trúc (MVC, Phân lớp, Kho lưu trữ, Client-Server, Pipe & Filter) & 7 quy tắc vàng GUI.'
   },
   SE5: {
     id: 'efd41148-cda7-4eff-838c-074df5f92d13',
-    name: 'SE5: Kiểm thử phần mềm (V&V, Hộp đen BVA/ECP, Hộp trắng CFG & McCabe)',
-    description: 'Myers vs IEEE, Error->Fault->Failure, V&V Boehm, Stub/Driver, Kiểm thử tĩnh Symbolic/NPATH, Hộp đen BVA/ECP/Tam giác, Hộp trắng 4 độ phủ, Cyclomatic McCabe & Mutation Testing.'
+    name: 'SE5: Kiểm thử phần mềm (V&V, Kiểm thử tĩnh, Hộp đen & Hộp trắng)',
+    description: 'Sai sót -> Lỗi -> Hỏng hóc, Phán xét kiểm thử, V&V, Nút trám & Trình điều khiển, Kiểm thử tĩnh (Thực thi hình thức), Hộp đen (Giá trị biên, Lớp tương đương, Nhân-quả), 4 độ phủ ĐTLĐK, Cyclomat McCabe & Đột biến.'
   },
   SE6: {
     id: 'e6000000-0000-4000-8000-000000000006',
-    name: 'SE6: Quản lý dự án PM, Tổ chức nhóm, SQA, EVM, Rủi ro & Cấu hình SCM',
-    description: '5 trách nhiệm PM, WBS & Milestone, quy mô nhóm 3-8 người, Luật Brooks, Democratic/Chief Programmer/XP, SQA, tính toán EVM, Cây quyết định rủi ro & SCM (Version, Variant, Release, Baseline).'
+    name: 'SE6: Quản lý dự án phần mềm, Tổ chức nhóm, SQA, Rủi ro & Cấu hình SCM',
+    description: '5 trách nhiệm PM, WBS & Cột mốc, quy mô nhóm 3–8 người, Nhóm ngang quyền/tập trung/XP, SQA & chi phí sửa lỗi, Giá trị kiếm được, 3 loại rủi ro & Quản lý cấu hình SCM (Version, Variant, Release).'
   }
 };
 
@@ -148,14 +146,14 @@ function sortHardFirst(questions) {
 
 function buildChapterQuestions() {
   const rawByChapter = {
-    SE0: [...se0Base, ...(extra1.SE0 || []), ...(extra2.SE0 || [])],
-    SE1: [...se1Base, ...(extra1.SE1 || []), ...(extra2.SE1 || [])],
-    SE2: [...se2Base, ...(extra1.SE2 || []), ...(extra2.SE2 || [])],
-    SE3A: [...se3aBase, ...(extra1.SE3A || []), ...(extra2.SE3A || [])],
-    SE3B: [...se3bBase, ...(extra1.SE3B || []), ...(extra2.SE3B || [])],
-    SE4: [...se4Base, ...(extra1.SE4 || []), ...(extra2.SE4 || [])],
-    SE5: [...se5Base, ...(extra1.SE5 || []), ...(extra2.SE5 || [])],
-    SE6: [...se6Base, ...(extra1.SE6 || []), ...(extra2.SE6 || [])]
+    SE0: [...se0Base],
+    SE1: [...se1Base],
+    SE2: [...se2Base],
+    SE3A: [...se3aBase],
+    SE3B: [...se3bBase],
+    SE4: [...se4Base],
+    SE5: [...se5Base],
+    SE6: [...se6Base]
   };
 
   const globalSeenStems = new Set();
@@ -349,7 +347,7 @@ async function main() {
       {
         id: 'f8d7c682-0561-4c15-9d24-4446fdfe9163',
         title: `Ôn Thi Toàn Diện Công Nghệ Phần Mềm - Trọn Bộ ${allUnique.length} Câu SE0–SE6 (Ưu Tiên Câu Khó)`,
-        description: `Bao phủ 100% kiến thức cả 8 tập bài giảng CNPM (SE0 đến SE6), đã khử trùng lặp tuyệt đối, xếp ${allHard.length} câu khó & bài tập vận dụng lên đầu kèm lời giải thích tự học chi tiết.`,
+        description: `Bám sát 100% 8 tập bài giảng của TS. Lê Thị Mỹ Hạnh & đề thi chuẩn Khoa CNTT – ĐHBK Đà Nẵng (SE0 đến SE6), khử trùng lặp tuyệt đối, xếp ${allHard.length} câu phân loại khó lên đầu kèm giải thích chi tiết.`,
         difficulty: 'hard',
         topicId: null,
         questions: allUnique,
@@ -357,8 +355,8 @@ async function main() {
       },
       {
         id: '05497d86-0a66-4fbe-9330-bcb96c8611b4',
-        title: `Luyện Đề Nâng Cao CNPM (Hard Mode - ${allHard.length} Câu Khó, Bẫy & Bài Tập Điểm 9–10)`,
-        description: 'Tổng hợp toàn bộ câu hỏi mức Vận dụng cao: tính độ phức tạp Cyclomatic McCabe, bẫy độ phủ hộp trắng CFG, giá trị biên BVA, nổ Mạng Petri, tiên đề ADT, DFD, Cohesion/Coupling, EVM & SCM.',
+        title: `Luyện Đề Phân Loại Khó CNPM (Hard Mode - ${allHard.length} Câu Vận Dụng & Dễ Nhầm SE0–SE6)`,
+        description: 'Tổng hợp các câu hỏi phân loại mức Khó bám sát giáo trình: 4 độ phủ ĐTLĐK, Cyclomat McCabe, Mạng Petri, Kiểu trừu tượng ADT, DFD, 7 mức Gắn kết, 5 mức Ghép nối, 4+1 khung nhìn, Rủi ro & SCM.',
         difficulty: 'hard',
         topicId: null,
         questions: allHard,
@@ -367,7 +365,7 @@ async function main() {
       {
         id: '9bf2c606-a6bd-4769-b299-b218b8ec26a9',
         title: `Ôn Thi Giữa Kỳ Công Nghệ Phần Mềm (${midtermSet.length} Câu Trọng Tâm SE0, SE1, SE2, SE3A, SE3B)`,
-        description: 'Bộ đề tổng ôn nửa đầu học phần Công nghệ phần mềm (Lập trình, Tổng quan, Mô hình tiến trình, Phân tích SRS & Kỹ thuật đặc tả DFD/ADT/Petri), xếp câu khó lên đầu.',
+        description: 'Bộ đề tổng ôn nửa đầu học phần Công nghệ phần mềm (Lập trình, Tổng quan, Mô hình phát triển, Phân tích SRS & Kỹ thuật đặc tả DFD/ADT/Petri), xếp câu khó lên đầu.',
         difficulty: 'medium',
         topicId: null,
         questions: midtermSet,
@@ -376,7 +374,7 @@ async function main() {
       {
         id: 'c0000000-0000-4000-8000-0000000000e0',
         title: `Chuyên Đề SE0: Lập Trình, Hệ Thống Kiểu & Phương Pháp Lập Trình (${byChapter.SE0.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Lập trình: chương trình tốt, kiểm tra kiểu tĩnh/động, đa hình mảng & template, mô-đun hóa, 4 phương pháp (Thủ tục, OOP, Hàm LISP/Scheme, Lô-gíc Prolog) & phong cách lập trình.',
+        description: 'Bám sát Slide SE5-Laptrinh: chương trình tốt, kiểm tra kiểu tĩnh/động, đa hình mảng & template, mô-đun hóa, 4 phương pháp (Thủ tục, OOP, Hàm LISP/Scheme, Lô-gíc Prolog) & phong cách lập trình.',
         difficulty: 'medium',
         topicId: TOPICS.SE0.id,
         questions: byChapter.SE0,
@@ -385,7 +383,7 @@ async function main() {
       {
         id: '0d55fa2d-8393-46e8-adb4-7fb1640e212c',
         title: `Chuyên Đề SE1: Tổng Quan CNPM, Khủng Hoảng & Chất Lượng Phần Mềm (${byChapter.SE1.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Chương 1: NATO 1968, số liệu GAO 1982, sự cố Ariane 5/Mariner 1/OS360, định nghĩa PM 3 phần, đường cong thoái hóa, 12 tiêu chí chất lượng, FQCD, 7 nguyên tắc & 3 mặt CNPM.',
+        description: 'Bám sát Slide Chương 1: NATO 1968, khảo sát GAO 1982, sự cố Ariane 5 & sao Kim, định nghĩa PM 3 phần, thoái hóa PM, sự thỏa hiệp tiêu chí chất lượng, FQCD, 7 nguyên tắc & 3 đặc trưng CNPM.',
         difficulty: 'medium',
         topicId: TOPICS.SE1.id,
         questions: byChapter.SE1,
@@ -394,7 +392,7 @@ async function main() {
       {
         id: '7b10b237-dc88-4ab3-b799-51c2857da5dd',
         title: `Chuyên Đề SE2: Các Mô Hình Tiến Trình Phát Triển Phần Mềm (${byChapter.SE2.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Chương 2: Waterfall, Prototyping (Throwaway & Evolutionary), V-Model, Incremental, Spiral, WINWIN, Concurrent, CBSE/COTS, Formal/Cleanroom, RUP 4 pha & Agile/Scrum.',
+        description: 'Bám sát Slide Chương 2: Thác nước, Bản mẫu loại bỏ, Tiến hóa, Chữ V, Lặp lại tăng thêm, Xoắn ốc, WINWIN, Đồng thời, Dựa thành phần CBSE, Hình thức Cleanroom, Mô hình hợp nhất & Agile/Scrum.',
         difficulty: 'medium',
         topicId: TOPICS.SE2.id,
         questions: byChapter.SE2,
@@ -403,7 +401,7 @@ async function main() {
       {
         id: 'a81841a2-f272-4ce2-a51c-1c994b48f7d0',
         title: `Chuyên Đề SE3A: Phân Tích, Thu Thập & Thẩm Định Yêu Cầu Phần Mềm SRS (${byChapter.SE3A.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Chương 3: WHAT vs HOW, User/System/Domain req, cây NFR 3 nhánh Sommerville, chuẩn SRS IEEE 830/29148, Nghiên cứu khả thi, kỹ thuật thu thập, Use Case & 4 kỹ thuật thẩm định.',
+        description: 'Bám sát Slide Chương 3: Yêu cầu người dùng/hệ thống/miền, cây phi chức năng 3 nhánh, chuẩn SRS IEEE, Nghiên cứu khả thi, phỏng vấn, Use Case, 5 nguyên lý phân tích & 4 kỹ thuật thẩm định.',
         difficulty: 'medium',
         topicId: TOPICS.SE3A.id,
         questions: byChapter.SE3A,
@@ -412,7 +410,7 @@ async function main() {
       {
         id: 'c3b00000-0000-4000-8000-00000000003b',
         title: `Chuyên Đề SE3B: Kỹ Thuật Đặc Tả - DFD, ERD, BNF, FSM, ADT & Mạng Petri (${byChapter.SE3B.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Chương 3B: 3 mức đặc tả, FDD, luật cấm & cân bằng luồng DFD, ERD, Từ điển dữ liệu BNF, Máy trạng thái FSM, Logic vị từ Pre/Post, tiên đề Đại số ADT & bài tập nổ Mạng Petri.',
+        description: 'Bám sát Slide Chương 3B: 3 pha đặc tả, FDD, nguyên tắc & bảo toàn DFD, ERD, Từ điển dữ liệu BNF, Máy trạng thái FSM, Tiền/Hậu điều kiện, Kiểu trừu tượng ADT & quy tắc vượt qua Mạng Petri.',
         difficulty: 'hard',
         topicId: TOPICS.SE3B.id,
         questions: byChapter.SE3B,
@@ -421,7 +419,7 @@ async function main() {
       {
         id: '5c7a8302-d725-453c-b401-e427f283c97a',
         title: `Chuyên Đề SE4: Thiết Kế Mô-đun (Cohesion/Coupling), Kiến Trúc & Giao Diện UI (${byChapter.SE4.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Chương 4: 3 mức thiết kế, đường cong chữ U mô-đun, 7 mức Cohesion, 5 mức Coupling, mô hình 4+1 Views, 5 mẫu kiến trúc (MVC, Layered, Repository, Client-Server, Pipe&Filter) & 7 quy tắc Shneiderman.',
+        description: 'Bám sát Slide Chương 4: 3 mức & 6 bước thiết kế, mô-đun tối ưu, 7 mức Gắn kết, 5 mức Ghép nối, 4+1 khung nhìn, 5 mẫu kiến trúc (MVC, Phân lớp, Kho lưu trữ, Client-Server, Pipe&Filter) & 7 quy tắc GUI.',
         difficulty: 'hard',
         topicId: TOPICS.SE4.id,
         questions: byChapter.SE4,
@@ -429,8 +427,8 @@ async function main() {
       },
       {
         id: '8fffc286-17af-4c60-86a3-126fe9a148b0',
-        title: `Chuyên Đề SE5: Kiểm Thử Phần Mềm - V&V, Hộp Đen BVA/ECP, Hộp Trắng CFG & McCabe (${byChapter.SE5.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Kiểm thử: Myers vs IEEE, Error->Fault->Failure, V&V, Stub/Driver, Symbolic Execution, NPATH, BVA (4n+1, tam giác, mảng), ECP, Đồ thị nhân-quả, 4 độ phủ CFG, Cyclomatic McCabe & Mutation.',
+        title: `Chuyên Đề SE5: Kiểm Thử Phần Mềm - V&V, Tĩnh, Hộp Đen & Hộp Trắng ĐTLĐK (${byChapter.SE5.length} câu)`,
+        description: 'Bám sát Slide Kiểm thử: Sai sót -> Lỗi -> Hỏng hóc, Phán xét kiểm thử, V&V, Nút trám & Trình điều khiển, Thực thi hình thức, Giá trị biên, Lớp tương đương, 4 độ phủ ĐTLĐK, Cyclomat McCabe & Đột biến.',
         difficulty: 'hard',
         topicId: TOPICS.SE5.id,
         questions: byChapter.SE5,
@@ -438,8 +436,8 @@ async function main() {
       },
       {
         id: 'c6000000-0000-4000-8000-0000000000e6',
-        title: `Chuyên Đề SE6: Quản Lý Dự Án PM, Tổ Chức Nhóm, SQA, EVM, Rủi Ro & Cấu Hình SCM (${byChapter.SE6.length} câu)`,
-        description: 'Ôn trọn vẹn Slide Quản lý dự án PM: WBS & Milestone, quy mô nhóm 3–8 người, Luật Brooks, 3 mô hình nhóm (Democratic, Chief Programmer, XP), SQA, tính toán EVM, Cây quyết định rủi ro & SCM (Version, Variant, Release).',
+        title: `Chuyên Đề SE6: Quản Lý Dự Án PM, Tổ Chức Nhóm, SQA, Rủi Ro & Cấu Hình SCM (${byChapter.SE6.length} câu)`,
+        description: 'Bám sát Slide Quản lý dự án: WBS & Cột mốc, quy mô nhóm 3–8 người, Nhóm ngang quyền/tập trung/XP, SQA & hệ số chi phí sửa lỗi, Giá trị kiếm được, 3 loại rủi ro & Quản lý cấu hình SCM.',
         difficulty: 'hard',
         topicId: TOPICS.SE6.id,
         questions: byChapter.SE6,

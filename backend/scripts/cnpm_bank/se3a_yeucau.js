@@ -1,391 +1,546 @@
-// Chuyên đề SE3A: Phân tích, Thu thập & Thẩm định Yêu cầu Phần mềm (Slide SE3-Phan_tich_va_dac_ta.pdf - TS. Lê Thị Mỹ Hạnh)
+// Chuyên đề SE3A: Phân tích và Đặc tả yêu cầu (Bám sát 100% Slide SE3-Phan_tich_va_dac_ta.pdf - TS. Lê Thị Mỹ Hạnh & Đề thi chuẩn DUT)
 module.exports = [
   // ==================== HARD ====================
   {
     difficulty: 'hard',
     difficultyRating: 1660,
-    questionText: 'Theo cây phân loại Yêu cầu phi chức năng (Non-Functional Requirements) của Ian Sommerville trong bài giảng SE3, ba nhánh gốc của yêu cầu phi chức năng là gì và yêu cầu "Hệ thống phải mã hóa dữ liệu bệnh án theo luật bảo vệ quyền riêng tư y tế hiện hành" thuộc nhánh nào?',
+    questionText: 'Theo sơ đồ phân loại Yêu cầu phi chức năng trong bài giảng Chương 3, ba nhánh phân loại lớn ở cấp cao nhất bao gồm những nhóm nào?',
     options: [
-      'Gồm: Yêu cầu giao diện, Yêu cầu cơ sở dữ liệu, Yêu cầu phần cứng — thuộc nhánh Yêu cầu giao diện.',
-      'Gồm: Yêu cầu sản phẩm (Product), Yêu cầu tổ chức (Organizational), Yêu cầu bên ngoài (External) — thuộc nhánh Yêu cầu bên ngoài (External / Legislative - Pháp lý & Riêng tư).',
-      'Gồm: Yêu cầu người dùng, Yêu cầu hệ thống, Yêu cầu miền — thuộc nhánh Yêu cầu sản phẩm.',
-      'Gồm: Yêu cầu hiệu năng, Yêu cầu bộ nhớ, Yêu cầu khả chuyển — thuộc nhánh Yêu cầu tổ chức.'
+      'Yêu cầu chức năng, yêu cầu hệ thống và yêu cầu miền ứng dụng.',
+      'Yêu cầu sản phẩm, yêu cầu về tổ chức và yêu cầu từ bên ngoài.',
+      'Yêu cầu phần cứng, yêu cầu phần mềm và yêu cầu cơ sở dữ liệu.',
+      'Yêu cầu giao diện, yêu cầu thuật toán và yêu cầu bảo trì.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Cây phân loại Yêu cầu phi chức năng - Sommerville, SE3):
-Yêu cầu phi chức năng chia thành ĐÚNG 3 NHÁNH LỚN:
-1. Yêu cầu Sản phẩm (Product requirements): đặc trưng lúc chạy của phần mềm — Hiệu năng (tốc độ, bộ nhớ), Độ tin cậy, Tính khả dụng (Usability), Tính khả chuyển (Portability).
-2. Yêu cầu Tổ chức (Organizational requirements): quy định từ nội bộ khách hàng/công ty phát triển — Chuẩn quy trình, Ngôn ngữ/Môi trường cài đặt bắt buộc (Implementation), Tiến độ chuyển giao.
-3. Yêu cầu Bên ngoài (External requirements): tác nhân ngoài hệ thống & tổ chức — Khả năng tương tác hệ khác, Đạo đức (Ethical), Pháp lý/Luật định (Legislative: An toàn & Quyền riêng tư)!
-✅ Đáp án đúng: 3 nhánh Product / Organizational / External, và tuân thủ luật bảo mật y tế thuộc nhánh Yêu cầu bên ngoài (External).`
+    explanation: `💡 Kiến thức giáo trình (Slide Các loại yêu cầu phi chức năng - SE3, trang 19-20):
+Sơ đồ phân cấp của Sommerville ở trang 20 chia Yêu cầu phi chức năng thành đúng 3 nhánh chính:
+1. Yêu cầu sản phẩm (Product requirements): khả dụng, hiệu quả (hiệu năng + không gian), tin cậy, khả chuyển.
+2. Yêu cầu về tổ chức (Organizational requirements): chuyển giao, triển khai, về chuẩn/tiến trình.
+3. Yêu cầu từ bên ngoài (External requirements): tương tác hệ thống khác, đạo lý, pháp lý (riêng tư cá nhân + an toàn).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1640,
-    questionText: 'Trong kỹ thuật viết Yêu cầu phi chức năng, vì sao phát biểu "Hệ thống phải thật dễ sử dụng và hạn chế tối đa lỗi của nhân viên nhập liệu" bị coi là một Mục tiêu mơ hồ (Goal) chưa đạt chuẩn SRS, và cách viết lại nào đạt chuẩn Yêu cầu kiểm chứng được (Testable NFR)?',
+    difficultyRating: 1645,
+    questionText: 'Trong sơ đồ phân loại yêu cầu phi chức năng của bài giảng Chương 3, hãy phân loại ĐÚNG ba yêu cầu sau của hệ thống bệnh viện MHC-PMS:\n(1) Hệ thống phải sẵn sàng phục vụ các phòng khám từ 8h30 đến 17h30 và thời gian ngừng hoạt động trong ngày không quá 5 giây.\n(2) Người dùng hệ thống phải xác thực bằng thẻ định danh của cơ quan y tế.\n(3) Hệ thống phải tuân thủ quy định bảo vệ quyền riêng tư bệnh nhân HStan-03-2006-priv.',
     options: [
-      'Phát biểu đó đã hoàn hảo, không cần sửa đổi gì thêm.',
-      'Vì "dễ sử dụng" là cảm tính không thể viết ca kiểm thử nghiệm thu; phải chuyển thành độ đo định lượng kiểm tra được: ví dụ "Nhân viên mới sau 2 giờ đào tạo có thể nhập trung bình 30 hóa đơn/giờ với tổng số lỗi nhập liệu không vượt quá 2 lỗi/ngày".',
-      'Phải đổi thành mã giả thuật toán sắp xếp nhanh QuickSort.',
-      'Chỉ cần đổi chữ "hệ thống" thành tên cơ sở dữ liệu PostgreSQL là đủ.'
+      '(1) Yêu cầu từ bên ngoài; (2) Yêu cầu sản phẩm; (3) Yêu cầu về tổ chức.',
+      '(1) Yêu cầu sản phẩm; (2) Yêu cầu về tổ chức; (3) Yêu cầu từ bên ngoài.',
+      '(1) Yêu cầu về tổ chức; (2) Yêu cầu sản phẩm; (3) Yêu cầu từ bên ngoài.',
+      '(1) Yêu cầu sản phẩm; (2) Yêu cầu từ bên ngoài; (3) Yêu cầu về tổ chức.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Goal vs Testable Non-Functional Requirement - SE3):
-• Mục tiêu (Goal): Nêu ý định chung mang tính định tính của khách hàng ("nhanh", "dễ dùng", "an toàn cao") -> Rất dễ gây tranh cãi khi nghiệm thu vì không đo được!
-• Yêu cầu phi chức năng kiểm tra được (Verifiable/Testable NFR): Gắn với ĐỘ ĐO ĐỊNH LƯỢNG cụ thể (Tốc độ: phản hồi < 2s; Kích thước: RAM < 512MB; Dễ dùng: thời gian đào tạo ≤ 2 giờ, tỉ lệ lỗi ≤ 2/ngày; Độ tin cậy: thời gian dừng máy < 1 giờ/năm).`
+    explanation: `💡 Kiến thức giáo trình (Slide Ví dụ Yêu cầu phi chức năng trong MHC-PMS - SE3, trang 23):
+Đây là đúng 3 ví dụ gốc trên slide 23:
+- (1) Thời gian sẵn sàng và downtime <= 5s mô tả hành vi vận hành/độ tin cậy của phần mềm -> Yêu cầu sản phẩm (Product requirement).
+- (2) Xác thực theo quy trình thẻ định danh nội bộ của cơ quan y tế -> Yêu cầu về tổ chức (Organizational requirement).
+- (3) Tuân thủ đạo luật/chuẩn pháp lý bảo mật hồ sơ bệnh nhân của nhà nước -> Yêu cầu từ bên ngoài (External requirement).`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1620,
-    questionText: 'Theo bài giảng SE3, hai khó khăn đặc thù lớn nhất khi thu thập và phân tích Yêu cầu miền ứng dụng (Domain Requirements — như công thức tính giảm tốc phanh tàu hỏa hay nghiệp vụ kế toán ngân hàng) là gì?',
+    difficultyRating: 1630,
+    questionText: 'Theo bài giảng Chương 3, hai khó khăn đặc trưng nhất khi thu thập và xử lý "Yêu cầu miền" (Domain requirements) là gì?',
     options: [
-      'Chi phí mua máy in cao và tốc độ mạng chậm.',
-      'Tính khó hiểu (Understandability — được viết bằng thuật ngữ/công thức chuyên ngành sâu của miền đó khiến kỹ sư phần mềm dễ hiểu sai) và Tính ngầm định / Nhân chứng (Implicitness — chuyên gia miền coi kiến thức đó là hiển nhiên ai cũng biết nên không chủ động nói ra).',
-      'Khách hàng luôn viết sẵn mã nguồn C++ cho yêu cầu miền.',
-      'Yêu cầu miền không bao giờ ảnh hưởng đến yêu cầu chức năng.'
+      'Thiếu công cụ mô hình hóa đồ họa chuẩn và khó chuyển đổi trực tiếp sang bảng cơ sở dữ liệu vật lý.',
+      'Tính khó hiểu do dùng thuật ngữ chuyên ngành và tính ngầm định do chuyên gia miền coi là hiển nhiên.',
+      'Yêu cầu miền luôn mâu thuẫn trực tiếp với các quy định pháp lý bên ngoài và chuẩn bảo mật hệ thống.',
+      'Chuyên gia miền thường áp đặt chi tiết cấu trúc mã nguồn khiến kiến trúc hệ thống mất tính khả chuyển.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Các vấn đề của Yêu cầu miền - Domain Requirements, SE3):
-Yêu cầu miền xuất phát từ bản chất lĩnh vực ứng dụng (y tế, hàng không, ngân hàng, vật lý...) chứ không phải sở thích cá nhân người dùng. Hai rủi ro chí mạng:
-1. Khó hiểu (Understandability): Dùng ký hiệu, phương trình, thuật ngữ chuyên ngành mà kỹ sư CNTT không am hiểu.
-2. Ngầm định / Nhân chứng (Implicitness): Chuyên gia trong ngành thấy quá quen thuộc nên bỏ qua không nhắc tới trong phỏng vấn -> dẫn tới phần mềm thiếu quy tắc cốt lõi của ngành!`
+    explanation: `💡 Kiến thức giáo trình (Slide Các vấn đề với yêu cầu miền - SE3, trang 28-29):
+Slide 29 nêu rõ 2 vấn đề cốt lõi của yêu cầu miền (như công thức tính gia tốc phanh tàu hỏa trang 28):
+1. Vấn đề Hiểu được (Understandability): yêu cầu diễn đạt bằng thuật ngữ/công thức riêng của miền ứng dụng khiến kỹ sư phần mềm khó hiểu.
+2. Vấn đề Ngầm định / Nhân chứng (Implicitness): các chuyên gia miền hiểu quá quen lĩnh vực của họ đến mức coi các quy tắc đó là hiển nhiên và quên không giải thích tường minh cho đội phát triển.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1615,
+    questionText: 'Khi sử dụng ngôn ngữ tự nhiên để viết tài liệu yêu cầu, bài giảng Chương 3 chỉ ra ba vấn đề hạn chế điển hình nào dễ gây lỗi đặc tả?',
+    options: [
+      'Thiếu rõ ràng dễ gây nhập nhằng, nhầm lẫn giữa chức năng với phi chức năng và gộp chung nhiều yêu cầu.',
+      'Quá cứng nhắc về mặt cú pháp hình thức, tốn chi phí đào tạo cao và khách hàng phổ thông khó thẩm định.',
+      'Chỉ biểu diễn được luồng dữ liệu tĩnh mà không diễn đạt được các ràng buộc tổ chức và quy trình vận hành.',
+      'Buộc người viết phải định nghĩa trước kiến trúc vật lý và giải thuật chi tiết trước khi khảo sát nghiệp vụ.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các vấn đề với ngôn ngữ tự nhiên - SE3, trang 33-34):
+Slide 34 tóm tắt đúng 3 căn bệnh điển hình khi viết yêu cầu bằng ngôn ngữ tự nhiên:
+1. Thiếu rõ ràng (Lack of clarity): khó viết vừa chính xác vừa dễ đọc, dễ nhập nhằng.
+2. Yêu cầu nhầm lẫn (Requirements confusion): lẫn lộn giữa yêu cầu chức năng và phi chức năng.
+3. Yêu cầu hợp nhất (Requirements amalgamation): nhiều yêu cầu độc lập bị viết gộp chung vào một đoạn văn khiến việc truy vết và kiểm thử rất khó khăn.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1600,
-    questionText: 'Khi sử dụng Ngôn ngữ tự nhiên để viết tài liệu đặc tả yêu cầu, bài giảng SE3 chỉ rõ 3 vấn đề cố hữu thường gặp nhất là gì?',
+    questionText: 'Trong bài giảng Chương 3 về phân hoạch các loại yêu cầu dễ biến động theo đặc trưng, loại yêu cầu nào xuất hiện như là kết quả trực tiếp của việc đưa hệ thống máy tính vào vận hành làm thay đổi quy trình làm việc cũ?',
     options: [
-      'Tốn bộ nhớ lưu trữ, không gõ được tiếng Việt và không in ra giấy được.',
-      '(1) Thiếu tính rõ ràng / Nhập nhằng (Lack of clarity), (2) Nhầm lẫn giữa các loại yêu cầu (Requirements confusion — trộn lẫn chức năng, phi chức năng và thiết kế), và (3) Gộp chung nhiều yêu cầu vào một câu phức (Requirements amalgamation).',
-      'Quá chặt chẽ về mặt toán học khiến khách hàng không đọc nổi.',
-      'Tự động phát hiện mâu thuẫn mà không cần con người xem xét.'
+      'Yêu cầu tương hỗ (Enduring / Environmental requirements).',
+      'Yêu cầu nảy sinh (Volatile / Emergent requirements).',
+      'Yêu cầu hệ quả (Consequential requirements).',
+      'Yêu cầu tương thích (Compatibility requirements).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Vấn đề của Ngôn ngữ tự nhiên trong đặc tả - SE3):
-3 nhược điểm kinh điển của ngôn ngữ tự nhiên:
-1. Thiếu rõ ràng (Lack of clarity): Từ ngữ đa nghĩa, phụ thuộc ngữ cảnh.
-2. Nhầm lẫn yêu cầu (Requirements confusion): Không tách bạch yêu cầu chức năng, phi chức năng, mục tiêu và chi tiết kiến trúc.
-3. Gộp yêu cầu (Requirements amalgamation): Viết nhiều yêu cầu độc lập dồn trong một đoạn văn dài gây khó truy vết (Traceability) và kiểm thử.
-👉 Giải pháp khắc phục: Dùng mẫu biểu chuẩn hóa (Structured natural language forms), bảng quyết định, ngôn ngữ thiết kế hoặc sơ đồ đồ họa bổ trợ.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân hoạch yêu cầu - SE3, trang 78):
+Slide 78 phân loại các yêu cầu thay đổi/đặc trưng thành 4 nhóm rõ ràng:
+- Yêu cầu tương hỗ: chịu ảnh hưởng từ môi trường hoạt động.
+- Yêu cầu nảy sinh: được nhận ra dần trong quá trình phát triển khi khách hàng hiểu rõ bài toán hơn.
+- Yêu cầu hệ quả: là kết quả phát sinh từ chính việc áp dụng hệ thống dựa trên máy tính vào tổ chức.
+- Yêu cầu tương thích: phụ thuộc vào các hệ thống khác hoặc tiến trình nghiệp vụ của tổ chức.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1580,
-    questionText: 'Tại sao việc Thẩm định yêu cầu (Requirements Validation) lại cực kỳ quan trọng trước khi chuyển sang Thiết kế và Lập trình, xét theo chi phí sửa lỗi và 5 tiêu chí kiểm tra trong bài giảng SE3?',
+    difficultyRating: 1585,
+    questionText: 'Theo bảng các độ đo kiểm chứng được cho Yêu cầu phi chức năng ở bài giảng Chương 3, thuộc tính "Tính bền vững" (Robustness) được đo lường khách quan qua các chỉ số nào?',
     options: [
-      'Vì sửa lỗi yêu cầu sau khi hệ thống đã bàn giao vận hành có thể tốn chi phí GẤP TỚI 100 LẦN so với sửa một lỗi cài đặt đơn giản; thẩm định phải kiểm tra đủ 5 tiêu chí: Tính hợp lệ (Validity), Tính nhất quán (Consistency), Tính đầy đủ (Completeness), Tính thực tế (Realism) và Tính kiểm tra được (Verifiability).',
-      'Vì thẩm định yêu cầu giúp tự động biên dịch tài liệu Word sang tệp thực thi `.exe`.',
-      'Vì chi phí sửa lỗi yêu cầu lúc vận hành rẻ hơn 10 lần so với sửa lúc phân tích.',
-      'Vì sau khi thẩm định yêu cầu thì không cần kiểm thử phần mềm nữa.'
+      'Số giao dịch xử lý mỗi giây, thời gian phản hồi sự kiện và thời gian làm tươi màn hình hiển thị.',
+      'Thời gian trung bình giữa các lần hỏng (MTTF), xác suất không sẵn sàng và tần suất xảy ra lỗi.',
+      'Thời gian khởi động lại sau sự cố, tỷ lệ phần trăm sự kiện gây lỗi và xác suất hỏng dữ liệu khi lỗi.',
+      'Thời gian đào tạo người dùng thành thạo và tỷ lệ câu lệnh phụ thuộc trực tiếp vào hệ thống máy đích.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Thẩm định yêu cầu - SE3):
-• Quy luật kinh tế: Sửa 1 lỗi yêu cầu bị lọt tới giai đoạn vận hành tốn gấp ~100 lần sửa lỗi code (vì phải làm lại từ đặc tả -> kiến trúc -> mã nguồn -> kiểm thử -> tài liệu -> đào tạo lại!).
-• 5 tiêu chí bắt buộc kiểm tra khi thẩm định SRS:
-  1. Hợp lệ (Validity): Có đúng thứ người dùng thực sự cần không?
-  2. Nhất quán (Consistency): Có hai yêu cầu nào mâu thuẫn nhau không?
-  3. Đầy đủ (Completeness): Đã đủ mọi chức năng và ràng buộc chưa?
-  4. Thực tế (Realism): Có làm được với công nghệ, ngân sách, tiến độ hiện có không?
-  5. Kiểm tra được (Verifiability): Có thể thiết kế bộ test case nghiệm thu khách quan không?`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Slide Các độ đo cho yêu cầu phi chức năng - SE3, trang 26):
+Bảng độ đo định lượng chuẩn trên slide 26:
+- Speed (Tốc độ): giao dịch/giây, thời gian phản hồi, thời gian làm tươi màn hình.
+- Size (Kích cỡ): Mbytes, số chip ROM.
+- Ease of use (Dễ dùng): thời gian đào tạo (training time), số màn hình trợ giúp.
+- Reliability (Độ tin cậy): MTTF, xác suất không sẵn sàng, tần suất xảy ra lỗi, tính sẵn sàng (availability).
+- Robustness (Tính bền vững): thời gian khởi động lại sau sự cố (time to restart after failure), % sự kiện gây lỗi, xác suất hỏng dữ liệu khi lỗi.
+- Portability (Tính khả chuyển): % câu lệnh phụ thuộc máy đích, số hệ thống đích.`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1560,
-    questionText: 'Trong phân loại các yêu cầu dễ biến đổi (Volatile Requirements) của giai đoạn Phân tích yêu cầu, hãy ghép nối đúng 4 loại yêu cầu biến động theo nguyên nhân phát sinh của chúng:',
+    difficultyRating: 1570,
+    questionText: 'Đâu là nguyên lý cốt lõi trong tư duy biên soạn Tài liệu đặc tả yêu cầu phần mềm (SRS)?',
     options: [
-      'Yêu cầu tĩnh, Yêu cầu động, Yêu cầu tuần tự, Yêu cầu đệ quy.',
-      'Yêu cầu thay đổi/khả biến (Mutable — do môi trường/chính sách thuế đổi), Yêu cầu nảy sinh (Emergent — chỉ lộ diện khi người dùng thấy hệ thống hình thành), Yêu cầu hệ quả (Consequential — phát sinh do tác động của máy tính hóa lên quy trình công việc), và Yêu cầu tương thích (Compatibility — phụ thuộc quy trình/thiết bị các phòng ban khác).',
-      'Yêu cầu đầu vào, Yêu cầu xử lý, Yêu cầu đầu ra, Yêu cầu lưu trữ.',
-      'Yêu cầu phần cứng, Yêu cầu mạng, Yêu cầu điện năng, Yêu cầu làm mát.'
+      'Đặc tả chi tiết cấu trúc dữ liệu nội bộ, lưu đồ giải thuật và cách thức hệ thống cài đặt bên trong.',
+      'Tập trung mô tả hệ thống cần làm gì cùng các ràng buộc, không đi sâu mô tả cách thức cài đặt chi tiết.',
+      'Trình bày đầy đủ mã giả cho từng phương thức xử lý và kịch bản kiểm thử hộp trắng tương ứng.',
+      'Chỉ ghi nhận các mục tiêu định tính tổng quát của khách hàng để giữ sự linh hoạt tối đa khi lập trình.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Yêu cầu bền vững vs Yêu cầu biến động - SE3):
-- Yêu cầu bền vững (Enduring requirements): Gắn với hoạt động cốt lõi của tổ chức (vd bệnh viện luôn có bác sĩ, y tá, khám bệnh) -> ít đổi.
-- Yêu cầu biến động (Volatile requirements) chia làm 4 loại rất hay hỏi thi:
-  1. Khả biến (Mutable): Môi trường ngoài thay đổi (luật thuế mới, quy chế đào tạo mới).
-  2. Nảy sinh (Emergent): Lúc đầu khách hàng chưa nghĩ ra, khi xem bản mẫu mới nảy sinh.
-  3. Hệ quả (Consequential): Khi đưa phần mềm vào làm thay đổi cách làm việc cũ, kéo theo yêu cầu mới.
-  4. Tương thích (Compatibility): Thay đổi để khớp với hệ thống/quy trình bộ phận khác trong doanh nghiệp.`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 37-38, 77):
+Nguyên lý 5 của phân tích yêu cầu (trang 77) và đặc trưng tài liệu yêu cầu (trang 37-38) khẳng định: SRS không phải là tài liệu thiết kế; nó mô tả hành vi bên ngoài của hệ thống và các ràng buộc (hệ thống làm gì - WHAT) thay vì phương thức cài đặt (làm như thế nào - HOW).`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1555,
+    questionText: 'Mục tiêu cốt lõi của kỹ thuật FAST (Facilitated Application Specification Technique) khi đưa nhà phát triển và khách hàng làm việc cùng nhau là gì?',
+    options: [
+      'Xây dựng bản mẫu giao diện vận hành hoàn chỉnh nhằm thay thế hẳn cho tài liệu đặc tả yêu cầu SRS.',
+      'Đưa đại diện khách hàng trực tiếp tham gia viết mã nguồn và kiểm thử đơn vị cùng đội lập trình viên.',
+      'Thống nhất tập yêu cầu ban đầu gồm danh sách đối tượng, các dịch vụ chức năng và ràng buộc hệ thống.',
+      'Tổ chức đào tạo phương pháp chứng minh hình thức và kiểm thử hộp trắng cho đại diện phía khách hàng.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+FAST là kỹ thuật hội thảo đặc tả có điều phối, đưa khách hàng và kỹ sư phần mềm làm việc chung theo quy tắc cộng tác để nhanh chóng đạt đồng thuận về phạm vi bài toán, danh sách đối tượng, dịch vụ/chức năng và các ràng buộc ban đầu.`
   },
   {
     difficulty: 'hard',
     difficultyRating: 1540,
-    questionText: 'Hai tính chất lý tưởng mà tập các Yêu cầu chức năng trong SRS cần đạt tới là Tính đầy đủ (Completeness) và Tính nhất quán/gắn bó (Consistency). Chúng được định nghĩa chính xác như thế nào?',
+    questionText: 'Trong phần Mô tả tổng thể của tài liệu SRS, mục "Đặc điểm người dùng" (User Characteristics) đóng vai trò kỹ thuật quan trọng nào?',
     options: [
-      'Đầy đủ là viết càng nhiều trang càng tốt; Nhất quán là dùng chung một phông chữ.',
-      'Đầy đủ (Completeness) nghĩa là mọi dịch vụ và thông tin mà người dùng cần đều phải được định nghĩa đầy đủ; Nhất quán (Consistency) nghĩa là các yêu cầu không được chứa bất kỳ định nghĩa trái ngược hay mâu thuẫn logic nào với nhau.',
-      'Đầy đủ là cài đặt sẵn mã nguồn; Nhất quán là chỉ cho phép một người dùng đăng nhập.',
-      'Đầy đủ và Nhất quán luôn tự động đạt được 100% ngay ở bản nháp đầu tiên của hệ thống lớn.'
+      'Cung cấp danh mục phân quyền tài khoản chi tiết để quản trị viên cấu hình cơ sở dữ liệu lúc vận hành.',
+      'Xác định cấu hình phần cứng máy trạm và băng thông mạng tối thiểu mà phía khách hàng cần trang bị.',
+      'Phân tích trình độ chuyên môn, kỹ năng thao tác của từng nhóm người dùng làm cơ sở đặt yêu cầu khả dụng.',
+      'Quy định quy trình nghiệm thu và danh sách các ca kiểm thử chấp nhận dành cho đại diện khách hàng.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 52):
+Hiểu rõ trình độ tin học, kinh nghiệm chuyên môn và đặc thù thao tác của từng lớp người dùng (User Classes and Characteristics) là cơ sở trực tiếp để xác lập các yêu cầu phi chức năng về độ dễ dùng (Usability), trợ giúp và thiết kế giao diện phù hợp.`
+  },
+  {
+    difficulty: 'hard',
+    difficultyRating: 1525,
+    questionText: 'Bốn kỹ thuật chính dùng để Thẩm định yêu cầu (Requirements Validation) được nêu trong bài giảng Chương 3 bao gồm những kỹ thuật nào?',
+    options: [
+      'Phỏng vấn đóng – mở, Quan sát nghiệp vụ hiện trường, Bảng câu hỏi khảo sát và Hội thảo chuyên đề.',
+      'Xem xét lại yêu cầu, Làm bản mẫu, Tạo các trường hợp kiểm thử và Phân tích nhất quán bằng công cụ CASE.',
+      'Kiểm thử đơn vị mô-đun, Kiểm thử tích hợp liên thành phần, Kiểm thử hồi quy và Kiểm thử đột biến.',
+      'Mô hình hóa luồng dữ liệu DFD, Mô hình thực thể liên kết ERD, Từ điển dữ liệu và Đặc tả tiền/hậu điều kiện.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Tính đầy đủ và Nhất quán của Yêu cầu - SE3):
-• Đầy đủ (Completeness): Tất cả các dịch vụ người dùng yêu cầu đều đã được đặc tả không bỏ sót.
-• Nhất quán (Consistency): Không có sự xung đột, mâu thuẫn giữa các yêu cầu (ví dụ chỗ này quy định chốt sổ lúc 17h, chỗ khác quy định chốt sổ lúc 24h cho cùng nghiệp vụ).
-⚠️ Lưu ý thực tế trong slide: Với hệ thống lớn và phức tạp, gần như KHÔNG THỂ đạt hoàn hảo 100% cả Đầy đủ lẫn Nhất quán ngay từ đầu vì con người dễ mắc sót và các Stakeholders khác nhau có nhu cầu xung đột nhau!`
+    explanation: `💡 Kiến thức giáo trình (Slide Thẩm định yêu cầu - Các kỹ thuật thẩm định - SE3, trang 84):
+Slide 84 liệt kê chính xác 4 kỹ thuật thẩm định yêu cầu:
+1. Xem xét lại yêu cầu (phân tích có hệ thống bởi cả nhà phát triển và khách hàng),
+2. Làm bản mẫu (dùng mô hình thực thi được để người dùng kiểm chứng yêu cầu),
+3. Tạo các trường hợp kiểm thử (để kiểm tra tính "có thể kiểm tra được" của yêu cầu ngay trên giấy),
+4. Phân tích tính nhất quán tự động sử dụng công cụ CASE.
+⚠️ Phân biệt các phương án nhiễu: Phương án A là các kỹ thuật THU THẬP yêu cầu (Elicitation), không phải kỹ thuật thẩm định!`
   },
   {
     difficulty: 'hard',
-    difficultyRating: 1520,
-    questionText: 'Khi tiến hành Nghiên cứu khả thi (Feasibility Study) ở đầu quy trình Kỹ nghệ yêu cầu, ba khía cạnh cốt lõi cần đánh giá để trả lời câu hỏi "Có nên tiếp tục đầu tư phát triển hệ thống này không?" là gì, và khía cạnh nào KHÔNG tách thành một loại khả thi độc lập?',
+    difficultyRating: 1510,
+    questionText: 'Mặc dù về nguyên tắc yêu cầu nêu "hệ thống làm gì" còn thiết kế nêu "làm thế nào", tại sao bài giảng Chương 3 nhận định trong thực tế yêu cầu và thiết kế thường đan xen không thể tách rời hoàn toàn?',
     options: [
-      'Ba trụ cột là Khả thi Kinh tế, Khả thi Kỹ thuật/Công nghệ, Khả thi Vận hành/Tổ chức; còn "Khả thi về chất lượng" KHÔNG tách thành loại phân tích khả thi riêng.',
-      'Ba trụ cột là Khả thi Giao diện, Khả thi Lập trình, Khả thi Gỡ lỗi; còn Khả thi Kinh tế không cần xét.',
-      'Chỉ xét duy nhất Khả thi Kỹ thuật vì mọi dự án CNTT đều không giới hạn ngân sách.',
-      'Ba trụ cột là Khả thi Quảng cáo, Khả thi Nhân sự, Khả thi Chất lượng.'
+      'Vì đội ngũ phân tích viên luôn phải hoàn thành mã hóa các mô-đun lõi trước khi thẩm định tài liệu SRS với khách hàng.',
+      'Vì cần kiến trúc ban đầu để cấu trúc hóa tài liệu yêu cầu, tích hợp hệ thống sẵn có và đáp ứng ràng buộc an toàn, bảo mật.',
+      'Vì chuẩn IEEE bắt buộc gộp chung tài liệu đặc tả yêu cầu phần mềm và tài liệu thiết kế chi tiết thành một văn bản duy nhất.',
+      'Vì các yêu cầu người dùng luôn được khách hàng diễn đạt trực tiếp dưới dạng sơ đồ lớp chi tiết và giao thức truyền thông.'
     ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Nghiên cứu khả thi - SE3):
-Nghiên cứu khả thi là một khảo sát ngắn, tập trung đầu dự án xoay quanh 3 câu hỏi sống còn:
-1. Khả thi Kỹ thuật / Công nghệ: Công nghệ và phần cứng/phần mềm hiện tại có xây dựng được hệ thống không?
-2. Khả thi Kinh tế / Tài chính: Lợi ích thu về có vượt chi phí đầu tư trong ngân sách & tiến độ cho phép không?
-3. Khả thi Vận hành / Thực hiện: Hệ thống có phù hợp quy trình nghiệp vụ của tổ chức và được người dùng thực sự đưa vào sử dụng không?
-⚠️ Bẫy hay ra thi: "Khả thi về chất lượng" KHÔNG phải tên một nhánh độc lập của Feasibility Study!`
-  },
-  {
-    difficulty: 'hard',
-    difficultyRating: 1500,
-    questionText: 'Ba mức độ tài liệu hóa yêu cầu phần mềm từ khái quát đến chi tiết phục vụ cho các nhóm độc giả khác nhau theo bài giảng SE3 bao gồm những mức nào và ai là đối tượng đọc chính của từng mức?',
-    options: [
-      '(1) Yêu cầu người dùng (User requirements — viết bằng ngôn ngữ tự nhiên + biểu đồ đơn giản cho quản lý khách hàng & người dùng cuối), (2) Yêu cầu hệ thống (System requirements — đặc tả chi tiết dịch vụ/ràng buộc đóng vai trò hợp đồng giữa khách hàng & nhà thầu), (3) Đặc tả thiết kế phần mềm (Software design specification — mô tả trừu tượng kiến trúc/thiết kế làm cơ sở cho lập trình viên).',
-      'Chỉ có duy nhất một bản mã nguồn dùng chung cho cả giám đốc khách hàng và lập trình viên.',
-      '(1) Hướng dẫn sử dụng, (2) Hóa đơn tài chính, (3) Biên bản bàn giao máy tính.',
-      '(1) Kịch bản kiểm thử đơn vị, (2) Sơ đồ mạch điện, (3) Tệp cấu hình mạng.'
-    ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Các mức độ mô tả yêu cầu & Đối tượng đọc - SE3):
-1. Yêu cầu người dùng (User Requirements): Ngôn ngữ tự nhiên + sơ đồ tổng quan nêu hệ thống cung cấp dịch vụ gì & ràng buộc vận hành gì -> dành cho Quản lý khách hàng, Người dùng cuối, Kiến trúc sư khách hàng.
-2. Yêu cầu hệ thống (System Requirements / Functional Spec): Tài liệu có cấu trúc chi tiết hóa chức năng, dịch vụ, ràng buộc vận hành chính xác -> đóng vai trò HỢP ĐỒNG giữa Khách hàng và Nhà thầu phát triển!
-3. Đặc tả thiết kế phần mềm (Software Design Specification): Mô tả trừu tượng thiết kế phần mềm làm nền cho thiết kế chi tiết & cài đặt -> dành riêng cho Kỹ sư thiết kế & Lập trình viên.`
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Các yêu cầu và thiết kế - SE3, trang 50):
+Slide 50 giải thích rất sâu sắc vì sao yêu cầu và thiết kế đan xen nhau trong thực tế:
+- Một kiến trúc hệ thống ban đầu thường được phác thảo để phân chia và cấu trúc hóa các yêu cầu lớn;
+- Hệ thống mới phải tương tác với các hệ thống sẵn có làm nảy sinh ràng buộc thiết kế ngay trong yêu cầu;
+- Để đạt các yêu cầu phi chức năng khắt khe (an toàn, bảo mật) hoặc quy định pháp lý miền, đôi khi bắt buộc chỉ định một kiến trúc cụ thể ngay từ đầu.`
   },
 
   // ==================== MEDIUM ====================
   {
     difficulty: 'medium',
-    difficultyRating: 1380,
-    imageUrl: '/images/use_case_campaign_diagram.svg',
-    questionText: 'Quan sát lược đồ Use Case của Hệ thống Quản lý Chiến dịch minh họa kèm theo, phát biểu nào sau đây là SAI?',
+    difficultyRating: 1385,
+    questionText: 'Trong kỹ nghệ yêu cầu, để đảm bảo tính đầy đủ dưới góc nhìn kỹ thuật, các yêu cầu phần mềm thường được phân chia thành ba loại chính nào?',
     options: [
-      '"Kiểm tra ngân quỹ chiến dịch" là use case mở rộng (Extend) từ use case "In tóm tắt chiến dịch".',
-      '"Tìm kiếm chiến dịch theo tháng" là use case mở rộng (Extend) từ use case "Tìm kiếm chiến dịch".',
-      '"Thống kê doanh thu chiến dịch theo quý" là use case cơ bản (Base use case) nối trực tiếp với tác nhân.',
-      '"Quản lý chiến dịch" là use case cơ bản của hệ thống.'
+      'Yêu cầu chức năng, yêu cầu phi chức năng và yêu cầu hệ thống.',
+      'Yêu cầu người dùng, yêu cầu hệ thống và yêu cầu thiết kế.',
+      'Yêu cầu chức năng, yêu cầu phi chức năng và yêu cầu miền ứng dụng.',
+      'Yêu cầu giao diện, yêu cầu phần cứng và yêu cầu bảo mật.'
     ],
     correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi (Đọc lược đồ Use Case UML):
-• Quan hệ \`<<include>>\`: Use case cơ sở LUÔN LUÔN gọi use case được bao gồm (mũi tên nét đứt từ Base -> Included, ví dụ "Mượn sách" \`<<include>>\` "Đăng nhập/Kiểm tra thẻ").
-• Quan hệ \`<<extend>>\`: Use case mở rộng chỉ thực hiện TÙY CHỌN khi thỏa điều kiện mở rộng (mũi tên nét đứt hướng từ Extending -> Base).
-✅ Trên lược đồ Hệ thống Quản lý Chiến dịch: Các use case cơ bản nối trực tiếp với tác nhân là "Quản lý chiến dịch", "Tìm kiếm chiến dịch", "In tóm tắt chiến dịch", "Thống kê doanh thu"; còn "Thống kê doanh thu chiến dịch theo quý" là use case MỞ RỘNG (Extend) chứ KHÔNG phải use case cơ bản!`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Slide SE3 trang 12):
+Slide 12 phân chia các loại yêu cầu thành 3 trụ cột chính: (1) Các yêu cầu chức năng, (2) Các yêu cầu phi chức năng, và (3) Các yêu cầu miền/lĩnh vực (Domain requirements).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1365,
-    questionText: 'Trong sơ đồ Use Case của Hệ thống Quản lý Thư viện, "Thủ thư" thực hiện các chức năng "Mượn sách", "Trả sách" và bắt buộc luôn phải thực hiện "Xác thực đăng nhập" như một phần không thể thiếu khi thực hiện các chức năng đó. Quan hệ UML chuẩn giữa "Mượn sách" và "Xác thực đăng nhập" là gì?',
+    difficultyRating: 1370,
+    questionText: 'Khi tài liệu hóa các mong muốn của các bên liên quan cho từng đối tượng đọc khác nhau, yêu cầu thường được trình bày dưới hai mức độ tài liệu nào?',
     options: [
-      'Mối quan hệ Bao gồm (`<<include>>`), mũi tên nét đứt hướng từ "Mượn sách" sang "Xác thực đăng nhập".',
-      'Mối quan hệ Mở rộng (`<<extend>>`), mũi tên hướng từ "Mượn sách" sang "Xác thực đăng nhập".',
-      'Mối quan hệ Tổng quát hóa / Kế thừa (Generalization) giữa hai tác nhân.',
-      'Không có bất kỳ mối quan hệ nào giữa hai Use Case.'
+      'Yêu cầu người dùng (User requirements) và Yêu cầu hệ thống (System requirements).',
+      'Yêu cầu chức năng cơ sở (Base requirements) và Yêu cầu dẫn xuất (Derived requirements).',
+      'Yêu cầu bền vững ổn định (Enduring requirements) và Yêu cầu biến động (Volatile requirements).',
+      'Yêu cầu giao diện ngoài (External interfaces) và Yêu cầu cấu trúc trong (Internal structures).'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Phân biệt \`<<include>>\` và \`<<extend>>\` trong UML):
-• \`<<include>>\` (Bao gồm - BẮT BUỘC): Hành vi dùng chung luôn được thực thi mỗi khi chạy Use Case chính. Mũi tên nét đứt vẽ từ Use Case cơ sở -> Use Case bị bao gồm (\`Mượn sách --<<include>>--> Xác thực\`).
-• \`<<extend>>\` (Mở rộng - TÙY ĐIỀU KIỆN): Hành vi phụ chỉ xảy ra trong một số trường hợp đặc biệt (vd: \`Trả sách <--<<extend>>-- Phạt quá hạn\` khi trả trễ). Mũi tên nét đứt vẽ ngược từ Use Case phụ -> Use Case cơ sở!`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 9-11, 32, 36-37):
+Tài liệu yêu cầu nên bao gồm cả hai mức trừu tượng:
+- Yêu cầu người dùng (User requirements): viết bằng ngôn ngữ tự nhiên kèm sơ đồ/bảng biểu đơn giản để khách hàng và người dùng cuối không chuyên kỹ thuật hiểu được.
+- Yêu cầu hệ thống (System requirements): đặc tả chi tiết, chính xác các dịch vụ và ràng buộc kỹ thuật, có thể dùng làm hợp đồng và làm cơ sở trực tiếp cho thiết kế.`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1350,
-    questionText: 'Nguyên lý tư duy sống còn nhất khi biên soạn Tài liệu Đặc tả Yêu cầu Phần mềm (SRS) để không lấn sân sang giai đoạn Thiết kế là gì?',
+    difficultyRating: 1355,
+    questionText: 'Quy trình Kỹ thuật yêu cầu tiêu chuẩn IEEE được trình bày trong bài giảng gồm bốn giai đoạn chính theo trình tự nào?',
     options: [
-      'Mô tả chi tiết thuật toán sắp xếp, cấu trúc bảng khóa ngoại vật lý và mã giả từng hàm (HOW).',
-      'Tập trung mô tả rõ ràng hệ thống PHẢI LÀM GÌ (WHAT) và các ràng buộc chất lượng cần thỏa mãn, tuyệt đối không áp đặt sớm chi tiết cài đặt bên trong hệ thống làm như thế nào (HOW).',
-      'Viết toàn bộ tài liệu bằng mã nguồn Java hoặc C#.',
-      'Đưa đầy đủ cẩm nang hướng dẫn sử dụng từng nút bấm cho người dùng cuối vào SRS.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Nguyên tắc viết SRS - IEEE 830 / SE3):
-- Phân tích & Đặc tả yêu cầu trả lời câu hỏi WHAT (Hệ thống giải quyết bài toán gì? Cung cấp dịch vụ gì? Ràng buộc gì?).
-- Thiết kế & Cài đặt trả lời câu hỏi HOW (Cấu trúc mô-đun, giải thuật, cấu trúc dữ liệu nội bộ làm ra sao?).
-⚠️ Lưu ý thêm: "Hướng dẫn sử dụng (User Manual)" là tài liệu riêng cho người dùng cuối, KHÔNG nằm trong SRS!`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1335,
-    questionText: 'Theo quy ước chuẩn IEEE khi viết các câu đặc tả yêu cầu bằng ngôn ngữ có cấu trúc, sự khác nhau giữa từ khóa "PHẢI / SHALL" và "NÊN / SHOULD" là gì?',
-    options: [
-      '"SHALL" dùng cho yêu cầu tùy chọn có cũng được, "SHOULD" dùng cho yêu cầu bắt buộc.',
-      '"PHẢI (SHALL)" biểu thị yêu cầu BẮT BUỘC có tính ràng buộc hợp đồng mà hệ thống phải thỏa mãn khi nghiệm thu; còn "NÊN (SHOULD)" biểu thị yêu cầu MONG MUỐN / khuyến nghị (nếu thực hiện được thì tốt nhưng không bắt buộc cứng).',
-      'Cả hai từ đều hoàn toàn giống nhau và có thể thay thế tùy ý.',
-      '"SHALL" chỉ dùng cho phần cứng, "SHOULD" chỉ dùng cho phần mềm.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide Quy tắc viết yêu cầu - SE3):
-Trong SRS chuẩn IEEE 830 / 29148:
-• \`SHALL\` (Phải): Yêu cầu bắt buộc (Mandatory requirement) — tiêu chí cứng để kiểm thử chấp nhận.
-• \`SHOULD\` (Nên): Yêu cầu mong muốn / ưu tiên thấp hơn (Desirable requirement).
-• \`WILL\` (Sẽ): Tuyên bố sự kiện thực tế xảy ra từ môi trường bên ngoài chứ không phải nghĩa vụ thiết kế.`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1320,
-    questionText: 'Bốn kỹ thuật chính được sử dụng để Thẩm định yêu cầu (Requirements Validation) trong bài giảng SE3 bao gồm những kỹ thuật nào?',
-    options: [
-      'Kiểm thử đơn vị, Kiểm thử đột biến, Gỡ lỗi ngược và Tái cấu trúc mã.',
-      '(1) Xem xét/Duyệt lại yêu cầu (Requirements reviews), (2) Làm bản mẫu (Prototyping), (3) Sinh ca kiểm thử từ yêu cầu (Test-case generation), và (4) Phân tích tính nhất quán tự động bằng công cụ CASE.',
-      'Phỏng vấn tuyển dụng, Lập bảng lương, Đấu thầu phần cứng và Bảo trì định kỳ.',
-      'Viết mã hợp ngữ, Biên dịch tĩnh, Nén dữ liệu và Sao lưu đám mây.'
-    ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Slide 4 Kỹ thuật thẩm định yêu cầu - SE3):
-1. Duyệt yêu cầu (Requirements Reviews): Nhóm đọc duyệt hệ thống SRS dùng danh sách câu hỏi kiểm tra (Checklist) — kỹ thuật phổ biến và hiệu quả nhất!
-2. Bản mẫu (Prototyping): Cho người dùng trải nghiệm mô hình chạy thử để xác nhận đúng nhu cầu.
-3. Tạo Test-case: Thử thiết kế test case cho từng yêu cầu ngay trên giấy — nếu một yêu cầu rất khó hoặc không thể viết test case thì chứng tỏ yêu cầu đó đang MƠ HỒ / thiếu thực tế!
-4. Phân tích nhất quán tự động (Automated consistency analysis): Nếu yêu cầu biểu diễn trên công cụ CASE bán hình thức/hình thức.`
-  },
-  {
-    difficulty: 'medium',
-    difficultyRating: 1305,
-    questionText: 'Năm nguyên lý cốt lõi của Phân tích yêu cầu (5 Analysis Principles) theo bài giảng SE3 bao gồm những nội dung nào?',
-    options: [
-      '(1) Biểu diễn và hiểu miền thông tin của bài toán, (2) Định nghĩa các chức năng phần mềm phải thực hiện, (3) Biểu diễn hành vi của phần mềm theo sự kiện ngoài, (4) Phân hoạch các mô hình thông tin/chức năng/hành vi theo phân cấp từ tổng quát đến chi tiết, (5) Quá trình phân tích đi từ thông tin bản chất (Essential) sang chi tiết thực hiện.',
-      'Chỉ vẽ sơ đồ lớp UML mà bỏ qua miền thông tin và hành vi.',
-      'Viết mã trước, hỏi khách hàng sau, bỏ qua tài liệu, không phân hoạch và cấm thay đổi.',
-      'Chỉ tập trung ước lượng chi phí phần cứng và tuyển dụng lập trình viên.'
+      'Khảo sát / Thu thập → Phân tích → Đặc tả → Thẩm định / Hợp thức hóa.',
+      'Phân tích → Khảo sát / Thu thập → Đặc tả → Thẩm định / Hợp thức hóa.',
+      'Khảo sát / Thu thập → Đặc tả → Phân tích → Thẩm định / Hợp thức hóa.',
+      'Đặc tả → Khảo sát / Thu thập → Phân tích → Thẩm định / Hợp thức hóa.'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide 5 Nguyên lý phân tích yêu cầu - Pressman / SE3):
-Nhớ gọn 5 từ khóa vàng của Phân tích yêu cầu:
-1. Miền thông tin (Information domain: dữ liệu vào, ra, kho lưu trữ),
-2. Chức năng (Functions),
-3. Hành vi (Behavior - phản ứng với sự kiện ngoại cảnh),
-4. Phân hoạch phân cấp (Partitioning - chia để trị giảm độ phức tạp),
-5. Từ Bản chất đến Chi tiết (Essential view -> Implementation view).`
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Slide SE2 trang 6, SE3 trang 53):
+4 bước cốt lõi của Kỹ nghệ yêu cầu diễn ra theo luồng: Khảo sát, thu thập yêu cầu -> Phân tích yêu cầu -> Đặc tả yêu cầu -> Thẩm định / Hợp thức hóa yêu cầu (kết hợp phản hồi lặp giữa các bước).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1290,
-    questionText: 'Trong cấu trúc tài liệu SRS theo tiêu chuẩn IEEE 830 / ISO/IEC/IEEE 29148, hãy phân loại ĐÚNG 3 phát biểu yêu cầu sau vào đúng mục chuyên môn:\n(1) "Hệ thống phải xử lý đồng thời tối thiểu 500 giao dịch thanh toán/giây."\n(2) "Hệ thống bắt buộc phát triển bằng Java Spring Boot và lưu trữ trên PostgreSQL."\n(3) "Mọi kết nối truyền qua HTTPS và mật khẩu băm bằng BCrypt."',
+    difficultyRating: 1340,
+    questionText: 'Phát biểu nào sau đây phân biệt ĐÚNG giữa "Mục tiêu / Mong muốn" (Goal) và "Yêu cầu kiểm chứng được" (Testable requirement) theo bài giảng Chương 3?',
     options: [
-      '(1) Ràng buộc thiết kế | (2) Hiệu năng | (3) Giao diện phần cứng',
-      '(1) Yêu cầu Hiệu năng (Performance) | (2) Ràng buộc thiết kế / cài đặt (Design Constraints) | (3) Thuộc tính chất lượng phần mềm — Bảo mật (Security Attributes)',
-      'Cả (1), (2) và (3) đều là Yêu cầu chức năng nghiệp vụ (Functional Requirements)',
-      '(1) Phạm vi dự án | (2) Đặc điểm người dùng | (3) Từ điển thuật ngữ'
+      '"Hệ thống phải dễ sử dụng" là yêu cầu định lượng kiểm chứng được; "Thành thạo sau 4 giờ tập huấn" là mục tiêu định tính chung.',
+      '"Hệ thống nên dễ sử dụng" là mục tiêu chung; "Nhân viên dùng thành thạo sau 4 giờ đào tạo, tối đa 2 lỗi/giờ" là yêu cầu kiểm chứng được.',
+      '"Hệ thống nên dễ sử dụng" là yêu cầu chức năng nghiệp vụ; "Tối đa 2 lỗi nhập liệu trong mỗi giờ làm việc" là yêu cầu miền ứng dụng đặc thù.',
+      'Mục tiêu định tính chỉ dành riêng cho nhóm thiết kế kiến trúc, còn yêu cầu định lượng chỉ dùng cho bộ phận thương thảo hợp đồng kinh tế.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Cấu trúc Phần 3 của SRS chuẩn IEEE 830 / 29148):
-- Mục 3.1: Giao diện bên ngoài (4 loại: Người dùng UI, Phần cứng, Phần mềm/API, Truyền thông mạng).
-- Mục 3.2: Các yêu cầu chức năng (Functional Requirements).
-- Mục 3.3 / 3.4: Yêu cầu Hiệu năng (Performance: số người dùng đồng thời, độ trễ, thông lượng). -> Khớp câu (1)!
-- Mục 3.6: Ràng buộc thiết kế (Design Constraints: bắt buộc ngôn ngữ, chuẩn công nghiệp, hệ CSDL). -> Khớp câu (2)!
-- Mục 3.8: Thuộc tính chất lượng hệ thống (Security, Reliability, Availability, Maintainability). -> Khớp câu (3)!`
+    explanation: `💡 Kiến thức giáo trình (Slide Yêu cầu phi chức năng: Goal vs Testable NFR - SE3, trang 24-25 & 72):
+- Mục tiêu, mong muốn (Goal): diễn đạt ý định chung hướng tới (ví dụ: "giao diện thân thiện", "dễ sử dụng") — hữu ích để truyền đạt ý định nhưng mơ hồ, không kiểm tra khách quan được.
+- Yêu cầu kiểm chứng được (Quantifiable / Testable requirement): cụ thể hóa bằng con số đo lường khách quan (ví dụ: sau 4 giờ tập huấn, trung bình không quá 2 lỗi thao tác/giờ).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1270,
-    questionText: 'Kỹ thuật thu thập yêu cầu nào sau đây sử dụng các vòng khảo sát lấy ý kiến chuyên gia làm việc ĐỘC LẬP và ẨN DANH (có tổng hợp phản hồi qua từng vòng) để tránh hiệu ứng đám đông hoặc sự áp đặt của người có chức vụ cao?',
+    difficultyRating: 1325,
+    questionText: 'Năm nguyên lý phân tích yêu cầu được trình bày trong bài giảng Chương 3 bao gồm những nguyên lý nào?',
     options: [
-      'Quan sát thực địa tại chỗ (Ethnography / Observation).',
-      'Phương pháp chuyên gia Delphi.',
-      'Phỏng vấn trực diện 1–1 không cấu trúc.',
-      'Kiểm thử hộp đen.'
+      'Mô hình hóa miền thông tin, Mô hình hóa chức năng, Mô hình hóa hành vi, Phân hoạch các mô hình và Tìm hiểu vấn đề bản chất.',
+      'Đóng gói cấu trúc dữ liệu, Kế thừa phân cấp lớp, Đa hình giao diện, Che giấu thông tin nội bộ và Giảm thiểu độ ghép nối mô-đun.',
+      'Phân tích giá trị biên, Phân hoạch lớp tương đương, Đồ thị nhân quả, Bao phủ tất cả câu lệnh và Bao phủ các nhánh quyết định.',
+      'Xác định phạm vi đề án, Phân rã cấu trúc công việc WBS, Ước lượng nguồn lực chi phí, Lập lịch trình và Quản lý cấu hình phiên bản.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên lý phân tích yêu cầu - SE3, trang 73-77):
+5 nguyên lý vàng của Phân tích yêu cầu:
+- Nguyên lý 1: Mô hình hóa miền thông tin (từ điển dữ liệu, ERD)
+- Nguyên lý 2: Mô hình hóa chức năng (FDD, DFD)
+- Nguyên lý 3: Mô hình hóa hành vi (biểu đồ trạng thái FSM)
+- Nguyên lý 4: Phân hoạch các mô hình (làm mịn theo từng mức 1, 2, 3...)
+- Nguyên lý 5: Tìm hiểu vấn đề bản chất (nhìn nhận làm gì, không bận tâm làm thế nào).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1310,
+    questionText: 'Khi tiến hành kỹ thuật Phỏng vấn khách hàng để thu thập yêu cầu, bài giảng Chương 3 hướng dẫn cách thức thực hiện nào sau đây?',
+    options: [
+      'Chỉ đặt các câu hỏi đóng Có/Không theo phiếu cố định và cử một phân tích viên duy nhất làm việc độc lập.',
+      'Kết hợp câu hỏi đóng – mở ngắn gọn đúng trọng tâm, đi nhóm tối thiểu hai người để phân công hỏi và ghi chép.',
+      'Tránh chuẩn bị câu hỏi trước hoặc đọc tài liệu miền trước buổi gặp nhằm giữ góc nhìn hoàn toàn tự nhiên.',
+      'Trình bày sâu các thuật ngữ thiết kế cơ sở dữ liệu để định hướng khách hàng mô tả yêu cầu theo cấu trúc bảng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Các kỹ thuật thu thập yêu cầu):
-• Phỏng vấn (Đóng / Mở): trao đổi trực tiếp (bài giảng khuyên nhóm phỏng vấn nên có ≥ 2 người: 1 hỏi, 1 ghi chép quan sát).
-• Hội thảo có điều phối (Facilitated Workshop / FAST / JAD): đưa khách hàng & đội phát triển họp tập trung có người điều phối để chốt nhanh yêu cầu cơ sở.
-• Quan sát tại chỗ (Observation / Ethnography): phát hiện các thao tác thực tế ngầm định mà người dùng không kể hết khi phỏng vấn.
-• Phương pháp Delphi: lấy ý kiến chuyên gia ẩn danh qua nhiều vòng cho tới khi hội tụ đồng thuận khách quan!`
+    explanation: `💡 Kiến thức giáo trình (Slide Phỏng vấn khách hàng - SE3, trang 62-64):
+Hướng dẫn thực hành phỏng vấn trong bài giảng: chuẩn bị trước danh sách đối tượng và câu hỏi, tìm hiểu trước lĩnh vực của khách hàng, kết hợp câu hỏi đóng – mở ngắn gọn đúng trọng tâm, và tiến hành theo nhóm ít nhất 2 người (phân công hỏi và ghi chép).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1295,
+    questionText: 'Kỹ thuật thu thập yêu cầu nào lấy ý kiến từ một nhóm chuyên gia làm việc độc lập và ẩn danh qua nhiều vòng nhằm loại bỏ áp lực đám đông và đạt sự đồng thuận?',
+    options: [
+      'Phỏng vấn trực tiếp (Interview).',
+      'Quan sát hiện trường (Observation).',
+      'Hội thảo JAD (Joint Application Design).',
+      'Phương pháp chuyên gia Delphi.'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Phương pháp Delphi thu thập ý kiến và ước lượng từ các chuyên gia một cách độc lập, ẩn danh qua nhiều vòng tổng hợp phản hồi cho tới khi hội tụ về sự đồng thuận khách quan.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1280,
+    questionText: 'Tiêu chuẩn quốc tế hiện đại nào đã thay thế chuẩn IEEE 830-1993 để định hình quy trình và cấu trúc tài liệu đặc tả yêu cầu phần mềm (SRS)?',
+    options: [
+      'ISO/IEC/IEEE 29148.',
+      'ISO 9001.',
+      'IEEE 1016.',
+      'ISO/IEC 27001.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx):
+- ISO/IEC/IEEE 29148 là chuẩn quốc tế về Kỹ nghệ yêu cầu thay thế IEEE 830.
+- Phân biệt các phương án nhiễu: IEEE 1016 là chuẩn tài liệu Thiết kế phần mềm (SDD); ISO 9001 là hệ thống quản lý chất lượng chung; ISO/IEC 27001 là quản lý an toàn thông tin.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1265,
+    questionText: 'Theo cấu trúc chuẩn SRS (IEEE 830 / IEEE 29148), mục "Yêu cầu giao diện bên ngoài" (External Interface Requirements) đặc tả bốn loại giao diện nào?',
+    options: [
+      'Giao diện người dùng, giao diện phần cứng, giao diện phần mềm và giao diện truyền thông.',
+      'Giao diện màn hình chính, giao diện biểu mẫu nhập liệu, giao diện báo cáo và giao diện quản trị.',
+      'Giao diện cơ sở dữ liệu nội bộ, giao diện lớp nghiệp vụ, giao diện điều khiển và giao diện lưu trữ.',
+      'Giao diện dòng lệnh văn bản, giao diện đồ họa cửa sổ, giao diện cảm ứng và giao diện giọng nói.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 52):
+Mục 3 External Interface Requirements trên slide 52 gồm đúng 4 tiểu mục:
+- 3.1 User Interfaces (Giao diện người dùng)
+- 3.2 Hardware Interfaces (Giao diện phần cứng)
+- 3.3 Software Interfaces (Giao diện phần mềm)
+- 3.4 Communications Interfaces (Giao diện truyền thông/mạng).`
   },
   {
     difficulty: 'medium',
     difficultyRating: 1250,
-    questionText: 'Mục "Đặc điểm người dùng" (User Characteristics) trong Phần 2 của tài liệu SRS có vai trò phân tích trực tiếp nhất là gì?',
+    questionText: 'Yêu cầu "Hệ thống bắt buộc phát triển trên nền tảng Node.js và sử dụng hệ quản trị cơ sở dữ liệu PostgreSQL" thuộc phân mục nào trong tài liệu SRS?',
     options: [
-      'Lưu danh sách số điện thoại khách hàng để bộ phận kinh doanh gọi chào hàng.',
-      'Làm rõ trình độ chuyên môn, kỹ năng tin học, tần suất sử dụng và điều kiện làm việc của từng nhóm người dùng để làm cơ sở thiết kế giao diện (Usability) và các yêu cầu phi chức năng phù hợp.',
-      'Thay thế hoàn toàn cho sơ đồ cơ sở dữ liệu.',
-      'Quy định mức lương cho lập trình viên dự án.'
+      'Yêu cầu chức năng xử lý dữ liệu nghiệp vụ (Functional Requirements).',
+      'Yêu cầu phi chức năng về tính khả dụng (Usability Requirements).',
+      'Ràng buộc thiết kế và cài đặt hệ thống (Design and Implementation Constraints).',
+      'Giả định vận hành và sự phụ thuộc bên ngoài (Assumptions and Dependencies).'
     ],
-    correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi (Cấu trúc Phần 2 - Overall Description của SRS):
-Hiểu người dùng là chuyên gia CNTT dùng phím tắt hàng ngày hay người cao tuổi ít dùng máy tính sẽ quyết định trực tiếp các yêu cầu về độ dễ học, trợ giúp trực tuyến, phòng ngừa lỗi nhập liệu và giao diện UI/UX.`
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 18-19, 52):
+Việc ấn định bắt buộc ngôn ngữ lập trình, nền tảng công nghệ hoặc hệ quản trị CSDL giới hạn không gian lựa chọn của người thiết kế, thuộc mục Ràng buộc thiết kế và cài đặt (Design Constraints / Yêu cầu tiến trình - tổ chức).`
   },
   {
     difficulty: 'medium',
-    difficultyRating: 1230,
-    questionText: 'Trong 4 phát biểu dưới đây của một hệ thống quản lý bán hàng và quảng cáo (có dữ liệu tăng trưởng 100 MB/năm), phát biểu nào là một Yêu cầu CHỨC NĂNG (Functional Requirement)?',
+    difficultyRating: 1235,
+    questionText: 'Chọn phát biểu mô tả ĐÚNG một yêu cầu phi chức năng trong các lựa chọn sau:',
     options: [
-      'Hệ thống phải phản hồi mọi thao tác tìm kiếm khách hàng trong vòng tối đa 2 giây.',
-      'Hệ thống phải cho phép nhân viên kinh doanh nhập chi tiết chiến dịch quảng cáo và tự động tổng hợp báo cáo doanh thu hàng tháng theo từng phòng ban.',
-      'Hệ thống phải có dung lượng lưu trữ khởi tạo 500 MB và mở rộng đáp ứng mức tăng 100 MB mỗi năm.',
-      'Nhân viên sử dụng hệ thống mới phải giảm tối thiểu 50% tỷ lệ nhập sai so với quy trình giấy tờ cũ.'
+      'Hệ thống phải cho phép người sử dụng nhập thông tin chi tiết của khách hàng mới.',
+      'Hệ thống phải đọc và nhập được danh sách sản phẩm từ tập tin bảng tính Excel.',
+      'Hệ thống phải xuất báo cáo tổng hợp các chiến dịch quảng cáo theo từng khách hàng.',
+      'Hệ thống phải đảm bảo dung lượng lưu trữ ban đầu 500MB và mở rộng thêm 100MB mỗi năm.'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 14, 20):
+Ba phương án A, B, C đều mô tả các dịch vụ/chức năng xử lý thông tin nghiệp vụ (nhập liệu, đọc file Excel, xuất báo cáo -> Yêu cầu chức năng). Phương án D mô tả ràng buộc về không gian lưu trữ và khả năng mở rộng (Yêu cầu phi chức năng - nhánh Hiệu quả không gian).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1220,
+    questionText: 'Trong sơ đồ Use Case của hệ thống quản lý thư viện, "Thủ thư" luôn bắt buộc phải thực hiện thành công "Đăng nhập" mỗi khi thực hiện "Mượn sách". Mối quan hệ giữa "Mượn sách" và "Đăng nhập" được biểu diễn bằng quan hệ nào?',
+    options: [
+      'Mối quan hệ Include (Bao gồm).',
+      'Mối quan hệ Extend (Mở rộng).',
+      'Mối quan hệ Association (Kết hợp).',
+      'Mối quan hệ Generalization (Tổng quát hóa).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT):
+- Quan hệ <<include>> dùng khi ca sử dụng cơ sở ("Mượn sách") LUÔN LUÔN gọi và bao gồm hành vi của ca sử dụng dùng chung ("Đăng nhập").
+- Quan hệ <<extend>> chỉ dùng cho hành vi mở rộng TÙY CHỌN xảy ra khi thỏa điều kiện nhất định.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1210,
+    imageUrl: '/images/use_case_campaign_diagram.svg',
+    questionText: 'Quan sát lược đồ Use Case của Hệ thống Quản lý Chiến dịch trong hình đính kèm, phát biểu nào sau đây là SAI?',
+    options: [
+      '"Kiểm tra ngân quỹ chiến dịch" là use case mở rộng từ use case "In tóm tắt chiến dịch".',
+      '"Tìm kiếm chiến dịch theo tháng" là use case mở rộng từ use case "Tìm kiếm chiến dịch".',
+      '"Thống kê doanh thu chiến dịch theo quý" là use case cơ bản gắn trực tiếp với tác nhân.',
+      '"Quản lý chiến dịch" là use case cơ bản của hệ thống.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Lược đồ Use Case Quản lý Chiến dịch):
+Trên lược đồ Use Case:
+- Các Use Case cơ bản nối trực tiếp với Actor gồm: "Quản lý chiến dịch", "Tìm kiếm chiến dịch", "In tóm tắt chiến dịch" và "Thống kê doanh thu".
+- "Thống kê doanh thu chiến dịch theo quý" nối bằng mũi tên <<extend>> vào "Thống kê doanh thu", tức là Use Case MỞ RỘNG chứ không phải Use Case cơ bản -> Phát biểu C là SAI.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1200,
+    questionText: 'Trên nguyên tắc lý thuyết, tập hợp các yêu cầu chức năng trong tài liệu đặc tả cần thỏa mãn đồng thời hai tính chất cốt lõi nào?',
+    options: [
+      'Tính đầy đủ (mô tả hết dịch vụ người dùng cần) và Tính nhất quán (các yêu cầu không mâu thuẫn nhau).',
+      'Tính cô đọng (tối giản số lượng trang tài liệu) và Tính đóng gói (che giấu cấu trúc dữ liệu nội bộ).',
+      'Tính khả chuyển (độc lập hoàn toàn nền tảng máy đích) và Tính tái sử dụng (dùng chung cho nhiều dự án).',
+      'Tính tuyến tính (xử lý tuần tự từng yêu cầu một) và Tính bất biến (không thay đổi sau khi phê duyệt).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Yêu cầu chức năng - SE3, trang 16 & 86):
+Về nguyên tắc, đặc tả yêu cầu phải đạt:
+1. Tính đầy đủ (Completeness): mọi chức năng và dịch vụ người dùng cần đều phải được mô tả.
+2. Tính gắn bó / nhất quán (Consistency): các yêu cầu đặt ra không được mâu thuẫn, xung đột lẫn nhau.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1190,
+    questionText: 'Khi thẩm định yêu cầu (Requirements Validation), các tính chất trọng tâm cần đặt câu hỏi kiểm tra trên toàn bộ tài liệu yêu cầu là gì?',
+    options: [
+      'Hợp lệ, Nhất quán, Đầy đủ, Thực tế và Có thể kiểm tra được.',
+      'Đóng gói, Kế thừa, Đa hình, Trừu tượng hóa và Mô-đun hóa.',
+      'Đúng đắn, Bền vững, Thân thiện, Hiệu quả và Dễ ghép nối.',
+      'Tuần tự, Rẽ nhánh, Lặp hữu hạn, Đệ quy và Đồng bộ luồng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thẩm định yêu cầu - Kiểm tra các tính chất - SE3, trang 80 & 83):
+Thẩm định yêu cầu kiểm tra 5 câu hỏi/tính chất cốt lõi: (1) Hợp lệ - Validity (có đúng chức năng khách hàng thật sự cần không?), (2) Chắc chắn / Nhất quán - Consistency (có mâu thuẫn nhau không?), (3) Đầy đủ - Completeness, (4) Thực tế - Realism (công nghệ & ngân sách hiện tại làm được không?), và (5) Kiểm tra được - Verifiability.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1180,
+    questionText: 'Theo hướng dẫn viết yêu cầu bằng ngôn ngữ tự nhiên trong bài giảng Chương 3, quy ước dùng từ khóa nào được khuyến nghị để phân biệt mức độ bắt buộc của yêu cầu?',
+    options: [
+      'Dùng từ "phải" (shall) cho các yêu cầu bắt buộc và từ "nên" (should) cho các yêu cầu mong muốn.',
+      'Dùng từ "nên" (should) cho các yêu cầu bắt buộc và từ "có thể" (may) cho các yêu cầu cốt lõi.',
+      'Dùng các thuật ngữ cài đặt chuyên sâu của ngôn ngữ lập trình để tăng độ chính xác cho câu văn.',
+      'Lược bỏ phần giải thích lý do nghiệp vụ đi kèm để giữ cho từng câu yêu cầu ngắn nhất có thể.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Hướng dẫn viết yêu cầu - SE3, trang 49):
+5 quy tắc viết yêu cầu rõ ràng: dùng một định dạng tiêu chuẩn thống nhất; dùng ngôn ngữ nhất quán ("phải" cho yêu cầu bắt buộc, "nên" cho yêu cầu mong muốn); tô sáng phần chính; tránh dùng thuật ngữ máy tính khó hiểu; kèm lời giải thích lý do tại sao yêu cầu đó cần thiết.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1170,
+    questionText: 'Trong giai đoạn Phân tích yêu cầu, thuật ngữ "Độ lớn" (Volume) thường được dùng để mô tả thông số nào của hệ thống?',
+    options: [
+      'Tổng số máy trạm khách kết nối đồng thời vào hệ thống mạng nội bộ của đơn vị sử dụng.',
+      'Tổng dung lượng bộ nhớ đĩa cứng cần cấp phát cho tệp chương trình và các thư viện liên kết.',
+      'Tần suất và số lượng giao dịch, dữ liệu nghiệp vụ hệ thống phải xử lý trong một chu kỳ thời gian.',
+      'Tổng số điểm chức năng hoặc số dòng lệnh ước lượng để tính công sức lập trình toàn dự án.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Trong phân tích yêu cầu hệ thống, Độ lớn (Volume) biểu thị quy mô và tần suất xử lý nghiệp vụ trong một chu kỳ xác định (ví dụ số đơn hàng/ngày, số giao dịch/giây), làm căn cứ định cỡ kiến trúc và hiệu năng.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1160,
+    questionText: 'Ai là người chịu trách nhiệm chính trong việc thu thập, phân tích và biên soạn hoàn thiện Tài liệu đặc tả yêu cầu phần mềm (SRS)?',
+    options: [
+      'Người quản lý dự án phần mềm (Software Project Manager).',
+      'Phân tích viên hệ thống / nghiệp vụ (System / Business Analyst).',
+      'Kiến trúc sư quản trị cơ sở dữ liệu (Database Architect).',
+      'Trưởng nhóm kiểm thử chất lượng độc lập (QA Test Lead).'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Mẹo phân biệt cực nhanh Yêu cầu Chức năng vs Phi chức năng khi thi:
-• Yêu cầu CHỨC NĂNG: Trả lời "Hệ thống cung cấp dịch vụ/xử lý nghiệp vụ gì cho đầu vào cụ thể?" -> Nhập chi tiết chiến dịch, Thêm/Xem/Sửa/Xóa danh mục, Xuất báo cáo doanh thu!
-• Yêu cầu PHI CHỨC NĂNG: Ràng buộc về tốc độ (≤ 2 giây), dung lượng/khả năng mở rộng (500MB + 100MB/năm), độ tin cậy/tỷ lệ lỗi người dùng (giảm 50% lỗi), bảo mật phân quyền.`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - 6-3-2026.docx):
+Phân tích viên (System Analyst / Business Analyst) đóng vai trò cầu nối giữa miền nghiệp vụ của khách hàng và đội kỹ thuật, chịu trách nhiệm chính biên soạn tài liệu SRS.`
   },
 
   // ==================== EASY ====================
   {
     difficulty: 'easy',
-    difficultyRating: 1020,
-    questionText: 'Trong Công nghệ phần mềm, sản phẩm bàn giao chính thức quan trọng nhất kết thúc giai đoạn Phân tích yêu cầu là tài liệu nào và ai giữ vai trò chính biên soạn tài liệu đó?',
+    difficultyRating: 1050,
+    questionText: 'Trong ngành Công nghệ phần mềm, chữ viết tắt SRS là ký hiệu chuẩn của tài liệu nào?',
     options: [
-      'Tài liệu Đặc tả Yêu cầu Phần mềm — SRS (Software Requirements Specification), do Phân tích viên hệ thống / nghiệp vụ (System Analyst / BA) chủ trì biên soạn.',
-      'Tệp mã nguồn đã biên dịch, do Kiểm thử viên biên soạn.',
-      'Hợp đồng thuê máy chủ vật lý, do Quản trị mạng biên soạn.',
-      'Sách hướng dẫn cài đặt Windows, do Khách hàng biên soạn.'
+      'Software Requirements Specification (Đặc tả yêu cầu phần mềm).',
+      'System Resource Scheduling (Lập lịch tài nguyên hệ thống).',
+      'Software Release Standard (Tiêu chuẩn phát hành phần mềm).',
+      'Structured Routine Source (Mã nguồn thủ tục có cấu trúc).'
     ],
     correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide SE3):
-- SRS = Software Requirements Specification (Tài liệu đặc tả yêu cầu phần mềm).
-- Người viết chính: Phân tích viên (System Analyst / Business Analyst) phối hợp chặt chẽ với khách hàng.
-- Đối tượng sử dụng SRS: Khách hàng (xác nhận đúng nhu cầu), Đội thiết kế & lập trình (xây dựng hệ thống), Đội kiểm thử Tester (viết kịch bản kiểm thử hệ thống & nghiệm thu).`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3):
+SRS là viết tắt của Software Requirements Specification — Tài liệu đặc tả yêu cầu phần mềm, sản phẩm bàn giao quan trọng nhất của giai đoạn phân tích và đặc tả yêu cầu.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1030,
+    questionText: 'Khả năng theo dõi xuyên suốt vòng đời của một yêu cầu từ nguồn gốc nhu cầu người dùng đến mô-đun thiết kế, mã nguồn và ca kiểm thử được gọi là gì?',
+    options: [
+      'Tính nhất quán (Consistency).',
+      'Tính truy vết (Traceability).',
+      'Tính khả chuyển (Portability).',
+      'Tính đa hình (Polymorphism).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx):
+Tính truy vết (Traceability) cho phép liên kết hai chiều giữa yêu cầu gốc với thiết kế, mã nguồn và kịch bản kiểm thử để kiểm soát tác động khi thay đổi và đảm bảo không bỏ sót yêu cầu.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1010,
+    questionText: 'Hoạt động Thu thập yêu cầu (Requirements Elicitation) được hiểu cụ thể là quá trình nào sau đây?',
+    options: [
+      'Giao tiếp và làm việc với khách hàng, người dùng để khám phá và xác định yêu cầu của họ.',
+      'Ánh xạ mô hình dữ liệu thực thể liên kết sang cấu trúc bảng vật lý của hệ quản trị CSDL.',
+      'Thiết kế bộ dữ liệu kiểm thử hộp đen để đánh giá thời gian phản hồi thực tế của hệ thống.',
+      'Thiết lập quy trình kiểm soát phiên bản cấu hình cho các xuất phẩm bàn giao cuối dự án.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - 6-3-2026.docx):
+Thu thập/khơi gợi yêu cầu (Requirements Elicitation) là quá trình giao tiếp, khảo sát khách hàng và các bên liên quan để tìm hiểu miền ứng dụng, dịch vụ cần cung cấp và các ràng buộc vận hành.`
   },
   {
     difficulty: 'easy',
     difficultyRating: 990,
-    questionText: 'Quy trình Kỹ nghệ yêu cầu (Requirements Engineering) tiêu chuẩn gồm 4 giai đoạn chính diễn ra theo trình tự logic nào?',
+    questionText: 'Đâu là ví dụ chính xác nhất về một Yêu cầu chức năng (Functional Requirement)?',
     options: [
-      'Khảo sát / Thu thập yêu cầu → Phân tích & Thương lượng → Đặc tả yêu cầu (viết SRS) → Thẩm định / Kiểm chứng yêu cầu.',
-      'Viết mã nguồn → Kiểm thử đơn vị → Đặc tả yêu cầu → Khảo sát khách hàng.',
-      'Thẩm định yêu cầu → Đặc tả → Khảo sát → Bảo trì.',
-      'Thiết kế cơ sở dữ liệu → Vẽ giao diện → Định giá → Thanh lý.'
-    ],
-    correctAnswerIndex: 0,
-    explanation: `💡 Kiến thức cốt lõi (Slide Tiến trình phân tích yêu cầu - SE3):
-Trình tự 4 bước chuẩn (trong thực tế lặp xoắn ốc đan xen nhau):
-1. Khảo sát khả thi & Thu thập/Khơi gợi yêu cầu (Elicitation),
-2. Phân tích, phân loại & thương lượng yêu cầu (Analysis & Negotiation),
-3. Đặc tả tài liệu yêu cầu (Specification -> SRS),
-4. Thẩm định/Xác nhận yêu cầu (Validation) cùng các bên liên quan.`
-  },
-  {
-    difficulty: 'easy',
-    difficultyRating: 960,
-    questionText: 'Khả năng theo dõi xuyên suốt mối liên kết hai chiều của một yêu cầu từ nguồn gốc đề xuất của khách hàng → mục đặc tả trong SRS → mô-đun thiết kế/mã nguồn → ca kiểm thử tương ứng được gọi là tính chất gì?',
-    options: [
-      'Tính khả chuyển (Portability).',
-      'Tính truy vết yêu cầu (Requirements Traceability).',
-      'Tính đa hình (Polymorphism).',
-      'Tính đóng gói (Encapsulation).'
+      'Hệ thống phải phản hồi mọi thao tác tra cứu trong vòng không quá 2 giây.',
+      'Hệ thống cho phép người dùng thêm, xem, sửa, xóa thông tin danh mục học phần.',
+      'Mật khẩu người dùng lưu trong cơ sở dữ liệu phải được băm bằng thuật toán Bcrypt.',
+      'Hệ thống phải hoạt động ổn định trên cả hai trình duyệt Chrome và Safari.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức cốt lõi:
-Tính truy vết (Traceability — thường quản lý bằng Ma trận truy vết yêu cầu RTM) đảm bảo: (1) Không một yêu cầu nào trong SRS bị bỏ quên khi thiết kế/kiểm thử, và (2) Khi 1 yêu cầu thay đổi, biết ngay những mô-đun và test case nào bị ảnh hưởng!`
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 13-15):
+Thao tác thêm, xem, sửa, xóa dữ liệu nghiệp vụ mô tả trực tiếp dịch vụ/chức năng mà hệ thống cung cấp cho người dùng (Yêu cầu chức năng). Các phương án A (hiệu năng), C (bảo mật), D (tương thích/khả chuyển) đều là yêu cầu phi chức năng.`
   },
   {
     difficulty: 'easy',
-    difficultyRating: 930,
-    questionText: 'Tác vụ nào sau đây KHÔNG thuộc phạm vi của hoạt động Phân tích và Đặc tả yêu cầu phần mềm?',
+    difficultyRating: 970,
+    questionText: 'Mục nào sau đây KHÔNG nằm trong nội dung của tài liệu Đặc tả yêu cầu phần mềm (SRS)?',
     options: [
-      'Nhận diện vấn đề, làm rõ miền thông tin và mô hình hóa yêu cầu.',
-      'Thẩm định và xem xét tính nhất quán của yêu cầu với các bên liên quan.',
-      'Đặc tả chi tiết giải thuật xử lý nội bộ của từng hàm và định giá/tổng hợp mạch phần cứng.',
-      'Phân loại yêu cầu chức năng, phi chức năng và yêu cầu miền ứng dụng.'
+      'Sổ tay hướng dẫn thao tác từng bước cho người dùng cuối.',
+      'Mô tả tổng thể, ngữ cảnh và phạm vi của hệ thống phần mềm.',
+      'Đặc tả chi tiết các yêu cầu chức năng dịch vụ của hệ thống.',
+      'Các yêu cầu phi chức năng và ràng buộc giao diện bên ngoài.'
     ],
-    correctAnswerIndex: 2,
-    explanation: `💡 Kiến thức cốt lõi:
-Đặc tả giải thuật chi tiết thuộc về giai đoạn Thiết kế chi tiết (HOW), và định giá/tổng hợp không phải tác vụ kỹ thuật của phân tích yêu cầu phần mềm.`
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 51-52):
+SRS mô tả phạm vi, mô tả tổng thể, giao diện ngoài, yêu cầu chức năng và phi chức năng. Tài liệu hướng dẫn thao tác chi tiết cho người dùng cuối được tách riêng thành Sổ tay người dùng (User Manual).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 950,
+    questionText: 'Phát biểu nào sau đây là SAI khi nói về bản chất của quá trình thu thập yêu cầu phần mềm?',
+    options: [
+      'Yêu cầu của khách hàng ở giai đoạn đầu thường chưa rõ ràng và khó phát hiện đầy đủ ngay.',
+      'Yêu cầu phần mềm dễ phát sinh thay đổi trong quá trình phát triển do nghiệp vụ biến động.',
+      'Tập hợp các yêu cầu sau khi phân tích cần đảm bảo tính nhất quán, không mâu thuẫn nhau.',
+      'Khách hàng luôn xác định và diễn đạt chính xác mọi yêu cầu ngay từ buổi làm việc đầu tiên.'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 7, 39, 70):
+Khách hàng thường chỉ có ý tưởng mơ hồ, dùng thuật ngữ riêng của ngành mình và dễ nhầm lẫn giữa mong muốn với yêu cầu thực tế; do đó khẳng định "yêu cầu luôn được biết chính xác ngay từ đầu" là hoàn toàn SAI.`
   }
 ];
