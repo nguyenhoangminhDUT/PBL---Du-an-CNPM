@@ -110,6 +110,7 @@ class SubmitQuizUseCase {
         isCorrect,
         feedback,
         rubricScores,
+        imageUrl: q.imageUrl || null,
         explanation: q.explanation || ''
       });
     }

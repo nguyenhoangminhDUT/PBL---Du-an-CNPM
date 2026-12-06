@@ -34,14 +34,16 @@ class PostgresResultRepository extends IResultRepository {
       const res = await client.query(resultSql, resultParams);
       const savedResultRow = res.rows[0];
 
-      // Insert individual student answers
+      // Insert individual student answers in a single bulk query (prevents timeout on 100-300 question quizzes)
       if (Array.isArray(resultEntity.answers) && resultEntity.answers.length > 0) {
+        const ansValues = [];
+        const ansParams = [];
+        let pIdx = 1;
         for (const ans of resultEntity.answers) {
-          const ansSql = `
-            INSERT INTO student_answers (result_id, question_id, question_index, selected_answer_index, selected_answers, is_correct, feedback, rubric_scores, time_taken_seconds)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-          `;
-          await client.query(ansSql, [
+          ansValues.push(
+            `($${pIdx++}, $${pIdx++}, $${pIdx++}, $${pIdx++}, $${pIdx++}, $${pIdx++}, $${pIdx++}, $${pIdx++}, $${pIdx++})`
+          );
+          ansParams.push(
             savedResultRow.id,
             ans.questionId || null,
             ans.questionIndex,
@@ -51,8 +53,13 @@ class PostgresResultRepository extends IResultRepository {
             ans.feedback || '',
             ans.rubricScores ? JSON.stringify(ans.rubricScores) : null,
             ans.timeTaken || 0
-          ]);
+          );
         }
+        const ansSql = `
+          INSERT INTO student_answers (result_id, question_id, question_index, selected_answer_index, selected_answers, is_correct, feedback, rubric_scores, time_taken_seconds)
+          VALUES ${ansValues.join(', ')}
+        `;
+        await client.query(ansSql, ansParams);
       }
 
       await client.query('COMMIT');

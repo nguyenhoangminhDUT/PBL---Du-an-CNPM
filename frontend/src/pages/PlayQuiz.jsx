@@ -1024,7 +1024,8 @@ export default function PlayQuiz() {
   }, [isPracticeMode, displayQuestions, id, user?.id])
 
   const totalQuestions = activeQuestions.length
-  const currentQ = activeQuestions[currentIdx] || activeQuestions[0]
+  const safeCurrentIdx = totalQuestions > 0 ? Math.min(Math.max(0, currentIdx), totalQuestions - 1) : 0
+  const currentQ = activeQuestions[safeCurrentIdx] || activeQuestions[0]
   const questionTimeLimit = currentQ?.timeLimitSeconds || 30
 
   // Thống kê kết quả ôn tập trực tiếp (Practice Stats — hỗ trợ đa dạng loại câu hỏi)
@@ -1312,7 +1313,7 @@ export default function PlayQuiz() {
         e.preventDefault()
         const optIdx = parseInt(e.key, 10) - 1
         if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
-          if (currentQ.type === 'multiple_choice') {
+          if (currentQ.questionType === 'multiple_choice') {
             toggleOption(optIdx)
           } else {
             selectOption(optIdx)
@@ -1322,7 +1323,7 @@ export default function PlayQuiz() {
         e.preventDefault()
         const optIdx = key.charCodeAt(0) - 97
         if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
-          if (currentQ.type === 'multiple_choice') {
+          if (currentQ.questionType === 'multiple_choice') {
             toggleOption(optIdx)
           } else {
             selectOption(optIdx)
@@ -1529,18 +1530,23 @@ export default function PlayQuiz() {
     ? currentQ.options.findIndex(o => o.origOptIdx === rawAnswerForCurrent)
     : -1
   const isCurrentAnswered = isAnswerComplete(rawAnswerForCurrent)
-  const isCurrentCorrect = useMemo(() => {
-    if (!currentQ || !isCurrentAnswered) return false
+  let isCurrentCorrect = false
+  if (currentQ && isCurrentAnswered) {
     if (currentQ.questionType === 'multiple_choice') {
       const chosen = (Array.isArray(rawAnswerForCurrent) ? rawAnswerForCurrent : [rawAnswerForCurrent]).map(Number).sort((a, b) => a - b)
       const expected = (Array.isArray(currentQ.correctAnswers) ? currentQ.correctAnswers : [currentQ.correctAnswer]).map(Number).sort((a, b) => a - b)
-      return chosen.length === expected.length && chosen.every((v, i) => v === expected[i])
+      isCurrentCorrect = chosen.length === expected.length && chosen.every((v, i) => v === expected[i])
+    } else if (currentQ.questionType === 'fill_blank') {
+      const txt = String(rawAnswerForCurrent || '').trim().toLowerCase()
+      const kws = Array.isArray(currentQ.correctAnswers) ? currentQ.correctAnswers.map(k => String(k).trim().toLowerCase()) : []
+      isCurrentCorrect = kws.some(k => k && (txt === k || txt.includes(k)))
+    } else {
+      isCurrentCorrect = rawAnswerForCurrent === currentQ.correctAnswer
     }
-    return rawAnswerForCurrent === currentQ.correctAnswer
-  }, [currentQ, isCurrentAnswered, rawAnswerForCurrent])
+  }
   const showInstantFeedback = Boolean(isPracticeMode && !isAdaptive && instantPracticeFeedback && isCurrentAnswered)
-  const isCurrentFlagged = flags[currentIdx]
-  const isLastQuestion = currentIdx === totalQuestions - 1
+  const isCurrentFlagged = flags[safeCurrentIdx]
+  const isLastQuestion = safeCurrentIdx === totalQuestions - 1
 
   return (
     <div className={`min-h-[calc(100vh-4rem)] ${isPracticeMode ? 'select-text' : 'select-none'} transition-all duration-300 ${isFocusMode ? 'bg-slate-100 py-4 dark:bg-[var(--page-bg)]' : 'py-8'}`}>
@@ -1766,7 +1772,7 @@ export default function PlayQuiz() {
               </div>
             </div>
           ) : totalQuestions > 0 ? (
-            <ProgressBar current={currentIdx} total={totalQuestions} answeredCount={isPracticeMode ? practiceStats.answered : answeredCount} />
+            <ProgressBar current={safeCurrentIdx} total={totalQuestions} answeredCount={isPracticeMode ? practiceStats.answered : answeredCount} />
           ) : null}
         </div>
 
@@ -1915,12 +1921,12 @@ export default function PlayQuiz() {
               <div className="flex items-start justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-white/8">
                 <div className="flex items-center gap-3">
                   <span className="w-8 h-8 rounded-xl bg-brand-500/20 text-brand-600 dark:text-brand-400 font-bold font-display text-sm flex items-center justify-center border border-brand-500/30">
-                    {isAdaptive ? adaptiveStep : (currentIdx + 1)}
+                    {isAdaptive ? adaptiveStep : (safeCurrentIdx + 1)}
                   </span>
                   <div>
                     <div className="flex items-center gap-2 flex-wrap">
                       <span className="text-xs text-slate-500 dark:text-white/40 font-medium uppercase tracking-wider">
-                        {isAdaptive ? `Bước thích ứng ${adaptiveStep}` : `Câu hỏi ${currentIdx + 1} / ${totalQuestions}`}
+                        {isAdaptive ? `Bước thích ứng ${adaptiveStep}` : `Câu hỏi ${safeCurrentIdx + 1} / ${totalQuestions}`}
                       </span>
                       {currentQ?.difficulty && (
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
