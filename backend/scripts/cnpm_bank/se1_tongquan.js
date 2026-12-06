@@ -466,5 +466,202 @@ Slide 4 đối chiếu rõ Chương trình nhỏ (1 người làm, người dùn
     correctAnswerIndex: 1,
     explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT):
 Hoạt động Đặc tả (xác định đúng bài toán cần giải quyết) và Thiết kế (xây dựng cấu trúc giải pháp vững chắc) là hai hoạt động nền tảng quyết định sự thành bại và chất lượng lâu dài của phần mềm.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1160,
+    questionText: 'Khi thực hiện mô hình hóa dữ liệu (Data Modeling) ở giai đoạn Phân tích hệ thống, đặc tính nào là cần thiết nhất để giúp nhà thiết kế nắm bắt bản chất dữ liệu?',
+    options: [
+      'Có định hướng lịch trình thời gian cụ thể.',
+      'Có giá trị ràng buộc pháp lý thương mại.',
+      'Tính mô tả trừu tượng độc lập cài đặt vật lý.',
+      'Chỉ biểu diễn bằng địa chỉ ô nhớ phần cứng.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Ở bước phân tích, mô hình hóa dữ liệu cần có "tính mô tả trừu tượng" để tập trung làm rõ bản chất thông tin, cấu trúc thực thể và mối quan hệ nghiệp vụ mà chưa bị chi phối bởi chi tiết lưu trữ vật lý trên đĩa.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1085,
+    questionText: 'Thuật ngữ "Khủng hoảng phần mềm" (Software Crisis) xuất hiện từ cuối thập niên 1960 dùng để phản ánh thực trạng nào sau đây?',
+    options: [
+      'Các dự án phần mềm thường xuyên trễ hạn, vượt ngân sách, nhiều lỗi, không đáp ứng đúng yêu cầu và rất khó bảo trì.',
+      'Các nhà sản xuất phần cứng ngừng chế tạo máy tính điện tử làm thiếu thiết bị chạy chương trình ứng dụng.',
+      'Số lượng lập trình viên trên thế giới quá đông dẫn tới dư thừa phần mềm chất lượng cao không có người mua.',
+      'Tất cả các ngôn ngữ lập trình bậc cao đều bị cấm sử dụng để quay về viết mã nhị phân trực tiếp.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Khủng hoảng phần mềm - SE1, trang 5-7):
+Khủng hoảng phần mềm nổ ra từ những năm 1960 khi độ phức tạp phần mềm vượt quá cách làm thủ công cá nhân, dẫn đến hàng loạt dự án chậm tiến độ, đội chi phí gấp nhiều lần, độ tin cậy thấp, sai nhu cầu thực tế và gần như không thể bảo trì.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1070,
+    questionText: 'Nguyên nhân sâu xa nào dẫn đến cuộc khủng hoảng phần mềm được phân tích trong bài giảng Chương 1?',
+    options: [
+      'Phần cứng phát triển nhanh làm quy mô, độ phức tạp phần mềm vượt quá lối sản xuất thủ công cá nhân.',
+      'Năng lực xử lý của máy tính suy giảm khiến các giải thuật tính toán cơ bản không thể vận hành kịp.',
+      'Các tổ chức doanh nghiệp ngừng đầu tư tự động hóa quy trình quản lý nghiệp vụ trên hệ thống máy tính.',
+      'Việc áp dụng quá chặt chẽ các phương pháp đặc tả hình thức làm tê liệt hoàn toàn hoạt động lập trình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên nhân khủng hoảng phần mềm - SE1, trang 8-9):
+Sự phát triển bùng nổ của phần cứng làm xuất hiện nhu cầu xây dựng những hệ thống phần mềm đồ sộ, phức tạp hơn rất nhiều, trong khi kỹ thuật sản xuất phần mềm vẫn giữ lối lập trình tự phát cá nhân thiếu quy trình, phương pháp và công cụ công nghệ.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1055,
+    questionText: 'Xét về bản chất chế tạo và vận hành, điểm khác biệt cơ bản giữa Phần mềm và Phần cứng là gì?',
+    options: [
+      'Phần mềm được phát triển sáng tạo trí tuệ thay vì chế tạo dây chuyền và không hao mòn cơ học.',
+      'Phần mềm chịu sự mài mòn vật lý nhanh hơn linh kiện điện tử nhưng dễ thay thế phụ tùng chuẩn hơn.',
+      'Phần mềm và phần cứng đều được lắp ráp hàng loạt từ cùng một danh mục chi tiết tiêu chuẩn hóa sẵn.',
+      'Phần mềm sau khi đóng gói xuất phẩm thì giữ nguyên chất lượng vĩnh viễn không cần bảo trì nâng cấp.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Đặc trưng của phần mềm - SE1, trang 15 & 26):
+Phần mềm là sản phẩm logic được kỹ nghệ/phát triển (engineered/developed) bằng lao động trí óc chứ không sản xuất dây chuyền công nghiệp truyền thống; phần mềm không bị "mòn" vật lý (wear out) như phần cứng nhưng bị thoái hóa dần qua các lần sửa đổi nâng cấp.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1040,
+    questionText: 'Hệ điều hành, trình biên dịch ngôn ngữ và các trình điều khiển thiết bị (device drivers) được xếp vào nhóm phần mềm nào?',
+    options: [
+      'Phần mềm hệ thống (System software).',
+      'Phần mềm nghiệp vụ quản lý (Business software).',
+      'Phần mềm trí tuệ nhân tạo (AI software).',
+      'Phần mềm giải trí cá nhân (Entertainment software).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại phần mềm - SE1, trang 17):
+Phần mềm hệ thống là tập hợp các chương trình được viết nhằm phục vụ trực tiếp cho các chương trình khác và quản lý tài nguyên phần cứng máy tính (tiêu biểu: hệ điều hành, trình biên dịch, trình điều khiển thiết bị).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1020,
+    questionText: 'Các ứng dụng soạn thảo văn bản, bảng tính điện tử, đồ họa cá nhân và quản lý tài chính gia đình thuộc phân loại phần mềm nào?',
+    options: [
+      'Phần mềm máy tính cá nhân (Personal computer software).',
+      'Phần mềm nhúng điều khiển vi mạch (Embedded software).',
+      'Phần mềm điều khiển thời gian thực cứng (Hard real-time).',
+      'Phần mềm hệ thống nhân hệ điều hành (Kernel software).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại phần mềm - SE1, trang 19):
+Các chương trình phục vụ trực tiếp nhu cầu làm việc và tiện ích đơn lẻ hàng ngày của người dùng cá nhân như xử lý văn bản, bảng tính, đồ họa, giải trí thuộc nhóm Phần mềm máy tính cá nhân (PC software).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1000,
+    questionText: 'Trong các tiêu chí chất lượng phần mềm của bài giảng Chương 1, "Tính hiệu quả" (Efficiency) phản ánh đặc điểm nào của hệ thống?',
+    options: [
+      'Mức độ sử dụng hợp lý, tiết kiệm các tài nguyên máy tính như thời gian xử lý CPU, bộ nhớ và băng thông.',
+      'Mức độ dễ dàng chuyển đổi giao diện phần mềm sang nhiều ngôn ngữ quốc gia khác nhau trên thế giới.',
+      'Khả năng cho phép lập trình viên tái sử dụng nguyên vẹn các lớp đối tượng trong nhiều dự án tiếp theo.',
+      'Tỷ lệ phần trăm các yêu cầu của khách hàng được viết bằng ký pháp toán học hình thức trong tài liệu SRS.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chất lượng phần mềm - SE1, trang 22):
+Tính hiệu quả (Efficiency) đánh giá khả năng phần mềm thực hiện công việc với mức tiêu hao tài nguyên phần cứng tối ưu (thời gian đáp ứng/xử lý CPU, dung lượng bộ nhớ trong, dung lượng lưu trữ đĩa và đường truyền).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 985,
+    questionText: 'Tiêu chí chất lượng "Tính tin cậy" (Reliability) của phần mềm được hiểu cơ bản là gì?',
+    options: [
+      'Khả năng phần mềm vận hành ổn định không xảy ra hỏng hóc trong điều kiện và khoảng thời gian xác định.',
+      'Khả năng chuyển đổi mã nguồn sang vận hành trên nền tảng phần cứng mới mà không cần chỉnh sửa cài đặt.',
+      'Khả năng phối hợp và trao đổi dữ liệu trực tiếp với các hệ thống phần mềm độc lập của nhà cung cấp khác.',
+      'Mức độ tiết kiệm tối đa dung lượng bộ nhớ trong và thời gian xử lý của vi xử lý khi thực thi tác vụ.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chất lượng phần mềm - SE1, trang 21):
+Tính tin cậy (Reliability) phản ánh mức độ đáng tin của hệ thống khi vận hành thực tế — thường được biểu thị qua xác suất hoạt động không gặp sự cố (failure-free) trong môi trường và khoảng thời gian xác định.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 965,
+    questionText: 'Trong các tiêu chí chất lượng phần mềm, "Tính tái sử dụng" (Reusability) mang ý nghĩa gì?',
+    options: [
+      'Khả năng đem toàn bộ hoặc các thành phần của phần mềm đã xây dựng ứng dụng lại vào các hệ thống, dự án mới.',
+      'Khả năng cho phép nhiều người dùng cuối đăng nhập cùng một tài khoản quản trị tại cùng một thời điểm.',
+      'Khả năng tự động khôi phục dữ liệu từ bản sao lưu sau khi ổ cứng máy chủ gặp sự cố mất điện đột ngột.',
+      'Khả năng cho phép khách hàng sử dụng lại phần cứng máy tính cũ mà không cần nâng cấp dung lượng bộ nhớ.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chất lượng phần mềm - SE1, trang 23 & Đề thi chuẩn DUT):
+Tính tái sử dụng (Reusability) là khả năng các mô-đun/thành phần phần mềm được thiết kế chuẩn hóa để có thể dùng lại trong nhiều ứng dụng khác nhau, giúp tiết kiệm công sức, giảm giá thành và nâng cao độ tin cậy.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 945,
+    questionText: 'Theo bài giảng Chương 1, sự phân biệt giữa "Chất lượng bên ngoài" và "Chất lượng bên trong" của phần mềm là gì?',
+    options: [
+      'Chất lượng bên ngoài là đặc tính người dùng trực tiếp cảm nhận được; chất lượng bên trong là cấu trúc mã và thiết kế kỹ sư nhìn thấy.',
+      'Chất lượng bên ngoài đo bằng số dòng lệnh mã nguồn; chất lượng bên trong đo bằng giá bán thương mại của sản phẩm trên thị trường.',
+      'Chất lượng bên ngoài chỉ áp dụng cho tài liệu hướng dẫn; chất lượng bên trong chỉ áp dụng cho thiết bị phần cứng máy chủ.',
+      'Chất lượng bên ngoài do lập trình viên tự đánh giá; chất lượng bên trong do bộ phận tiếp thị khách hàng kiểm tra.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chất lượng phần mềm - SE1, trang 21-24):
+- Chất lượng bên ngoài (External quality): người sử dụng quan sát/trải nghiệm trực tiếp (tính đúng đắn, tin cậy, thân thiện, tốc độ phản hồi...).
+- Chất lượng bên trong (Internal quality): đội ngũ kỹ sư phát triển quan tâm (tính mô-đun, dễ đọc, cấu trúc sạch, dễ hiểu...) và chính chất lượng bên trong tốt là nền tảng đảm bảo chất lượng bên ngoài bền vững.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 930,
+    questionText: 'Nguyên tắc "Chia nhỏ mối quan tâm" (Separation of concerns) trong 7 nguyên tắc cơ bản của Công nghệ phần mềm có nội dung là gì?',
+    options: [
+      'Tách một vấn đề lớn phức tạp thành các khía cạnh hoặc phần nhỏ hơn độc lập tương đối để dễ nắm bắt và giải quyết.',
+      'Gộp tất cả các yêu cầu chức năng, hiệu năng và bảo mật vào chung một mô-đun duy nhất để kiểm soát tập trung.',
+      'Bắt buộc mỗi thành viên trong dự án làm việc hoàn toàn cô lập và không trao đổi tài liệu thiết kế với nhau.',
+      'Chỉ tập trung giải quyết giao diện đồ họa đẹp mắt mà bỏ qua các yêu cầu về độ tin cậy và an toàn dữ liệu.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc Chia nhỏ - SE1, trang 34):
+Chia nhỏ (Separation of concerns) giúp làm chủ độ phức tạp bằng cách tách rời các khía cạnh khác nhau của bài toán (theo thời gian thành các pha, theo chất lượng riêng biệt, theo góc nhìn dữ liệu/chức năng, hoặc theo thành phần hệ thống) để xử lý từng mặt rõ ràng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 920,
+    questionText: 'Nguyên tắc "Trừu tượng hóa" (Abstraction) trong Công nghệ phần mềm giúp kỹ sư xử lý bài toán phức tạp bằng cách nào?',
+    options: [
+      'Tập trung vào đặc điểm bản chất cốt lõi của đối tượng và tạm bỏ qua các chi tiết cài đặt thứ yếu.',
+      'Mô tả đầy đủ mọi dòng lệnh cài đặt chi tiết ngay từ buổi khảo sát yêu cầu đầu tiên với khách hàng.',
+      'Biến đổi trực tiếp toàn bộ sơ đồ kiến trúc mức cao thành mã nhị phân lưu trữ trong bộ nhớ máy đích.',
+      'Cắt bỏ các yêu cầu nghiệp vụ phức tạp ra khỏi phạm vi dự án để giảm chi phí kiểm thử hệ thống.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Nguyên tắc Trừu tượng - SE1, trang 36):
+Trừu tượng hóa (Abstraction) là công cụ tư duy cốt lõi giúp con người chế ngự độ phức tạp bằng cách khái quát hóa các thuộc tính chung, quan trọng nhất phù hợp với góc nhìn hiện hành và ẩn đi các chi tiết cụ thể chưa cần xét đến.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 910,
+    questionText: 'Ba yếu tố đặc trưng hợp thành nền tảng của Công nghệ phần mềm (ba lớp trụ cột kỹ nghệ) được trình bày ở cuối Chương 1 là gì?',
+    options: [
+      'Các thủ tục (Procedures), Các phương pháp (Methods) và Các công cụ (Tools).',
+      'Phần cứng máy chủ (Hardware), Mạng viễn thông (Network) và Nguồn điện (Power).',
+      'Khách hàng đặt hàng (Customer), Nhà đầu tư vốn (Sponsor) và Đại lý phân phối (Dealer).',
+      'Biến cục bộ (Variables), Hàm toán học (Functions) và Con trỏ bộ nhớ (Pointers).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các đặc trưng cơ bản của CNPM - SE1, trang 40-44):
+Công nghệ phần mềm kết hợp chặt chẽ 3 yếu tố nền tảng: Thủ tục (chất keo quản lý gắn kết các pha và mốc bàn giao), Phương pháp (cách thức kỹ thuật "làm thế nào" để phân tích, thiết kế, mã hóa, kiểm thử) và Công cụ (CASE hỗ trợ tự động/bán tự động cho phương pháp và thủ tục).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 900,
+    questionText: 'Tính khả thi của một dự án phát triển phần mềm được đánh giá tổng hợp dựa trên nhóm yếu tố cốt lõi nào sau đây?',
+    options: [
+      'Kỹ năng lập trình cá nhân và sở thích công nghệ riêng của trưởng nhóm.',
+      'Công nghệ kỹ thuật, tài chính kinh tế, thời gian và nguồn lực vận hành.',
+      'Chiến dịch quảng bá thương hiệu và mẫu mã bao bì đóng gói sản phẩm.',
+      'Số lượng dòng chú thích trong mã nguồn và kích thước phông chữ giao diện.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE3 trang 58):
+Xác định tính khả thi (Feasibility Study) luôn xét trên các khía cạnh: Công nghệ/Kỹ thuật (có làm được không?), Tài chính/Kinh tế (chi phí có hợp lý so với lợi ích không?), cùng Thời gian và Tài nguyên vận hành thực tế của tổ chức.`
   }
 ];

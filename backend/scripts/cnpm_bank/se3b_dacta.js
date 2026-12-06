@@ -367,5 +367,149 @@ Giai đoạn Phân tích chỉ mô tả hệ thống cần làm gì (WHAT). Đ�
     correctAnswerIndex: 0,
     explanation: `💡 Kiến thức giáo trình (Slide Mạng Petri - SE3b, trang 67-68):
 Ký hiệu đồ họa chuẩn của Mạng Petri gồm: các nút / vị trí (Places - ký hiệu hình tròn O), các chuyển tiếp (Transitions - ký hiệu hình vuông/chữ nhật □), các cung có hướng nối giữa nút với chuyển tiếp (→), và các thẻ đánh dấu trạng thái (Tokens - chấm tròn đặc ● đặt trong nút).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1180,
+    questionText: 'Hạn chế cơ bản của Sơ đồ phân rã chức năng (FDD) khiến phân tích viên cần kết hợp thêm Sơ đồ luồng dữ liệu (DFD) là gì?',
+    options: [
+      'FDD chỉ thể hiện cây phân cấp chức năng tĩnh mà chưa mô tả được dữ liệu trao đổi giữa các chức năng.',
+      'FDD chỉ mô hình hóa các kho dữ liệu vật lý mà không biểu diễn được danh mục các chức năng nghiệp vụ.',
+      'FDD đòi hỏi viết hệ phương trình tiên đề đại số phức tạp khiến khách hàng khó đọc hiểu và thẩm định.',
+      'FDD chỉ dùng để kiểm thử hộp trắng luồng điều khiển chứ không áp dụng ở giai đoạn phân tích yêu cầu.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Sơ đồ phân rã chức năng FDD & DFD - SE3b, trang 16-18):
+FDD cho cái nhìn phân cấp từ trên xuống rất rõ về danh mục chức năng của hệ thống, nhưng hoàn toàn chưa chỉ ra thông tin đầu vào/đầu ra và sự trao đổi dữ liệu giữa các chức năng — khía cạnh này được bổ sung trực tiếp bởi sơ đồ DFD.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1080,
+    questionText: 'Khái niệm "Đặc tả" (Specification) trong Công nghệ phần mềm được định nghĩa cơ bản là gì?',
+    options: [
+      'Là sự mô tả chính xác, rõ ràng các dịch vụ, tính chất hoặc ràng buộc của đối tượng cần xây dựng (nhấn mạnh làm gì).',
+      'Là quá trình biên dịch mã nguồn ngôn ngữ bậc cao thành tệp thực thi nhị phân chạy trực tiếp trên phần cứng.',
+      'Là hoạt động theo dõi và sửa chữa các lỗi phát sinh sau khi phần mềm đã bàn giao cho khách hàng vận hành.',
+      'Là bảng chấm công theo dõi số giờ làm việc thực tế hàng tuần của từng lập trình viên trong nhóm dự án.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Khái niệm đặc tả - SE3b, trang 2-3):
+Đặc tả là bản mô tả chính xác, súc tích về chức năng, hành vi hoặc thuộc tính mà hệ thống/thành phần cần đạt được ("làm cái gì" - WHAT), tách biệt khỏi chi tiết cài đặt bên trong ("làm thế nào" - HOW).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1060,
+    questionText: 'Cách diễn đạt yêu cầu bằng văn bản ngôn ngữ tự nhiên thông thường (như tiếng Việt, tiếng Anh) không theo ký pháp toán học thuộc loại đặc tả nào?',
+    options: [
+      'Đặc tả phi hình thức (Informal specification).',
+      'Đặc tả hình thức đại số (Formal algebraic specification).',
+      'Đặc tả mạng Petri đồng bộ (Petri net specification).',
+      'Đặc tả máy trạng thái hữu hạn (FSM specification).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại kỹ thuật đặc tả - SE3b, trang 10):
+Đặc tả phi hình thức (Informal specification) sử dụng ngôn ngữ tự nhiên tự do: ưu điểm là tự nhiên, gần gũi với khách hàng và người dùng cuối, nhưng hạn chế là dễ đa nghĩa, nhập nhằng và khó kiểm tra tự động.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1040,
+    questionText: 'Nhóm các công cụ nào sau đây đều thuộc nhóm Kỹ thuật đặc tả hình thức (Formal specification) dựa trên cơ sở toán học?',
+    options: [
+      'Máy trạng thái hữu hạn (FSM), Mạng Petri, Điều kiện trước/sau và Kiểu trừu tượng (ADT).',
+      'Văn bản mô tả tự do, Phỏng vấn mở, Bảng câu hỏi khảo sát và Quan sát hiện trường.',
+      'Biểu đồ thanh ngang Gantt, Sơ đồ phân rã công việc WBS và Hồ sơ biên bản họp dự án.',
+      'Giao diện dòng lệnh CLI, Giao diện đồ họa GUI và Bảng hướng dẫn sử dụng cuối dự án.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các kỹ thuật đặc tả hình thức - SE3b, trang 12 & 40-74):
+Các phương pháp đặc tả hình thức trong bài giảng SE3b gồm: Máy trạng thái hữu hạn (FSM), Mạng Petri, Logic vị từ (Điều kiện trước / Điều kiện sau), Kiểu dữ liệu trừu tượng (ADT) và ngôn ngữ Z.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1015,
+    questionText: 'Trong Sơ đồ luồng dữ liệu (DFD), thành phần "Thực thể ngoài / Tác nhân" và "Kho dữ liệu" đóng vai trò gì?',
+    options: [
+      'Thực thể ngoài là nguồn phát hoặc đích nhận thông tin ngoài hệ thống; Kho dữ liệu là nơi lưu giữ dữ liệu tĩnh trong hệ thống.',
+      'Thực thể ngoài là hàm biến đổi dữ liệu nội bộ; Kho dữ liệu là mũi tên truyền thông điệp trực tiếp giữa hai người dùng.',
+      'Thực thể ngoài là biến cục bộ trong bộ nhớ đệm; Kho dữ liệu là bộ vi xử lý thực hiện các phép tính số học.',
+      'Thực thể ngoài và Kho dữ liệu đều biểu diễn các điều kiện rẽ nhánh đúng/sai của thuật toán bên trong một hàm.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các thành tố của DFD - SE3b, trang 20):
+- Thực thể ngoài / Tác nhân (External entity): đối tượng nằm ngoài phạm vi phần mềm (khách hàng, phòng ban, hệ thống ngoài) gửi dữ liệu vào hoặc nhận kết quả ra.
+- Kho dữ liệu (Data store): nơi lưu trữ thông tin lâu dài hoặc tạm thời để các quá trình xử lý đọc/ghi.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 995,
+    questionText: 'Trong Mô hình thực thể - quan hệ (ERD), ba loại bản số liên kết (cardinality) cơ bản giữa hai thực thể bao gồm những loại nào?',
+    options: [
+      'Quan hệ một – một (1:1), một – nhiều (1:n) và nhiều – nhiều (n:n).',
+      'Quan hệ tuần tự, quan hệ rẽ nhánh điều kiện và quan hệ lặp vô hạn.',
+      'Quan hệ biên dịch tĩnh, quan hệ liên kết động và quan hệ thông dịch.',
+      'Quan hệ mức ngữ cảnh, quan hệ mức đỉnh và quan hệ mức lộ trình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình thực thể quan hệ ERD - SE3b, trang 27):
+Bản số (tỷ số liên kết) trong ERD phản ánh số lượng cá thể thực thể này có thể tham gia liên kết với thực thể kia, gồm 3 dạng cơ bản: một – một (1:1), một – nhiều (1:n) và nhiều – nhiều (n:n).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 975,
+    questionText: 'Trong Mô hình thực thể - quan hệ (ERD), "Thuộc tính khóa" (thuộc tính định danh, thường được gạch chân) có vai trò gì?',
+    options: [
+      'Dùng để phân biệt duy nhất từng cá thể thực thể trong cùng một tập thực thể mà không trùng lặp.',
+      'Dùng để biểu diễn thứ tự thời gian kích hoạt các chuyển tiếp sự kiện bên trong mô hình mạng Petri.',
+      'Dùng để quy định định dạng phông chữ và màu sắc hiển thị của biểu mẫu trên giao diện người dùng.',
+      'Dùng để ước lượng độ phức tạp đường dẫn cơ sở của các hàm xử lý truy vấn trong giai đoạn kiểm thử.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình thực thể quan hệ ERD - SE3b, trang 26):
+Mỗi tập thực thể trong ERD cần có thuộc tính định danh (khóa - key attribute, ví dụ MaSV của SinhVien) mang giá trị duy nhất cho từng thực thể để nhận diện chính xác không nhầm lẫn.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 945,
+    questionText: 'Mục đích chính của việc xây dựng "Từ điển dữ liệu" (Data Dictionary) đi kèm với các sơ đồ DFD và ERD là gì?',
+    options: [
+      'Định nghĩa tập trung, thống nhất ý nghĩa, cấu trúc và định dạng của mọi phần tử dữ liệu để tránh hiểu nhầm.',
+      'Thay thế hoàn toàn cho trình biên dịch ngôn ngữ lập trình khi chuyển đổi mã nguồn sang mã máy thực thi.',
+      'Tự động kiểm tra băng thông đường truyền mạng và phân tải kết nối giữa các máy chủ cơ sở dữ liệu.',
+      'Ghi nhận nhật ký chấm công và phân bổ kinh phí dự phòng cho các thành viên trong nhóm phát triển.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Từ điển dữ liệu - SE3b, trang 30):
+Trên sơ đồ DFD/ERD chỉ ghi tên ngắn gọn của luồng dữ liệu, kho dữ liệu hoặc thực thể; Từ điển dữ liệu là danh mục chuẩn hóa giải thích chi tiết cấu trúc, kiểu, miền giá trị và nơi sử dụng của từng tên dữ liệu đó.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 925,
+    questionText: 'Trong bảng ký pháp chuẩn của Từ điển dữ liệu (BNF mở rộng), dấu cộng "+" và cặp dấu sao "* ... *" lần lượt mang ý nghĩa gì?',
+    options: [
+      'Dấu "+" biểu thị phép nối kết (và / bao gồm nối tiếp); cặp dấu "* ... *" dùng để ghi lời chú thích giải thích.',
+      'Dấu "+" biểu thị phép lặp vô hạn lần; cặp dấu "* ... *" biểu thị lựa chọn một trong hai phương án loại trừ.',
+      'Dấu "+" biểu thị thành phần tùy chọn không bắt buộc; cặp dấu "* ... *" biểu thị khóa chính của bảng dữ liệu.',
+      'Cả dấu "+" và cặp dấu "* ... *" đều chỉ biểu thị phép nhân và phép cộng số học giữa hai biến kiểu số thực.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các ký pháp Từ điển dữ liệu - SE3b, trang 31):
+- "=" : được định nghĩa là;
+- "+" : nối kết hai thành phần dữ liệu đi liền nhau (ví dụ HoTen = Ho + TenDem + Ten);
+- "( )" : tùy chọn; "{ }" : lặp lại; "[ | ]" : lựa chọn một;
+- "* ... *" : lời chú thích giải nghĩa cho phần tử dữ liệu.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 905,
+    questionText: 'Trong tài liệu Đặc tả yêu cầu phần mềm (SRS), loại hình đặc tả nội dung nào đóng vai trò trung tâm và được sử dụng phổ biến nhất?',
+    options: [
+      'Đặc tả mã nhị phân của bộ vi xử lý.',
+      'Đặc tả chức năng của hệ thống.',
+      'Đặc tả sơ đồ mạch điện phần cứng.',
+      'Đặc tả lịch trình nghỉ lễ của dự án.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 2 & Slide SE3/SE3b):
+Phần trọng tâm phổ biến nhất của mọi tài liệu SRS là **Đặc tả chức năng** — mô tả rõ ràng toàn bộ các chức năng, dịch vụ mà hệ thống phải thực hiện cho người dùng (bên cạnh các sơ đồ bổ trợ và ràng buộc phi chức năng).`
   }
 ];

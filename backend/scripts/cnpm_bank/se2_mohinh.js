@@ -413,5 +413,193 @@ Kiến trúc/mô hình dựa trên thành phần (Component-based architecture /
     correctAnswerIndex: 0,
     explanation: `💡 Kiến thức giáo trình (Slide Mã hóa và gỡ rối - SE2, trang 11):
 Slide 11 lưu ý rõ: Mã hóa không đơn thuần chỉ là gõ lệnh lập trình, mà còn bao gồm viết tài liệu, chèn kiểm tra bất biến (insertions/invariants), tuân thủ chuẩn lập trình (coding standards), lập trình theo cặp (pair programming), sử dụng công cụ và quản lý phiên bản.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1170,
+    questionText: 'Ba loại hình Bảo trì phần mềm (Software Maintenance) cơ bản sau khi bàn giao hệ thống bao gồm những loại nào?',
+    options: [
+      'Bảo trì hiệu chỉnh (sửa lỗi), Bảo trì thích nghi (môi trường mới) và Bảo trì hoàn thiện (nâng cấp).',
+      'Bảo trì phần cứng máy chủ, Bảo trì hạ tầng mạng truyền thông và Bảo trì hệ thống lưu trữ dự phòng.',
+      'Bảo trì đặc tả ngữ cảnh, Bảo trì kế hoạch đấu thầu ban đầu và Bảo trì hồ sơ nghiệm thu khả thi.',
+      'Bảo trì kiểm thử đơn vị, Bảo trì tích hợp từ trên xuống và Bảo trì kiểm thử đột biến mã nguồn.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Bảo trì phần mềm - SE2, trang 13-14):
+Hoạt động bảo trì sau chuyển giao gồm 3 loại chính:
+1. Bảo trì hiệu chỉnh (Corrective maintenance): sửa các lỗi phát sinh trong quá trình sử dụng.
+2. Bảo trì thích nghi (Adaptive maintenance): điều chỉnh phần mềm tương thích khi môi trường phần cứng, hệ điều hành, luật lệ thay đổi.
+3. Bảo trì hoàn thiện / nâng cấp (Perfective maintenance): cải tiến hiệu năng hoặc bổ sung các yêu cầu chức năng mới của người dùng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1085,
+    questionText: 'Khái niệm "Mô hình tiến trình phần mềm" (Software Process Model) được định nghĩa như thế nào trong Công nghệ phần mềm?',
+    options: [
+      'Biểu diễn trừu tượng của quy trình phát triển xác định các hoạt động, sản phẩm bàn giao và vai trò con người.',
+      'Sơ đồ kiến trúc vật lý phân bổ các tiến trình phần mềm lên hệ thống máy chủ và thiết bị mạng doanh nghiệp.',
+      'Tập hợp các ca kiểm thử hộp đen dùng để đánh giá mức độ hài lòng của khách hàng khi nghiệm thu sản phẩm.',
+      'Danh mục các tiêu chuẩn mã hóa và quy ước đặt tên biến áp dụng riêng cho giai đoạn lập trình mô-đun.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình phát triển phần mềm - SE2, trang 15-16):
+Mô hình tiến trình phần mềm (Software Process Model) là một khung biểu diễn trừu tượng mô tả trình tự tổ chức các hoạt động kỹ thuật/quản lý, các sản phẩm trung gian/cuối cùng (deliverables) và vai trò của con người tham gia sản xuất phần mềm.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1070,
+    questionText: 'Giải thích nào sau đây phản ánh ĐÚNG nhất đặc trưng cốt lõi của Mô hình thác nước (Waterfall Model)?',
+    options: [
+      'Thực hiện tuần tự qua từng pha tách biệt, kết quả pha trước làm đầu vào cho pha sau và hạn chế quay lui.',
+      'Phân tách ứng dụng thành nhiều phần nhỏ độc lập để bàn giao liên tục cho người dùng sau mỗi chu kỳ ngắn.',
+      'Xây dựng nhanh bản mẫu thực nghiệm ngay từ đầu để khách hàng dùng thử rồi điều chỉnh yêu cầu qua nhiều vòng.',
+      'Đặt hoạt động đánh giá và giải quyết rủi ro làm trọng tâm điều phối xuyên suốt từng vòng lặp phát triển.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE2 trang 17-19):
+Mô hình Thác nước (Waterfall) tổ chức các pha nối tiếp tuyến tính (Yêu cầu -> Thiết kế -> Mã hóa -> Kiểm thử -> Vận hành & Bảo trì); pha trước hoàn tất và được phê duyệt tài liệu mới chuyển sang pha sau.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1055,
+    questionText: 'Mô hình phát triển phần mềm dựa trên bản mẫu (Prototyping Model) phù hợp nhất để lựa chọn trong trường hợp nào sau đây?',
+    options: [
+      'Khi các yêu cầu đã hoàn toàn rõ ràng, ổn định tuyệt đối và thuật toán xử lý đã được chuẩn hóa từ lâu.',
+      'Khi khách hàng chưa thể xác định rõ ràng chi tiết yêu cầu ngay từ đầu hoặc cần kiểm chứng sớm giao diện tương tác.',
+      'Khi dự án chỉ viết một thư viện tính toán toán học ngầm không có bất kỳ giao diện người dùng nào.',
+      'Khi hợp đồng cấm mọi sự trao đổi phản hồi giữa đội ngũ phát triển và người dùng trong suốt thời gian làm dự án.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE2 trang 20-22):
+Mô hình Bản mẫu (Prototyping) đặc biệt hữu ích khi khách hàng có ý tưởng chung nhưng chưa diễn đạt rõ yêu cầu chi tiết ngay từ đầu; mẫu thử trực quan giúp người dùng dùng thử, góp ý và làm sáng tỏ yêu cầu nhanh chóng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1040,
+    questionText: 'Trong kỹ thuật làm bản mẫu, bản mẫu chỉ được xây dựng nhanh nhằm làm rõ và hợp thức hóa yêu cầu với khách hàng rồi hủy bỏ để viết lại hệ thống thật từ đầu được gọi là gì?',
+    options: [
+      'Bản mẫu loại bỏ (Throw-away prototyping).',
+      'Bản mẫu tiến hóa (Evolutionary prototyping).',
+      'Mô hình phòng sạch hình thức (Cleanroom model).',
+      'Kiến trúc hướng thành phần thương mại (COTS).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình bản mẫu - SE2, trang 21):
+Giáo trình phân biệt rõ 2 hướng: Bản mẫu loại bỏ (Throw-away prototyping — dùng xong bỏ đi, thiết kế và lập trình lại hệ thống chuẩn có cấu trúc tốt) và Bản mẫu tiến hóa (Evolutionary prototyping — giữ lại phát triển dần thành sản phẩm cuối).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1015,
+    questionText: 'Điểm đặc trưng nổi bật nhất giúp phân biệt Mô hình xoắn ốc (Spiral Model của Boehm) với Mô hình thác nước và Mô hình bản mẫu thuần túy là gì?',
+    options: [
+      'Đưa hoạt động phân tích, đánh giá và giải quyết rủi ro trở thành một pha trọng tâm chính thức trong mỗi vòng lặp.',
+      'Cấm hoàn toàn việc xây dựng bản mẫu thử nghiệm ở tất cả các chu kỳ phát triển của dự án.',
+      'Chỉ thực hiện duy nhất một vòng tuyến tính từ khảo sát đến bàn giao mà không có bước lập kế hoạch tiếp theo.',
+      'Không cần sự tham gia xem xét hay đánh giá kết quả của phía khách hàng ở cuối mỗi vòng lặp.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô hình xoắn ốc - SE2, trang 33-36):
+Giá trị cốt lõi làm nên tên tuổi của Mô hình xoắn ốc (Boehm, 1988) là kết hợp phát triển lặp/nguyên mẫu với tính hệ thống của thác nước, đồng thời đặt **Phân tích và quản trị rủi ro** làm trục dẫn đường ở mỗi chu kỳ xoắn.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1000,
+    questionText: 'Trong quá trình phát triển phần mềm, hoạt động "Đặc tả phần mềm" (Software Specification) có ý nghĩa cốt lõi là gì?',
+    options: [
+      'Xây dựng hệ thống chương trình thực thi được bằng ngôn ngữ lập trình dựa trên bản thiết kế.',
+      'Xây dựng không gian giải pháp kiến trúc và cấu trúc dữ liệu chi tiết cho bài toán.',
+      'Nhận biết vấn đề, khảo sát bài toán thực tế và xác định rõ các yêu cầu, ràng buộc người dùng đặt ra.',
+      'Dò vết mã nguồn để định vị và sửa chữa các lỗi cú pháp phát sinh khi biên dịch chương trình.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE2 trang 5-6):
+- Đặc tả phần mềm: nhận biết vấn đề thực tế, xác định hệ thống cần làm gì và các ràng buộc đặt ra (Problem space - WHAT).
+- Thiết kế phần mềm: xây dựng không gian giải pháp (Solution space - HOW).
+- Lập trình: xây dựng hệ thống thực thi được dựa vào thiết kế.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 980,
+    questionText: 'Trong vòng đời phần mềm lâu dài, giai đoạn nào thường chiếm tỷ trọng chi phí và công sức lớn nhất sau khi phần mềm được đưa vào khai thác?',
+    options: [
+      'Giai đoạn bảo trì và tiến hóa phần mềm (Maintenance).',
+      'Giai đoạn tổ chức họp khởi động dự án ban đầu (Kick-off).',
+      'Giai đoạn cài đặt trình biên dịch lên máy trạm lập trình.',
+      'Giai đoạn đóng gói tệp cài đặt xuất phẩm lần đầu tiên.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Bảo trì - SE2, trang 13-14 & SE1 trang 27):
+Do phần mềm có vòng đời khai thác kéo dài nhiều năm trong môi trường nghiệp vụ và công nghệ liên tục biến đổi, giai đoạn Bảo trì (sửa lỗi, thích nghi môi trường, nâng cấp tính năng) thường chiếm tỷ trọng kinh phí cao nhất toàn vòng đời (thường 60%–70%).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 950,
+    questionText: 'Ưu điểm lớn về mặt tiến độ và kinh phí khi áp dụng Công nghệ phần mềm dựa trên thành phần (CBSE / COTS) là gì?',
+    options: [
+      'Giảm chi phí phát triển và rút ngắn thời gian bàn giao nhờ tái sử dụng các thành phần đã được kiểm chứng sẵn.',
+      'Người phát triển luôn nắm toàn quyền sửa đổi mã nguồn nội bộ và lộ trình nâng cấp của mọi gói thương mại COTS.',
+      'Không bao giờ cần điều chỉnh lại yêu cầu ban đầu vì mọi thành phần sẵn có luôn khớp tuyệt đối 100% nghiệp vụ riêng.',
+      'Loại bỏ hoàn toàn nhu cầu thực hiện kiểm thử tích hợp khi ghép nối các thành phần từ nhiều nhà cung cấp khác nhau.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide CBSE - SE2, trang 43):
+CBSE tận dụng các thành phần thương mại đóng gói sẵn (COTS) giúp giảm khối lượng mã phải tự viết từ đầu, từ đó giảm chi phí, đẩy nhanh tiến độ bàn giao (nhưng đánh đổi lại là phải thỏa hiệp yêu cầu và phụ thuộc nhà cung cấp thành phần).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 935,
+    questionText: 'Trong khung làm việc Scrum, vai trò của Scrum Master là gì?',
+    options: [
+      'Người trực tiếp ra lệnh giao việc chi tiết hàng giờ và chấm công kỷ luật từng lập trình viên.',
+      'Người điều phối đảm bảo nhóm hiểu và tuân thủ quy trình Scrum, đồng thời hỗ trợ gỡ bỏ các rào cản công việc.',
+      'Đại diện duy nhất của khách hàng giữ quyền thêm bớt và sắp xếp độ ưu tiên cho danh mục Product Backlog.',
+      'Nhân viên kiểm thử độc lập chỉ tham gia vào ngày cuối cùng của dự án để ký biên bản nghiệm thu.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Ngân hàng đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Trong 3 vai trò của Scrum Team: Product Owner quản lý Product Backlog và tối đa hóa giá trị sản phẩm; Development Team tự tổ chức xây dựng Increment; còn Scrum Master là người phục vụ – điều phối quy trình Scrum và tháo gỡ các trở ngại (impediments) cho nhóm.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 920,
+    questionText: 'Trong Scrum, sự khác nhau về mục đích giữa buổi họp "Sprint Review" và buổi họp "Daily Scrum" là gì?',
+    options: [
+      'Daily Scrum họp ngắn hàng ngày đồng bộ công việc; Sprint Review họp cuối Sprint nghiệm thu phần tăng trưởng.',
+      'Daily Scrum họp cuối tháng đánh giá quy trình nhóm; Sprint Review họp đầu mỗi sáng phân chia việc lập trình.',
+      'Daily Scrum dùng để thương lượng hợp đồng dự án; Sprint Review dùng để kiểm tra tĩnh mã nguồn từng mô-đun.',
+      'Daily Scrum do khách hàng chủ trì duyệt ngân sách; Sprint Review chỉ dành riêng cho lập trình viên gỡ rối.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Ngân hàng đề kiểm tra CNPM DUT - 6-3-2026.docx):
+- Daily Scrum: họp đứng ngắn (~15 phút mỗi ngày) của nhóm phát triển để đồng bộ công việc 24 giờ tới và nêu vướng mắc.
+- Sprint Review: họp cuối Sprint cùng các bên liên quan để kiểm tra phần sản phẩm tăng trưởng (Increment) đã hoàn thành và cập nhật Product Backlog.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 905,
+    questionText: 'Theo Tuyên ngôn Phát triển Phần mềm Linh hoạt (Agile Manifesto), giá trị nào sau đây được đề cao hơn trong các cặp đối chiếu?',
+    options: [
+      'Quy trình và công cụ cứng nhắc được ưu tiên cao hơn cá nhân và sự tương tác trực tiếp.',
+      'Phần mềm chạy được và phản hồi linh hoạt với thay đổi được đề cao hơn tài liệu đồ sộ và bám sát kế hoạch cứng.',
+      'Đàm phán điều khoản hợp đồng pháp lý được coi trọng hơn sự cộng tác thường xuyên với khách hàng.',
+      'Viết xong toàn bộ tài liệu thiết kế chi tiết hàng trăm trang trước rồi mới bắt đầu giao tiếp với người dùng.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Kiến thức nền tảng Agile trong CNPM DUT):
+4 tuyên ngôn cốt lõi của Agile: (1) Cá nhân & sự tương tác hơn quy trình & công cụ; (2) Phần mềm chạy được hơn tài liệu đầy đủ đồ sộ; (3) Cộng tác với khách hàng hơn đàm phán hợp đồng; (4) Phản hồi với sự thay đổi hơn bám theo kế hoạch cố định.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 895,
+    questionText: 'So với Mô hình xoắn ốc nhấn mạnh phân tích rủi ro từng chu kỳ, Mô hình phát triển lặp lại tăng thêm (Incremental Model) mang lại đặc điểm thuận lợi rõ nét nào cho người dùng?',
+    options: [
+      'Người dùng sớm nhận được hệ thống lõi chạy được, tiến độ dễ đo lường và linh hoạt với thay đổi.',
+      'Người dùng chỉ tiếp nhận toàn bộ hệ thống hoàn chỉnh một lần duy nhất vào ngày kết thúc dự án.',
+      'Đội phát triển không cần sắp xếp thứ tự ưu tiên giữa các chức năng cốt lõi và chức năng phụ trợ.',
+      'Toàn bộ yêu cầu nghiệp vụ phải đóng băng tuyệt đối ngay từ đầu và không cho phép bổ sung vòng sau.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 2 & Slide SE2 trang 29-31):
+Trong Incremental Model, phần mềm được chia thành các phần tăng trưởng (increments) bàn giao sớm theo thứ tự ưu tiên, giúp tiến độ đo lường rõ ràng qua từng phần chạy được, khách hàng sớm thấy và khai thác hệ thống, đồng thời linh hoạt điều chỉnh yêu cầu cho các increment kế tiếp.`
   }
 ];

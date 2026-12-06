@@ -488,5 +488,175 @@ Kiểm thử chấp nhận (User Acceptance Testing - UAT) do chính khách hàn
     correctAnswerIndex: 1,
     explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Kiểm thử đơn vị SE7):
 Slide Kiểm thử đơn vị nêu rõ: kiểm thử từng mô-đun dựa trên tài liệu thiết kế, kết hợp kiểm thử hộp đen (đảm bảo đúng chức năng giao diện mô-đun) cùng kiểm thử hộp trắng và kiểm thử tĩnh (đảm bảo bao phủ các nhánh lệnh bên trong mô-đun).`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1165,
+    questionText: 'Kỹ thuật Kiểm thử điều kiện (Condition Testing) trong nhóm kiểm thử hộp trắng thiết kế các kịch bản kiểm thử nhằm mục đích chính là gì?',
+    options: [
+      'Chỉ đo thời gian tải trang giao diện người dùng dưới điều kiện mạng tốc độ chậm.',
+      'Tập trung kiểm tra tính đúng đắn của các biểu thức điều kiện logic (đơn và kết hợp) bên trong mô-đun.',
+      'Kiểm tra sự tương thích của bộ cài đặt phần mềm trên nhiều độ phân giải màn hình khác nhau.',
+      'Xác nhận sự hài lòng của khách hàng đối với quy trình đào tạo chuyển giao cuối dự án.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7):
+Condition Testing là kỹ thuật kiểm thử cấu trúc điều khiển hộp trắng tập trung kiểm tra các điều kiện đơn và biểu thức logic kết hợp (AND, OR, NOT, toán tử quan hệ) trong mô-đun để phát hiện lỗi sai toán tử hoặc sai nhánh chân lý.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1085,
+    questionText: 'Theo quan điểm kinh điển của Glenford Myers trong bài giảng Kiểm thử phần mềm, mục đích đúng đắn của việc thực thi kiểm thử là gì?',
+    options: [
+      'Thực hiện chương trình với mục đích tìm ra lỗi (một ca kiểm thử tốt là ca kiểm thử phát hiện được lỗi chưa biết).',
+      'Thực hiện chương trình với dữ liệu dễ nhất nhằm chứng minh trước khách hàng rằng phần mềm không có lỗi nào.',
+      'Chỉnh sửa lại tài liệu đặc tả yêu cầu sao cho khớp với những hành vi chạy sai hiện tại của mã nguồn.',
+      'Thay thế hoàn toàn giai đoạn phân tích yêu cầu và thiết kế kiến trúc trong vòng đời phát triển phần mềm.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Khái niệm kiểm thử - Myers 1979 - SE7 Kiểm thử):
+Định nghĩa nổi tiếng của Myers được nhấn mạnh đầu bài giảng: Kiểm thử là quá trình thực hiện chương trình với ý định **tìm ra lỗi**; một ca kiểm thử thành công là ca kiểm thử làm bộc lộ được lỗi tiềm ẩn chứ không phải ca chạy êm xuôi không tìm thấy gì.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1070,
+    questionText: 'Hai hình thức kiểm thử lớn là "Kiểm thử tĩnh" (Static testing) và "Kiểm thử động" (Dynamic testing) khác nhau cơ bản ở điểm nào?',
+    options: [
+      'Kiểm thử tĩnh rà soát mã nguồn, tài liệu không chạy chương trình; Kiểm thử động thực thi chương trình với dữ liệu thử.',
+      'Kiểm thử tĩnh chỉ áp dụng cho trang thông tin tĩnh; Kiểm thử động chỉ áp dụng cho hệ thống điều khiển thời gian thực.',
+      'Kiểm thử tĩnh do người dùng cuối thực hiện sau bàn giao; Kiểm thử động chỉ thực hiện trước khi bắt đầu giai đoạn mã hóa.',
+      'Kiểm thử tĩnh bắt buộc biên dịch và chạy tệp nhị phân trên máy chủ; Kiểm thử động chỉ đọc đặc tả yêu cầu trên văn bản.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phân loại kiểm thử: Tĩnh vs Động - SE7 Kiểm thử):
+Tiêu chí phân biệt cốt lõi là **có thực thi chương trình hay không**:
+- Kiểm thử tĩnh: không chạy mã thực thi (thanh tra mã nguồn, xem xét tài liệu, chứng minh hình thức, thực thi hình thức).
+- Kiểm thử động: cho chương trình chạy thực tế với bộ dữ liệu thử đầu vào (gồm hộp đen và hộp trắng).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1055,
+    questionText: 'Kiểm thử hộp trắng (White-box / Glass-box Testing) đòi hỏi người kiểm thử tập trung vào khía cạnh nào của phần mềm?',
+    options: [
+      'Bố cục màu sắc và tính thẩm mỹ của màn hình giới thiệu sản phẩm.',
+      'Cấu trúc mã nguồn, các nhánh điều kiện logic và luồng điều khiển bên trong chương trình.',
+      'Chiến lược định giá thương mại và kênh phân phối sản phẩm ra thị trường.',
+      'Chỉ xét hành vi đầu vào – đầu ra bên ngoài mà hoàn toàn không nhìn vào mã nguồn.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7):
+Kiểm thử hộp trắng (kiểm thử cấu trúc / hộp thủy tinh) dựa trực tiếp vào cấu trúc thiết kế chi tiết và mã nguồn nội bộ của mô-đun để thiết kế các ca kiểm thử bao phủ các câu lệnh, nhánh điều kiện và đường dẫn logic.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1040,
+    questionText: 'Phương pháp Kiểm thử hộp đen (Black-box Testing) tập trung phát hiện những nhóm lỗi nào của hệ thống phần mềm?',
+    options: [
+      'Các biến cục bộ khai báo dư thừa hoặc nhánh mã chết không bao giờ chạy tới bên trong thân hàm.',
+      'Chức năng bị thiếu hoặc sai đặc tả, lỗi giao diện, lỗi cấu trúc dữ liệu ngoài hoặc hiệu năng.',
+      'Số đường dẫn độc lập cơ sở trên đồ thị luồng điều khiển vượt quá giới hạn khuyến nghị của McCabe.',
+      'Sự vi phạm quy chuẩn đặt tên biến cục bộ và quy tắc trình bày chú thích bên trong tệp mã nguồn.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7):
+Kiểm thử hộp đen (kiểm thử chức năng) coi chương trình như hộp kín không nhìn mã nguồn, đối chiếu đầu vào – đầu ra với tài liệu đặc tả để tìm các lỗi chức năng thiếu/sai, lỗi giao diện tương tác, lỗi dữ liệu vào/ra và hiệu năng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1015,
+    questionText: 'Phương pháp thiết kế ca kiểm thử hộp đen "Phân vùng tương đương" (Equivalence Partitioning) dựa trên nguyên lý cơ bản nào?',
+    options: [
+      'Thử nghiệm vét cạn lần lượt từng giá trị đơn lẻ trong toàn bộ miền xác định của tất cả các tham số đầu vào.',
+      'Chia miền đầu vào thành các lớp tương đương về xử lý logic để chọn đại diện mỗi lớp giúp giảm số ca kiểm thử.',
+      'Xây dựng đồ thị luồng điều khiển từ mã nguồn chi tiết rồi đếm số đỉnh điều kiện rẽ nhánh bên trong thủ tục.',
+      'Tạo ra các bản chương trình đột biến bằng cách sửa toán tử số học nhằm đánh giá độ mạnh của bộ kiểm thử.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide Lớp tương đương SE7):
+Phân vùng tương đương chia không gian dữ liệu đầu vào thành các miền con (lớp hợp lệ và lớp không hợp lệ) mà mọi phần tử trong cùng một lớp được kỳ vọng xử lý giống nhau, nhờ đó giảm mạnh số lượng test case cần chạy mà vẫn bao phủ tốt.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 990,
+    questionText: 'Trong Kiểm thử đơn vị (Unit Testing), bộ mã phụ trợ gọi là "Giàn giáo" (Scaffolding) dùng để chạy thử một mô-đun cô lập bao gồm hai thành phần nào?',
+    options: [
+      'Sơ đồ trường hợp sử dụng (Use Case) và Sơ đồ luồng dữ liệu (DFD).',
+      'Trình điều khiển (Drivers) và Mô-đun giả lập / Nút trám (Stubs).',
+      'Giao diện người dùng (Frontend) và Hệ quản trị cơ sở dữ liệu (DBMS).',
+      'Trình soạn thảo văn bản (Editor) và Công cụ quản lý phiên bản (Git).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx & Slide SE7):
+Một mô-đun đơn lẻ thường không tự chạy độc lập được nên cần bộ Giàn giáo (Scaffolding) gồm: Driver (đóng vai chương trình gọi truyền tham số vào mô-đun đang test) và Stub (đóng vai mô-đun con cấp dưới trả về kết quả giả lập).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 965,
+    questionText: 'Trong Kiểm thử hộp đen, kỹ thuật "Đồ thị nhân – quả" (Cause-Effect Graphing) hỗ trợ người kiểm thử giải quyết vấn đề gì?',
+    options: [
+      'Đếm số lượng câu lệnh gán và cấu trúc vòng lặp bên trong mã nguồn để ước lượng độ phức tạp tĩnh của mô-đun.',
+      'Biểu diễn quan hệ logic giữa tổ hợp các điều kiện đầu vào (nhân) và hành động đầu ra (quả) qua bảng quyết định.',
+      'Đo lường dung lượng bộ nhớ vật lý tối đa mà hệ quản trị cơ sở dữ liệu chiếm dụng khi chịu tải giao dịch cao.',
+      'Tự động phát hiện và sửa chữa các lỗi cú pháp trong chương trình nguồn trước khi đưa qua trình biên dịch mã.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Đồ thị nhân – quả - SE7 Kiểm thử):
+Khi đặc tả có nhiều điều kiện đầu vào ràng buộc/kết hợp với nhau cùng quyết định kết quả đầu ra (mà phân lớp tương đương hay giá trị biên xét riêng từng biến dễ bỏ sót tổ hợp), kỹ thuật Đồ thị nhân – quả mô hình hóa quan hệ logic giữa Nguyên nhân (input conditions) và Kết quả (output actions) rồi chuyển thành Bảng quyết định để sinh ca kiểm thử chặt chẽ.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 940,
+    questionText: 'Trình tự chuẩn của bốn cấp độ kiểm thử phần mềm đi từ phạm vi thành phần nhỏ nhất đến phạm vi nghiệm thu toàn cục là gì?',
+    options: [
+      'Kiểm thử đơn vị → Kiểm thử tích hợp → Kiểm thử hệ thống (hợp thức hóa) → Kiểm thử chấp nhận.',
+      'Kiểm thử chấp nhận → Kiểm thử hệ thống → Kiểm thử tích hợp → Kiểm thử đơn vị.',
+      'Kiểm thử tích hợp → Kiểm thử chấp nhận → Kiểm thử đơn vị → Kiểm thử hệ thống.',
+      'Kiểm thử hệ thống → Kiểm thử đơn vị → Kiểm thử chấp nhận → Kiểm thử tích hợp.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động / Chiến lược kiểm thử - SE7 Kiểm thử):
+Quy trình kiểm thử tiến triển từ trong ra ngoài: (1) Kiểm thử đơn vị từng mô-đun -> (2) Kiểm thử tích hợp ghép nối các mô-đun -> (3) Kiểm thử hệ thống / hợp thức hóa toàn bộ phần mềm -> (4) Kiểm thử chấp nhận cùng khách hàng trước bàn giao.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 920,
+    questionText: 'Tại sao việc xây dựng các kịch bản kiểm thử phần mềm cần dựa chặt chẽ trên các tài liệu thiết kế hệ thống?',
+    options: [
+      'Thiết kế cung cấp cấu trúc thành phần, giao diện, điểm kiểm soát và luồng dữ liệu làm cơ sở lập kịch bản bao phủ cao.',
+      'Kiểm thử phần mềm chỉ đánh giá hình thức trình bày của sơ đồ thiết kế chứ không thực thi chương trình với dữ liệu thật.',
+      'Tài liệu thiết kế tự động loại bỏ hoàn toàn mọi lỗi cú pháp và lỗi kiểu dữ liệu bên trong trình biên dịch ngôn ngữ.',
+      'Khi dự án đã hoàn thành tài liệu thiết kế kiến trúc thì không cần đối chiếu kết quả kiểm thử với tài liệu yêu cầu SRS.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 2 & Slide Mô hình chữ V / SE7):
+Tài liệu thiết kế kiến trúc và thiết kế chi tiết cung cấp cấu trúc giao tiếp liên mô-đun, điều kiện biên dữ liệu và các nhánh xử lý cốt lõi, giúp người kiểm thử thiết kế ca kiểm thử tích hợp và đơn vị có tính bao phủ và khả năng bắt lỗi cao.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 905,
+    questionText: 'Kỹ thuật thiết kế ca kiểm thử hộp đen "Đoán lỗi" (Error Guessing) chủ yếu dựa trên cơ sở nào?',
+    options: [
+      'Dựa trên kinh nghiệm và trực giác của người kiểm thử về những trường hợp đặc biệt mà lập trình viên hay mắc lỗi nhất.',
+      'Dựa trên việc chứng minh hệ tiên đề đại số hình thức cho toàn bộ các lớp đối tượng trong hệ thống.',
+      'Dựa trên việc tính toán số cạnh trừ số đỉnh cộng hai trên đồ thị luồng điều khiển của hàm.',
+      'Dựa trên công cụ sinh số ngẫu nhiên thuần túy không cần bất kỳ hiểu biết nào về nghiệp vụ hay lập trình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 17-4-2026.docx):
+Error Guessing là kỹ thuật bổ trợ hộp đen vận dụng kinh nghiệm thực chiến của Tester để liệt kê các tình huống "nhạy cảm" hay gây sập chương trình (như chuỗi rỗng, giá trị 0, số âm, ký tự đặc biệt, nhấp đúp liên tiếp...) rồi viết ca kiểm thử tấn công trực tiếp vào đó.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 890,
+    questionText: 'Trong thực tế dự án phần mềm, tiêu chí nào sau đây thường được sử dụng hợp lý để quyết định thời điểm dừng kiểm thử?',
+    options: [
+      'Chỉ dừng khi đã chứng minh thực nghiệm tuyệt đối 100% phần mềm không còn bất kỳ lỗi ẩn nào với mọi tổ hợp đầu vào.',
+      'Khi đạt mục tiêu độ bao phủ đề ra, tỷ lệ phát hiện lỗi mới giảm dưới ngưỡng chấp nhận hoặc chạm giới hạn lịch trình.',
+      'Dừng ngay lập tức sau khi thực thi thành công duy nhất ca kiểm thử đầu tiên trên màn hình chính mà không gặp sự cố.',
+      'Duy trì kiểm thử vô thời hạn cho tới khi viết lại toàn bộ mã nguồn sang ngôn ngữ lập trình thế hệ mới hơn.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Khó khăn & Quản lý kiểm thử - SE7):
+Vì không thể kiểm thử vét cạn để bảo đảm sạch lỗi 100%, dự án xác định điều kiện dừng thực tế dựa trên độ bao phủ ca kiểm thử/yêu cầu đạt chuẩn, các lỗi nghiêm trọng đã được khắc phục, tốc độ tìm lỗi mới hội tụ thấp dưới ngưỡng cho phép và cân đối ngân sách/thời hạn.`
   }
 ];

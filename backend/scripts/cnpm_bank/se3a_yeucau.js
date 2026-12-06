@@ -542,5 +542,243 @@ SRS mô tả phạm vi, mô tả tổng thể, giao diện ngoài, yêu cầu ch
     correctAnswerIndex: 3,
     explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE3 trang 7, 39, 70):
 Khách hàng thường chỉ có ý tưởng mơ hồ, dùng thuật ngữ riêng của ngành mình và dễ nhầm lẫn giữa mong muốn với yêu cầu thực tế; do đó khẳng định "yêu cầu luôn được biết chính xác ngay từ đầu" là hoàn toàn SAI.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1155,
+    questionText: 'Để tránh sử dụng các từ ngữ định tính mơ hồ như "phần lớn", "nhanh chóng" gây cản trở việc nghiệm thu kiểm thử, người viết SRS cần tuân thủ tiêu chuẩn chất lượng nào?',
+    options: [
+      'Tính nhất quán nội tại giữa các mô-đun (Consistent).',
+      'Tính truy vết liên kết hai chiều (Bidirectional Traceability).',
+      'Tính độc lập với kiến trúc cài đặt (Design Independence).',
+      'Tính định lượng / kiểm chứng được (Quantifiable / Verifiable).'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 24-26):
+Tính định lượng / kiểm chứng được đòi hỏi các yêu cầu (đặc biệt là yêu cầu phi chức năng) phải biểu diễn bằng con số đo lường cụ thể (ví dụ phản hồi <= 2 giây, chịu tải 500 người dùng) thay vì các tính từ cảm tính mơ hồ.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1150,
+    questionText: 'Kỹ thuật thu thập yêu cầu nào được tổ chức thành các buổi làm việc tập trung giữa khách hàng và đội phát triển dưới sự dẫn dắt của một người điều phối trung lập (facilitator)?',
+    options: [
+      'Làm bản mẫu giao diện cá nhân (Prototyping).',
+      'Hội thảo có điều phối (Facilitated Workshops / JAD).',
+      'Quan sát thụ động tại hiện trường (Observation).',
+      'Phát phiếu khảo sát diện rộng (Questionnaires).'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Facilitated Workshops (như JAD - Joint Application Development) quy tụ các bên liên quan làm việc tập trung cùng người điều phối trung lập để thảo luận trực tiếp, giải quyết mâu thuẫn tại chỗ và thống nhất yêu cầu nhanh chóng.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1145,
+    questionText: 'Khi xây dựng mô hình hệ thống trong giai đoạn phân tích và đặc tả, kỹ sư phần mềm cần xác định rõ những nhân tố hạn chế nào sau đây?',
+    options: [
+      'Tên biến cục bộ và kiểu trả về của từng hàm tiện ích.',
+      'Những giả định (Assumptions) và những ràng buộc (Constraints).',
+      'Màu sắc biểu trưng thương hiệu và khẩu hiệu quảng cáo.',
+      'Lịch nghỉ phép cá nhân của từng thành viên kiểm thử.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE3 trang 52):
+Khi mô hình hóa hệ thống và viết phần Mô tả tổng thể của SRS, kỹ sư bắt buộc xác định rõ các Giả định (Assumptions) và các Ràng buộc hạn chế (Constraints về công nghệ, phần cứng, pháp lý, nghiệp vụ) đặt lên hệ thống.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1140,
+    questionText: 'Cách thức thực tế và có hệ thống nhất thường dùng khi tiến hành Xem xét và Thẩm định tài liệu yêu cầu (Requirements Review / Validation) là gì?',
+    options: [
+      'Sử dụng danh sách các câu hỏi kiểm tra (Checklist) để rà soát có hệ thống từng yêu cầu.',
+      'Chuyển thẳng tài liệu nháp sang nhóm lập trình mã hóa rồi chờ phát sinh lỗi mới sửa lại.',
+      'Chỉ giao cho đại diện khách hàng tự đọc một mình mà không có sự tham gia của phân tích viên.',
+      'Đợi đến khi bàn giao xong toàn bộ sản phẩm cuối dự án mới đối chiếu lại yêu cầu ban đầu.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE3 trang 85):
+Trong kỹ thuật Xem xét lại yêu cầu (Requirements reviews), việc lập và áp dụng Danh sách câu hỏi kiểm tra (Checklist) giúp hội đồng thẩm định rà soát khách quan, đầy đủ các tiêu chí (tính rõ ràng, nhất quán, khả thi, kiểm tra được) cho từng yêu cầu.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1085,
+    questionText: 'Trong Kỹ thuật yêu cầu, "Yêu cầu miền ứng dụng" (Domain requirements) có đặc điểm nhận diện cơ bản là gì?',
+    options: [
+      'Quy định chi tiết bảng màu sắc, bố cục khung nhìn và phông chữ trên màn hình đăng nhập người dùng.',
+      'Ấn định tốc độ xung nhịp tối thiểu của vi xử lý máy chủ và băng thông đường truyền mạng nội bộ.',
+      'Bắt nguồn từ đặc thù chuyên môn của lĩnh vực mà phần mềm phục vụ (như y tế, ngân hàng, đào tạo).',
+      'Liệt kê danh sách các ca kiểm thử đường dẫn cơ sở do lập trình viên thiết kế cho từng mô-đun.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Slide SE3 trang 27):
+Yêu cầu miền (Domain requirements) xuất phát từ chính bản chất lĩnh vực chuyên ngành mà hệ thống hoạt động (quy tắc tính lãi ngân hàng, chuẩn hồ sơ y tế, quy chế tín chỉ đại học...), có thể là yêu cầu chức năng mới hoặc ràng buộc lên yêu cầu hiện có.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1075,
+    questionText: 'Tại sao hoạt động "Khơi gợi / Thu thập yêu cầu" (Requirements Elicitation) từ phía khách hàng thường gặp nhiều khó khăn?',
+    options: [
+      'Vì khách hàng luôn viết sẵn đặc tả toán học quá chi tiết khiến kỹ sư không cần phân tích thêm.',
+      'Vì sự khác biệt ngôn ngữ chuyên môn giữa hai bên và khách hàng thường khó diễn đạt hết nhu cầu thực tế.',
+      'Vì giai đoạn thu thập yêu cầu chỉ diễn ra sau khi toàn bộ mã nguồn chương trình đã hoàn thành.',
+      'Vì các công cụ soạn thảo văn bản hiện nay không cho phép lưu trữ tài liệu yêu cầu quá mười trang.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Slide SE3 trang 55):
+Rào cản lớn nhất khi thu thập yêu cầu là khoảng cách giao tiếp (khách hàng dùng thuật ngữ nghiệp vụ ngành, kỹ sư quen tư duy kỹ thuật), khách hàng chưa hình dung rõ phần mềm làm được gì và tồn tại góc nhìn khác nhau giữa nhiều bên liên quan.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1065,
+    questionText: 'Quy trình thực hiện Phân tích yêu cầu phần mềm bao gồm 3 hoạt động cốt lõi diễn ra theo trình tự đúng nào sau đây?',
+    options: [
+      'Làm tài liệu yêu cầu → Thu thập, làm rõ yêu cầu → Xem xét yêu cầu.',
+      'Thu thập, làm rõ yêu cầu → Xem xét yêu cầu → Làm tài liệu yêu cầu.',
+      'Xem xét yêu cầu → Làm tài liệu yêu cầu → Thu thập, làm rõ yêu cầu.',
+      'Thu thập, làm rõ yêu cầu → Làm tài liệu yêu cầu → Xem xét yêu cầu.'
+    ],
+    correctAnswerIndex: 3,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Ảnh Đợt 1):
+Trình tự 3 bước chuẩn của phân tích yêu cầu: (1) Thu thập / làm rõ yêu cầu từ các bên liên quan -> (2) Làm tài liệu yêu cầu (biên soạn SRS, mô hình) -> (3) Xem xét / thẩm định lại yêu cầu để đảm bảo đúng đắn, thống nhất.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1055,
+    questionText: 'Sản phẩm bàn giao (deliverable) chính thức và quan trọng nhất kết thúc giai đoạn xác định, thu thập và phân tích yêu cầu là gì?',
+    options: [
+      'Bảng dự toán chi phí lương nhân sự của dự án.',
+      'Tài liệu đặc tả yêu cầu phần mềm (SRS).',
+      'Bộ mã nguồn cài đặt các lớp nghiệp vụ cốt lõi.',
+      'Báo cáo tổng kết kiểm thử chấp nhận hệ thống.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx & Ảnh Đợt 1):
+Kết quả đầu ra tổng hợp và chính thức nhất của toàn bộ giai đoạn Kỹ nghệ yêu cầu là Tài liệu đặc tả yêu cầu phần mềm (SRS - Software Requirements Specification), dùng làm cơ sở pháp lý và kỹ thuật cho thiết kế, lập trình, kiểm thử.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1040,
+    questionText: 'Khi thực hiện Phân tích yêu cầu, đặc tính nào sau đây KHÔNG phải là đặc tính kỹ thuật trực tiếp dùng để định nghĩa bản thân phần tử dữ liệu?',
+    options: [
+      'Cấu trúc dữ liệu.',
+      'Tính đầy đủ của dữ liệu.',
+      'Bảo mật hệ thống.',
+      'Độ lớn / kích thước dữ liệu.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 6-3-2026.docx):
+Cấu trúc dữ liệu, tính đầy đủ và độ lớn (kích cỡ) là các thuộc tính định nghĩa nội tại của dữ liệu. Ngược lại, Bảo mật (Security) là yêu cầu phi chức năng cấp hệ thống kiểm soát quyền truy cập an toàn thông tin.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1020,
+    questionText: 'Tài liệu đặc tả yêu cầu phần mềm (SRS) đóng vai trò là cầu nối giao tiếp chính thức giữa những nhóm đối tượng nào trong dự án?',
+    options: [
+      'Chỉ lưu hành nội bộ giữa các lập trình viên viết mã nguồn cùng nhóm.',
+      'Chỉ dùng giữa bộ phận kế toán tài chính và nhà cung cấp thiết bị mạng.',
+      'Giữa Khách hàng, Nhóm phát triển (thiết kế, lập trình) và Nhóm kiểm thử (Tester).',
+      'Chỉ dùng giữa quản trị viên hệ điều hành và nhân viên bảo trì phần cứng.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 39):
+SRS là văn bản tham chiếu chung cho cả 3 phía: Khách hàng dùng để xác nhận đúng nhu cầu; Nhóm phát triển dùng để thiết kế và mã hóa; Nhóm kiểm thử (Tester) dùng làm chuẩn đối chiếu xây dựng kịch bản kiểm thử hệ thống.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1000,
+    questionText: 'Trong cấu trúc chuẩn của tài liệu SRS (IEEE 830 / IEEE 29148), mục "Phạm vi" (Scope) ở Phần 1 Giới thiệu có mục đích chính là gì?',
+    options: [
+      'Liệt kê chi tiết toàn bộ câu lệnh truy vấn cơ sở dữ liệu của từng màn hình chức năng nghiệp vụ.',
+      'Trình bày bảng chú giải định nghĩa mọi thuật ngữ kỹ thuật và chữ viết tắt sử dụng trong tài liệu.',
+      'Định danh sản phẩm, giải thích tổng quát phần mềm làm gì, phạm vi ứng dụng và lợi ích mang lại.',
+      'Mô tả sơ đồ phân bổ vật lý các máy chủ ứng dụng và thiết bị cân bằng tải trên hạ tầng triển khai.'
+    ],
+    correctAnswerIndex: 2,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 51):
+Mục Scope (Phạm vi sản phẩm) mở đầu SRS giúp định danh tên sản phẩm cần xây dựng, khoanh vùng ranh giới những gì phần mềm làm (và không làm), mục tiêu ứng dụng và lợi ích đem lại cho tổ chức.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 980,
+    questionText: 'Yêu cầu "Hệ thống phải chịu tải tối thiểu 500 người dùng thực hiện giao dịch đồng thời với thời gian phản hồi dưới 2 giây" thuộc loại yêu cầu nào?',
+    options: [
+      'Yêu cầu chức năng nghiệp vụ cốt lõi.',
+      'Yêu cầu phi chức năng về Hiệu năng (Performance).',
+      'Yêu cầu miền văn hóa xã hội bên ngoài.',
+      'Yêu cầu hướng dẫn thao tác người dùng cuối.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Slide SE3 trang 20, 26):
+Các chỉ số ràng buộc về tốc độ phản hồi, thông lượng giao dịch/giây và khả năng chịu tải đồng thời (Concurrent Users) đều thuộc nhóm Yêu cầu phi chức năng về Hiệu năng (Performance requirements).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 960,
+    questionText: 'Yêu cầu "Toàn bộ kết nối web phải mã hóa qua HTTPS, mật khẩu băm bằng Bcrypt và dữ liệu của người dùng A không được lộ sang người dùng B" thuộc nhóm yêu cầu nào?',
+    options: [
+      'Yêu cầu phi chức năng về Bảo mật (Security).',
+      'Yêu cầu phi chức năng về Tính khả chuyển (Portability).',
+      'Yêu cầu chức năng xuất báo cáo thống kê định kỳ.',
+      'Yêu cầu phân rã cấu trúc công việc quản lý dự án.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề kiểm tra CNPM DUT - 13-3-2026.docx & Ảnh Đợt 1):
+Mã hóa đường truyền (HTTPS), băm mật khẩu lưu trữ và phân quyền cách ly dữ liệu (Authorization) nhằm bảo vệ an toàn thông tin trước truy cập trái phép, thuộc nhóm Yêu cầu phi chức năng về Bảo mật (Security).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 940,
+    questionText: 'Nếu giai đoạn "Phân tích yêu cầu" trong vòng đời phát triển phần mềm thất bại (hiểu sai hoặc bỏ sót nhu cầu), hệ quả tiêu cực trực tiếp và phổ biến nhất là gì?',
+    options: [
+      'Mã máy sau khi biên dịch chạy vượt quá tốc độ đồng hồ xung nhịp của phần cứng máy chủ triển khai.',
+      'Sản phẩm hoàn thành không giải quyết đúng nhu cầu thực tế của người dùng và không được sử dụng.',
+      'Nhóm phát triển không thể thiết lập được kho quản lý cấu hình phiên bản cho mã nguồn chương trình.',
+      'Các công cụ kiểm thử đơn vị tự động từ chối thực thi trên các hàm tính toán nội bộ của hệ thống.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Khảo sát GAO SE1):
+Khi xác định sai bài toán cần giải quyết (WHAT) ngay ở khâu Phân tích yêu cầu, dù thiết kế và lập trình phía sau có đúng kỹ thuật đến đâu thì sản phẩm bàn giao vẫn lệch nhu cầu thực tế và bị người dùng bỏ xó.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 925,
+    questionText: 'Xác định "Yêu cầu chức năng" (Functional Requirements) của hệ thống có nghĩa cụ thể là gì?',
+    options: [
+      'Mô tả các dịch vụ, chức năng xử lý và phản ứng hệ thống phải cung cấp ứng với các đầu vào.',
+      'Xác định giới hạn ngân sách đầu tư trần và cột mốc nghiệm thu thanh lý của hợp đồng dự án.',
+      'Quy định bắt buộc ngôn ngữ lập trình và quy ước đặt tên biến cục bộ cho đội ngũ phát triển.',
+      'Đánh giá thời gian trung bình giữa hai lần hỏng hóc vật lý của hệ thống lưu trữ trung tâm.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE3 trang 13):
+Yêu cầu chức năng phát biểu rõ các dịch vụ hệ thống phải cung cấp, cách hệ thống phản ứng với những đầu vào cụ thể và cách hệ thống hành xử trong các tình huống nghiệp vụ xác định.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 910,
+    questionText: 'Trong phân loại Yêu cầu phi chức năng, các yêu cầu ràng buộc trực tiếp lên hành vi phần mềm lúc chạy như tốc độ xử lý, dung lượng bộ nhớ, độ tin cậy và tính khả chuyển thuộc nhóm nào?',
+    options: [
+      'Các yêu cầu về sản phẩm (Product requirements).',
+      'Các yêu cầu về quy trình tổ chức nội bộ (Organizational requirements).',
+      'Các yêu cầu đạo đức và luật pháp bên ngoài (External requirements).',
+      'Các yêu cầu thương thảo giá thầu dự án (Bidding requirements).'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE3 trang 19-20):
+Trên cây phân loại NFR của Sommerville (trang 20), các thuộc tính chất lượng nội tại của phần mềm đang phát triển gồm Tính khả dụng, Tính hiệu quả (hiệu năng tốc độ + không gian bộ nhớ), Tính tin cậy và Tính khả chuyển thuộc nhánh **Yêu cầu sản phẩm (Product requirements)**.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 895,
+    questionText: 'Hoạt động Xác nhận / Thẩm định yêu cầu (Requirements Validation) cần được thực hiện với sự tham gia của những đối tượng nào để đảm bảo toàn diện?',
+    options: [
+      'Chỉ riêng một mình người lập trình cơ sở dữ liệu tự đọc và tự ký duyệt.',
+      'Phân tích viên cùng đầy đủ các bên liên quan (khách hàng, người sử dụng và đại diện nhóm phát triển).',
+      'Chỉ riêng bộ phận hành chính nhân sự không tham gia trực tiếp vào nghiệp vụ phần mềm.',
+      'Chỉ thực hiện tự động bởi trình biên dịch ngôn ngữ lập trình mà không cần con người xem xét.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 2 & Slide SE3 trang 84):
+Thẩm định yêu cầu nhằm xác nhận tài liệu SRS phản ánh đúng hệ thống mà khách hàng thực sự cần và khả thi để xây dựng, do đó phải có sự phối hợp giữa Phân tích viên với các bên liên quan (Stakeholders: khách hàng, người dùng cuối, đội thiết kế/kiểm thử).`
   }
 ];

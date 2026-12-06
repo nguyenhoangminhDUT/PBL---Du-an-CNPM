@@ -346,11 +346,20 @@ async function main() {
     const quizConfigs = [
       {
         id: 'f8d7c682-0561-4c15-9d24-4446fdfe9163',
-        title: `Ôn Thi Toàn Diện Công Nghệ Phần Mềm - Trọn Bộ ${allUnique.length} Câu SE0–SE6 (Ưu Tiên Câu Khó)`,
-        description: `Bám sát 100% 8 tập bài giảng của TS. Lê Thị Mỹ Hạnh & đề thi chuẩn Khoa CNTT – ĐHBK Đà Nẵng (SE0 đến SE6), khử trùng lặp tuyệt đối, xếp ${allHard.length} câu phân loại khó lên đầu kèm giải thích chi tiết.`,
+        title: `Ôn Thi Toàn Diện Công Nghệ Phần Mềm - Trọn Bộ ${allUnique.length} Câu SE0–SE6 (Đủ Cơ Bản – Vừa – Khó)`,
+        description: `Phủ kín 100% kiến thức nền tảng cơ bản (${allEasy.length} câu), thông hiểu (${allUnique.length - allHard.length - allEasy.length} câu) và vận dụng phân loại (${allHard.length} câu) bám sát 8 tập bài giảng của TS. Lê Thị Mỹ Hạnh & đề thi chuẩn DUT.`,
         difficulty: 'hard',
         topicId: null,
         questions: allUnique,
+        createdAt: new Date(baseTime + 13 * 60000).toISOString()
+      },
+      {
+        id: 'e4b4780a-44c1-4956-a7be-67eb4729e2dc',
+        title: `Luyện Đề Nền Tảng & Cơ Bản CNPM (Easy Mode - ${allEasy.length} Câu Nhận Biết Cốt Lõi SE0–SE6)`,
+        description: `Tổng hợp trọn vẹn ${allEasy.length} câu hỏi cơ bản ăn chắc điểm xuyên suốt 8 chuyên đề SE0–SE6 (định nghĩa, phân loại, thuật ngữ, ký hiệu sơ đồ, vai trò và nguyên lý nền tảng trong giáo trình & đề thi thật).`,
+        difficulty: 'easy',
+        topicId: null,
+        questions: allEasy,
         createdAt: new Date(baseTime + 12 * 60000).toISOString()
       },
       {
@@ -442,15 +451,6 @@ async function main() {
         topicId: TOPICS.SE6.id,
         questions: byChapter.SE6,
         createdAt: new Date(baseTime + 2 * 60000).toISOString()
-      },
-      {
-        id: 'e4b4780a-44c1-4956-a7be-67eb4729e2dc',
-        title: `Luyện Đề Căn Bản CNPM (Easy Mode - ${allEasy.length} Câu Nền Tảng Cốt Lõi SE0–SE6)`,
-        description: 'Bộ câu hỏi khởi động giúp nắm chắc nhanh các định nghĩa và thuật ngữ nền tảng xuyên suốt 8 chuyên đề Công nghệ phần mềm.',
-        difficulty: 'easy',
-        topicId: null,
-        questions: allEasy,
-        createdAt: new Date(baseTime + 1 * 60000).toISOString()
       }
     ];
 

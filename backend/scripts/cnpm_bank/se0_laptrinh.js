@@ -311,7 +311,149 @@ Một lập trình viên tốt cần nắm vững nguyên tắc lập trình và
       'Thiết kế bổ sung bộ ca kiểm thử hộp đen mới trước khi bắt đầu viết mã nguồn chức năng.'
     ],
     correctAnswerIndex: 1,
-    explanation: `💡 Kiến thức giáo trình (Ngân hàng đề kiểm tra CNPM DUT):
+    explanation: `💡 Kiến thức giáo trình (Ngân hàng đề kiểm tra CNPM DUT - 6-3-2026.docx):
 Chu trình TDD gồm 3 bước lặp ngắn Red -> Green -> Refactor: viết test trước (Red), viết code vừa đủ vượt qua test (Green), sau đó tái cấu trúc (Refactor) để làm sạch mã nguồn, tối ưu thiết kế bên trong mà vẫn giữ nguyên hành vi đúng đắn của phần mềm.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1180,
+    questionText: 'Theo bài giảng Lập trình và ngôn ngữ lập trình, sáu yếu tố chính cần xem xét khi lựa chọn ngôn ngữ lập trình cho một dự án phần mềm gồm những gì?',
+    options: [
+      'Yêu cầu khách hàng, chất lượng trình dịch, công cụ hỗ trợ, kinh nghiệm lập trình viên, tính khả chuyển và lĩnh vực ứng dụng.',
+      'Giá thành máy tính cá nhân, dung lượng ổ cứng, tốc độ mạng nội bộ, số lượng phòng ban, tuổi lập trình viên và tên dự án.',
+      'Số lượng biến toàn cục, số lượng nhãn nhảy goto, độ dài tên hàm, màu sắc trình soạn thảo, phông chữ và kích cỡ màn hình.',
+      'Chỉ xét duy nhất mức độ phổ biến trên bảng xếp hạng trực tuyến mà không phụ thuộc vào lĩnh vực ứng dụng hay khách hàng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Chọn NNLT - SE5 Lập trình, trang 18-19):
+Khi quyết định chọn ngôn ngữ lập trình cho dự án cần cân nhắc tổng thể 6 yếu tố: (1) Yêu cầu của khách hàng, (2) Chất lượng chương trình dịch, (3) Các công cụ hỗ trợ lập trình và bảo trì, (4) Kinh nghiệm của đội ngũ lập trình viên, (5) Yêu cầu tính khả chuyển (portability), và (6) Lĩnh vực ứng dụng thực tế.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1080,
+    questionText: 'Mục đích cơ bản của cơ chế "Kiểm tra kiểu" (Type checking) trong các ngôn ngữ lập trình là gì?',
+    options: [
+      'Đảm bảo một toán tử hoặc hàm chỉ được áp dụng cho những toán hạng và tham số có kiểu dữ liệu cho phép.',
+      'Tự động sắp xếp toàn bộ các biến dữ liệu trong chương trình theo thứ tự bảng chữ cái lúc biên dịch.',
+      'Đo lường tốc độ truyền dữ liệu trên đường truyền mạng giữa máy khách và máy chủ cơ sở dữ liệu.',
+      'Thay thế hoàn toàn việc viết tài liệu đặc tả yêu cầu phần mềm của nhóm phân tích viên nghiệp vụ.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiểu - SE5 Lập trình, trang 4):
+Kiểu dữ liệu xác định tập giá trị và tập phép toán áp dụng trên đó. Kiểm tra kiểu (Type checking) bảo đảm mỗi toán tử hoặc hàm chỉ thao tác trên đúng các toán hạng/tham số có kiểu hợp lệ, ngăn ngừa lỗi dữ liệu vô nghĩa.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1065,
+    questionText: 'Theo nguyên tắc mô-đun hóa trong bài giảng, cấu trúc của mỗi mô-đun phần mềm được chia thành hai phần cơ bản nào?',
+    options: [
+      'Phần biến toàn cục chia sẻ chung và phần hằng số cấu hình toàn hệ thống.',
+      'Phần giao diện (giao tiếp bên ngoài) và phần thân (cài đặt cục bộ che giấu).',
+      'Phần đặc tả yêu cầu người dùng và phần kịch bản kiểm thử chấp nhận hệ thống.',
+      'Phần trình biên dịch mã nguồn tĩnh và phần thư viện liên kết động lúc chạy.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô-đun hóa - SE5 Lập trình, trang 10):
+Mỗi mô-đun luôn gồm 2 phần rõ rệt:
+- Phần giao diện (Interface): đặc tả những gì mô-đun cung cấp/yêu cầu để giao tiếp với bên ngoài hoặc các mô-đun khác.
+- Phần thân (Body): chứa chi tiết cài đặt cục bộ bên trong và được che giấu đối với các mô-đun khác.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1040,
+    questionText: 'Việc phân chia chương trình lớn thành các mô-đun độc lập (mô-đun hóa) mang lại lợi ích trực tiếp nào sau đây?',
+    options: [
+      'Giúp nhiều người phát triển song song, dễ hiểu, dễ kiểm thử riêng và cô lập thay đổi khi bảo trì.',
+      'Buộc toàn bộ lập trình viên làm việc tuần tự từng người một trên cùng một tệp mã nguồn duy nhất.',
+      'Tăng cường sự chia sẻ trực tiếp qua biến toàn cục giữa tất cả các hàm xử lý trong chương trình.',
+      'Cho phép thực thi trực tiếp mã nguồn bậc cao trên phần cứng mà không cần qua bước biên dịch mã.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Mô-đun hóa - SE5 Lập trình, trang 9-11):
+Mô-đun hóa chia bài toán lớn thành các phần nhỏ độc lập giao tiếp qua giao diện rõ ràng, giúp chia việc cho nhóm cùng làm, dễ đọc hiểu, kiểm thử từng mô-đun, tái sử dụng và khi sửa phần thân một mô-đun ít ảnh hưởng tới mô-đun khác.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1010,
+    questionText: 'Nhóm ngôn ngữ lập trình nào sau đây đều là đại diện tiêu biểu của phương pháp Lập trình thủ tục (Procedural programming)?',
+    options: [
+      'Fortran, Ada, Pascal và C.',
+      'Smalltalk, Java, Delphi và Prolog.',
+      'LISP, Scheme, Prolog và HTML.',
+      'Prolog, SQL, CSS và Smalltalk.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình thủ tục - SE5 Lập trình, trang 13):
+Lập trình thủ tục (lập trình có cấu trúc) tổ chức chương trình thành chuỗi các câu lệnh điều khiển có cấu trúc và các thủ tục/hàm; 4 ngôn ngữ đại diện tiêu biểu nêu trực tiếp trên slide là Fortran, Ada, Pascal và C.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 980,
+    questionText: 'Ngôn ngữ lập trình Prolog là đại diện điển hình của phương pháp lập trình nào và thường ứng dụng mạnh trong lĩnh vực nào?',
+    options: [
+      'Lập trình thủ tục; chuyên viết trình điều khiển phần cứng bậc thấp.',
+      'Lập trình lô-gíc; ứng dụng trong hệ chuyên gia và xử lý ngôn ngữ tự nhiên.',
+      'Lập trình hướng đối tượng; chuyên thiết kế bảng tính văn phòng cá nhân.',
+      'Lập trình hợp ngữ; chuyên quản lý cấp phát thanh ghi vi xử lý nhúng.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình lô-gíc - SE5 Lập trình, trang 16):
+Prolog là ngôn ngữ tiêu biểu nhất của Lập trình lô-gíc (dựa trên biểu thức logic và cơ chế hợp giải - resolution), rất phù hợp cho các bài toán suy diễn tri thức như Hệ chuyên gia (Expert systems) và Xử lý ngôn ngữ tự nhiên.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 955,
+    questionText: 'Phương pháp lập trình nào xem việc tính toán là sự định giá các biểu thức toán học dựa trên tham số và thao tác mạnh trên cấu trúc danh sách (list)?',
+    options: [
+      'Lập trình hàm (Functional programming).',
+      'Lập trình hợp ngữ máy tính (Assembly).',
+      'Lập trình thủ tục tuần tự (Procedural).',
+      'Lập trình điều khiển thiết bị ngoại vi.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập trình hàm - SE5 Lập trình, trang 15):
+Lập trình hàm (Functional programming — đại diện LISP, Scheme) xây dựng chương trình dựa trên định nghĩa và tính giá trị các biểu thức hàm theo tham số đầu vào, thao tác mạnh trên danh sách (list) và hạn chế phép gán làm thay đổi trạng thái biến.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 930,
+    questionText: 'Nhận định tổng kết nào sau đây là ĐÚNG theo bài giảng khi nói về việc lựa chọn ngôn ngữ lập trình cho các dự án phần mềm?',
+    options: [
+      'Luôn tồn tại một ngôn ngữ lập trình đa năng duy nhất tối ưu cho mọi loại ứng dụng phần mềm.',
+      'Không tồn tại một ngôn ngữ lập trình đa năng nào phù hợp tối ưu cho tất cả mọi lĩnh vực ứng dụng.',
+      'Mọi dự án phần mềm hiện nay đều bắt buộc viết hoàn toàn bằng hợp ngữ Assembly để chạy nhanh nhất.',
+      'Ngôn ngữ lập trình được chọn hoàn toàn ngẫu nhiên không liên quan đến công cụ hay khả năng bảo trì.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Chọn NNLT - SE5 Lập trình, trang 19):
+Mỗi lĩnh vực ứng dụng có đặc thù riêng (nhúng dùng C/Assembly, hệ chuyên gia dùng Prolog, mạng/quản lý dùng Java/.NET, web dùng PHP/ASP...). Slide 19 kết luận rõ: "Không tồn tại ngôn ngữ đa năng cho mọi ứng dụng".`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 915,
+    questionText: 'Trong quy ước về phong cách lập trình tốt, vì sao giáo trình khuyến cáo hạn chế sử dụng các lệnh nhảy như goto, break, continue tùy tiện?',
+    options: [
+      'Vì các lệnh này làm rối luồng điều khiển, khiến mã nguồn khó hiểu, khó kiểm thử và dễ sinh lỗi.',
+      'Vì các trình biên dịch ngôn ngữ định kiểu hiện đại không còn hỗ trợ biên dịch từ khóa break, goto.',
+      'Vì việc sử dụng lệnh nhảy luôn làm kích thước vùng nhớ dữ liệu tĩnh tăng gấp đôi khi chạy hàm.',
+      'Vì các cấu trúc điều khiển này làm mất khả năng biên dịch chương trình sang hệ điều hành khác.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phong cách lập trình - SE5 Lập trình, trang 21):
+Lập trình có cấu trúc khuyến khích mỗi khối lệnh có một điểm vào và một điểm ra rõ ràng; lạm dụng goto, break, continue làm đứt gãy luồng điều khiển tự nhiên, gây khó khăn khi đọc hiểu, chứng minh tính đúng đắn và bảo trì mã nguồn.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 900,
+    questionText: 'Theo bài giảng, bốn phương pháp lập trình cơ bản làm nền tảng cho các ngôn ngữ lập trình bao gồm những phương pháp nào?',
+    options: [
+      'Lập trình thủ tục, Lập trình hướng đối tượng, Lập trình hàm và Lập trình lô-gíc.',
+      'Lập trình thác nước, Lập trình xoắn ốc, Lập trình chữ V và Lập trình nguyên mẫu.',
+      'Lập trình hộp đen, Lập trình hộp trắng, Lập trình hồi quy và Lập trình đột biến.',
+      'Lập trình tuần tự, Lập trình phân lớp, Lập trình kho lưu trữ và Lập trình khách – chủ.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các phương pháp lập trình - SE5 Lập trình, trang 12-16):
+Bài giảng phân loại rõ 4 phương pháp lập trình chính: (1) Lập trình thủ tục, (2) Lập trình hướng đối tượng, (3) Lập trình hàm, và (4) Lập trình lô-gíc.`
   }
 ];

@@ -492,5 +492,174 @@ Ba lợi ích trụ cột của kiến trúc rõ ràng theo Sommerville (trang 5
     correctAnswerIndex: 1,
     explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT & Slide SE4 trang 19, 32):
 Thiết kế tốt cung cấp bức tranh hoàn chỉnh từ tổng thể kiến trúc đến chi tiết mô-đun (mô-đun hóa tốt, che giấu thông tin, gắn kết cao, ghép nối lỏng), làm phương tiện trao đổi thông tin đảm bảo chất lượng; nếu thiếu thiết kế hoặc thiết kế tồi sẽ làm tăng mạnh công sức mã hóa và bảo trì.`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1165,
+    questionText: 'Bốn loại kiến trúc ứng dụng phổ biến được phân loại trong bài giảng Thiết kế kiến trúc (Chương 4) bao gồm những nhóm nào?',
+    options: [
+      'Ứng dụng xử lý dữ liệu theo lô, Ứng dụng xử lý giao dịch, Hệ thống xử lý sự kiện và Hệ thống xử lý ngôn ngữ.',
+      'Ứng dụng soạn thảo văn bản, Ứng dụng nghe nhạc cá nhân, Trình điều khiển chuột và Bộ phông chữ hệ thống.',
+      'Hệ thống phỏng vấn yêu cầu, Hệ thống lập bảng lương, Hệ thống đấu thầu thiết bị và Hệ thống thanh lý hợp đồng.',
+      'Kiến trúc kiểm thử hộp đen, Kiến trúc kiểm thử hộp trắng, Kiến trúc gỡ rối ngược và Kiến trúc đột biến mã.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Kiến trúc ứng dụng - SE4, trang 82-95):
+Chương 4 phân loại các ứng dụng nghiệp vụ/kỹ thuật thành 4 họ kiến trúc chuẩn để tái sử dụng mô hình: (1) Data processing applications (xử lý dữ liệu theo lô), (2) Transaction processing applications (xử lý giao dịch trực tuyến), (3) Event processing systems (xử lý sự kiện thời gian thực/biên tập), và (4) Language processing systems (trình biên dịch, thông dịch).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1085,
+    questionText: 'Sự khác biệt định nghĩa giữa "Độ gắn kết" (Cohesion) và "Độ ghép nối" (Coupling) trong thiết kế hướng mô-đun là gì?',
+    options: [
+      'Gắn kết đo mức độ liên hệ nội tại bên trong một mô-đun; Ghép nối đo mức độ phụ thuộc lẫn nhau giữa các mô-đun khác nhau.',
+      'Gắn kết đo tốc độ đường truyền mạng bên ngoài; Ghép nối đo dung lượng bộ nhớ đĩa cứng lưu trữ cơ sở dữ liệu.',
+      'Gắn kết là số lượng lập trình viên trong nhóm; Ghép nối là số lượng trang tài liệu đặc tả yêu cầu của khách hàng.',
+      'Gắn kết chỉ áp dụng cho giao diện dòng lệnh; Ghép nối chỉ áp dụng cho tài liệu hướng dẫn sử dụng người dùng cuối.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế có cấu trúc: Cohesion & Coupling - SE4, trang 20-25):
+- Độ gắn kết (Cohesion): thước đo mức độ tập trung và gắn bó chặt chẽ giữa các phần tử bên trong CÙNG MỘT mô-đun để thực hiện nhiệm vụ của nó (càng cao càng tốt).
+- Độ ghép nối (Coupling): thước đo mức độ liên kết, phụ thuộc giữa các mô-đun KHÁC NHAU (càng thấp/lỏng càng tốt).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1070,
+    questionText: 'Trong thiết kế phần mềm, nguyên tắc "Ghép nối lỏng" (Loose Coupling) mang lại lợi ích trực tiếp nào cho việc bảo trì hệ thống?',
+    options: [
+      'Cho phép sử dụng biến toàn cục dùng chung để các mô-đun ghi đè dữ liệu trực tiếp nhanh hơn.',
+      'Giảm phụ thuộc giữa các mô-đun, giúp dễ sửa đổi hoặc thay thế độc lập từng mô-đun khi bảo trì.',
+      'Hợp nhất toàn bộ các lớp đối tượng của hệ thống vào chung một mô-đun nguyên khối duy nhất.',
+      'Tăng cường sự truy cập trực tiếp từ mô-đun này vào các câu lệnh cục bộ bên trong mô-đun khác.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE4 trang 25, 31):
+Loose coupling (ghép nối lỏng) hạn chế sự ràng buộc chéo giữa các mô-đun, nhờ đó giảm thiểu "hiệu ứng gợn sóng" (ripple effect) khi sửa lỗi hoặc nâng cấp một mô-đun, làm giảm chi phí bảo trì và tăng khả năng tái sử dụng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1055,
+    questionText: 'Mức độ gắn kết TỐT NHẤT của một mô-đun là "Gắn kết chức năng" (Functional cohesion) được hiểu như thế nào?',
+    options: [
+      'Mọi phần tử bên trong mô-đun đều cần thiết và cùng phối hợp thực hiện một nhiệm vụ chức năng duy nhất, xác định rõ.',
+      'Các câu lệnh hoàn toàn rời rạc không liên quan gì với nhau được gom ngẫu nhiên vào chung một hàm cho tiện gọi.',
+      'Nhiều công việc độc lập chỉ tình cờ được gọi chạy vào cùng một thời điểm khởi động của hệ thống.',
+      'Nhiều chức năng khác nhau cùng đọc và sửa đổi trực tiếp một vùng biến toàn cục dùng chung của chương trình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Gắn kết - Cohesion (2) - SE4, trang 21-22):
+Một mô-đun đạt Gắn kết chức năng (Functional cohesion - mức cao nhất) khi toàn bộ các thành phần xử lý bên trong nó gắn bó chặt chẽ để giải quyết trọn vẹn đúng một chức năng đơn nhất (single well-defined task).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1035,
+    questionText: 'Loại ghép nối XẤU NHẤT cần tuyệt đối tránh trong thiết kế mô-đun là "Ghép nối nội dung" (Content coupling) xảy ra khi nào?',
+    options: [
+      'Khi hai mô-đun chỉ truyền các tham số dữ liệu đơn thuần qua danh sách tham số giao diện chuẩn của hàm.',
+      'Khi một mô-đun truy cập hoặc sửa đổi trực tiếp dữ liệu cục bộ, câu lệnh nằm bên trong thân mô-đun khác.',
+      'Khi nhiều mô-đun độc lập cùng đọc thông tin cấu hình chung từ một tệp hằng số chỉ đọc của toàn hệ thống.',
+      'Khi mô-đun cấp trên truyền một biến cờ trạng thái nhằm lựa chọn nhánh xử lý bên trong mô-đun cấp dưới.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Tính ghép nối - Coupling (2) - SE4, trang 26):
+Ghép nối nội dung (Content coupling) là mức ghép nối chặt và tồi tệ nhất: mô-đun A chọc thẳng vào nội dung cài đặt bên trong mô-đun B (sửa biến cục bộ của B hoặc nhảy nhánh lệnh vào giữa thân B), phá vỡ hoàn toàn tính đóng gói mô-đun.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1015,
+    questionText: 'Nguyên lý "Che giấu thông tin" (Information Hiding - Parnas) trong thiết kế mô-đun khuyên người thiết kế thực hiện điều gì?',
+    options: [
+      'Ẩn quyết định thiết kế, cấu trúc dữ liệu nội bộ dễ đổi bên trong mô-đun và chỉ bộc lộ giao diện cần thiết.',
+      'Giữ bí mật tài liệu đặc tả yêu cầu của khách hàng không cho phép nhóm kiểm thử độc lập tiếp cận đối chiếu.',
+      'Công khai toàn bộ biến trạng thái bên trong từng lớp thành biến toàn cục để mọi mô-đun đều truy xuất thẳng.',
+      'Lược bỏ toàn bộ phần chú thích giải thích ý nghĩa giao diện hàm trước khi đưa mã nguồn vào kho cấu hình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế hướng mô-đun: Che giấu thông tin - SE4, trang 15-16):
+Theo Parnas, mỗi mô-đun cần giữ kín "bí mật thiết kế" (cấu trúc lưu trữ, chi tiết thuật toán dễ thay đổi) bên trong phần thân và giao tiếp qua giao diện ổn định, giúp cô lập phạm vi ảnh hưởng khi thay đổi cài đặt.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 990,
+    questionText: 'Tài liệu kỹ thuật nào sau đây là sản phẩm đầu ra trực tiếp được tạo thành trong pha Thiết kế hệ thống phần mềm?',
+    options: [
+      'Tài liệu thiết kế kiến trúc và thiết kế chi tiết hệ thống.',
+      'Đề cương nghiên cứu tiền khả thi và hợp đồng đấu thầu.',
+      'Biên bản thanh lý nghiệm thu tài chính cuối dự án.',
+      'Phiếu khảo sát nhu cầu ban đầu của người sử dụng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1 & Slide SE2 trang 9, SE4 trang 4):
+Pha Thiết kế nhận đầu vào là tài liệu SRS và tạo ra sản phẩm chính thức là Tài liệu thiết kế phần mềm (bao gồm thiết kế kiến trúc, thiết kế giao diện, thiết kế mô-đun/thành phần, cấu trúc dữ liệu và thiết kế chi tiết thuật toán).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 965,
+    questionText: 'Khái niệm "Kiến trúc phần mềm" (Software Architecture) của một hệ thống mô tả nội dung cốt lõi nào?',
+    options: [
+      'Cấu trúc tổng thể gồm các thành phần phần mềm chính, đặc tính bên ngoài và mối quan hệ tương tác giữa chúng.',
+      'Chi tiết thứ tự câu lệnh điều khiển vòng lặp và các biến đếm cục bộ bên trong một thủ tục sắp xếp đơn lẻ.',
+      'Danh mục dự toán chi phí trang thiết bị văn phòng và phân công chấm công hành chính của các nhóm dự án.',
+      'Tập hợp các bộ dữ liệu kiểm thử giá trị biên áp dụng riêng cho một trường nhập liệu ngày tháng trên màn hình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế kiến trúc - SE4, trang 46-48):
+Kiến trúc phần mềm là bước thiết kế ở mức trừu tượng cao nhất, xác định cách tổ chức hệ thống thành các hệ con/thành phần lớn, vai trò của từng thành phần và cơ chế giao tiếp phối hợp giữa chúng.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 940,
+    questionText: 'Trong thiết kế hướng đối tượng, cơ chế "Kế thừa" (Inheritance) cho phép thực hiện điều gì và cần lưu ý rủi ro nào?',
+    options: [
+      'Cho phép lớp con dùng lại thuộc tính, phương thức của lớp cha; nhưng lạm dụng làm tăng phụ thuộc giữa các lớp.',
+      'Cho phép loại bỏ hoàn toàn cơ chế đóng gói đối tượng để chuyển chương trình về dạng thủ tục tuyến tính đơn khối.',
+      'Đảm bảo mọi lớp con trong hệ thống hoàn toàn độc lập không chịu bất kỳ ảnh hưởng nào khi lớp cơ sở thay đổi.',
+      'Chỉ hỗ trợ trong các ngôn ngữ lập trình lô-gíc và hàm chứ không áp dụng trong các ngôn ngữ như C++, Java, C#.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế hướng đối tượng - SE4, trang 41-42):
+Kế thừa giúp tránh trùng lặp mã nguồn nhờ chia sẻ định nghĩa từ lớp cha sang lớp con; tuy nhiên bài giảng lưu ý kế thừa cũng tạo ra sự liên kết chặt giữa lớp cha và lớp con nên cần sử dụng hợp lý đúng quan hệ phân loại.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 920,
+    questionText: 'Một trình biên dịch ngôn ngữ lập trình (Compiler) gồm các chặng Phân tích từ vựng, Phân tích cú pháp, Phân tích ngữ nghĩa và Sinh mã thuộc họ kiến trúc ứng dụng nào?',
+    options: [
+      'Hệ thống xử lý ngôn ngữ (Language processing system).',
+      'Hệ thống thương mại điện tử bán lẻ trực tuyến.',
+      'Hệ thống quản lý nhân sự chấm công hành chính.',
+      'Hệ thống điều khiển phanh chống bó cứng cơ khí.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Hệ thống xử lý ngôn ngữ - SE4, trang 93-95):
+Trình biên dịch (Compiler) và trình thông dịch là đại diện tiêu biểu của Hệ thống xử lý ngôn ngữ (Language processing systems), nhận đầu vào là ngôn ngữ tự nhiên hoặc ngôn ngữ nhân tạo (mã nguồn) để dịch sang biểu diễn khác (mã máy/bytecode).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 905,
+    questionText: 'Tại sao thiết kế Giao diện người dùng (User Interface - UI) đóng vai trò rất quan trọng đối với sự thành công của sản phẩm phần mềm?',
+    options: [
+      'Giao diện là nơi người dùng tiếp xúc trực tiếp; giao diện khó hiểu dễ gây lỗi thao tác và làm người dùng từ bỏ hệ thống.',
+      'Giao diện người dùng quyết định trực tiếp độ phức tạp thuật toán nội bộ và tốc độ xung nhịp vật lý của máy chủ trung tâm.',
+      'Thiết kế giao diện đồ họa hoàn chỉnh giúp dự án bỏ qua hoàn toàn tầng quản trị cơ sở dữ liệu và xử lý giao dịch bên dưới.',
+      'Giao diện người dùng chỉ phục vụ riêng cho trình biên dịch kiểm tra kiểu tĩnh chứ không tác động đến năng suất người dùng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Thiết kế giao diện người dùng - SE4, trang 99-100):
+Đối với đa số người dùng cuối, giao diện chính là đại diện của toàn bộ phần mềm: một giao diện tồi, phức tạp, thiếu nhất quán làm tăng lỗi người dùng, giảm năng suất làm việc và có thể khiến cả hệ thống mạnh bên dưới thất bại khi triển khai.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 890,
+    questionText: 'Trong 7 quy tắc vàng thiết kế GUI của Shneiderman, quy tắc "Giảm tải bộ nhớ ngắn hạn của con người" hướng dẫn cách thiết kế nào?',
+    options: [
+      'Giữ màn hình đơn giản trực quan, hiển thị gợi ý chọn sẵn thay vì bắt người dùng tự nhớ nhiều thông tin qua các bước.',
+      'Yêu cầu người dùng học thuộc lòng hàng trăm cú pháp lệnh viết tắt không kèm bất kỳ trình đơn hay nhãn gợi nhớ nào.',
+      'Tắt bỏ hoàn toàn các thông báo phản hồi trạng thái hệ thống để người dùng tự suy đoán kết quả sau mỗi thao tác.',
+      'Chia tách một biểu mẫu ngắn thành hàng chục cửa sổ rời rạc buộc người dùng tự ghi nhớ mã số trung gian để nhập lại.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Quy tắc thiết kế Giao diện người dùng - SE4, trang 114):
+Trí nhớ ngắn hạn của con người có giới hạn (quy tắc ~7±2 mẩu thông tin), do đó giao diện tốt cần giảm gánh nặng ghi nhớ cho người dùng bằng bố cục gọn gàng, nhận diện trực quan (recognition rather than recall) thay vì bắt nhớ lại dữ liệu từ màn hình trước.`
   }
 ];

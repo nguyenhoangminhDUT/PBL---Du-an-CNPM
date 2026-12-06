@@ -384,5 +384,162 @@ Trong xây dựng cầu đường, nhìn vào công trường thấy ngay cầu 
     correctAnswerIndex: 0,
     explanation: `💡 Kiến thức giáo trình (Slide Quản lý cấu hình (2) - SE7, trang 65):
 Nhiệm vụ của quản lý cấu hình là quản lý phiên bản phần mềm, lưu trữ tài liệu/mã nguồn/dữ liệu và tạo điểm truy cập thống nhất duy nhất; slide 65 ghi rõ: "Trên diện hẹp, còn gọi là quản lý mã nguồn".`
+  },
+  {
+    difficulty: 'medium',
+    difficultyRating: 1200,
+    questionText: 'Trong lập lịch dự án bằng sơ đồ mạng công việc (PERT/CPM), "Đường găng" (Critical Path) mang ý nghĩa quản lý quan trọng nào?',
+    options: [
+      'Là chuỗi công việc ngắn nhất có thời gian dự trữ dồi dào nhất nên người quản lý có thể lùi lịch mà không ảnh hưởng dự án.',
+      'Là chuỗi công việc quyết định tổng thời gian tối thiểu của dự án; mọi sự chậm trễ trên đường găng đều làm trễ toàn dự án.',
+      'Là danh mục các yêu cầu chức năng phụ trợ có độ ưu tiên thấp nhất được phép cắt giảm khi ngân sách dự án bị thu hẹp.',
+      'Là kênh truyền thông báo cáo trực tiếp giữa thư ký lưu trữ hồ sơ dự án và đại diện nghiệm thu phía khách hàng đặt hàng.'
+    ],
+    correctAnswerIndex: 1,
+    explanation: `💡 Kiến thức giáo trình (Slide Lập lịch - Mạng công việc & Đường găng - SE7 Quản lý dự án, trang 27-31):
+Sơ đồ mạng biểu diễn quan hệ phụ thuộc trước – sau giữa các công việc; Đường găng (Critical Path) là đường dài nhất xuyên mạng (thời gian dự trữ bằng 0), xác định thời hạn sớm nhất dự án có thể xong và là nơi người quản lý phải giám sát sát sao nhất.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1085,
+    questionText: 'Theo định nghĩa cơ bản mở đầu bài giảng Quản lý dự án, một "Dự án" (Project) được hiểu là gì?',
+    options: [
+      'Tập hợp các công việc thực hiện bởi một tập thể nhằm đạt được kết quả dự kiến, trong thời gian dự kiến và với kinh phí dự kiến.',
+      'Hoạt động hành chính lặp đi lặp lại vô thời hạn hàng năm không có mục tiêu sản phẩm hay thời điểm kết thúc cụ thể.',
+      'Đoạn chương trình nhỏ do một cá nhân tự viết ngẫu hứng trong một buổi tối không có kế hoạch hay ngân sách.',
+      'Hệ thống phần cứng máy chủ vật lý được lắp đặt cố định tại phòng máy trung tâm của doanh nghiệp.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Khái niệm dự án - SE7 Quản lý dự án, trang 3):
+Slide 3 định nghĩa chuẩn: Dự án là một tập hợp các công việc được thực hiện bởi một tập thể (nhiều người phối hợp) nhằm đạt một kết quả/sản phẩm dự kiến trong khung thời gian dự kiến và kinh phí dự kiến.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1070,
+    questionText: 'Chu trình Quản lý dự án phần mềm từ lúc bắt đầu đến khi hoàn tất thường trải qua bốn giai đoạn lớn theo trình tự nào?',
+    options: [
+      'Xác định / Khởi đầu dự án → Lập kế hoạch dự án → Thực hiện, giám sát & kiểm soát → Kết thúc dự án.',
+      'Lập kế hoạch bảo trì → Thực hiện mã hóa mô-đun → Khảo sát tính khả thi ban đầu → Kết thúc dự án.',
+      'Thực hiện kiểm thử hệ thống → Xác định đề án dự án → Lập kế hoạch phân rã WBS → Nghiệm thu dự án.',
+      'Kết thúc đấu thầu hợp đồng → Giám sát rủi ro vận hành → Khởi đầu dự án → Lập kế hoạch chất lượng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Các hoạt động quản lý dự án - SE7, trang 8):
+Vòng đời quản lý một dự án đi qua 4 pha chính: (1) Xác định dự án (viết đề án, phân tích khả thi), (2) Lập kế hoạch (WBS, ước lượng, lập lịch, rủi ro), (3) Thực hiện – Giám sát – Kiểm soát (tiến độ, chi phí, chất lượng), và (4) Kết thúc / Nghiệm thu đóng dự án.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1055,
+    questionText: 'Trong công tác lập lịch trình dự án, công cụ "Biểu đồ Gantt" (Gantt Chart) dùng để biểu diễn trực quan thông tin gì?',
+    options: [
+      'Thời gian bắt đầu, kết thúc, độ dài thực hiện và mức độ diễn ra song song của các công việc theo trục thời gian.',
+      'Cấu trúc phân cấp kế thừa giữa các lớp đối tượng và danh sách các phương thức giao diện bên trong mã nguồn.',
+      'Luồng thông tin biến đổi qua các quá trình xử lý, thực thể ngoài và các kho lưu trữ dữ liệu của hệ thống.',
+      'Mức độ bao phủ các đỉnh câu lệnh và các cung điều kiện rẽ nhánh trên đồ thị luồng điều khiển của mô-đun.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Công cụ lập lịch: Biểu đồ Gantt - SE7, trang 27-29):
+Biểu đồ thanh ngang Gantt biểu diễn danh sách các nhiệm vụ công việc trên trục tung và thang thời gian lịch trên trục hoành, giúp theo dõi trực quan lịch bắt đầu/kết thúc, tiến độ hoàn thành và sự chồng lấn song song của các tác vụ.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1035,
+    questionText: 'Theo bài giảng Quản lý dự án về cơ cấu tổ chức nhóm, hai vai trò lãnh đạo quan trọng cần phân định rõ trong nhóm phát triển là gì?',
+    options: [
+      'Lãnh đạo nhóm (Team leader) điều phối quản lý chung và Lãnh đạo kỹ thuật (Technical leader) định hướng chuyên môn.',
+      'Đại diện thương mại phụ trách quảng bá thị trường và Kế toán viên trưởng phụ trách quyết toán thuế doanh nghiệp.',
+      'Kiểm toán viên độc lập bên ngoài tổ chức và Chuyên viên quản trị hạ tầng viễn thông của nhà cung cấp dịch vụ mạng.',
+      'Hai người trưởng dự án đồng cấp cùng đưa ra các quyết định trái chiều nhau trên cùng một hạng mục công việc.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Tổ chức dự án: Nhóm - SE7 Quản lý dự án, trang 33):
+Một nhóm phát triển phần mềm (3 ~ 8 người) cần đảm bảo hai vai trò điều hành bổ trợ nhau: Lãnh đạo nhóm (quản lý con người, lịch trình, giao tiếp đối ngoại) và Lãnh đạo kỹ thuật (chịu trách nhiệm kiến trúc, giải pháp công nghệ).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 1015,
+    questionText: 'Mô hình tổ chức "Nhóm lập trình cực hạn" (Nhóm XP - Extreme Programming team) trong bài giảng có đặc trưng làm việc nào?',
+    options: [
+      'Là một dạng nhóm ngang quyền thực hành lập trình theo cặp (pair programming), sở hữu mã chung và cùng chịu trách nhiệm tập thể.',
+      'Chỉ có duy nhất một kiến trúc sư trưởng được phép chạm vào mã nguồn, các thành viên khác chỉ làm công việc in ấn giấy tờ.',
+      'Mỗi thành viên làm việc cô lập hoàn toàn tại nhà riêng và cấm trao đổi trực tiếp với nhau trong suốt dự án.',
+      'Bắt buộc hoàn tất hàng trăm trang đặc tả hình thức đóng băng trước khi được phép viết dòng mã đầu tiên.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Một số cách tổ chức nhóm - SE7 Quản lý dự án, trang 35):
+Nhóm XP (Extreme Programming) được xếp là một biến thể hiện đại của nhóm ngang quyền: đề cao làm việc đội gắn kết, lập trình đôi trên cùng máy tính, tích hợp liên tục và chia sẻ trách nhiệm chung đối với toàn bộ mã nguồn.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 990,
+    questionText: 'Hoạt động "Đảm bảo chất lượng phần mềm" (SQA - Software Quality Assurance) mang bản chất là gì?',
+    options: [
+      'Hệ thống hoạt động có kế hoạch áp dụng xuyên suốt mọi pha nhằm đảm bảo quy trình và sản phẩm đạt chuẩn chất lượng.',
+      'Hoạt động kiểm tra đột xuất chỉ diễn ra một lần duy nhất vào ngày cuối cùng trước khi bàn giao xuất phẩm cho khách.',
+      'Công tác bảo dưỡng định kỳ thiết bị phần cứng máy trạm và nâng cấp băng thông mạng nội bộ cho các phòng ban công ty.',
+      'Thủ tục lược bỏ các bước xét duyệt tài liệu đặc tả và thiết kế nhằm rút ngắn tối đa lịch trình phát triển dự án.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Đảm bảo chất lượng phần mềm SQA - SE7, trang 37-40):
+Chất lượng không thể "đợi làm xong mới kiểm tra", mà SQA là hoạt động bao trùm xuyên suốt toàn bộ tiến trình phát triển (thiết lập chuẩn, xét duyệt kỹ thuật từng pha, kiểm thử, đo lường) để ngăn ngừa lỗi từ sớm.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 965,
+    questionText: 'Mục đích chính của việc tổ chức các buổi "Họp xét duyệt kỹ thuật" (Technical Review / Inspection) ở cuối mỗi giai đoạn phát triển là gì?',
+    options: [
+      'Phát hiện và khắc phục sớm các khiếm khuyết ngay tại giai đoạn vừa tạo ra trước khi lỗi lan sang các pha sau gây tốn kém.',
+      'Đánh giá xếp loại thi đua hành chính để trừ lương các lập trình viên đặt câu hỏi chuyên môn trong dự án.',
+      'Thay thế hoàn toàn không cần thực hiện kiểm thử đơn vị, kiểm thử tích hợp hay kiểm thử hệ thống.',
+      'Kéo dài thời gian họp hành hình thức để trì hoãn việc bắt đầu giai đoạn thiết kế và lập trình.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Xét duyệt & Giá trả cho tìm sửa lỗi - SE7, trang 40-42):
+Do chi phí sửa lỗi tăng gấp hàng chục lần nếu để lọt sang pha kiểm thử hệ thống hoặc vận hành thực tế, các buổi xét duyệt (Review) tài liệu yêu cầu, thiết kế và mã nguồn giúp chặn bắt lỗi sớm với chi phí thấp nhất.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 940,
+    questionText: 'Theo phạm vi đối tượng chịu ảnh hưởng trong bài giảng Quản lý dự án, rủi ro phần mềm được phân thành ba nhóm cơ bản nào?',
+    options: [
+      'Rủi ro dự án (Project risks), Rủi ro sản phẩm (Product risks) và Rủi ro nghiệp vụ (Business risks).',
+      'Rủi ro từ vựng (Lexical risks), Rủi ro cú pháp (Syntax risks) và Rủi ro ngữ nghĩa (Semantic risks).',
+      'Rủi ro tuần tự (Sequential risks), Rủi ro rẽ nhánh (Branch risks) và Rủi ro vòng lặp (Loop risks).',
+      'Rủi ro phần cứng chuột, Rủi ro bàn phím cơ và Rủi ro màn hình hiển thị.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Quản lý rủi ro - Phân loại - SE7, trang 52):
+Giáo trình chia rủi ro thành 3 phạm trù rõ rệt:
+- Rủi ro dự án: ảnh hưởng đến tiến độ lịch trình hoặc nguồn lực dự án;
+- Rủi ro sản phẩm: ảnh hưởng đến chất lượng hoặc hiệu năng của phần mềm tạo ra;
+- Rủi ro nghiệp vụ: ảnh hưởng đến tổ chức phát triển hoặc khả năng thương mại/khai thác sản phẩm.`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 915,
+    questionText: 'Phương thức quản lý sửa đổi chuẩn mực trong hệ thống Quản lý cấu hình phần mềm (SCM) yêu cầu thực hiện nguyên tắc nào?',
+    options: [
+      'Lưu trữ tập trung, kiểm soát tránh sửa đè đồng thời tự do, giữ lại phiên bản cũ và ghi rõ người sửa, thời điểm, lý do.',
+      'Cho phép mọi thành viên sao chép mã về máy cá nhân rồi tự ý ghi đè trực tiếp lên kho gốc không cần nhật ký thay đổi.',
+      'Tự động xóa bỏ toàn bộ các phiên bản trước đó mỗi khi phát hành bản mới nhằm giải phóng dung lượng đĩa lưu trữ.',
+      'Chỉ lưu giữ tệp nhị phân thực thi cuối cùng và loại bỏ toàn bộ tài liệu thiết kế, trình biên dịch cùng bộ dữ liệu thử.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Slide Phương thức hoạt động của SCM - SE7, trang 68):
+SCM đảm bảo tính toàn vẹn cấu hình bằng cách tạo kho lưu trữ chuẩn duy nhất, kiểm soát check-in/check-out tránh xung đột sửa đổi đồng thời, bảo lưu lịch sử các phiên bản trước để khôi phục khi cần và ghi nhận đầy đủ nhật ký thay đổi (ai sửa, lúc nào, tại sao).`
+  },
+  {
+    difficulty: 'easy',
+    difficultyRating: 895,
+    questionText: 'Tác vụ nào sau đây thuộc phạm vi Quản lý dự án thay vì thuộc nội dung kỹ thuật trực tiếp của Phân tích yêu cầu phần mềm?',
+    options: [
+      'Định giá thương mại, dự toán ngân sách tổng thể và phân bổ nguồn lực tài chính dự án.',
+      'Mô hình hóa luồng dữ liệu nghiệp vụ và xác định các ca sử dụng của người dùng.',
+      'Đặc tả các yêu cầu chức năng và ràng buộc phi chức năng trong tài liệu SRS.',
+      'Xem xét thẩm định tính đầy đủ và nhất quán của các yêu cầu người sử dụng.'
+    ],
+    correctAnswerIndex: 0,
+    explanation: `💡 Kiến thức giáo trình (Đề thi chuẩn DUT - Ảnh Đợt 1):
+Đặc tả, mô hình hóa bài toán và thẩm định SRS là các hoạt động kỹ thuật của Phân tích yêu cầu; trong khi việc định giá kinh phí, dự toán tổng hợp và điều phối ngân sách thuộc phạm vi trách nhiệm của Quản lý dự án.`
   }
 ];
