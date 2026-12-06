@@ -35,7 +35,7 @@ import {
   ChevronDown
 } from 'lucide-react'
 
-const CACHE_KEY = 'pbl_quiz_library_cache'
+const CACHE_KEY = 'pbl_quiz_library_cache_v2'
 const BATCH_SIZE = 9
 
 function DifficultyBadge({ level }) {
