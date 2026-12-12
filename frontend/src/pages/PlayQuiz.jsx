@@ -111,8 +111,9 @@ export default function PlayQuiz() {
   const initialIsAdaptive = searchParams.get('mode') === 'adaptive' || searchParams.get('adaptive') === 'true'
   const [isPracticeMode, setIsPracticeMode] = useState(initialIsAdaptive ? false : initialIsPractice)
   const [practiceDifficulty, setPracticeDifficulty] = useState('all') // 'all' | 'easy' | 'medium' | 'hard'
-  const [practiceTopic, setPracticeTopic] = useState('all') // 'all' | 'SE0'..'SE6'
+  const [practiceTopic, setPracticeTopic] = useState('all') // 'all' | 'SE0'..'SE6' | 'PM1'..'PM5' | 'NET1'..'NET6'
   const [instantPracticeFeedback, setInstantPracticeFeedback] = useState(true)
+  const [revealedMultiQuestions, setRevealedMultiQuestions] = useState({})
 
   const [quiz, setQuiz] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -227,6 +228,22 @@ export default function PlayQuiz() {
     if (typeof val === 'string') return val.trim().length > 0
     return val !== -1
   }, [])
+
+  // Kiểm tra tính chính xác của câu trả lời theo từng dạng câu hỏi (single_choice, multiple_choice, fill_blank)
+  const isQuestionAnswerCorrect = useCallback((q, ans) => {
+    if (!q || !isAnswerComplete(ans)) return false
+    if (q.questionType === 'multiple_choice') {
+      const chosen = (Array.isArray(ans) ? ans : [ans]).map(Number).sort((a, b) => a - b)
+      const expected = (Array.isArray(q.correctAnswers) ? q.correctAnswers : [q.correctAnswer]).map(Number).sort((a, b) => a - b)
+      return chosen.length === expected.length && chosen.every((v, idx) => v === expected[idx])
+    }
+    if (q.questionType === 'fill_blank') {
+      const txt = String(ans || '').trim().toLowerCase()
+      const kws = Array.isArray(q.correctAnswers) ? q.correctAnswers.map(k => String(k).trim().toLowerCase()) : []
+      return kws.some(k => k && (txt === k || txt.includes(k)))
+    }
+    return ans === q.correctAnswer
+  }, [isAnswerComplete])
 
   // Chuẩn hóa và đảo câu hỏi/đáp án (Shuffle Questions & Options — tôn trọng optionsMap từ Server Seed)
   const setupQuizQuestions = useCallback((qData) => {
@@ -972,7 +989,11 @@ export default function PlayQuiz() {
   // Thống kê số câu theo độ khó & danh sách chương có trong bộ đề ôn tập
   const practiceMeta = useMemo(() => {
     const counts = { all: displayQuestions.length, hard: 0, medium: 0, easy: 0 }
-    const chapterOrder = ['SE0', 'SE1', 'SE2', 'SE3A', 'SE3B', 'SE4', 'SE5', 'SE6']
+    const chapterOrder = [
+      'SE0', 'SE1', 'SE2', 'SE3A', 'SE3B', 'SE4', 'SE5', 'SE6',
+      'PM1', 'PM2', 'PM3', 'PM4', 'PM5',
+      'NET1', 'NET2', 'NET3', 'NET4', 'NET5', 'NET6'
+    ]
     const chapterCounts = {}
     displayQuestions.forEach(q => {
       const d = q.difficulty || 'medium'
@@ -1016,6 +1037,7 @@ export default function PlayQuiz() {
     })
     setAnswers(initAnswers)
     setFlags(new Array(displayQuestions.length).fill(false))
+    setRevealedMultiQuestions({})
     setCurrentIdx(0)
     setRestoredDraft(false)
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
@@ -1035,30 +1057,19 @@ export default function PlayQuiz() {
     let wrong = 0
     activeQuestions.forEach(q => {
       const ans = answers[q.origQIdx]
-      const complete = Array.isArray(ans)
-        ? ans.length > 0
-        : (typeof ans === 'string' ? ans.trim().length > 0 : (ans !== undefined && ans !== -1 && ans !== null))
+      const complete = isAnswerComplete(ans)
       if (complete) {
-        answered++
-        let isRight = false
-        if (q.questionType === 'multiple_choice') {
-          const chosen = (Array.isArray(ans) ? ans : [ans]).map(Number).sort((a, b) => a - b)
-          const expected = (Array.isArray(q.correctAnswers) ? q.correctAnswers : [q.correctAnswer]).map(Number).sort((a, b) => a - b)
-          isRight = chosen.length === expected.length && chosen.every((v, idx) => v === expected[idx])
-        } else if (q.questionType === 'fill_blank') {
-          const txt = String(ans || '').trim().toLowerCase()
-          const kws = Array.isArray(q.correctAnswers) ? q.correctAnswers.map(k => String(k).trim().toLowerCase()) : []
-          isRight = kws.some(k => k && (txt === k || txt.includes(k)))
-        } else {
-          isRight = ans === q.correctAnswer
+        if (q.questionType === 'multiple_choice' && instantPracticeFeedback && !revealedMultiQuestions[q.origQIdx]) {
+          return
         }
-        if (isRight) correct++
+        answered++
+        if (isQuestionAnswerCorrect(q, ans)) correct++
         else wrong++
       }
     })
     const accuracy = answered > 0 ? Math.round((correct / answered) * 100) : 0
     return { answered, correct, wrong, accuracy, total: activeQuestions.length }
-  }, [activeQuestions, answers])
+  }, [activeQuestions, answers, isAnswerComplete, isQuestionAnswerCorrect, instantPracticeFeedback, revealedMultiQuestions])
 
   // Đếm số câu đã trả lời
   const answeredCount = useMemo(() => {
@@ -1107,6 +1118,10 @@ export default function PlayQuiz() {
     const chosenOpt = activeQ.options[displayOptionIdx]
     if (!chosenOpt) return
 
+    setRevealedMultiQuestions(prev => (
+      prev[activeQ.origQIdx] ? { ...prev, [activeQ.origQIdx]: false } : prev
+    ))
+
     setAnswers(prev => {
       const next = [...prev]
       const cur = Array.isArray(next[activeQ.origQIdx]) ? [...next[activeQ.origQIdx]] : []
@@ -1118,6 +1133,24 @@ export default function PlayQuiz() {
         cur.push(optIdx)
       }
       next[activeQ.origQIdx] = cur
+      return next
+    })
+  }, [currentIdx, activeQuestions])
+
+  // Xác nhận kiểm tra đáp án cho câu hỏi chọn nhiều đáp án trong chế độ Ôn tập
+  const revealCurrentMultiAnswer = useCallback(() => {
+    const activeQ = activeQuestions[currentIdx]
+    if (!activeQ) return
+    setRevealedMultiQuestions(prev => ({ ...prev, [activeQ.origQIdx]: true }))
+  }, [currentIdx, activeQuestions])
+
+  const resetCurrentMultiAnswer = useCallback(() => {
+    const activeQ = activeQuestions[currentIdx]
+    if (!activeQ) return
+    setRevealedMultiQuestions(prev => ({ ...prev, [activeQ.origQIdx]: false }))
+    setAnswers(prev => {
+      const next = [...prev]
+      next[activeQ.origQIdx] = []
       return next
     })
   }, [currentIdx, activeQuestions])
@@ -1530,21 +1563,30 @@ export default function PlayQuiz() {
     ? currentQ.options.findIndex(o => o.origOptIdx === rawAnswerForCurrent)
     : -1
   const isCurrentAnswered = isAnswerComplete(rawAnswerForCurrent)
-  let isCurrentCorrect = false
-  if (currentQ && isCurrentAnswered) {
+  const isMultiChoiceCurrent = currentQ?.questionType === 'multiple_choice'
+  const isCurrentMultiRevealed = Boolean(currentQ && revealedMultiQuestions[currentQ.origQIdx])
+  const isCurrentCorrect = isQuestionAnswerCorrect(currentQ, rawAnswerForCurrent)
+  const showInstantFeedback = Boolean(
+    isPracticeMode &&
+    !isAdaptive &&
+    instantPracticeFeedback &&
+    isCurrentAnswered &&
+    (!isMultiChoiceCurrent || isCurrentMultiRevealed)
+  )
+  const correctDisplayLetters = (() => {
+    if (!currentQ || !Array.isArray(currentQ.options)) return ''
     if (currentQ.questionType === 'multiple_choice') {
-      const chosen = (Array.isArray(rawAnswerForCurrent) ? rawAnswerForCurrent : [rawAnswerForCurrent]).map(Number).sort((a, b) => a - b)
-      const expected = (Array.isArray(currentQ.correctAnswers) ? currentQ.correctAnswers : [currentQ.correctAnswer]).map(Number).sort((a, b) => a - b)
-      isCurrentCorrect = chosen.length === expected.length && chosen.every((v, i) => v === expected[i])
-    } else if (currentQ.questionType === 'fill_blank') {
-      const txt = String(rawAnswerForCurrent || '').trim().toLowerCase()
-      const kws = Array.isArray(currentQ.correctAnswers) ? currentQ.correctAnswers.map(k => String(k).trim().toLowerCase()) : []
-      isCurrentCorrect = kws.some(k => k && (txt === k || txt.includes(k)))
-    } else {
-      isCurrentCorrect = rawAnswerForCurrent === currentQ.correctAnswer
+      const expectedSet = new Set(
+        (Array.isArray(currentQ.correctAnswers) ? currentQ.correctAnswers : [currentQ.correctAnswer]).map(Number)
+      )
+      return currentQ.options
+        .map((o, idx) => (expectedSet.has(Number(o.origOptIdx)) ? String.fromCharCode(65 + idx) : null))
+        .filter(Boolean)
+        .join(', ')
     }
-  }
-  const showInstantFeedback = Boolean(isPracticeMode && !isAdaptive && instantPracticeFeedback && isCurrentAnswered)
+    const foundIdx = currentQ.options.findIndex(o => o.origOptIdx === currentQ.correctAnswer)
+    return String.fromCharCode(65 + Math.max(0, foundIdx))
+  })()
   const isCurrentFlagged = flags[safeCurrentIdx]
   const isLastQuestion = safeCurrentIdx === totalQuestions - 1
 
@@ -2070,45 +2112,112 @@ export default function PlayQuiz() {
                   </div>
                 </div>
               ) : currentQ?.questionType === 'multiple_choice' ? (
-                <div className="space-y-3.5 mb-8">
-                  <div className="text-xs font-semibold text-purple-700 dark:text-purple-300 mb-1 flex items-center gap-1.5">
-                    <span>Câu hỏi có nhiều đáp án đúng. Hãy chọn tất cả phương án phù hợp:</span>
+                <div className="space-y-3.5 mb-6">
+                  <div className="text-xs font-semibold text-purple-700 dark:text-purple-300 mb-1 flex flex-wrap items-center justify-between gap-2">
+                    <span>Câu hỏi chọn nhiều đáp án (chọn từ 2 phương án đúng trở lên):</span>
+                    <span className="px-2 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/25 text-[11px] font-bold">
+                      Đã chọn {Array.isArray(rawAnswerForCurrent) ? rawAnswerForCurrent.length : 0} phương án
+                    </span>
                   </div>
                   {currentQ?.options?.map((opt, oi) => {
                     const optText = typeof opt === 'string' ? opt : opt.text || opt.optionText
                     const currentSelectedArr = Array.isArray(rawAnswerForCurrent) ? rawAnswerForCurrent : []
                     const isSelected = currentSelectedArr.includes(opt.origOptIdx)
+                    const expectedArr = (Array.isArray(currentQ.correctAnswers) ? currentQ.correctAnswers : [currentQ.correctAnswer]).map(Number)
+                    const isCorrectOpt = expectedArr.includes(Number(opt.origOptIdx))
                     const optionChar = String.fromCharCode(65 + oi)
+
+                    let optionBtnStyle = isSelected
+                      ? 'border-purple-500 bg-purple-50 dark:bg-purple-500/15 text-slate-900 dark:text-white shadow-md shadow-purple-500/10 scale-[1.005]'
+                      : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-purple-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
+
+                    let badgeStyle = isSelected
+                      ? 'border-purple-500 bg-purple-600 text-white shadow'
+                      : 'border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40'
+
+                    if (showInstantFeedback) {
+                      if (isCorrectOpt && isSelected) {
+                        optionBtnStyle = 'border-emerald-500 bg-emerald-50/90 dark:bg-emerald-500/15 text-emerald-950 dark:text-white shadow-sm ring-1 ring-emerald-500/30'
+                        badgeStyle = 'border-emerald-600 bg-emerald-600 text-white shadow'
+                      } else if (isCorrectOpt && !isSelected) {
+                        optionBtnStyle = 'border-amber-500 border-dashed bg-amber-50/85 dark:bg-amber-500/15 text-amber-950 dark:text-white shadow-sm ring-1 ring-amber-500/30'
+                        badgeStyle = 'border-amber-600 bg-amber-600 text-white shadow'
+                      } else if (!isCorrectOpt && isSelected) {
+                        optionBtnStyle = 'border-rose-500 bg-rose-50/90 dark:bg-rose-500/15 text-rose-950 dark:text-white shadow-sm'
+                        badgeStyle = 'border-rose-600 bg-rose-600 text-white shadow'
+                      } else {
+                        optionBtnStyle = 'border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.02] text-slate-600 dark:text-white/60 opacity-85 hover:opacity-100'
+                      }
+                    }
 
                     return (
                       <button
                         key={oi}
                         type="button"
                         onClick={() => toggleOption(oi)}
-                        className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-center gap-3.5 transition-all duration-150 group relative ${
-                          isSelected
-                            ? 'border-purple-500 bg-purple-50 dark:bg-purple-500/15 text-slate-900 dark:text-white shadow-md shadow-purple-500/10 scale-[1.008]'
-                            : 'border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.03] text-slate-700 dark:text-white/80 hover:border-purple-300 dark:hover:border-white/25 hover:bg-slate-50 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white'
-                        }`}
+                        className={`w-full p-4 sm:p-4.5 rounded-2xl border text-left flex items-start sm:items-center gap-3.5 transition-all duration-150 group relative ${optionBtnStyle}`}
                       >
-                        <div className={`w-6 h-6 rounded-lg border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${
-                          isSelected
-                            ? 'border-purple-500 bg-purple-600 text-white shadow'
-                            : 'border-slate-300 dark:border-white/20 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40'
-                        }`}>
-                          {isSelected ? '✓' : optionChar}
+                        <div className={`w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold font-mono flex-shrink-0 transition-all ${badgeStyle}`}>
+                          {showInstantFeedback
+                            ? (isCorrectOpt ? '✓' : (isSelected ? '✗' : optionChar))
+                            : (isSelected ? '✓' : optionChar)}
                         </div>
 
-                        <span className="text-sm sm:text-base font-normal flex-1 leading-snug">
+                        <span className="text-sm sm:text-base font-normal flex-1 leading-relaxed">
                           <RichStudyText text={optText} variant="inline" />
                         </span>
 
-                        <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors">
-                          Phím {oi + 1}
-                        </span>
+                        {showInstantFeedback && isCorrectOpt && isSelected ? (
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-600 text-white shrink-0">
+                            Đáp án đúng
+                          </span>
+                        ) : showInstantFeedback && isCorrectOpt && !isSelected ? (
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-600 text-white shrink-0">
+                            Đáp án đúng (chọn thiếu)
+                          </span>
+                        ) : showInstantFeedback && !isCorrectOpt && isSelected ? (
+                          <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose-600 text-white shrink-0">
+                            Bạn chọn sai
+                          </span>
+                        ) : (
+                          <span className="kbd text-[10px] text-slate-400 dark:text-white/30 group-hover:text-slate-600 dark:group-hover:text-white/60 transition-colors shrink-0">
+                            Phím {oi + 1} / {optionChar}
+                          </span>
+                        )}
                       </button>
                     )
                   })}
+
+                  {/* Nút xác nhận kiểm tra đáp án trong chế độ Ôn tập để không lộ kết quả ngay từ click đầu tiên */}
+                  {isPracticeMode && !isAdaptive && instantPracticeFeedback && (
+                    <div className="pt-1.5 flex flex-wrap items-center justify-between gap-3">
+                      {!isCurrentMultiRevealed ? (
+                        <>
+                          <span className="text-xs text-slate-500 dark:text-white/50">
+                            Tích chọn đủ các phương án bạn cho là đúng rồi bấm kiểm tra đáp án.
+                          </span>
+                          <button
+                            type="button"
+                            disabled={!isCurrentAnswered}
+                            onClick={revealCurrentMultiAnswer}
+                            className="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white shadow-md shadow-purple-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition-all"
+                          >
+                            <CheckCircle2 size={16} />
+                            <span>Kiểm tra đáp án đã chọn</span>
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={resetCurrentMultiAnswer}
+                          className="px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 bg-white dark:bg-white/5 border border-slate-200 dark:border-white/15 text-slate-700 dark:text-white/80 hover:border-purple-400 transition-colors ml-auto"
+                        >
+                          <RefreshCw size={13} />
+                          <span>Chọn lại câu này</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : (
                 <div className="space-y-3.5 mb-6">
@@ -2193,7 +2302,9 @@ export default function PlayQuiz() {
                       }`}>
                         {isCurrentCorrect
                           ? 'Chính xác! Bạn đã nắm vững bản chất câu này.'
-                          : `Chưa chính xác — Đáp án chuẩn là phương án ${String.fromCharCode(65 + Math.max(0, currentQ.options.findIndex(o => o.origOptIdx === currentQ.correctAnswer)))}`}
+                          : (isMultiChoiceCurrent
+                            ? `Chưa chính xác — Bộ đáp án chuẩn là: ${correctDisplayLetters}`
+                            : `Chưa chính xác — Đáp án chuẩn là phương án ${correctDisplayLetters}`)}
                       </span>
                     </div>
                     {currentQ?.topicName && (
@@ -2410,10 +2521,14 @@ export default function PlayQuiz() {
                   } else if (isFlagged) {
                     btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
                   } else if (isAnswered) {
-                    const isCellRight = isPracticeMode && instantPracticeFeedback ? (ans === dq.correctAnswer) : true
-                    btnStyle = isCellRight
-                      ? 'border-emerald-400 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
-                      : 'border-rose-400 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-semibold'
+                    if (isPracticeMode && instantPracticeFeedback && dq.questionType === 'multiple_choice' && !revealedMultiQuestions[dq.origQIdx]) {
+                      btnStyle = 'border-purple-400 dark:border-purple-500/40 bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-semibold'
+                    } else {
+                      const isCellRight = isPracticeMode && instantPracticeFeedback ? isQuestionAnswerCorrect(dq, ans) : true
+                      btnStyle = isCellRight
+                        ? 'border-emerald-400 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+                        : 'border-rose-400 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-semibold'
+                    }
                   }
 
                   return (
@@ -2563,10 +2678,14 @@ export default function PlayQuiz() {
                     } else if (isFlagged) {
                       btnStyle = 'border-amber-300 dark:border-amber-500/50 bg-amber-50 dark:bg-amber-500/25 text-amber-700 dark:text-amber-300 font-semibold'
                     } else if (isAnswered) {
-                      const isCellRight = isPracticeMode && instantPracticeFeedback ? (ans === dq.correctAnswer) : true
-                      btnStyle = isCellRight
-                        ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
-                        : 'border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-semibold'
+                      if (isPracticeMode && instantPracticeFeedback && dq.questionType === 'multiple_choice' && !revealedMultiQuestions[dq.origQIdx]) {
+                        btnStyle = 'border-purple-300 dark:border-purple-500/40 bg-purple-50 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 font-semibold'
+                      } else {
+                        const isCellRight = isPracticeMode && instantPracticeFeedback ? isQuestionAnswerCorrect(dq, ans) : true
+                        btnStyle = isCellRight
+                          ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold'
+                          : 'border-rose-300 dark:border-rose-500/40 bg-rose-50 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300 font-semibold'
+                      }
                     }
 
                     return (

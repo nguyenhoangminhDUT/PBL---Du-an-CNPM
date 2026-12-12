@@ -11,6 +11,8 @@
     "db:seed": "node src/infrastructure/database/seed.js",
     "db:seed:questions": "node scripts/seed_all_comprehensive_questions.js",
     "db:seed:cnpm": "node scripts/cnpm_bank/seed_cnpm_complete.js",
+    "db:seed:qlda": "node scripts/qlda_bank/seed_qlda_complete.js",
+    "db:seed:dotnet": "node scripts/dotnet_bank/seed_dotnet_complete.js",
     "db:setup": "npm run db:migrate && npm run db:seed && npm run db:seed:questions",
     "test": "jest --runInBand --forceExit"
   },
