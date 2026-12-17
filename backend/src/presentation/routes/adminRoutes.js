@@ -19,6 +19,9 @@ function createAdminRoutes({ adminController, authMiddleware }) {
   // Đặt ngưỡng gian lận mặc định
   putOrPatch(router, '/settings/cheat-threshold', adminController.updateCheatThreshold);
 
+  // Bật/tắt quyền chỉnh sửa điểm của Giảng viên
+  putOrPatch(router, '/settings/teacher-score-edit', adminController.updateTeacherScoreEditPolicy);
+
   return router;
 }
 

@@ -7,6 +7,7 @@ class AdminController {
     this.getAuditLogs = this.getAuditLogs.bind(this);
     this.getSettings = this.getSettings.bind(this);
     this.updateCheatThreshold = this.updateCheatThreshold.bind(this);
+    this.updateTeacherScoreEditPolicy = this.updateTeacherScoreEditPolicy.bind(this);
     this.getStats = this.getStats.bind(this);
   }
 
@@ -67,6 +68,23 @@ class AdminController {
       const { threshold } = req.body;
       const result = await this.manageSystemSettingsUseCase.updateCheatThreshold({
         threshold,
+        currentUser: req.user
+      });
+      res.json(result);
+    } catch (error) {
+      next(error);
+    }
+  }
+
+  /**
+   * PUT /api/admin/settings/teacher-score-edit
+   * Bật/tắt quyền cho phép Giảng viên sửa điểm phúc khảo (chỉ Admin)
+   */
+  async updateTeacherScoreEditPolicy(req, res, next) {
+    try {
+      const { allowed } = req.body;
+      const result = await this.manageSystemSettingsUseCase.updateTeacherScoreEditPolicy({
+        allowed,
         currentUser: req.user
       });
       res.json(result);

@@ -4,9 +4,10 @@ const AuditService = require('../../../infrastructure/services/AuditService');
 const { query } = require('../../../infrastructure/database/postgres');
 
 class UpdateResultScoreUseCase {
-  constructor({ resultRepository, quizRepository }) {
+  constructor({ resultRepository, quizRepository, getAllowTeacherScoreEdit = null }) {
     this.resultRepository = resultRepository;
     this.quizRepository = quizRepository;
+    this.getAllowTeacherScoreEdit = getAllowTeacherScoreEdit;
   }
 
   /**
@@ -24,6 +25,14 @@ class UpdateResultScoreUseCase {
     }
     if (!reason || typeof reason !== 'string' || reason.trim().length < 5) {
       throw new ValidationError('Bắt buộc phải ghi rõ lý do sửa điểm (tối thiểu 5 ký tự)');
+    }
+
+    // Kiểm tra chính sách toàn hệ thống allow_teacher_score_edit (Admin luôn có quyền)
+    if (currentUser?.role === 'teacher' && typeof this.getAllowTeacherScoreEdit === 'function') {
+      const isAllowed = await this.getAllowTeacherScoreEdit();
+      if (isAllowed === false) {
+        throw new ForbiddenError('Quản trị viên hệ thống hiện đang khóa quyền chỉnh sửa điểm của Giảng viên.');
+      }
     }
 
     const result = await this.resultRepository.findById(resultId);

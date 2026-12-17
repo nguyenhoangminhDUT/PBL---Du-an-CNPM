@@ -71,6 +71,40 @@ class ManageSystemSettingsUseCase {
   }
 
   /**
+   * Bật/tắt quyền cho phép Giảng viên sửa điểm bài thi (Chỉ Admin)
+   */
+  async updateTeacherScoreEditPolicy({ allowed, currentUser }) {
+    if (!currentUser || currentUser.role !== 'admin') {
+      throw new ForbiddenError('Chỉ Quản trị viên (Admin) mới có quyền thay đổi chính sách chỉnh sửa điểm');
+    }
+    const boolVal = Boolean(allowed);
+    const valueJson = JSON.stringify({ allowed: boolVal });
+    await query(
+      `INSERT INTO system_settings (key, value, description, updated_by, updated_at)
+       VALUES ('allow_teacher_score_edit', $1::jsonb, 'Cho phép giảng viên sửa điểm có ghi lý do', $2, NOW())
+       ON CONFLICT (key) DO UPDATE
+       SET value = $1::jsonb, updated_by = $2, updated_at = NOW()`,
+      [valueJson, currentUser.id]
+    );
+
+    await AuditService.log({
+      user: currentUser,
+      action: 'UPDATE_SCORE_EDIT_POLICY',
+      targetType: 'system',
+      targetId: 'allow_teacher_score_edit',
+      details: { allowed: boolVal }
+    });
+
+    return {
+      success: true,
+      message: boolVal
+        ? 'Đã cho phép Giảng viên chỉnh sửa điểm phúc khảo (kèm lý do bắt buộc).'
+        : 'Đã khóa quyền chỉnh sửa điểm của Giảng viên (chỉ Admin mới được sửa điểm).',
+      allowed: boolVal
+    };
+  }
+
+  /**
    * Lấy tổng quan số liệu thống kê toàn hệ thống (Chỉ Admin)
    * Phục vụ trang tổng quan điều hành và báo cáo quản trị
    */

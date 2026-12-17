@@ -127,6 +127,7 @@ export default function PlayQuiz() {
   const [pinError, setPinError] = useState('')
   const [unlocking, setUnlocking] = useState(false)
   const [scheduledMessage, setScheduledMessage] = useState('')
+  const [alreadySubmittedInfo, setAlreadySubmittedInfo] = useState(null)
 
   // Giám sát gian lận và ghi nhận thao tác rời tab (đồng bộ ngưỡng động từ Admin Settings)
   const MAX_ALLOWED_VIOLATIONS = Number(quiz?.cheatThreshold) > 0 ? Number(quiz.cheatThreshold) : 3
@@ -153,6 +154,8 @@ export default function PlayQuiz() {
   const [timeLeft, setTimeLeft] = useState(30)
   const [submitting, setSubmitting] = useState(false)
   const [startTime] = useState(Date.now())
+  const sessionStartRef = useRef(Date.now())
+  const elapsedOffsetRef = useRef(0)
 
   // Tùy chọn giao diện & trợ giúp
   const [isFocusMode, setIsFocusMode] = useState(false)
@@ -197,7 +200,7 @@ export default function PlayQuiz() {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const socketRef = useRef(null)
 
-  // Khởi tạo kết nối Socket.io và tham gia phòng thi (tự động vào lại phòng khi kết nối lại)
+  // Khởi tạo kết nối Socket.io, tham gia phòng thi và lắng nghe lệnh cưỡng chế thu bài trực tiếp từ Giám thị
   useEffect(() => {
     const socket = getSocket()
     socketRef.current = socket
@@ -206,12 +209,39 @@ export default function PlayQuiz() {
         socket.emit('join_quiz_session', { quizId: id })
       }
     }
+    const handleForceSubmitCommand = (cmd = {}) => {
+      if (String(cmd.quizId) !== String(id)) return
+      if (user?.id && String(cmd.studentId) !== String(user.id)) return
+      if (isSubmittingRef.current) return
+
+      isSubmittingRef.current = true
+      setQuizLocked(true)
+      const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
+      try { localStorage.removeItem(draftKey) } catch {}
+
+      if (cmd.resultId) {
+        navigate(`/quiz/results/${cmd.resultId}`, {
+          state: {
+            quizTitle: cmd.quizTitle || quiz?.title,
+            quizType: 'exam',
+            isPractice: false,
+            isDisqualified: Boolean(cmd.disqualify)
+          }
+        })
+      } else if (doSubmitQuizRef.current) {
+        isSubmittingRef.current = false
+        doSubmitQuizRef.current(tabSwitchCountRef.current, Boolean(cmd.disqualify))
+      }
+    }
+
     joinSession()
     socket.on('connect', joinSession)
+    socket.on('force_submit_command', handleForceSubmitCommand)
     return () => {
       socket.off('connect', joinSession)
+      socket.off('force_submit_command', handleForceSubmitCommand)
     }
-  }, [id])
+  }, [id, user?.id, navigate, quiz?.title])
 
   // Thông báo bảo mật tạm thời (Toast chống gian lận)
   const showSecurityNotice = useCallback((message) => {
@@ -238,9 +268,10 @@ export default function PlayQuiz() {
       return chosen.length === expected.length && chosen.every((v, idx) => v === expected[idx])
     }
     if (q.questionType === 'fill_blank') {
-      const txt = String(ans || '').trim().toLowerCase()
-      const kws = Array.isArray(q.correctAnswers) ? q.correctAnswers.map(k => String(k).trim().toLowerCase()) : []
-      return kws.some(k => k && (txt === k || txt.includes(k)))
+      const norm = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ')
+      const txt = norm(ans)
+      const kws = Array.isArray(q.correctAnswers) ? q.correctAnswers.map(norm) : []
+      return txt.length > 0 && kws.some(k => k.length > 0 && txt === k)
     }
     return ans === q.correctAnswer
   }, [isAnswerComplete])
@@ -307,6 +338,7 @@ export default function PlayQuiz() {
     })
     let initFlags = new Array(decorated.length).fill(false)
     let initIdx = 0
+    let localElapsed = 0
 
     // 1. Khôi phục từ localStorage (Fast local recovery)
     try {
@@ -321,6 +353,9 @@ export default function PlayQuiz() {
           if (typeof parsed.currentIdx === 'number' && parsed.currentIdx >= 0 && parsed.currentIdx < decorated.length) {
             initIdx = parsed.currentIdx
           }
+          if (typeof parsed.elapsedSeconds === 'number' && parsed.elapsedSeconds > 0) {
+            localElapsed = parsed.elapsedSeconds
+          }
           setRestoredDraft(true)
         }
       }
@@ -328,26 +363,46 @@ export default function PlayQuiz() {
       console.warn('Không thể nạp bản lưu nháp từ localStorage:', err)
     }
 
+    elapsedOffsetRef.current = localElapsed
+    sessionStartRef.current = Date.now()
+    if (qData.quizType !== 'practice' && !qData.isAdaptive && Number(qData.timeLimitMinutes) > 0) {
+      const totalAllowed = Number(qData.timeLimitMinutes) * 60
+      setTimeLeft(Math.max(1, totalAllowed - localElapsed))
+    }
+
     setAnswers(initAnswers)
     setFlags(initFlags)
     setCurrentIdx(initIdx)
 
-    // 2. Đồng bộ khôi phục bản nháp từ Server (Server-Side Draft Persistence)
+    // 2. Đồng bộ khôi phục bản nháp từ Server (Server-Side Draft Persistence — hỗ trợ cả snake_case từ PostgreSQL)
     api.get(`/results/draft/${id}`)
       .then(res => {
         if (res.data?.success && res.data.draft) {
           const sDraft = res.data.draft
+          const serverIdx = sDraft.current_idx ?? sDraft.currentIdx
+          const serverTabCount = Number(sDraft.tab_switch_count ?? sDraft.tabSwitchCount ?? 0)
+          const serverElapsed = Number(sDraft.elapsed_seconds ?? sDraft.elapsedSeconds ?? 0)
+
+          if (serverTabCount > 0) {
+            setTabSwitchCount(prev => Math.max(prev, serverTabCount))
+            tabSwitchCountRef.current = Math.max(tabSwitchCountRef.current, serverTabCount)
+          }
+          if (serverElapsed > elapsedOffsetRef.current) {
+            elapsedOffsetRef.current = serverElapsed
+            sessionStartRef.current = Date.now()
+            if (qData.quizType !== 'practice' && !qData.isAdaptive && Number(qData.timeLimitMinutes) > 0) {
+              const totalAllowed = Number(qData.timeLimitMinutes) * 60
+              setTimeLeft(Math.max(0, totalAllowed - serverElapsed))
+            }
+          }
+
           if (Array.isArray(sDraft.answers) && sDraft.answers.length === rawCount) {
             setAnswers(sDraft.answers)
             if (Array.isArray(sDraft.flags) && sDraft.flags.length === decorated.length) {
               setFlags(sDraft.flags)
             }
-            if (typeof sDraft.currentIdx === 'number' && sDraft.currentIdx >= 0 && sDraft.currentIdx < decorated.length) {
-              setCurrentIdx(sDraft.currentIdx)
-            }
-            if (typeof sDraft.tabSwitchCount === 'number') {
-              setTabSwitchCount(sDraft.tabSwitchCount)
-              tabSwitchCountRef.current = sDraft.tabSwitchCount
+            if (typeof serverIdx === 'number' && serverIdx >= 0 && serverIdx < decorated.length) {
+              setCurrentIdx(serverIdx)
             }
             setRestoredDraft(true)
           }
@@ -368,6 +423,7 @@ export default function PlayQuiz() {
     setShowSocratic(true)
     try {
       const res = await api.post('/ai/socratic-explain', {
+        quizId: id,
         question: qText,
         chosenAnswer: chosenVal,
         correctAnswer: q.correctAnswer,
@@ -411,6 +467,16 @@ export default function PlayQuiz() {
       // Nếu là đề thi chính thức (exam), TUYỆT ĐỐI không bật ôn tập để chống lộ đề
       const isActuallyPractice = qData.quizType === 'practice'
       setIsPracticeMode(isActuallyPractice)
+
+      if (qData.alreadySubmitted) {
+        setAlreadySubmittedInfo({
+          message: qData.message || 'Bạn đã hoàn thành và nộp bài kỳ thi chính thức này.',
+          existingResultId: qData.existingResultId || null,
+          isDisqualified: Boolean(qData.isDisqualified)
+        })
+        return
+      }
+      setAlreadySubmittedInfo(null)
 
       if (qData.isLocked || qData.requireAccessCode) {
         setQuizLocked(true)
@@ -945,33 +1011,37 @@ export default function PlayQuiz() {
 
   // Tự động lưu tiến độ vào localStorage & Đồng bộ Heartbeat Server-side Draft
   useEffect(() => {
-    if (!quiz || loading || submitting || quizLocked || scheduledMessage) return
+    if (!quiz || loading || submitting || quizLocked || scheduledMessage || alreadySubmittedInfo) return
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
+    const currentElapsed = elapsedOffsetRef.current + Math.max(0, Math.round((Date.now() - sessionStartRef.current) / 1000))
     try {
       localStorage.setItem(draftKey, JSON.stringify({
         quizId: id,
         answers,
         flags,
         currentIdx,
+        elapsedSeconds: currentElapsed,
         updatedAt: Date.now()
       }))
     } catch (err) {
       console.warn('Lỗi autosave localStorage:', err)
     }
-  }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting, quizLocked, scheduledMessage])
+  }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting, quizLocked, scheduledMessage, alreadySubmittedInfo])
 
   // Cơ chế chống mất bài thi (Heartbeat & Draft Persistence định kỳ 15 giây)
   useEffect(() => {
-    if (!quiz || loading || submitting || quizLocked || scheduledMessage) return
+    if (!quiz || loading || submitting || quizLocked || scheduledMessage || alreadySubmittedInfo) return
 
     const sendHeartbeat = () => {
+      const currentElapsed = elapsedOffsetRef.current + Math.max(0, Math.round((Date.now() - sessionStartRef.current) / 1000))
       api.post('/results/draft', {
         quizId: id,
         answers,
         flags,
         currentIdx,
-        tabSwitchCount
-      }).catch(err => {
+        elapsedSeconds: currentElapsed,
+        tabSwitchCount: tabSwitchCountRef.current
+      }).catch(() => {
         // Fallback im lặng khi mất kết nối mạng tạm thời
       })
     }
@@ -984,7 +1054,7 @@ export default function PlayQuiz() {
       clearTimeout(initialTimer)
       clearInterval(intervalTimer)
     }
-  }, [id, answers, flags, currentIdx, tabSwitchCount, quiz, loading, submitting, quizLocked, scheduledMessage])
+  }, [id, answers, flags, currentIdx, tabSwitchCount, quiz, loading, submitting, quizLocked, scheduledMessage, alreadySubmittedInfo])
 
   // Thống kê số câu theo độ khó & danh sách chương có trong bộ đề ôn tập
   const practiceMeta = useMemo(() => {
@@ -1040,15 +1110,18 @@ export default function PlayQuiz() {
     setRevealedMultiQuestions({})
     setCurrentIdx(0)
     setRestoredDraft(false)
+    elapsedOffsetRef.current = 0
+    sessionStartRef.current = Date.now()
     const draftKey = `pbl_quiz_draft_${id}_${user?.id || 'anon'}`
     try { localStorage.removeItem(draftKey) } catch {}
-    api.post('/results/draft', { quizId: id, answers: initAnswers, flags: [], currentIdx: 0, tabSwitchCount: 0 }).catch(() => {})
+    api.post('/results/draft', { quizId: id, answers: initAnswers, flags: [], currentIdx: 0, elapsedSeconds: 0, tabSwitchCount: 0, reset: true }).catch(() => {})
   }, [isPracticeMode, displayQuestions, id, user?.id])
 
   const totalQuestions = activeQuestions.length
   const safeCurrentIdx = totalQuestions > 0 ? Math.min(Math.max(0, currentIdx), totalQuestions - 1) : 0
   const currentQ = activeQuestions[safeCurrentIdx] || activeQuestions[0]
   const questionTimeLimit = currentQ?.timeLimitSeconds || 30
+  const hasOverallTimeLimit = !isAdaptive && Number(quiz?.timeLimitMinutes) > 0
 
   // Thống kê kết quả ôn tập trực tiếp (Practice Stats — hỗ trợ đa dạng loại câu hỏi)
   const practiceStats = useMemo(() => {
@@ -1080,22 +1153,23 @@ export default function PlayQuiz() {
     return flags.filter(Boolean).length
   }, [flags])
 
-  // Reset timer khi chuyển câu
+  // Khởi tạo timer từng câu CHỈ KHI đề thi không đặt tổng thời gian toàn bài (ví dụ CAT hoặc Speed-Quiz timeLimitMinutes === 0)
+  // Với đề thi có timeLimitMinutes > 0, tuyệt đối KHÔNG reset đồng hồ khi chuyển qua lại các câu hỏi!
   useEffect(() => {
-    if (isPracticeMode || !quiz || submitting || quizLocked || scheduledMessage) return
+    if (isPracticeMode || hasOverallTimeLimit || !quiz || submitting || quizLocked || scheduledMessage || alreadySubmittedInfo) return
     setTimeLeft(questionTimeLimit)
-  }, [currentIdx, quiz, questionTimeLimit, submitting, quizLocked, scheduledMessage, isPracticeMode])
+  }, [currentIdx, quiz, questionTimeLimit, submitting, quizLocked, scheduledMessage, alreadySubmittedInfo, isPracticeMode, hasOverallTimeLimit])
 
-  // Countdown timer (chỉ chạy trong chế độ Thi thử)
+  // Countdown timer (chỉ chạy trong chế độ Thi chính thức)
   useEffect(() => {
-    if (isPracticeMode || !quiz || submitting || timeLeft <= 0 || quizLocked || scheduledMessage) return
+    if (isPracticeMode || !quiz || submitting || timeLeft <= 0 || quizLocked || scheduledMessage || alreadySubmittedInfo) return
 
     const timer = setInterval(() => {
       setTimeLeft(t => Math.max(0, t - 1))
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [timeLeft, quiz, submitting, quizLocked, scheduledMessage])
+  }, [timeLeft, quiz, submitting, quizLocked, scheduledMessage, alreadySubmittedInfo, isPracticeMode])
 
   // Chọn phương án đơn (single_choice, true_false)
   const selectOption = useCallback((displayOptionIdx) => {
@@ -1231,7 +1305,7 @@ export default function PlayQuiz() {
     }) : []
 
     try {
-      const timeTaken = Math.round((Date.now() - startTime) / 1000)
+      const timeTaken = elapsedOffsetRef.current + Math.max(1, Math.round((Date.now() - sessionStartRef.current) / 1000))
       const res = await api.post('/results/submit', {
         quizId: id,
         answers: safeAnswers,
@@ -1291,17 +1365,19 @@ export default function PlayQuiz() {
     await loadQuiz(pinCodeInput.trim())
   }
 
-  // Tự động chuyển câu hoặc tự động nộp bài khi hết thời gian (timeLeft === 0, chỉ áp dụng khi thi thật)
+  // Tự động thu bài ngay khi hết Tổng thời gian làm bài (hoặc chuyển câu ở chế độ Speed-Quiz từng câu)
   useEffect(() => {
-    if (isPracticeMode || !quiz || submitting || loading) return
-    if (timeLeft === 0) {
-      if (currentIdx + 1 < totalQuestions) {
+    if (isPracticeMode || !quiz || submitting || loading || quizLocked || scheduledMessage || alreadySubmittedInfo) return
+    if (timeLeft === 0 && totalQuestions > 0) {
+      if (hasOverallTimeLimit) {
+        doSubmitQuiz()
+      } else if (currentIdx + 1 < totalQuestions) {
         goNext()
-      } else if (currentIdx === totalQuestions - 1 && totalQuestions > 0) {
+      } else if (currentIdx === totalQuestions - 1) {
         doSubmitQuiz()
       }
     }
-  }, [timeLeft, currentIdx, totalQuestions, goNext, doSubmitQuiz, quiz, submitting, loading])
+  }, [timeLeft, currentIdx, totalQuestions, goNext, doSubmitQuiz, quiz, submitting, loading, quizLocked, scheduledMessage, alreadySubmittedInfo, isPracticeMode, hasOverallTimeLimit])
 
   // Mở modal xác nhận an toàn (Safe Exploration)
   const handleOpenReview = useCallback(() => {
@@ -1481,6 +1557,46 @@ export default function PlayQuiz() {
           >
             ← Quay lại Bảng điều khiển
           </button>
+        </div>
+      </div>
+    )
+  }
+
+  // Khóa không cho thi lại nếu sinh viên đã hoàn thành hoặc đã bị đình chỉ ở kỳ thi chính thức này (1 lượt thi duy nhất)
+  if (alreadySubmittedInfo) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center p-4">
+        <div className="card max-w-md w-full text-center p-8 border border-slate-200 dark:border-white/10 shadow-xl">
+          <div className={`w-16 h-16 rounded-3xl mx-auto flex items-center justify-center mb-5 border ${
+            alreadySubmittedInfo.isDisqualified
+              ? 'bg-rose-500/10 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border-rose-500/25'
+              : 'bg-emerald-500/10 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/25'
+          }`}>
+            {alreadySubmittedInfo.isDisqualified ? <ShieldAlert size={32} /> : <CheckCircle2 size={32} />}
+          </div>
+          <h2 className="font-display font-bold text-2xl text-slate-900 dark:text-white">
+            {alreadySubmittedInfo.isDisqualified ? 'Bài Thi Đã Bị Đình Chỉ' : 'Đã Hoàn Thành Kỳ Thi'}
+          </h2>
+          <p className="text-slate-600 dark:text-white/70 text-sm mt-3 leading-relaxed">
+            {alreadySubmittedInfo.message}
+          </p>
+          <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+            {alreadySubmittedInfo.existingResultId && (
+              <button
+                onClick={() => navigate(`/quiz/results/${alreadySubmittedInfo.existingResultId}`)}
+                className="btn-primary text-xs py-2.5 px-5 inline-flex items-center gap-2"
+              >
+                <Award size={15} />
+                <span>Xem Biên Bản Điểm Số</span>
+              </button>
+            )}
+            <button
+              onClick={() => navigate('/dashboard')}
+              className="btn-secondary text-xs py-2.5 px-5 inline-flex items-center gap-2"
+            >
+              <span>Quay lại Bảng điều khiển</span>
+            </button>
+          </div>
         </div>
       </div>
     )
@@ -1752,21 +1868,30 @@ export default function PlayQuiz() {
             )}
 
             {/* Minimalist High-Contrast Countdown Pill (chỉ hiện khi thi thật) */}
-            {!isPracticeMode ? (
-              <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all ${
-                timeLeft <= 5
-                  ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse shadow-sm shadow-rose-500/20'
-                  : timeLeft <= 10
-                    ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
-                    : 'bg-slate-100 dark:bg-white/5 border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-white/80'
-              }`}>
-                <Clock size={14} className={timeLeft <= 5 ? 'text-rose-500' : 'text-brand-500'} />
-                <div className="flex items-baseline gap-1 font-mono">
-                  <span className="text-sm font-bold leading-none">{timeLeft}</span>
-                  <span className="text-[10px] font-semibold opacity-70">s</span>
+            {!isPracticeMode ? (() => {
+              const urgentCutoff = hasOverallTimeLimit ? 60 : 5
+              const warnCutoff = hasOverallTimeLimit ? 180 : 10
+              const formattedClock = hasOverallTimeLimit || timeLeft >= 60
+                ? `${String(Math.floor(timeLeft / 60)).padStart(2, '0')}:${String(timeLeft % 60).padStart(2, '0')}`
+                : `${timeLeft}s`
+              return (
+                <div
+                  className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border transition-all ${
+                    timeLeft <= urgentCutoff
+                      ? 'bg-rose-500/15 border-rose-500/40 text-rose-600 dark:text-rose-400 animate-pulse shadow-sm shadow-rose-500/20'
+                      : timeLeft <= warnCutoff
+                        ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                        : 'bg-slate-100 dark:bg-white/5 border-slate-200/80 dark:border-white/10 text-slate-700 dark:text-white/80'
+                  }`}
+                  title={hasOverallTimeLimit ? `Tổng thời gian làm bài còn lại (${quiz?.timeLimitMinutes} phút)` : 'Thời gian còn lại của câu hiện tại'}
+                >
+                  <Clock size={14} className={timeLeft <= urgentCutoff ? 'text-rose-500' : 'text-brand-500'} />
+                  <div className="flex items-baseline gap-1 font-mono">
+                    <span className="text-sm font-bold leading-none">{formattedClock}</span>
+                  </div>
                 </div>
-              </div>
-            ) : (
+              )
+            })() : (
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
                 <BookOpen size={14} className="text-emerald-500" />
                 <span className="hidden sm:inline">Không giới hạn thời gian</span>

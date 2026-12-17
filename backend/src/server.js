@@ -7,8 +7,10 @@ async function startServer() {
   const { app, container } = createApp();
   const server = http.createServer(app);
 
-  // Initialize Socket.io real-time proctoring engine
-  socketProctoringService.initialize(server, env.clientUrl);
+  // Initialize Socket.io real-time proctoring engine (with JWT authentication)
+  socketProctoringService.initialize(server, env.clientUrl, {
+    tokenService: container.tokenService
+  });
 
   // Test PostgreSQL connection
   console.log('----------------------------------------------------');

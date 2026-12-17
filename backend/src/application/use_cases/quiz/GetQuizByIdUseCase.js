@@ -1,11 +1,12 @@
 const AccessPolicy = require('../../../domain/services/AccessPolicy');
-const { NotFoundError } = require('../../../domain/errors/DomainError');
+const { NotFoundError, ForbiddenError } = require('../../../domain/errors/DomainError');
 
 const { ACTIONS } = AccessPolicy;
 
 class GetQuizByIdUseCase {
-  constructor({ quizRepository, getCheatThreshold = null }) {
+  constructor({ quizRepository, resultRepository = null, getCheatThreshold = null }) {
     this.quizRepository = quizRepository;
+    this.resultRepository = resultRepository;
     this.getCheatThreshold = getCheatThreshold;
   }
 
@@ -41,6 +42,33 @@ class GetQuizByIdUseCase {
         ...quiz.toJSON(true),
         cheatThreshold
       };
+    }
+
+    // 0. Với Đề thi chính thức (exam): Kiểm tra phân quyền lớp học phần & giới hạn 1 lượt dự thi duy nhất
+    if (currentUser?.role === 'student') {
+      if (typeof this.quizRepository.checkStudentClassroomAccess === 'function') {
+        const hasClassAccess = await this.quizRepository.checkStudentClassroomAccess(quiz.id, currentUser.id);
+        if (!hasClassAccess) {
+          throw new ForbiddenError('Đề thi chính thức này chỉ dành riêng cho sinh viên thuộc lớp học phần được phân công.');
+        }
+      }
+
+      if (this.resultRepository && typeof this.resultRepository.findStudentAttempt === 'function') {
+        const existingAttempt = await this.resultRepository.findStudentAttempt(quiz.id, currentUser.id);
+        if (existingAttempt) {
+          const wasDisqualified = Boolean(existingAttempt.is_disqualified ?? existingAttempt.isDisqualified);
+          return {
+            ...quiz.toJSON(false),
+            alreadySubmitted: true,
+            existingResultId: existingAttempt.id,
+            isDisqualified: wasDisqualified,
+            message: wasDisqualified
+              ? 'Bài thi chính thức của bạn đã bị đình chỉ và thu bài do vi phạm quy chế. Bạn không thể dự thi lại.'
+              : 'Bạn đã hoàn thành và nộp bài kỳ thi chính thức này (mỗi thí sinh chỉ được dự thi 1 lượt duy nhất).',
+            questions: []
+          };
+        }
+      }
     }
 
     const now = new Date();

@@ -100,12 +100,13 @@ class GetClassroomDetailUseCase {
       ORDER BY cs.student_code ASC, u.name ASC
     `, [classroomId]);
 
-    // 3. Lấy danh sách bài thi đã gán cho lớp
+    // 3. Lấy danh sách bài thi đã gán cho lớp (chỉ tính lượt nộp & điểm trung bình của chính sinh viên thuộc lớp này)
     const quizzesRes = await query(`
       SELECT 
         q.id as quiz_id,
         q.title,
         q.difficulty,
+        COALESCE(q.quiz_type, 'exam') as quiz_type,
         q.time_limit_minutes,
         q.is_adaptive,
         cq.assigned_at,
@@ -114,9 +115,14 @@ class GetClassroomDetailUseCase {
         ROUND(AVG(qr.percentage)::numeric, 1) as average_score
       FROM classroom_quizzes cq
       JOIN quizzes q ON cq.quiz_id = q.id
-      LEFT JOIN quiz_results qr ON qr.quiz_id = q.id
+      LEFT JOIN quiz_results qr
+        ON qr.quiz_id = q.id
+        AND EXISTS (
+          SELECT 1 FROM classroom_students cs
+          WHERE cs.classroom_id = cq.classroom_id AND cs.student_id = qr.student_id
+        )
       WHERE cq.classroom_id = $1
-      GROUP BY q.id, q.title, q.difficulty, q.time_limit_minutes, q.is_adaptive, cq.assigned_at, cq.due_date
+      GROUP BY q.id, q.title, q.difficulty, q.quiz_type, q.time_limit_minutes, q.is_adaptive, cq.assigned_at, cq.due_date
       ORDER BY cq.assigned_at DESC
     `, [classroomId]);
 
@@ -710,23 +716,30 @@ class GetClassroomGradebookUseCase {
 
     // 4. Lấy kết quả thi của tất cả sinh viên trong lớp cho các đề thi này
     const resultsRes = await query(`
-      SELECT qr.student_id, qr.quiz_id, qr.percentage, qr.score, qr.total_questions, qr.completed_at
+      SELECT qr.student_id, qr.quiz_id, qr.percentage, qr.score, qr.total_questions,
+             qr.is_disqualified, qr.completed_at, COALESCE(q.quiz_type, 'exam') as quiz_type
       FROM quiz_results qr
       JOIN classroom_quizzes cq ON qr.quiz_id = cq.quiz_id
+      JOIN quizzes q ON q.id = qr.quiz_id
+      JOIN classroom_students cs ON cs.classroom_id = cq.classroom_id AND cs.student_id = qr.student_id
       WHERE cq.classroom_id = $1
-      ORDER BY qr.completed_at DESC
+      ORDER BY qr.completed_at ASC
     `, [classroomId]);
 
-    // Gom điểm cao nhất cho mỗi cặp (student_id, quiz_id)
+    // Quy tắc sổ điểm đại học:
+    // - Đề thi chính thức (exam): Ghi nhận đúng lượt thi chính thức ĐẦU TIÊN (kể cả khi bị đình chỉ 0 điểm, không cho lượt sau ghi đè!)
+    // - Đề tự luyện (practice): Khuyến khích rèn luyện nên lấy điểm cao nhất.
     const scoreMap = {};
     for (const r of resultsRes.rows) {
       const key = `${r.student_id}_${r.quiz_id}`;
-      if (!scoreMap[key] || r.percentage > scoreMap[key].percentage) {
+      if (!scoreMap[key]) {
+        scoreMap[key] = r;
+      } else if (r.quiz_type === 'practice' && r.percentage > scoreMap[key].percentage) {
         scoreMap[key] = r;
       }
     }
 
-    // Xây dựng ma trận điểm (Grade Matrix)
+    // Xây dựng ma trận điểm (Grade Matrix — kèm cả Thang điểm 10 chuẩn đại học)
     const gradeMatrix = students.map(st => {
       const studentScores = {};
       let totalScore = 0;
@@ -735,13 +748,16 @@ class GetClassroomGradebookUseCase {
       quizzes.forEach(q => {
         const res = scoreMap[`${st.student_id}_${q.id}`];
         if (res) {
+          const pct = Number(res.percentage) || 0;
           studentScores[q.id] = {
-            percentage: res.percentage,
+            percentage: pct,
+            scale10: Number((pct / 10).toFixed(2)),
             score: res.score,
             totalQuestions: res.total_questions,
+            isDisqualified: Boolean(res.is_disqualified),
             completedAt: res.completed_at
           };
-          totalScore += res.percentage;
+          totalScore += pct;
           completedCount++;
         } else {
           studentScores[q.id] = null;
@@ -754,7 +770,8 @@ class GetClassroomGradebookUseCase {
         ...st,
         scores: studentScores,
         completedCount,
-        averageScore: avgScore
+        averageScore: avgScore,
+        averageScale10: Number((avgScore / 10).toFixed(2))
       };
     });
 

@@ -1,9 +1,11 @@
 const { PDFParse } = require('pdf-parse');
 const backgroundJobQueue = require('../../infrastructure/services/BackgroundJobQueue');
+const { ForbiddenError } = require('../../domain/errors/DomainError');
 
 class AIController {
-  constructor({ generateQuestionsUseCase }) {
+  constructor({ generateQuestionsUseCase, quizRepository = null }) {
     this.generateQuestionsUseCase = generateQuestionsUseCase;
+    this.quizRepository = quizRepository;
     this.generate = this.generate.bind(this);
     this.generateFromDocument = this.generateFromDocument.bind(this);
     this.generateAsync = this.generateAsync.bind(this);
@@ -157,7 +159,26 @@ class AIController {
 
   async socraticExplain(req, res, next) {
     try {
-      const { question, chosenAnswer, correctAnswer, options, topic, difficulty, geminiApiKey } = req.body;
+      const { quizId, question, chosenAnswer, correctAnswer, options, topic, difficulty, geminiApiKey } = req.body;
+
+      // Bảo mật phòng thi: Chặn tuyệt đối Sinh viên gọi Gia sư AI Socratic đối với Đề thi chính thức (exam)
+      if (req.user?.role === 'student' && this.quizRepository) {
+        if (!quizId) {
+          throw new ForbiddenError('Gia sư AI Socratic chỉ được sử dụng trong bộ đề Ôn tập tự luyện (cần cung cấp quizId hợp lệ).');
+        }
+        const targetQuiz = await this.quizRepository.findById(quizId);
+        if (!targetQuiz || targetQuiz.quizType !== 'practice') {
+          throw new ForbiddenError('Gia sư AI Socratic bị khóa hoàn toàn đối với Đề thi chính thức để đảm bảo công bằng phòng thi.');
+        }
+        const normQ = String(question || '').trim().toLowerCase();
+        const belongsToPractice = (targetQuiz.questions || []).some(
+          q => String(q.questionText || q.question || '').trim().toLowerCase() === normQ
+        );
+        if (!belongsToPractice) {
+          throw new ForbiddenError('Câu hỏi không thuộc bộ đề ôn tập hiện tại, từ chối hỗ trợ AI trong giờ thi.');
+        }
+      }
+
       const apiKey = geminiApiKey || req.headers['x-gemini-api-key'] || null;
       const result = await this.generateQuestionsUseCase.explainSocratic({
         question,

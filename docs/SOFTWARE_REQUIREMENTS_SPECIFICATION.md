@@ -4,8 +4,8 @@
 - **Học phần:** PBL3 - Đồ án Công nghệ Phần mềm
 - **Chuyên ngành:** Công nghệ Thông tin / Kỹ thuật Phần mềm
 - **Mô hình kiến trúc:** Clean Architecture (Uncle Bob) + PostgreSQL 3NF + React SPA + Socket.io + Google Gemini RAG
-- **Phiên bản báo cáo:** v2.5 (Cập nhật chuẩn xác theo mã nguồn mới nhất)
-- **Tình trạng nghiệm thu:** Hoàn thành toàn diện, Vượt qua 70/70 Unit Tests
+- **Phiên bản báo cáo:** v3.0 (Đồng bộ chuẩn xác 100% theo mã nguồn & CSDL sản xuất mới nhất)
+- **Tình trạng nghiệm thu:** Hoàn thành toàn diện, Vượt qua **145/145 Unit Tests (12 Test Suites)**
 
 ---
 
@@ -18,7 +18,7 @@
 2. [PHẦN 2: THIẾT KẾ CƠ SỞ DỮ LIỆU (CSDL POSTGRESQL CHUẨN 3NF)](#phần-2-thiết-kế-cơ-sở-dữ-liệu-csdl-postgresql-chuẩn-3nf)
    - 2.1 Phân tích và Chứng minh Chuẩn hóa CSDL (1NF, 2NF, 3NF)
    - 2.2 Sơ đồ Quan hệ Thực thể ERD (Entity Relationship Diagram)
-   - 2.3 Từ điển Dữ liệu Chi tiết 12 Bảng CSDL
+   - 2.3 Từ điển Dữ liệu Chi tiết 20 Bảng CSDL
    - 2.4 Thiết kế Chỉ mục (Indexes) và Triggers tự động hóa
 3. [PHẦN 3: THIẾT KẾ & HIỆN THỰC FRONTEND (GIAO DIỆN & TRẢI NGHIỆM NGƯỜI DÙNG)](#phần-3-thiết-kế--hiện-thực-frontend-giao-diện--trải-nghiệm-người-dùng)
    - 3.1 Kiến trúc tầng Client & Tổ chức Mã nguồn Frontend
@@ -35,7 +35,7 @@
    - 4.6 Logic Chấm thi Giao dịch ACID, AI Giám khảo & Xuất Báo cáo Excel
    - 4.7 Logic Động cơ Trắc nghiệm Thích ứng (Computerized Adaptive Testing - CAT)
 5. [PHẦN 5: KẾT QUẢ THỰC NGHIỆM & KIỂM THỬ ĐỘC LẬP](#phần-5-kết-quả-thực-nghiệm--kiểm-thử-độc-lập)
-   - 5.1 Kết quả Kiểm thử Tự động (81/81 Unit Tests Passed)
+   - 5.1 Kết quả Kiểm thử Tự động (145/145 Unit Tests Passed - 12 Suites)
    - 5.2 Đánh giá Hiệu năng & Khả năng Mở rộng
 
 ---
@@ -57,9 +57,9 @@ Dự án **AI Exam & Quiz Platform** được xây dựng nhằm giải quyết 
 | STT | Phân hệ / Hạng mục | Tính năng kỹ thuật đã hiện thực | Tình trạng |
 |:---:|---|---|:---:|
 | **1** | **Kiến trúc Hệ thống** | Áp dụng 100% chuẩn Clean Architecture (Uncle Bob) chia 4 tầng độc lập (`Domain`, `Application`, `Infrastructure`, `Presentation`), áp dụng IoC Container (`container.js`) và Dependency Inversion Principle. | ✅ Hoàn thành |
-| **2** | **Cơ sở Dữ liệu** | Chuẩn hóa CSDL quan hệ PostgreSQL 16 đạt chuẩn 3NF với 12 bảng liên kết ràng buộc chặt chẽ, hỗ trợ JSONB linh hoạt, Indexes và Triggers tự động. | ✅ Hoàn thành |
-| **3** | **Xác thực & Bảo mật** | Đăng nhập/Đăng ký với mật khẩu mã hóa Bcrypt (12 salt rounds), lưu JWT trong `HttpOnly Cookie` chống XSS, Rate Limiter chống Brute-Force/DoS. | ✅ Hoàn thành |
-| **4** | **Phân quyền Lai** | Tích hợp RBAC (kiểm tra vai trò ở Route) và ABAC (kiểm tra quyền sở hữu tài nguyên ở Use Case). | ✅ Hoàn thành |
+| **2** | **Cơ sở Dữ liệu** | Chuẩn hóa CSDL quan hệ PostgreSQL 16 đạt chuẩn 3NF với **20 bảng** liên kết ràng buộc chặt chẽ, hỗ trợ JSONB linh hoạt, Unique Indexes và Triggers tự động. | ✅ Hoàn thành |
+| **3** | **Xác thực & Bảo mật** | Cấp phát tài khoản theo Lớp học phần (đóng đăng ký tự do), kích hoạt OTP & đổi mật khẩu lần đầu (`ACTIVATE_ONLY`), Bcrypt (12 salt rounds), JWT `HttpOnly Cookie` + kiểm tra trạng thái thực tế từ DB ở mỗi request. | ✅ Hoàn thành |
+| **4** | **Phân quyền Lai & Quy chế Thi** | Tích hợp RBAC + ABAC, cách ly đề thi chính thức theo Lớp học phần (`classroom_quizzes`), giới hạn **1 lượt thi duy nhất** đối với đề `exam` (chống thi lại xóa án đình chỉ), khóa giờ đóng đề & chống giả mạo số lần rời tab từ bản nháp máy chủ. | ✅ Hoàn thành |
 | **5** | **Quản lý Đề thi** | CRUD đề thi, hỗ trợ Khung giờ thi (`start_time`, `end_time`), mã PIN phòng thi (`access_code`), liên kết môn học/chương học. | ✅ Hoàn thành |
 | **6** | **Câu hỏi Đa hình** | Động cơ hỗ trợ 5 dạng câu hỏi: Trắc nghiệm 1 đáp án (`single_choice`), chọn nhiều đáp án (`multiple_choice`), Đúng/Sai (`true_false`), Điền khuyết (`fill_blank`), Tự luận ngắn (`short_answer`). | ✅ Hoàn thành |
 | **7** | **Nhập đề Hàng loạt** | Bộ phân tích cú pháp (Batch Parser) xử lý văn bản sao chép từ Word/Excel thành các câu hỏi trắc nghiệm tự động. | ✅ Hoàn thành |
@@ -68,14 +68,14 @@ Dự án **AI Exam & Quiz Platform** được xây dựng nhằm giải quyết 
 | **10**| **Bảo vệ Đáp án Máy chủ** | `GetQuizByIdUseCase` tự động triệt tiêu toàn bộ `correctAnswerIndex` và `explanation` khi học sinh tải đề, chống lộ đáp án qua F12. | ✅ Hoàn thành |
 | **11**| **Xáo trộn Đề PRNG** | Thuật toán `Mulberry32 PRNG` xáo trộn ngẫu nhiên có hạt giống `seed = hash(quizId + studentId)` bảo đảm mỗi học sinh có đề và đáp án riêng biệt. | ✅ Hoàn thành |
 | **12**| **Giám sát Chống gian lận**| Lắng nghe `visibilitychange` & `window.blur`, hiển thị cảnh báo vi phạm trực quan, ghi nhận số lần rời màn hình. | ✅ Hoàn thành |
-| **13**| **WebSocket Thời gian thực**| Kênh truyền thông Socket.io truyền tín hiệu vi phạm từ thí sinh đến bảng giám sát Giảng viên theo thời gian thực (< 50ms) và hỗ trợ lệnh cưỡng chế nộp bài (`force_submit`). | ✅ Hoàn thành |
+| **13**| **WebSocket Thời gian thực**| Kênh truyền thông Socket.io có xác thực JWT truyền tín hiệu vi phạm từ thí sinh đến bảng giám sát Giảng viên theo thời gian thực (< 50ms) và hỗ trợ lệnh **cưỡng chế thu bài / đình chỉ 0 điểm trực tiếp (`force_submit`)**. | ✅ Hoàn thành |
 | **14**| **Lưu nháp Định kỳ** | Cơ chế Heartbeat Autosave (`/api/results/draft`) lưu tiến độ làm bài mỗi 20 giây vào bảng `exam_drafts`, chống mất bài khi gặp sự cố. | ✅ Hoàn thành |
 | **15**| **Chấm thi Tự động ACID** | PostgreSQL Transaction (`BEGIN ... COMMIT`) ghi nhận đồng thời `quiz_results` và chi tiết `student_answers` không sai lệch dữ liệu. | ✅ Hoàn thành |
 | **16**| **AI Giám khảo Tự luận** | `LLMJudgeService` đánh giá bài tự luận theo Rubric 3 tiêu chí (Khái niệm 40%, Vận dụng 30%, Logic 30%) kèm nhận xét chi tiết. | ✅ Hoàn thành |
-| **17**| **Báo cáo Điểm Excel** | Kết xuất file Excel (.xlsx) chuẩn hóa bằng `exceljs`, tự động tô đỏ cảnh báo thí sinh có số lần vi phạm chuyển tab cao. | ✅ Hoàn thành |
+| **17**| **Thang Điểm 10 & Báo cáo Excel** | Đồng bộ **Thang điểm 10 chuẩn đại học Việt Nam** trên trang kết quả, sổ điểm lớp học phần và kết xuất file Excel (`.xlsx`) / CSV tự động tô đỏ cảnh báo thí sinh vi phạm hoặc bị đình chỉ quy chế. | ✅ Hoàn thành |
 | **18**| **Frontend SPA Hoàn chỉnh** | Xây dựng 10 trang giao diện và 5 component/modal với React 18, Vite, TailwindCSS, hỗ trợ Dark/Light mode và phím tắt thao tác. | ✅ Hoàn thành |
 | **19**| **Trắc nghiệm Thích ứng (CAT)** | Động cơ kiểm tra thích ứng cá nhân hóa (Computerized Adaptive Testing) ứng dụng toán học Rasch 1PL / Elo Rating, Dynamic K-factor, tự động điều chỉnh độ khó từng câu, tự động hội tụ năng lực, tự cân chỉnh ngân hàng đề (Crowdsourced calibration), giao diện Adaptive HUD và biểu đồ quỹ đạo Trajectory. | ✅ Hoàn thành |
-| **20**| **Kiểm thử Tự động** | Hoàn thành bộ kiểm thử đơn vị với Jest đạt **81/81 tests passed** (5 test suites), kiểm tra Use Cases độc lập không phụ thuộc DB. | ✅ Hoàn thành |
+| **20**| **Kiểm thử Tự động** | Hoàn thành bộ kiểm thử đơn vị với Jest đạt **145/145 tests passed (12 test suites)**, bao phủ toàn diện từ Domain, Use Cases, Proctoring, Lớp học phần đến Quy chế liêm chính học thuật. | ✅ Hoàn thành |
 
 ---
 
@@ -92,7 +92,7 @@ Dự án **AI Exam & Quiz Platform** được xây dựng nhằm giải quyết 
    ↕ (pg Connection Pool)            ↕ (Google Generative AI)          ↕ (Socket.io)
 +-------------------------+   +------------------------------+   +------------------+
 | DATABASE: PostgreSQL 16 |   | AI: Gemini 3.5 / Semantic RAG|   | REAL-TIME ENGINE |
-| (Chuẩn 3NF, 12 Tables)  |   | (Vector TF-IDF + NLP Parser) |   | (Live Proctoring)|
+| (Chuẩn 3NF, 20 Tables)  |   | (Vector TF-IDF + NLP Parser) |   | (Live Proctoring)|
 +-------------------------+   +------------------------------+   +------------------+
 ```
 
@@ -101,7 +101,7 @@ Dự án **AI Exam & Quiz Platform** được xây dựng nhằm giải quyết 
 # PHẦN 2: THIẾT KẾ CƠ SỞ DỮ LIỆU (CSDL POSTGRESQL CHUẨN 3NF)
 
 ### 2.1 Phân Tích & Chứng Minh Chuẩn Hóa CSDL (1NF, 2NF, 3NF)
-Cơ sở dữ liệu của dự án được triển khai trên hệ quản trị **PostgreSQL 16**, phân rã thành **12 bảng quan hệ chặt chẽ**:
+Cơ sở dữ liệu của dự án được triển khai trên hệ quản trị **PostgreSQL 16**, phân rã thành **20 bảng quan hệ chặt chẽ**:
 
 1. **Chuẩn hóa bậc 1 (1NF - First Normal Form):**
    - Mọi thuộc tính trong tất cả các bảng đều mang giá trị nguyên tố (Atomic values), không có thuộc tính lặp hay mảng đa trị không kiểm soát trong bảng chính.
@@ -261,7 +261,7 @@ erDiagram
 
 ---
 
-### 2.3 Từ Điển Dữ Liệu Chi Tiết 12 Bảng CSDL (Từ `database/init.sql`)
+### 2.3 Từ Điển Dữ Liệu Chi Tiết 20 Bảng CSDL (Đồng bộ 100% với `database/init.sql`)
 
 #### 1. Bảng `roles` (Vai trò hệ thống)
 | Tên cột | Kiểu dữ liệu | Ràng buộc | Mô tả |
@@ -344,6 +344,22 @@ erDiagram
 
 #### 12. Bảng `ai_generation_logs` (Nhật ký gọi AI)
 - Lưu `teacher_id`, `topic`, `count`, `difficulty`, `prompt`, `response_json`, `status` phục vụ kiểm toán hệ thống.
+
+#### 13. Bảng `students` (Hồ sơ học vụ Sinh viên) & 14. Bảng `activation_otps` (Mã kích hoạt OTP lần đầu)
+- `students`: Lưu thông tin học vụ tách chuẩn 3NF (`user_id` UNIQUE FK, `student_id` MSSV UNIQUE, `full_name`).
+- `activation_otps`: Quản lý mã OTP kích hoạt tài khoản và đổi mật khẩu bắt buộc lần đầu chống chiếm đoạt MSSV (`user_id`, `student_id`, `email`, `otp_code`, `expires_at`).
+
+#### 15. Bảng `adaptive_sessions` (Phiên thi thích ứng CAT Elo/IRT)
+- Lưu trạng thái phiên thi thích ứng thời gian thực: `quiz_id`, `student_id`, `current_theta`, `current_step`, `min_questions`, `max_questions`, `status` (`in_progress`, `completed`, `abandoned`), và `session_history` (JSONB).
+
+#### 16. Bảng `classrooms`, 17. `classroom_students` & 18. `classroom_quizzes` (Quản lý Lớp học phần & Phân phối Đề thi)
+- `classrooms`: Lưu lớp học phần (`code` UNIQUE, `name`, `semester`, `academic_year`, `subject_id`, `room`, `schedule`, `teacher_id`) phục vụ kiểm tra xung đột lịch dạy/phòng học.
+- `classroom_students`: Bảng nối N-N sinh viên thuộc lớp (`PRIMARY KEY (classroom_id, student_id)`, chỉ mục duy nhất `(classroom_id, student_code)`).
+- `classroom_quizzes`: Bảng nối N-N phân phối đề thi chính thức/bài tập cho từng lớp học phần (`PRIMARY KEY (classroom_id, quiz_id)`, `assigned_at`, `due_date`) phục vụ cách ly quyền dự thi và sổ điểm lớp.
+
+#### 19. Bảng `audit_logs` (Nhật ký kiểm toán bất biến) & 20. Bảng `system_settings` (Tham số quy chế toàn hệ thống)
+- `audit_logs`: Ghi vết không thể chối bỏ mọi tác vụ nhạy cảm (`UPDATE_SCORE`, `INVALIDATE_RESULT`, `AUTO_DISQUALIFY_EXAM`, `FORCE_SUBMIT_EXAM`, `FORCE_DISQUALIFY_EXAM`, `RESET_PASSWORD`, `UPDATE_CHEAT_THRESHOLD`).
+- `system_settings`: Lưu cấu hình động toàn hệ thống dạng khóa-giá trị JSONB (`max_cheat_threshold`, `allow_teacher_score_edit`).
 
 ---
 
@@ -679,45 +695,26 @@ Hệ thống tích hợp động cơ giám sát thời gian thực [proctorSocke
 
 # PHẦN 5: KẾT QUẢ THỰC NGHIỆM & KIỂM THỬ ĐỘC LẬP
 
-### 5.1 Kết Quả Kiểm Thử Tự Động (81/81 Unit Tests Passed)
-Hệ thống duy trì bộ kiểm thử tự động toàn diện được viết bằng **Jest**, chạy qua lệnh `pnpm --filter pbl-ai-quiz-backend test`:
+### 5.1 Kết Quả Kiểm Thử Tự Động (145/145 Unit Tests Passed — 12 Test Suites)
+Hệ thống duy trì bộ kiểm thử tự động toàn diện được viết bằng **Jest**, chạy qua lệnh `cd backend && npm test`:
 
 ```
-PASS src/__tests__/unit/adaptive_use_cases.test.js (5 tests)
-  ✓ StartAdaptiveSessionUseCase creates new session and serves first question without leaking answer
-  ✓ SubmitAdaptiveAnswerUseCase updates theta and either serves next question or completes test
-  ✓ GetAdaptiveSessionUseCase returns existing state and current question for browser recovery
-  ✓ Early convergence stopping terminates test early before reaching maxQuestions
+PASS src/__tests__/unit/academic_integrity_and_exam_rules.test.js
+PASS src/__tests__/unit/admin_permissions.test.js
+PASS src/__tests__/unit/use_cases.test.js
+PASS src/__tests__/unit/advanced_features.test.js
+PASS src/__tests__/unit/proctoring_and_business_rules.test.js
+PASS src/__tests__/unit/access_policy.test.js
+PASS src/__tests__/unit/classroom_and_cache.test.js
+PASS src/__tests__/unit/adaptive_use_cases.test.js
+PASS src/__tests__/unit/student_provisioning_and_activation.test.js
+PASS src/__tests__/unit/schedule_conflict.test.js
+PASS src/__tests__/unit/auth_middleware.test.js
+PASS src/__tests__/unit/psychometric_engine.test.js
 
-PASS src/__tests__/unit/psychometric_engine.test.js (6 tests)
-  ✓ getExpectedScore calculates 50% probability when ability equals difficulty
-  ✓ getExpectedScore is higher when ability exceeds difficulty
-  ✓ updateTheta increases ability on correct answer and decreases on incorrect answer
-  ✓ updateTheta uses larger step in early questions and smaller step in late questions
-  ✓ selectNextQuestion picks the question closest to current ability without repeating
-  ✓ AdaptiveSession correctly transitions state, updates theta, and evaluates stopping rules
-
-PASS src/__tests__/unit/advanced_features.test.js (17 tests)
-  ✓ Polymorphic Question Entity (single_choice, multiple_choice, true_false, fill_blank, short_answer)
-  ✓ Polymorphic Quiz Evaluation (Auto grading & LLM-as-a-Judge rubric)
-  ✓ Server-Side Seeded Shuffling (Mulberry32 PRNG deterministic order)
-  ✓ Semantic RAG Service (Sliding window chunking & Cosine similarity)
-  ✓ Intelligent Document NLP Extractor (Offline parsing, no bogus fallback)
-
-PASS src/__tests__/unit/use_cases.test.js (41 tests)
-  ✓ Auth Use Cases: Register, Login, Token generation, Password validation
-  ✓ Quiz Use Cases: Create, Get, Update, Delete, Ownership checks
-  ✓ Result Use Cases: Submit, Calculate score, Save draft, Answer history
-  ✓ AI Use Cases: Generate by topic, Generate from document (RAG)
-
-PASS src/__tests__/unit/access_policy.test.js (12 tests)
-  ✓ AccessPolicy Role checks: ADMIN, TEACHER, STUDENT permissions
-  ✓ ABAC Resource Ownership checks: Cross-teacher edit prevention, Answer masking
-
-Test Suites: 5 passed, 5 total
-Tests:       81 passed, 81 total
+Test Suites: 12 passed, 12 total
+Tests:       145 passed, 145 total
 Snapshots:   0 total
-Time:        0.486 s
 ```
 
 - **Tốc độ thực thi siêu tốc (0.486 giây cho 81 tests):** Do tuân thủ triệt để Clean Architecture, tầng Domain và Application được kiểm thử hoàn toàn bằng In-Memory Mock Repository mà không cần khởi động CSDL PostgreSQL hay mạng ngoài, đảm bảo tính ổn định và tính cô lập (Isolation) tuyệt đối của mã nguồn.

@@ -111,7 +111,7 @@ class PostgresQuizRepository extends IQuizRepository {
     });
   }
 
-  async findAll({ category, difficulty, search, quizType, isPublished = true, includeQuestions = false } = {}) {
+  async findAll({ category, difficulty, search, quizType, isPublished = true, includeQuestions = false, currentUser = null } = {}) {
     let sql = `
       SELECT q.*, u.name as creator_name,
              COALESCE(qc.question_count, 0)::integer as question_count
@@ -150,6 +150,40 @@ class PostgresQuizRepository extends IQuizRepository {
     if (search) {
       sql += ` AND (q.title ILIKE $${idx} OR q.description ILIKE $${idx})`;
       params.push(`%${search}%`);
+      idx++;
+    }
+
+    // Cách ly đề thi chính thức được gán riêng cho Lớp học phần:
+    // - Sinh viên chỉ thấy đề tự luyện (practice), đề thi chung toàn trường (chưa gán lớp nào), hoặc đề thi thuộc lớp mình học.
+    // - Giảng viên chỉ thấy đề tự luyện, đề mình tạo, đề thi chung chưa gán lớp, hoặc đề gán vào lớp mình phụ trách.
+    if (currentUser?.role === 'student' && currentUser?.id) {
+      sql += `
+        AND (
+          COALESCE(q.quiz_type, 'exam') = 'practice'
+          OR NOT EXISTS (SELECT 1 FROM classroom_quizzes cq WHERE cq.quiz_id = q.id)
+          OR EXISTS (
+            SELECT 1 FROM classroom_quizzes cq
+            JOIN classroom_students cs ON cs.classroom_id = cq.classroom_id
+            WHERE cq.quiz_id = q.id AND cs.student_id = $${idx}
+          )
+        )
+      `;
+      params.push(currentUser.id);
+      idx++;
+    } else if (currentUser?.role === 'teacher' && currentUser?.id) {
+      sql += `
+        AND (
+          COALESCE(q.quiz_type, 'exam') = 'practice'
+          OR q.created_by = $${idx}
+          OR NOT EXISTS (SELECT 1 FROM classroom_quizzes cq WHERE cq.quiz_id = q.id)
+          OR EXISTS (
+            SELECT 1 FROM classroom_quizzes cq
+            JOIN classrooms c ON c.id = cq.classroom_id
+            WHERE cq.quiz_id = q.id AND c.teacher_id = $${idx}
+          )
+        )
+      `;
+      params.push(currentUser.id);
       idx++;
     }
 
@@ -195,6 +229,23 @@ class PostgresQuizRepository extends IQuizRepository {
     }
 
     return quizzes;
+  }
+
+  async checkStudentClassroomAccess(quizId, studentId) {
+    if (!quizId || !studentId) return false;
+    const sql = `
+      SELECT
+        EXISTS (SELECT 1 FROM classroom_quizzes cq WHERE cq.quiz_id = $1) AS is_class_restricted,
+        EXISTS (
+          SELECT 1 FROM classroom_quizzes cq
+          JOIN classroom_students cs ON cs.classroom_id = cq.classroom_id
+          WHERE cq.quiz_id = $1 AND cs.student_id = $2
+        ) AS is_enrolled
+    `;
+    const res = await query(sql, [quizId, studentId]);
+    const row = res.rows[0];
+    if (!row || !row.is_class_restricted) return true;
+    return Boolean(row.is_enrolled);
   }
 
   async findById(id) {
@@ -292,10 +343,14 @@ class PostgresQuizRepository extends IQuizRepository {
         // Insert options
         const savedOptions = [];
         const optionsList = Array.isArray(q.options) ? q.options : [];
+        const qType = q.questionType || 'single_choice';
+        const multiSet = qType === 'multiple_choice' && Array.isArray(q.correctAnswers)
+          ? new Set(q.correctAnswers.map(Number))
+          : null;
         for (let optIdx = 0; optIdx < optionsList.length; optIdx++) {
           const opt = optionsList[optIdx];
           const optText = typeof opt === 'string' ? opt : opt.optionText;
-          const isCorrect = optIdx === q.correctAnswerIndex;
+          const isCorrect = multiSet ? multiSet.has(optIdx) : optIdx === q.correctAnswerIndex;
 
           const optSql = `
             INSERT INTO question_options (question_id, option_index, option_text, is_correct)
@@ -415,44 +470,102 @@ class PostgresQuizRepository extends IQuizRepository {
         await client.query(sql, values);
       }
 
-      // If new questions array is provided, replace old questions
+      // If new questions array is provided, upsert in-place by question UUID / position
+      // to preserve foreign-key links in student_answers (preventing NULL history loss!)
       if (Array.isArray(updateData.questions) && updateData.questions.length > 0) {
-        await client.query('DELETE FROM questions WHERE quiz_id = $1', [id]);
+        const existingQsRes = await client.query(
+          'SELECT id FROM questions WHERE quiz_id = $1 ORDER BY question_order ASC, created_at ASC',
+          [id]
+        );
+        const existingIds = existingQsRes.rows.map(r => r.id);
+        const existingIdSet = new Set(existingIds);
+        const usedIds = new Set();
+        const isUuid = (v) => typeof v === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
 
         for (let i = 0; i < updateData.questions.length; i++) {
           const q = updateData.questions[i];
-          const qSql = `
-            INSERT INTO questions (quiz_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, image_url, question_order)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
-            RETURNING id
-          `;
-          const qParams = [
-            id,
-            q.question || q.questionText,
-            q.questionType || 'single_choice',
-            q.correctAnswer ?? q.correctAnswerIndex ?? 0,
-            q.correctAnswers ? JSON.stringify(q.correctAnswers) : null,
-            q.explanation || '',
-            q.timeLimit || q.timeLimitSeconds || 30,
-            q.difficulty || updateData.difficulty || 'medium',
-            q.status || 'APPROVED',
-            q.imageUrl || q.image || null,
-            i + 1
-          ];
-          const qRes = await client.query(qSql, qParams);
-          const newQId = qRes.rows[0].id;
+          const qType = q.questionType || 'single_choice';
+          const corrIdx = q.correctAnswer ?? q.correctAnswerIndex ?? 0;
+          const corrArrJson = q.correctAnswers ? JSON.stringify(q.correctAnswers) : null;
+          const candidateId = isUuid(q.id) && existingIdSet.has(q.id) && !usedIds.has(q.id)
+            ? q.id
+            : (existingIds[i] && !usedIds.has(existingIds[i]) ? existingIds[i] : null);
+
+          let targetQId = candidateId;
+          if (targetQId) {
+            usedIds.add(targetQId);
+            await client.query(
+              `UPDATE questions
+               SET question_text = $1,
+                   question_type = $2,
+                   correct_answer_index = $3,
+                   correct_answers = $4,
+                   explanation = $5,
+                   time_limit_seconds = $6,
+                   difficulty = $7,
+                   status = $8,
+                   image_url = $9,
+                   question_order = $10,
+                   updated_at = NOW()
+               WHERE id = $11 AND quiz_id = $12`,
+              [
+                q.question || q.questionText,
+                qType,
+                corrIdx,
+                corrArrJson,
+                q.explanation || '',
+                q.timeLimit || q.timeLimitSeconds || 30,
+                q.difficulty || updateData.difficulty || 'medium',
+                q.status || 'APPROVED',
+                q.imageUrl || q.image || null,
+                i + 1,
+                targetQId,
+                id
+              ]
+            );
+            await client.query('DELETE FROM question_options WHERE question_id = $1', [targetQId]);
+          } else {
+            const qRes = await client.query(
+              `INSERT INTO questions (quiz_id, question_text, question_type, correct_answer_index, correct_answers, explanation, time_limit_seconds, difficulty, status, image_url, question_order)
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+               RETURNING id`,
+              [
+                id,
+                q.question || q.questionText,
+                qType,
+                corrIdx,
+                corrArrJson,
+                q.explanation || '',
+                q.timeLimit || q.timeLimitSeconds || 30,
+                q.difficulty || updateData.difficulty || 'medium',
+                q.status || 'APPROVED',
+                q.imageUrl || q.image || null,
+                i + 1
+              ]
+            );
+            targetQId = qRes.rows[0].id;
+            usedIds.add(targetQId);
+          }
 
           const optionsList = Array.isArray(q.options) ? q.options : [];
+          const multiSet = qType === 'multiple_choice' && Array.isArray(q.correctAnswers)
+            ? new Set(q.correctAnswers.map(Number))
+            : null;
           for (let optIdx = 0; optIdx < optionsList.length; optIdx++) {
             const opt = optionsList[optIdx];
             const optText = typeof opt === 'string' ? opt : opt.optionText;
-            const isCorrect = optIdx === (q.correctAnswer ?? q.correctAnswerIndex ?? 0);
+            const isCorrect = multiSet ? multiSet.has(optIdx) : optIdx === corrIdx;
 
             await client.query(
               'INSERT INTO question_options (question_id, option_index, option_text, is_correct) VALUES ($1, $2, $3, $4)',
-              [newQId, optIdx, optText, isCorrect]
+              [targetQId, optIdx, optText, isCorrect]
             );
           }
+        }
+
+        const removedIds = existingIds.filter(eid => !usedIds.has(eid));
+        if (removedIds.length > 0) {
+          await client.query('DELETE FROM questions WHERE quiz_id = $1 AND id = ANY($2::uuid[])', [id, removedIds]);
         }
       }
 
@@ -468,7 +581,7 @@ class PostgresQuizRepository extends IQuizRepository {
     }
   }
 
-  async getQuestionBank({ difficulty, search, limit = 100, category } = {}) {
+  async getQuestionBank({ difficulty, search, limit = 100, category, currentUser = null } = {}) {
     let sql = `
       SELECT q.*, qz.title as quiz_title, qz.category as quiz_category
       FROM questions q
@@ -477,6 +590,14 @@ class PostgresQuizRepository extends IQuizRepository {
     `;
     const params = [];
     let idx = 1;
+
+    // Cách ly ngân hàng câu hỏi: Giảng viên chỉ rút được câu hỏi từ đề mình tạo hoặc kho học liệu ôn tập công khai,
+    // tuyệt đối không nhìn thấy đề thi chính thức riêng / bản nháp của Giảng viên khác!
+    if (currentUser && currentUser.role !== 'admin' && currentUser.id) {
+      sql += ` AND (qz.created_by = $${idx} OR (qz.is_published = true AND COALESCE(qz.quiz_type, 'exam') = 'practice'))`;
+      params.push(currentUser.id);
+      idx++;
+    }
 
     if (difficulty && difficulty !== 'all') {
       sql += ` AND q.difficulty = $${idx++}`;

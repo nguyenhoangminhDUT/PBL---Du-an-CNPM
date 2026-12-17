@@ -28,7 +28,13 @@ class QuizController {
   async getAll(req, res, next) {
     try {
       const { category, difficulty, search, quizType } = req.query;
-      const quizzes = await this.getQuizzesUseCase.execute({ category, difficulty, search, quizType });
+      const quizzes = await this.getQuizzesUseCase.execute({
+        category,
+        difficulty,
+        search,
+        quizType,
+        currentUser: req.user
+      });
       res.json({ success: true, quizzes });
     } catch (error) {
       next(error);
@@ -50,7 +56,13 @@ class QuizController {
       if (!this.quizRepository || typeof this.quizRepository.getQuestionBank !== 'function') {
         return res.json({ success: true, questions: [] });
       }
-      const questions = await this.quizRepository.getQuestionBank({ difficulty, search, limit, category });
+      const questions = await this.quizRepository.getQuestionBank({
+        difficulty,
+        search,
+        limit,
+        category,
+        currentUser: req.user
+      });
       res.json({ success: true, questions, total: questions.length });
     } catch (error) {
       next(error);

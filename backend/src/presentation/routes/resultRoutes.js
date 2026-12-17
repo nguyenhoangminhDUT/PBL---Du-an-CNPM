@@ -36,6 +36,9 @@ function createResultRoutes({ resultController, authMiddleware }) {
   // Hủy bài thi do gian lận (Giáo viên bài của mình, Admin tất cả)
   router.patch('/:id/invalidate', protect, requirePermission(ACTIONS.QUIZ_INVALIDATE), resultController.invalidate);
 
+  // Cưỡng chế thu bài trực tiếp đối với thí sinh đang làm bài từ màn hình Giám sát (force_submit)
+  router.post('/force-submit', protect, requirePermission(ACTIONS.QUIZ_INVALIDATE), resultController.forceSubmit);
+
   return router;
 }
 

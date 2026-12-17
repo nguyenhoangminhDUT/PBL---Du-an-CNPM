@@ -161,19 +161,23 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
   const handleExportCSV = () => {
     if (!results.length) return
 
-    const headers = ['STT', 'Họ và tên thí sinh', 'Email', 'Điểm số', 'Tổng câu', 'Tỷ lệ (%)', 'Giám sát (Lần rời tab)', 'Trạng thái', 'Thời gian làm (giây)', 'Ngày nộp bài']
-    const rows = filteredResults.map((r, idx) => [
-      idx + 1,
-      `"${(r.student?.name || 'Vô danh').replace(/"/g, '""')}"`,
-      `"${(r.student?.email || '').replace(/"/g, '""')}"`,
-      r.score,
-      r.totalQuestions,
-      `${r.percentage}%`,
-      r.tabSwitchCount || 0,
-      r.isDisqualified ? '"BỊ HỦY (GIAN LẬN)"' : '"HỢP LỆ"',
-      r.timeTakenSeconds ?? r.timeTaken ?? 0,
-      `"${new Date(r.completedAt || r.createdAt).toLocaleString('vi-VN')}"`
-    ])
+    const headers = ['STT', 'Họ và tên thí sinh', 'Email', 'Điểm hệ 10', 'Số câu đúng', 'Tổng câu', 'Tỷ lệ (%)', 'Giám sát (Lần rời tab)', 'Trạng thái', 'Thời gian làm (giây)', 'Ngày nộp bài']
+    const rows = filteredResults.map((r, idx) => {
+      const pct = r.isDisqualified ? 0 : (Number(r.percentage) || 0)
+      return [
+        idx + 1,
+        `"${(r.student?.name || 'Vô danh').replace(/"/g, '""')}"`,
+        `"${(r.student?.email || '').replace(/"/g, '""')}"`,
+        (pct / 10).toFixed(2),
+        r.score,
+        r.totalQuestions,
+        `${pct}%`,
+        r.tabSwitchCount || 0,
+        r.isDisqualified ? '"BỊ HỦY (GIAN LẬN)"' : '"HỢP LỆ"',
+        r.timeTakenSeconds ?? r.timeTaken ?? 0,
+        `"${new Date(r.completedAt || r.createdAt).toLocaleString('vi-VN')}"`
+      ]
+    })
 
     const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
@@ -256,7 +260,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
                   <TrendingUp size={14} className="text-emerald-500" /> Điểm TB
                 </div>
                 <div className="text-xl font-bold font-display text-emerald-600 dark:text-emerald-400 mt-1">
-                  {stats.avgPct}%
+                  {(stats.avgPct / 10).toFixed(2)}đ <span className="text-xs font-normal text-slate-400">({stats.avgPct}%)</span>
                 </div>
               </div>
 
@@ -401,7 +405,7 @@ export default function QuizSubmissionsModal({ quiz, onClose }) {
 
                           <td className="py-3 px-4 text-center">
                             <span className={`inline-block px-2.5 py-0.5 rounded-full font-mono font-bold text-[11px] border ${isDisq ? 'bg-red-500/10 text-red-600 border-red-500/20' : pctColor}`}>
-                              {isDisq ? '0%' : `${pct}%`}
+                              {isDisq ? '0.00đ (0%)' : `${(pct / 10).toFixed(2)}đ (${pct}%)`}
                             </span>
                           </td>
 

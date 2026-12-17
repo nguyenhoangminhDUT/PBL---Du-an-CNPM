@@ -1,12 +1,13 @@
 const AccessPolicy = require('../../../domain/services/AccessPolicy');
-const { NotFoundError, ValidationError, ForbiddenError } = require('../../../domain/errors/DomainError');
+const { NotFoundError, ValidationError, ForbiddenError, ConflictError } = require('../../../domain/errors/DomainError');
 const AdaptiveSession = require('../../../domain/entities/AdaptiveSession');
 const PsychometricEngine = require('../../../domain/services/PsychometricEngine');
 
 class StartAdaptiveSessionUseCase {
-  constructor({ quizRepository, adaptiveRepository }) {
+  constructor({ quizRepository, adaptiveRepository, resultRepository = null }) {
     this.quizRepository = quizRepository;
     this.adaptiveRepository = adaptiveRepository;
+    this.resultRepository = resultRepository;
   }
 
   /**
@@ -21,8 +22,24 @@ class StartAdaptiveSessionUseCase {
     const quiz = await this.quizRepository.findById(quizId);
     if (!quiz) throw new NotFoundError('Không tìm thấy đề thi');
 
-    // 1. Kiểm tra quyền truy cập (Published, Khung giờ, Mã PIN)
+    // 1. Kiểm tra quyền truy cập (Published, Lớp học phần, 1 lượt thi, Khung giờ, Mã PIN)
     AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.QUIZ_SUBMIT, quiz);
+
+    const isOfficialExam = (quiz.quizType || 'exam') === 'exam';
+    if (isOfficialExam && currentUser.role === 'student') {
+      if (typeof this.quizRepository.checkStudentClassroomAccess === 'function') {
+        const hasClassAccess = await this.quizRepository.checkStudentClassroomAccess(quizId, currentUser.id);
+        if (!hasClassAccess) {
+          throw new ForbiddenError('Đề thi thích ứng này chỉ dành riêng cho sinh viên thuộc lớp học phần được phân công.');
+        }
+      }
+      if (this.resultRepository && typeof this.resultRepository.findStudentAttempt === 'function') {
+        const existingAttempt = await this.resultRepository.findStudentAttempt(quizId, currentUser.id);
+        if (existingAttempt) {
+          throw new ConflictError('Bạn đã hoàn thành kỳ thi thích ứng chính thức này rồi, không thể dự thi lại.');
+        }
+      }
+    }
 
     const now = new Date();
     if (quiz.startTime && now < new Date(quiz.startTime)) {

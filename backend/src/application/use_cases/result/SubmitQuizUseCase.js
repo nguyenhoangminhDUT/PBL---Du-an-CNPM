@@ -1,6 +1,12 @@
 const QuizResult = require('../../../domain/entities/QuizResult');
 const AccessPolicy = require('../../../domain/services/AccessPolicy');
-const { NotFoundError, ValidationError } = require('../../../domain/errors/DomainError');
+const { NotFoundError, ValidationError, ForbiddenError, ConflictError } = require('../../../domain/errors/DomainError');
+
+const SUBMISSION_GRACE_MS = 2 * 60 * 1000; // Ân hạn 2 phút cho gói tin nộp tự động khi hết giờ
+
+function normalizeBlankText(str) {
+  return String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+}
 
 class SubmitQuizUseCase {
   constructor({ quizRepository, resultRepository, llmJudgeService, getCheatThreshold = null, onAutoDisqualify = null }) {
@@ -27,6 +33,38 @@ class SubmitQuizUseCase {
     // RBAC (student/admin) + ABAC (đề đã phát hành và có câu hỏi)
     AccessPolicy.authorize(currentUser, AccessPolicy.ACTIONS.QUIZ_SUBMIT, quiz);
     const studentId = currentUser.id;
+    const isOfficialExam = (quiz.quizType || 'exam') === 'exam';
+
+    // Kiểm tra nghiêm ngặt quy chế thi đối với Sinh viên làm Đề thi chính thức (exam)
+    if (isOfficialExam && currentUser.role === 'student') {
+      if (typeof this.quizRepository.checkStudentClassroomAccess === 'function') {
+        const hasClassAccess = await this.quizRepository.checkStudentClassroomAccess(quizId, studentId);
+        if (!hasClassAccess) {
+          throw new ForbiddenError('Bạn không thuộc lớp học phần được phân công làm đề thi chính thức này.');
+        }
+      }
+
+      const now = new Date();
+      if (quiz.startTime && now < new Date(quiz.startTime)) {
+        throw new ForbiddenError(`Kỳ thi chưa mở (bắt đầu lúc ${new Date(quiz.startTime).toLocaleString('vi-VN')}), không thể nộp bài.`);
+      }
+      if (quiz.endTime && now.getTime() > new Date(quiz.endTime).getTime() + SUBMISSION_GRACE_MS) {
+        throw new ForbiddenError(`Cổng nhận bài đã đóng lúc ${new Date(quiz.endTime).toLocaleString('vi-VN')}.`);
+      }
+
+      if (this.resultRepository && typeof this.resultRepository.findStudentAttempt === 'function') {
+        const existingAttempt = await this.resultRepository.findStudentAttempt(quizId, studentId);
+        if (existingAttempt) {
+          throw new ConflictError('Bạn đã nộp bài cho kỳ thi chính thức này rồi. Quy chế khảo thí chỉ cho phép 1 lượt nộp duy nhất.');
+        }
+      }
+    }
+
+    // Đọc bản nháp lưu trên Server (nếu có) để chống giả mạo hạ số lần vi phạm rời tab hoặc làm sai lệch thời gian thi
+    let serverDraft = null;
+    if (this.resultRepository && typeof this.resultRepository.getDraft === 'function') {
+      serverDraft = await this.resultRepository.getDraft(quizId, studentId).catch(() => null);
+    }
 
     let score = 0;
     const processedAnswers = [];
@@ -56,14 +94,14 @@ class SubmitQuizUseCase {
         isCorrect = sChosen.length === sCorrect.length && sChosen.every((val, i) => val === sCorrect[i]);
         if (isCorrect) score += 1;
       } else if (qType === 'fill_blank') {
-        const userText = typeof userAns === 'string' ? userAns.trim().toLowerCase() : '';
+        const cleanUserText = normalizeBlankText(userAns);
         selectedAnswers = typeof userAns === 'string' ? userAns.trim() : '';
 
         const validKeywords = Array.isArray(q.correctAnswers)
-          ? q.correctAnswers.map(k => String(k).trim().toLowerCase())
-          : [(q.explanation || '').trim().toLowerCase()];
+          ? q.correctAnswers.map(normalizeBlankText)
+          : [normalizeBlankText(q.explanation)];
 
-        isCorrect = validKeywords.some(k => k && (userText === k || userText.includes(k)));
+        isCorrect = cleanUserText.length > 0 && validKeywords.some(k => k.length > 0 && cleanUserText === k);
         if (isCorrect) score += 1;
       } else if (qType === 'short_answer') {
         const essayText = typeof userAns === 'string' ? userAns.trim() : '';
@@ -118,7 +156,10 @@ class SubmitQuizUseCase {
     const totalQuestions = quiz.questions.length;
     const rawScore = Math.round(score);
     const rawPercentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
-    const cleanTabSwitchCount = Number(tabSwitchCount) || 0;
+    const persistedTabCount = Number(serverDraft?.tab_switch_count ?? serverDraft?.tabSwitchCount) || 0;
+    const persistedElapsed = Number(serverDraft?.elapsed_seconds ?? serverDraft?.elapsedSeconds) || 0;
+    const cleanTabSwitchCount = Math.max(0, Number(tabSwitchCount) || 0, isOfficialExam ? persistedTabCount : 0);
+    const effectiveTimeTaken = Math.max(0, Math.round(Number(timeTaken) || 0), isOfficialExam ? persistedElapsed : 0);
 
     // Đọc ngưỡng vi phạm quy chế động (mặc định 3 lần nếu chưa cấu hình)
     let cheatThreshold = 3;
@@ -133,7 +174,6 @@ class SubmitQuizUseCase {
       }
     }
 
-    const isOfficialExam = (quiz.quizType || 'exam') === 'exam';
     const isDisqualified = isOfficialExam && cleanTabSwitchCount > cheatThreshold;
     const disqualificationReason = isDisqualified
       ? `Đình chỉ bài thi tự động: Phát hiện rời màn hình thi / mở tiện ích ngoài ${cleanTabSwitchCount} lần (vượt quá giới hạn tối đa ${cheatThreshold} lần theo quy chế).`
@@ -141,6 +181,9 @@ class SubmitQuizUseCase {
 
     const finalRecordedScore = isDisqualified ? 0 : rawScore;
     const finalRecordedPercentage = isDisqualified ? 0 : rawPercentage;
+    const scale10Score = totalQuestions > 0
+      ? Number(((isDisqualified ? 0 : score) / totalQuestions * 10).toFixed(2))
+      : 0;
 
     const resultEntity = new QuizResult({
       quizId,
@@ -148,7 +191,7 @@ class SubmitQuizUseCase {
       score: finalRecordedScore,
       totalQuestions,
       percentage: finalRecordedPercentage,
-      timeTakenSeconds: timeTaken,
+      timeTakenSeconds: effectiveTimeTaken,
       tabSwitchCount: cleanTabSwitchCount,
       isDisqualified,
       disqualificationReason,
@@ -200,11 +243,12 @@ class SubmitQuizUseCase {
       _id: savedResult.id,
       id: savedResult.id,
       score: finalRecordedScore,
+      scale10Score,
       originalScore: isDisqualified ? rawScore : null,
       totalQuestions,
       percentage: finalRecordedPercentage,
-      timeTaken,
-      timeTakenSeconds: timeTaken,
+      timeTaken: effectiveTimeTaken,
+      timeTakenSeconds: effectiveTimeTaken,
       tabSwitchCount: cleanTabSwitchCount,
       isDisqualified,
       disqualificationReason,

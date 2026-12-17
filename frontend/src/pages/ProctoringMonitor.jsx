@@ -21,6 +21,7 @@ import {
   Radio,
   Award,
   Ban,
+  Send,
   X
 } from 'lucide-react'
 
@@ -57,6 +58,7 @@ export default function ProctoringMonitor() {
 
   // Modal xem bài nộp chi tiết / sửa điểm / hủy bài của đề
   const [selectedQuizForModal, setSelectedQuizForModal] = useState(null)
+  const [forcingKey, setForcingKey] = useState(null)
 
   // Đồng bộ searchParams
   useEffect(() => {
@@ -268,6 +270,48 @@ export default function ProctoringMonitor() {
     return result
   }, [submissions, searchTerm, selectedQuizId, selectedViolationFilter, sortBy])
 
+  // Cưỡng chế thu bài trực tiếp đối với thí sinh đang làm bài trong phòng thi (force_submit)
+  const handleForceSubmitSession = async (sess, disqualify = false) => {
+    const qId = sess.quizId || sess.quiz?.id || sess.quiz?._id
+    const sId = sess.studentId || sess.student?.id || sess.student?._id
+    if (!qId || !sId) return
+    const studentName = sess.student?.name || 'Thí sinh'
+
+    let reason = ''
+    if (disqualify) {
+      const defaultReason = (Number(sess.tabSwitchCount) || 0) > 0
+        ? `Giám thị cưỡng chế đình chỉ thi do phát hiện rời màn hình thi ${sess.tabSwitchCount} lần`
+        : 'Giám thị cưỡng chế đình chỉ bài thi do vi phạm quy chế phòng thi trực tuyến'
+      const input = window.prompt(`Nhập lý do ĐÌNH CHỈ & THU BÀI (0 điểm) đối với "${studentName}":`, defaultReason)
+      if (input === null) return
+      if (input.trim().length < 5) {
+        alert('Vui lòng nhập lý do đình chỉ tối thiểu 5 ký tự.')
+        return
+      }
+      reason = input.trim()
+    } else {
+      const ok = window.confirm(`Xác nhận CƯỠNG CHẾ THU BÀI ngay lập tức theo tiến độ làm bài hiện tại của "${studentName}"?`)
+      if (!ok) return
+      reason = 'Giám thị chủ động thu bài trực tiếp từ Trung tâm Giám sát phòng thi.'
+    }
+
+    const lockKey = `${qId}_${sId}`
+    setForcingKey(lockKey)
+    try {
+      await api.post('/results/force-submit', {
+        quizId: qId,
+        studentId: sId,
+        disqualify,
+        reason
+      })
+      await fetchData(true)
+    } catch (err) {
+      alert(err.message || 'Không thể cưỡng chế thu bài phiên thi này.')
+    } finally {
+      setForcingKey(null)
+    }
+  }
+
   // Hủy bài thi trực tiếp từ bảng giám sát
   const handleQuickInvalidate = async (sub) => {
     const subId = sub.id || sub._id
@@ -296,10 +340,12 @@ export default function ProctoringMonitor() {
       return
     }
 
-    const headers = ['STT', 'Mã Bài Làm', 'Họ Và Tên Thí Sinh', 'Email Thí Sinh', 'Tên Đề Thi', 'Điểm Đạt', 'Tổng Câu', 'Tỷ Lệ (%)', 'Số Lần Rời Tab', 'Tình Trạng Giám Sát', 'Thời Gian Làm (giây)', 'Thời Gian Nộp']
+    const headers = ['STT', 'Mã Bài Làm', 'Họ Và Tên Thí Sinh', 'Email Thí Sinh', 'Tên Đề Thi', 'Điểm Hệ 10', 'Số Câu Đúng', 'Tổng Câu', 'Tỷ Lệ (%)', 'Số Lần Rời Tab', 'Tình Trạng Giám Sát', 'Thời Gian Làm (giây)', 'Thời Gian Nộp']
     const rows = filteredSubmissions.map((sub, idx) => {
       const id = sub.id || sub._id
       const violations = Number(sub.tabSwitchCount) || 0
+      const pct = sub.isDisqualified ? 0 : (Number(sub.percentage) || 0)
+      const scale10 = (pct / 10).toFixed(2)
       const statusText = sub.isDisqualified ? 'Bị đình chỉ (0 điểm)' : violations > 0 ? `Vi phạm (${violations} lần)` : 'Hợp lệ'
       const dateText = sub.completedAt ? new Date(sub.completedAt).toLocaleString('vi-VN') : 'Chưa rõ'
       const durationSec = sub.timeTakenSeconds ?? sub.timeTaken ?? 0
@@ -310,9 +356,10 @@ export default function ProctoringMonitor() {
         `"${(sub.student?.name || 'Thí sinh').replace(/"/g, '""')}"`,
         `"${(sub.student?.email || '').replace(/"/g, '""')}"`,
         `"${(sub.quiz?.title || 'Đề thi').replace(/"/g, '""')}"`,
+        scale10,
         sub.score ?? 0,
         sub.totalQuestions ?? 0,
-        sub.percentage ?? 0,
+        pct,
         violations,
         `"${statusText}"`,
         durationSec,
@@ -437,31 +484,63 @@ export default function ProctoringMonitor() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {liveSessions.map((sess) => {
               const vCount = Number(sess.tabSwitchCount) || 0
+              const qId = sess.quizId || sess.quiz?.id || sess.quiz?._id
+              const sId = sess.studentId || sess.student?.id || sess.student?._id
+              const isForcing = forcingKey === `${qId}_${sId}`
+              const isPracticeSess = sess.quiz?.quizType === 'practice'
+
               return (
                 <div
-                  key={sess.id || `${sess.quizId}-${sess.studentId}`}
-                  className={`rounded-xl p-3 border bg-white dark:bg-slate-900 flex items-center justify-between gap-3 ${
+                  key={sess.id || `${qId}-${sId}`}
+                  className={`rounded-xl p-3.5 border bg-white dark:bg-slate-900 flex flex-col gap-2.5 ${
                     vCount > 0
                       ? 'border-red-300 dark:border-red-500/40'
                       : 'border-slate-200 dark:border-white/10'
                   }`}
                 >
-                  <div className="min-w-0">
-                    <div className="font-bold text-xs text-slate-900 dark:text-white truncate">
-                      {sess.student?.name || 'Thí sinh'}
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="min-w-0">
+                      <div className="font-bold text-xs text-slate-900 dark:text-white truncate">
+                        {sess.student?.name || 'Thí sinh'}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                        {sess.quiz?.title || 'Đề thi'} · Đang ở câu {(Number(sess.currentIdx) || 0) + 1}
+                      </div>
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                      {sess.quiz?.title || 'Đề thi'} · Đang ở câu {(Number(sess.currentIdx) || 0) + 1}
-                    </div>
+                    {vCount > 0 ? (
+                      <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300">
+                        <AlertTriangle size={12} /> Rời tab {vCount} lần
+                      </span>
+                    ) : (
+                      <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
+                        Đang thi nghiêm túc
+                      </span>
+                    )}
                   </div>
-                  {vCount > 0 ? (
-                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300">
-                      <AlertTriangle size={12} /> Rời tab {vCount} lần
-                    </span>
-                  ) : (
-                    <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                      Đang thi nghiêm túc
-                    </span>
+
+                  {!isPracticeSess && (
+                    <div className="pt-2 border-t border-slate-100 dark:border-white/10 flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        disabled={isForcing}
+                        onClick={() => handleForceSubmitSession(sess, false)}
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 dark:bg-brand-500/15 dark:text-brand-300 dark:hover:bg-brand-500/25 flex items-center gap-1 transition-colors disabled:opacity-50"
+                        title="Cưỡng chế thu bài ngay theo tiến độ làm bài hiện tại của thí sinh"
+                      >
+                        <Send size={11} />
+                        <span>Thu bài ngay</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={isForcing}
+                        onClick={() => handleForceSubmitSession(sess, true)}
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25 flex items-center gap-1 transition-colors disabled:opacity-50"
+                        title="Cưỡng chế thu bài và lập biên bản đình chỉ 0 điểm"
+                      >
+                        <Ban size={11} />
+                        <span>Đình chỉ 0đ</span>
+                      </button>
+                    </div>
                   )}
                 </div>
               )
@@ -508,7 +587,9 @@ export default function ProctoringMonitor() {
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Điểm trung bình</span>
             <Award size={16} className="text-purple-500" />
           </div>
-          <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">{stats.avgScore}%</div>
+          <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">
+            {(stats.avgScore / 10).toFixed(2)} <span className="text-sm font-medium text-slate-400">/ 10 ({stats.avgScore}%)</span>
+          </div>
           <div className="mt-1 text-[11px] text-slate-500">Toàn bộ kỳ kiểm tra</div>
         </div>
       </div>
@@ -674,7 +755,7 @@ export default function ProctoringMonitor() {
                           />
                         </div>
                         <span className={`font-bold text-xs ${isDisqualified ? 'text-rose-600 dark:text-rose-400' : 'text-slate-900 dark:text-white'}`}>
-                          {pct}%
+                          {(pct / 10).toFixed(2)}đ ({pct}%)
                         </span>
                       </div>
                       <div className="text-[10px] text-slate-500 mt-0.5">

@@ -330,8 +330,17 @@ export default function Results() {
           <p className="text-slate-800 dark:text-white text-base font-semibold mt-1.5">{message}</p>
         </div>
 
-        {/* Property Sheet Thống Kê 3 Chỉ Số */}
-        <div className="mx-auto mt-2 grid max-w-md grid-cols-1 gap-3 border-t border-slate-200 pt-5 dark:border-white/10 sm:grid-cols-3">
+        {/* Property Sheet Thống Kê 4 Chỉ Số (Kèm Thang điểm 10 chuẩn Đại học Việt Nam) */}
+        <div className="mx-auto mt-2 grid max-w-xl grid-cols-2 gap-3 border-t border-slate-200 pt-5 dark:border-white/10 sm:grid-cols-4">
+          <div className="p-2.5 rounded-xl bg-brand-50/70 dark:bg-brand-500/10 border border-brand-200/70 dark:border-brand-500/20">
+            <p className={`font-display font-bold text-xl ${isDisqualified ? 'text-red-600 dark:text-red-400' : 'text-brand-700 dark:text-brand-300'}`}>
+              {isDisqualified ? '0.00' : (totalQuestions > 0 ? ((score / totalQuestions) * 10).toFixed(2) : (percentage / 10).toFixed(2))}
+              <span className="text-xs font-semibold opacity-75"> / 10</span>
+            </p>
+            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">
+              Điểm hệ 10
+            </p>
+          </div>
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
             <p className={`font-display font-bold text-xl ${isDisqualified ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
               {score}/{totalQuestions}
@@ -342,7 +351,7 @@ export default function Results() {
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
             <p className="font-display font-bold text-xl text-brand-600 dark:text-brand-400">{percentage}%</p>
-            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Điểm số</p>
+            <p className="text-slate-500 dark:text-white/40 text-[11px] uppercase tracking-wider font-semibold mt-0.5">Tỷ lệ đúng</p>
           </div>
           <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-white/[0.02]">
             <p className="font-display font-bold text-xl text-slate-900 dark:text-white">

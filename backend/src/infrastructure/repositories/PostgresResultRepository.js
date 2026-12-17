@@ -255,6 +255,21 @@ class PostgresResultRepository extends IResultRepository {
     });
   }
 
+  async countByQuizId(quizId) {
+    if (!quizId) return 0;
+    const res = await query('SELECT COUNT(*)::int AS cnt FROM quiz_results WHERE quiz_id = $1', [quizId]);
+    return res.rows[0]?.cnt || 0;
+  }
+
+  async findStudentAttempt(quizId, studentId) {
+    if (!quizId || !studentId) return null;
+    const res = await query(
+      'SELECT * FROM quiz_results WHERE quiz_id = $1 AND student_id = $2 ORDER BY completed_at ASC LIMIT 1',
+      [quizId, studentId]
+    );
+    return res.rows[0] || null;
+  }
+
   async isTeacherAuthorizedForQuiz(teacherId, quizId) {
     if (!teacherId || !quizId) return false;
     const sql = `
@@ -438,7 +453,11 @@ class PostgresResultRepository extends IResultRepository {
   // ====================================================================
   // HEARTBEAT & DRAFT PERSISTENCE (Cơ chế chống mất bài thi)
   // ====================================================================
-  async saveDraft({ quizId, studentId, answers, flags, currentIdx = 0, elapsedSeconds = 0, tabSwitchCount = 0 }) {
+  async saveDraft({ quizId, studentId, answers, flags, currentIdx = 0, elapsedSeconds = 0, tabSwitchCount = 0, reset = false }) {
+    if (reset) {
+      await this.deleteDraft(quizId, studentId);
+      return null;
+    }
     const sql = `
       INSERT INTO exam_drafts (quiz_id, student_id, answers, flags, current_idx, elapsed_seconds, tab_switch_count, last_heartbeat)
       VALUES ($1, $2, $3, $4, $5, $6, $7, CURRENT_TIMESTAMP)
@@ -447,8 +466,8 @@ class PostgresResultRepository extends IResultRepository {
         answers = EXCLUDED.answers,
         flags = EXCLUDED.flags,
         current_idx = EXCLUDED.current_idx,
-        elapsed_seconds = EXCLUDED.elapsed_seconds,
-        tab_switch_count = EXCLUDED.tab_switch_count,
+        elapsed_seconds = GREATEST(exam_drafts.elapsed_seconds, EXCLUDED.elapsed_seconds),
+        tab_switch_count = GREATEST(exam_drafts.tab_switch_count, EXCLUDED.tab_switch_count),
         last_heartbeat = CURRENT_TIMESTAMP
       RETURNING *
     `;
@@ -458,8 +477,8 @@ class PostgresResultRepository extends IResultRepository {
       JSON.stringify(answers || []),
       JSON.stringify(flags || []),
       currentIdx,
-      elapsedSeconds,
-      tabSwitchCount
+      Math.max(0, Math.round(Number(elapsedSeconds) || 0)),
+      Math.max(0, Math.round(Number(tabSwitchCount) || 0))
     ]);
     return res.rows[0];
   }

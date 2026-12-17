@@ -1095,17 +1095,20 @@ export default function Classrooms() {
                               </td>
                               {gradebookData.quizzes?.map((qz) => {
                                 const scoreInfo = row.scores[qz.id]
+                                const scale10 = scoreInfo ? ((Number(scoreInfo.percentage) || 0) / 10).toFixed(2) : null
                                 return (
                                   <td key={qz.id} className="py-2.5 px-3 text-center">
                                     {scoreInfo ? (
                                       <span className={`inline-block px-2 py-0.5 rounded font-bold ${
-                                        scoreInfo.percentage >= 80
+                                        scoreInfo.isDisqualified
+                                          ? 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300 border border-rose-300/60'
+                                          : scoreInfo.percentage >= 80
                                           ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
                                           : scoreInfo.percentage >= 50
                                           ? 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
                                           : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-400'
                                       }`}>
-                                        {scoreInfo.percentage}%
+                                        {scoreInfo.isDisqualified ? '0.00đ (Đình chỉ)' : `${scale10}đ (${scoreInfo.percentage}%)`}
                                       </span>
                                     ) : (
                                       <span className="text-slate-300 dark:text-slate-600 font-mono">-</span>
@@ -1114,7 +1117,9 @@ export default function Classrooms() {
                                 )
                               })}
                               <td className="py-2.5 px-3 text-center bg-brand-50/30 dark:bg-brand-500/5 font-extrabold text-sm text-brand-700 dark:text-brand-300">
-                                {row.averageScore > 0 ? `${row.averageScore}%` : '-'}
+                                {row.completedCount > 0
+                                  ? `${((Number(row.averageScore) || 0) / 10).toFixed(2)}đ (${row.averageScore}%)`
+                                  : '-'}
                               </td>
                             </tr>
                           ))}

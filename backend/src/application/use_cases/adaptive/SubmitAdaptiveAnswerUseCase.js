@@ -66,11 +66,12 @@ class SubmitAdaptiveAnswerUseCase {
       const sCorrect = [...correct].sort((a, b) => a - b);
       isCorrect = sChosen.length === sCorrect.length && sChosen.every((val, i) => val === sCorrect[i]);
     } else if (qType === 'fill_blank') {
-      const userText = typeof selectedAnswer === 'string' ? selectedAnswer.trim().toLowerCase() : '';
+      const normalizeBlank = (str) => String(str || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      const userText = normalizeBlank(selectedAnswer);
       const validKeywords = Array.isArray(question.correctAnswers)
-        ? question.correctAnswers.map(k => String(k).trim().toLowerCase())
-        : [(question.explanation || '').trim().toLowerCase()];
-      isCorrect = validKeywords.some(k => k && (userText === k || userText.includes(k)));
+        ? question.correctAnswers.map(normalizeBlank)
+        : [normalizeBlank(question.explanation)];
+      isCorrect = userText.length > 0 && validKeywords.some(k => k.length > 0 && userText === k);
     } else if (qType === 'short_answer') {
       const essayText = typeof selectedAnswer === 'string' ? selectedAnswer.trim() : '';
       const evalResult = await this.llmJudgeService.evaluateShortAnswer({
@@ -157,7 +158,7 @@ class SubmitAdaptiveAnswerUseCase {
       }
       const isOfficialExam = (quiz.quizType || 'exam') === 'exam';
       const isDisqualified = isOfficialExam && cleanTabCount > cheatThreshold;
-      const rawAdaptiveScore = Math.round(summary.scale10Score);
+      const correctCount = session.history.filter(h => Boolean(h.isCorrect)).length;
       const disqualificationReason = isDisqualified
         ? `Đình chỉ bài thi tự động: Phát hiện rời màn hình thi / mở tiện ích ngoài ${cleanTabCount} lần (vượt quá giới hạn tối đa ${cheatThreshold} lần theo quy chế).`
         : null;
@@ -165,14 +166,14 @@ class SubmitAdaptiveAnswerUseCase {
       const resultEntity = new QuizResult({
         quizId: quiz.id,
         studentId: currentUser.id,
-        score: isDisqualified ? 0 : rawAdaptiveScore,
+        score: isDisqualified ? 0 : correctCount,
         totalQuestions: session.history.length,
         percentage: isDisqualified ? 0 : summary.percentage,
         timeTakenSeconds: totalTimeTaken,
         tabSwitchCount: cleanTabCount,
         isDisqualified,
         disqualificationReason,
-        originalScore: isDisqualified ? rawAdaptiveScore : null,
+        originalScore: isDisqualified ? correctCount : null,
         completedAt: new Date(),
         answers: session.history.map((h, i) => ({
           questionId: h.questionId,
@@ -201,11 +202,12 @@ class SubmitAdaptiveAnswerUseCase {
         // Non-blocking stats update
       }
 
+      const canSeeExplanation = currentUser?.role === 'teacher' || currentUser?.role === 'admin' || quiz.quizType === 'practice';
       return {
         completed: true,
-        isCorrect,
-        explanation: question.explanation || '',
-        feedback,
+        isCorrect: canSeeExplanation ? isCorrect : undefined,
+        explanation: canSeeExplanation ? (question.explanation || '') : '',
+        feedback: canSeeExplanation ? feedback : '',
         stepResult,
         resultId: savedResult.id,
         summary
@@ -226,11 +228,12 @@ class SubmitAdaptiveAnswerUseCase {
       history: session.history
     });
 
+    const canSeeExplanation = currentUser?.role === 'teacher' || currentUser?.role === 'admin' || quiz.quizType === 'practice';
     return {
       completed: false,
-      isCorrect,
-      explanation: question.explanation || '',
-      feedback,
+      isCorrect: canSeeExplanation ? isCorrect : undefined,
+      explanation: canSeeExplanation ? (question.explanation || '') : '',
+      feedback: canSeeExplanation ? feedback : '',
       stepResult,
       currentStep: session.currentStep,
       currentTheta: session.currentTheta,
