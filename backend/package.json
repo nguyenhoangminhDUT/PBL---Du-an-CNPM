@@ -14,7 +14,8 @@
     "db:seed:qlda": "node scripts/qlda_bank/seed_qlda_complete.js",
     "db:seed:dotnet": "node scripts/dotnet_bank/seed_dotnet_complete.js",
     "db:setup": "npm run db:migrate && npm run db:seed && npm run db:seed:questions",
-    "test": "jest --runInBand --forceExit"
+    "test": "jest --runInBand --forceExit",
+    "db:check:dotnet": "node scripts/dotnet_bank/seed_dotnet_complete.js --dry-run"
   },
   "dependencies": {
     "@google/generative-ai": "^0.15.0",

@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
+import dotnetGuide from './dotnet-guide.js'
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), dotnetGuide()],
   server: {
     port: 5173,
     proxy: {

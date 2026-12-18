@@ -547,6 +547,12 @@ export default function QuizLibrary() {
       </div>
 
       {/* 4. Nội dung danh sách: Skeleton Screen / Data View */}
+      {filteredQuizzes.some(q => q.category === 'Lập trình .NET') && (
+        <a href="/on-thi-dotnet.html"
+          className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:underline dark:text-brand-300">
+          <BookOpen size={17} /> Cẩm nang ôn thi .NET &amp; C# · 10 chủ đề <ArrowRight size={15} />
+        </a>
+      )}
       {loading && quizzes.length === 0 ? (
         viewMode === 'grid' ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

@@ -1,25 +1,15 @@
 #!/usr/bin/env node
 /**
- * Seed & chuẩn hóa toàn diện Ngân hàng câu hỏi Ôn thi môn Lập trình .NET & C# (Khoa CNTT - ĐHBK, ĐH Đà Nẵng)
- *
- * Tổng cộng 390 câu hỏi độc nhất (346 câu đơn lựa chọn + 44 câu chọn từ 2 đáp án trở lên):
- *  - NET1 (66 câu = 60 single + 6 multi): Nền tảng .NET CLR, CTS/CLS, Kiểu dữ liệu, Chuỗi, Mảng & Bộ nhớ C#
- *  - NET2 (66 câu = 60 single + 6 multi): OOP C#, Đa hình, Interface, Generic, Delegate, Event & Exception
- *  - NET3 (52 câu = 46 single + 6 multi): Windows Forms, Event-Driven GUI, Controls, Dialogs & Kiến trúc 3-Layer
- *  - NET4 (58 câu = 52 single + 6 multi): ADO.NET (Connected/Disconnected), LINQ, Lambda & Deferred Execution
- *  - NET5 (74 câu = 64 single + 10 multi): Entity Framework & EF Core Code First, Migrations, Fluent API & ChangeTracker
- *  - NET6 (74 câu = 64 single + 10 multi): ASP.NET Core MVC, Routing, Razor View, Model Binding, DI & Bảo mật Web
- *
- * Cam kết chất lượng:
- *  1. 100% câu hỏi đọc code C# đã đối chiếu trình biên dịch Microsoft .NET SDK.
- *  2. Khử trùng lặp tuyệt đối 100% (0 câu trùng thân câu hỏi, 0 phương án lỗi <4 đáp án hay chứa tiền tố "A. ").
- *  3. Cân bằng vị trí đáp án đúng A / B / C / D (~25% mỗi vị trí) cho câu đơn & xoay vị trí tất định cho câu đa lựa chọn.
- *  4. Đủ 3 tầng độ khó: Cơ bản (139 câu) - Thông hiểu (152 câu) - Vận dụng & Đọc code bẫy biên dịch (99 câu).
- *  5. Sắp xếp ưu tiên Câu KHÓ (Hard) lên đầu -> Trung bình (Medium) -> Cơ bản (Easy), kèm đề Easy Mode, Hard Mode & Multi-Select Mode.
- *  6. Bảo toàn 100% lịch sử bài làm cũ bằng cách cập nhật tại chỗ 2 UUID đề thi đã có quiz_results.
+ * Ngân hàng .NET/C#: 430 câu (375 single, 55 multi).
+ * Câu hỏi và lựa chọn tiếng Anh; đáp án và giải thích tiếng Việt.
+ * Giữ nguyên số lượng, nội dung và thứ tự phương án của 100 câu PDF gốc.
+ * 15 câu sửa từ nguồn lỗi/mơ hồ và 315 câu bổ sung có source.kind riêng.
+ * Không cân bằng/đảo phương án vì sẽ phá các lựa chọn tham chiếu A/B/C/D.
+ * Bản chụp câu hỏi đã có bài làm được giữ riêng trước khi thay ngân hàng.
  */
 
 const path = require('path');
+const { randomUUID, createHash } = require('crypto');
 require(path.join(__dirname, '../../node_modules/dotenv')).config({
   path: path.join(__dirname, '../../.env')
 });
@@ -31,6 +21,7 @@ const net3Single = require('./net3_winforms_gui');
 const net4Single = require('./net4_adonet_linq');
 const net5Single = require('./net5_ef_codefirst');
 const net6Single = require('./net6_aspnet_mvc');
+const reviewQuestions = require('./net_review');
 const netMultiAll = require('./net_multiselect');
 
 const SUBJECT_DOTNET_ID = '9e5092e9-f525-411f-851a-da9e8b037c5a';
@@ -40,7 +31,7 @@ const TOPICS = {
   NET1: {
     id: 'e1000000-0000-4000-8000-000000000001',
     name: 'NET1: Nền tảng .NET CLR, CTS/CLS, Kiểu dữ liệu, Chuỗi, Mảng & Bộ nhớ C#',
-    description: 'Kiến trúc CLR/JIT/CIL/BCL, Garbage Collector, CTS/CLS, Value vs Reference Types, Boxing/Unboxing, ref/out/in/params, Nullable (?, ??, ?.), String vs StringBuilder, Mảng chữ nhật vs Jagged Array & Toán tử C#.'
+    description: 'Assembly, manifest, GAC, satellite assembly, kiến trúc CLR/JIT/CIL/BCL, Garbage Collector, CTS/CLS, Value vs Reference Types, Boxing/Unboxing, ref/out/in/params, Nullable (?, ??, ?.), String vs StringBuilder, Mảng chữ nhật vs Jagged Array & Toán tử C#.'
   },
   NET2: {
     id: 'e1000000-0000-4000-8000-000000000002',
@@ -50,7 +41,7 @@ const TOPICS = {
   NET3: {
     id: 'e1000000-0000-4000-8000-000000000003',
     name: 'NET3: Lập trình Giao diện Windows Forms, Event-Driven GUI & Kiến trúc 3-Layer',
-    description: 'Vòng đời Form & sự kiện chuột/phím, Show() vs ShowDialog(), Controls cơ bản & nâng cao (ListView, TreeView, DataGridView, ComboBox, MenuStrip, ErrorProvider, Timer), MDI Forms, Common Dialogs & Kiến trúc 3 tầng GUI - BLL - DAL.'
+    description: 'Vòng đời Form & sự kiện chuột/phím, Show() vs ShowDialog(), Controls cơ bản & nâng cao (ListView, TreeView, DataGridView, ComboBox, MenuStrip, ErrorProvider, Timer), MDI Forms, Common Dialogs & Kiến trúc 3 tầng GUI - BLL - DAL, DTO, kiểm thử BLL và giao dịch.'
   },
   NET4: {
     id: 'e1000000-0000-4000-8000-000000000004',
@@ -78,96 +69,6 @@ function normalizeStem(text) {
     .trim();
 }
 
-function hashString(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-/**
- * Cân bằng tất định vị trí đáp án đúng A, B, C, D (~25% mỗi vị trí) cho câu hỏi đơn lựa chọn
- */
-function balanceSingleOptions(q, targetCorrectSlot) {
-  const origOptions = q.options.map(s => String(s).trim());
-  const origCorrectText = origOptions[q.correctAnswerIndex];
-  if (!origCorrectText) {
-    throw new Error(`Invalid correctAnswerIndex on question: ${q.questionText}`);
-  }
-
-  const distractors = origOptions.filter((_, idx) => idx !== q.correctAnswerIndex);
-  const h = hashString(q.questionText);
-  if (h % 2 === 1 && distractors.length >= 2) {
-    [distractors[0], distractors[1]] = [distractors[1], distractors[0]];
-  }
-
-  const newOptions = [];
-  let dIdx = 0;
-  for (let slot = 0; slot < origOptions.length; slot++) {
-    if (slot === targetCorrectSlot) {
-      newOptions.push(origCorrectText);
-    } else {
-      newOptions.push(distractors[dIdx++]);
-    }
-  }
-
-  if (newOptions[targetCorrectSlot] !== origCorrectText) {
-    throw new Error(`Single option balancing mismatch for: ${q.questionText}`);
-  }
-
-  return {
-    ...q,
-    questionType: 'single_choice',
-    options: newOptions,
-    correctAnswerIndex: targetCorrectSlot,
-    correctAnswers: null
-  };
-}
-
-/**
- * Xoay vòng tất định vị trí 4 phương án cho câu hỏi chọn nhiều đáp án (multiple_choice)
- * để các tổ hợp đáp án đúng phân tán đều khắp [A,B,C], [B,C,D], [A,C,D], [A,B,D], [A,B], [B,C], [C,D], [A,D], [A,C], [B,D]
- */
-function balanceMultiOptions(q, shiftSeed) {
-  const origOptions = q.options.map(s => String(s).trim());
-  const origCorrectSet = new Set(q.correctAnswers.map(Number));
-  const origCorrectTexts = q.correctAnswers.map(idx => origOptions[idx]).sort();
-
-  // Tạo mảng chỉ số gốc [0, 1, 2, 3], xoay vòng theo shiftSeed và đảo nhẹ theo hash để đa dạng hóa tổ hợp
-  const order = [0, 1, 2, 3].map(i => (i + (shiftSeed % 4)) % 4);
-  const h = hashString(q.questionText);
-  if (h % 2 === 1) {
-    [order[0], order[2]] = [order[2], order[0]];
-  }
-
-  const newOptions = order.map(origIdx => origOptions[origIdx]);
-  const newCorrectAnswers = [];
-  order.forEach((origIdx, newIdx) => {
-    if (origCorrectSet.has(origIdx)) {
-      newCorrectAnswers.push(newIdx);
-    }
-  });
-  newCorrectAnswers.sort((a, b) => a - b);
-
-  const checkCorrectTexts = newCorrectAnswers.map(idx => newOptions[idx]).sort();
-  if (
-    checkCorrectTexts.length !== origCorrectTexts.length ||
-    checkCorrectTexts.some((txt, i) => txt !== origCorrectTexts[i])
-  ) {
-    throw new Error(`Multi-select option balancing mismatch for: ${q.questionText}`);
-  }
-
-  return {
-    ...q,
-    questionType: 'multiple_choice',
-    options: newOptions,
-    correctAnswerIndex: newCorrectAnswers[0],
-    correctAnswers: newCorrectAnswers
-  };
-}
-
 const DIFF_RANK = { hard: 0, medium: 1, easy: 2 };
 
 function sortHardFirst(questions) {
@@ -189,17 +90,15 @@ function buildChapterQuestions() {
     NET6: [...net6Single]
   };
 
-  for (const mq of netMultiAll) {
+  for (const mq of [...netMultiAll, ...reviewQuestions]) {
     if (!rawByChapter[mq.chapter]) {
-      throw new Error(`Unknown chapter on multi-select question: ${mq.chapter}`);
+      throw new Error(`Unknown chapter on question: ${mq.chapter}`);
     }
     rawByChapter[mq.chapter].push(mq);
   }
 
   const globalSeenStems = new Set();
   const preparedByChapter = {};
-  let singleSlotCounter = 0;
-  let multiShiftCounter = 0;
 
   for (const [code, list] of Object.entries(rawByChapter)) {
     const sorted = sortHardFirst(list);
@@ -210,24 +109,35 @@ function buildChapterQuestions() {
       }
       globalSeenStems.add(stemKey);
 
-      if (!Array.isArray(q.options) || q.options.length !== 4) {
-        throw new Error(`Question must have 4 options [${code}]: ${q.questionText}`);
-      }
-      const uniqueOpts = new Set(q.options.map(o => String(o || '').trim().replace(/\s+/g, ' ')));
-      if (uniqueOpts.size !== 4) {
-        throw new Error(`Duplicate option inside question [${code}]: ${q.questionText}`);
+      if (!Array.isArray(q.options) || q.options.length < 2 || q.options.length > 5 ||
+          q.options.some(o => typeof o !== 'string' || !o.trim())) {
+        throw new Error(`Question must have 2–5 nonempty options [${q.bankId}]`);
       }
       if (!q.explanation || q.explanation.trim().length < 120) {
-        throw new Error(`Explanation too short [${code}]: ${q.questionText}`);
+        throw new Error(`Explanation too short [${q.bankId}]`);
+      }
+      if (/[À-ỹ]/u.test(q.questionText) || q.options.some(o => /[À-ỹ]/u.test(o))) {
+        throw new Error(`Question and options must be English [${q.bankId}]`);
+      }
+      const isMulti = q.questionType === 'multiple_choice';
+      const correct = isMulti ? q.correctAnswers : [q.correctAnswerIndex];
+      if (!Array.isArray(correct) || correct.length < (isMulti ? 2 : 1) ||
+          new Set(correct).size !== correct.length ||
+          correct.some(i => !Number.isInteger(i) || i < 0 || i >= q.options.length) ||
+          q.correctAnswerIndex !== correct[0]) {
+        throw new Error(`Invalid answer indices [${q.bankId}]`);
+      }
+      const uniqueOpts = new Set(q.options.map(o => o.trim().replace(/\s+/g, ' ')));
+      // NET1-S007 has duplicate correct choices in the PDF; retain both faithfully.
+      if (uniqueOpts.size !== q.options.length && q.bankId !== 'NET1-S007') {
+        throw new Error(`Duplicate option [${q.bankId}]`);
       }
 
-      const isMulti = q.questionType === 'multiple_choice';
-      const balanced = isMulti
-        ? balanceMultiOptions(q, multiShiftCounter++)
-        : balanceSingleOptions(q, singleSlotCounter++ % 4);
-
       return {
-        ...balanced,
+        ...q,
+        questionType: isMulti ? 'multiple_choice' : 'single_choice',
+        correctAnswers: isMulti ? [...correct] : null,
+        options: [...q.options],
         chapterCode: code,
         topicId: TOPICS[code].id
       };
@@ -235,6 +145,73 @@ function buildChapterQuestions() {
   }
 
   return preparedByChapter;
+}
+
+async function captureHistory(client) {
+  const results = await client.query(
+    `SELECT r.* FROM quiz_results r JOIN quizzes q ON q.id = r.quiz_id
+     WHERE q.subject_id = $1 ORDER BY r.id`, [SUBJECT_DOTNET_ID]
+  );
+  const answers = await client.query(
+    `SELECT sa.id, sa.result_id, sa.question_index, sa.selected_answer_index,
+       sa.selected_answers, sa.is_correct, sa.feedback, sa.rubric_scores,
+       sa.time_taken_seconds, q.question_text, q.question_type, q.correct_answer_index,
+       q.correct_answers, q.explanation, q.image_url,
+       COALESCE((SELECT jsonb_agg(jsonb_build_object(
+         'index', o.option_index, 'text', o.option_text, 'correct', o.is_correct
+       ) ORDER BY o.option_index) FROM question_options o WHERE o.question_id = q.id), '[]'::jsonb) AS options
+     FROM student_answers sa JOIN quiz_results r ON r.id = sa.result_id
+     JOIN quizzes z ON z.id = r.quiz_id LEFT JOIN questions q ON q.id = sa.question_id
+     WHERE z.subject_id = $1 ORDER BY sa.id`, [SUBJECT_DOTNET_ID]
+  );
+  const drafts = await client.query(
+    `SELECT d.* FROM exam_drafts d JOIN quizzes q ON q.id = d.quiz_id
+     WHERE q.subject_id = $1 ORDER BY d.id`, [SUBJECT_DOTNET_ID]
+  );
+  return {
+    draftCount: drafts.rows.length,
+    resultCount: results.rows.length,
+    answerCount: answers.rows.length,
+    digest: createHash('sha256').update(JSON.stringify([results.rows, answers.rows, drafts.rows])).digest('hex')
+  };
+}
+
+async function preserveAnsweredQuestions(client, quizId) {
+  const referenced = await client.query(
+    `SELECT q.id FROM questions q WHERE q.quiz_id = $1
+     AND EXISTS (SELECT 1 FROM student_answers sa WHERE sa.question_id = q.id)`,
+    [quizId]
+  );
+  if (!referenced.rows.length) return;
+  const mapping = JSON.stringify(referenced.rows.map(row => ({
+    original_id: row.id, snapshot_id: randomUUID()
+  })));
+  await client.query(
+    `INSERT INTO questions (
+       id, quiz_id, topic_id, question_text, question_type, correct_answer_index,
+       correct_answers, explanation, time_limit_seconds, difficulty, difficulty_rating,
+       times_served, times_correct, status, image_url, question_order, created_at, updated_at
+     ) SELECT m.snapshot_id, NULL, q.topic_id, q.question_text, q.question_type,
+       q.correct_answer_index, q.correct_answers, q.explanation, q.time_limit_seconds,
+       q.difficulty, q.difficulty_rating, q.times_served, q.times_correct, 'REJECTED',
+       q.image_url, q.question_order, q.created_at, q.updated_at
+     FROM questions q JOIN jsonb_to_recordset($1::jsonb)
+       AS m(original_id uuid, snapshot_id uuid) ON m.original_id = q.id`,
+    [mapping]
+  );
+  await client.query(
+    `INSERT INTO question_options (question_id, option_index, option_text, is_correct)
+     SELECT m.snapshot_id, o.option_index, o.option_text, o.is_correct
+     FROM question_options o JOIN jsonb_to_recordset($1::jsonb)
+       AS m(original_id uuid, snapshot_id uuid) ON m.original_id = o.question_id`,
+    [mapping]
+  );
+  await client.query(
+    `UPDATE student_answers sa SET question_id = m.snapshot_id
+     FROM jsonb_to_recordset($1::jsonb) AS m(original_id uuid, snapshot_id uuid)
+     WHERE sa.question_id = m.original_id`,
+    [mapping]
+  );
 }
 
 async function upsertQuizWithQuestions(client, quizDef, questions, creatorId) {
@@ -279,7 +256,7 @@ async function upsertQuizWithQuestions(client, quizDef, questions, creatorId) {
     ]
   );
 
-  await client.query('DELETE FROM exam_drafts WHERE quiz_id = $1', [quizDef.id]);
+  await preserveAnsweredQuestions(client, quizDef.id);
   await client.query('DELETE FROM questions WHERE quiz_id = $1', [quizDef.id]);
 
   if (ordered.length === 0) return;
@@ -345,12 +322,13 @@ async function upsertQuizWithQuestions(client, quizDef, questions, creatorId) {
   );
 }
 
-async function main() {
+async function main({ rollback = false } = {}) {
   const byChapter = buildChapterQuestions();
   const allUnique = sortHardFirst(Object.values(byChapter).flat());
   const allMulti = sortHardFirst(allUnique.filter(q => q.questionType === 'multiple_choice'));
   const allHard = sortHardFirst(allUnique.filter(q => q.difficulty === 'hard'));
   const allEasy = sortHardFirst(allUnique.filter(q => q.difficulty === 'easy'));
+  const reviewSet = allUnique.filter(q => q.reviewTopic);
   const mvcAndCodeFirstSet = sortHardFirst([...byChapter.NET5, ...byChapter.NET6]);
 
   const pool = new Pool({
@@ -361,6 +339,19 @@ async function main() {
 
   try {
     await client.query('BEGIN');
+    // Lock writes during replacement; preserve drafts and reject any containing answers.
+    await client.query('LOCK TABLE quizzes, questions, question_options, quiz_results, student_answers, exam_drafts IN SHARE ROW EXCLUSIVE MODE');
+    const drafts = await client.query(
+      `SELECT d.answers FROM exam_drafts d JOIN quizzes q ON q.id = d.quiz_id WHERE q.subject_id = $1`,
+      [SUBJECT_DOTNET_ID]
+    );
+    const hasAnswer = value => value !== null && value !== -1 && value !== '' &&
+      !(Array.isArray(value) && value.length === 0);
+    if (drafts.rows.some(d => !Array.isArray(d.answers) || d.answers.some(hasAnswer))) {
+      throw new Error('Cannot replace .NET bank while a saved attempt contains answers.');
+    }
+
+    const historyBefore = await captureHistory(client);
 
     // Xác định creatorId hợp lệ từ bảng users
     let creatorId = CREATOR_ID;
@@ -400,14 +391,23 @@ async function main() {
       );
     }
 
-    // 3. Định nghĩa 11 Bộ đề Ôn tập Lập trình .NET & C# chuẩn hóa
+    // 3. Định nghĩa 12 Bộ đề Ôn tập Lập trình .NET & C# chuẩn hóa
     // Bảo toàn 2 UUID đã có lịch sử làm bài (eae9ec15-... và b1a62718-...)
     const baseTime = new Date('2026-12-11T00:00:00Z').getTime();
     const quizConfigs = [
       {
+        id: 'e1000000-0000-4000-9000-000000000104',
+        title: `Ôn thi .NET & C# theo 10 chủ đề (${reviewSet.length} câu)`,
+        description: 'Mỗi chủ đề có 4 câu. Ôn C# cơ bản, OOP, kiến trúc 3 lớp, xử lý ngoại lệ, interface và collection, generic, assembly, delegate và event, ADO.NET và Entity Framework. Câu hỏi và lựa chọn bằng tiếng Anh, đáp án và giải thích bằng tiếng Việt.',
+        difficulty: 'medium',
+        topicId: null,
+        questions: reviewSet,
+        createdAt: new Date(baseTime + 13 * 60000).toISOString()
+      },
+      {
         id: 'eae9ec15-ba84-44bc-b234-4353b361a3c1',
         title: `Ôn Thi Toàn Diện Lập Trình .NET & C# - Trọn Bộ ${allUnique.length} Câu NET1–NET6 (Đủ Cơ Bản – Vừa – Khó, Có MVC, Code First & Câu Nhiều Đáp Án)`,
-        description: `Phủ kín 100% kiến thức môn Lập trình .NET & C# tại DUT: ${allEasy.length} câu Cơ bản, ${allUnique.length - allHard.length - allEasy.length} câu Thông hiểu, ${allHard.length} câu Đọc code & Kiến trúc phân loại (bao gồm ${allMulti.length} câu chọn từ 2 đáp án trở lên). Đáp án đã kiểm chứng bằng trình biên dịch .NET SDK kèm giải thích 3 tầng tự hiểu ngay.`,
+        description: `Ôn tập 6 chuyên đề .NET và C# với ${allEasy.length} câu Cơ bản, ${allUnique.length - allHard.length - allEasy.length} câu Thông hiểu, ${allHard.length} câu Đọc code & Kiến trúc phân loại (bao gồm ${allMulti.length} câu chọn từ 2 đáp án trở lên). Câu hỏi và lựa chọn tiếng Anh; đáp án và giải thích tiếng Việt. Giữ nguyên phương án của câu PDF gốc; câu bổ sung có thông tin nguồn riêng.`,
         difficulty: 'hard',
         topicId: null,
         questions: allUnique,
@@ -425,7 +425,7 @@ async function main() {
       {
         id: 'e1000000-0000-4000-9000-000000000101',
         title: `Luyện Chuyên Biệt Dạng Câu Hỏi Chọn Nhiều Đáp Án (2+ Đáp Án) .NET, EF Code First & ASP.NET MVC (${allMulti.length} câu)`,
-        description: 'Tổng hợp 44 câu hỏi trắc nghiệm đa lựa chọn (chọn từ 2 đến 3 phương án đúng) sát định dạng đề kiểm tra thực tế trên máy của môn Lập trình .NET tại DUT, trải đều từ C# Core, OOP/Delegate, WinForms, ADO.NET/LINQ đến EF Code First & ASP.NET Core MVC.',
+        description: `Tổng hợp ${allMulti.length} câu hỏi trắc nghiệm đa lựa chọn (chọn từ 2 đến 3 phương án đúng) sát định dạng đề kiểm tra thực tế trên máy của môn Lập trình .NET tại DUT, trải đều từ C# Core, OOP/Delegate, WinForms, ADO.NET/LINQ đến EF Code First & ASP.NET Core MVC.`,
         difficulty: 'hard',
         topicId: null,
         questions: allMulti,
@@ -509,35 +509,16 @@ async function main() {
       await upsertQuizWithQuestions(client, qc, qc.questions, creatorId);
     }
 
-    // 4. Dọn sạch các bộ đề .NET cũ dư thừa (chưa có quiz_results và chưa gán classroom_quizzes)
-    const activeQuizIds = quizConfigs.map(q => q.id);
-    const cleanedQuizzes = await client.query(
-      `DELETE FROM quizzes q
-       WHERE (q.subject_id = $1 OR q.category = 'Lập trình .NET')
-         AND NOT (q.id = ANY($2::uuid[]))
-         AND NOT EXISTS (SELECT 1 FROM quiz_results qr WHERE qr.quiz_id = q.id)
-         AND NOT EXISTS (SELECT 1 FROM classroom_quizzes cq WHERE cq.quiz_id = q.id)
-       RETURNING q.id, q.title`,
-      [SUBJECT_DOTNET_ID, activeQuizIds]
-    );
+    const historyAfter = await captureHistory(client);
+    if (historyBefore.digest !== historyAfter.digest) {
+      throw new Error('Historical answers changed during bank replacement; rolling back.');
+    }
 
-    // 5. Dọn sạch các topic .NET cũ bị phân mảnh không còn gắn với bất kỳ câu hỏi hay đề thi nào
-    const activeTopicIds = Object.values(TOPICS).map(t => t.id);
-    const cleanedTopics = await client.query(
-      `DELETE FROM topics t
-       WHERE t.subject_id = $1
-         AND NOT (t.id = ANY($2::uuid[]))
-         AND NOT EXISTS (SELECT 1 FROM questions q WHERE q.topic_id = t.id)
-         AND NOT EXISTS (SELECT 1 FROM quizzes z WHERE z.topic_id = t.id)
-       RETURNING t.id, t.name`,
-      [SUBJECT_DOTNET_ID, activeTopicIds]
-    );
+    await client.query(rollback ? 'ROLLBACK' : 'COMMIT');
 
-    await client.query('COMMIT');
-
-    console.log('=== SEED DOTNET & C# COMPLETE SUCCESS ===');
-    console.log(`Cleaned up ${cleanedQuizzes.rowCount} obsolete .NET quizzes and ${cleanedTopics.rowCount} fragmented .NET topics.`);
-    const singleDist = [0, 0, 0, 0];
+    console.log(rollback ? '=== DOTNET ROLLBACK VERIFICATION PASSED ===' : '=== SEED DOTNET & C# COMPLETE SUCCESS ===');
+    console.log(`Preserved ${historyAfter.resultCount} results, ${historyAfter.answerCount} historical answers and ${historyAfter.draftCount} unanswered drafts.`);
+    const singleDist = [0, 0, 0, 0, 0];
     const multiPatterns = {};
     allUnique.forEach(q => {
       if (q.questionType === 'multiple_choice') {
@@ -548,7 +529,7 @@ async function main() {
       }
     });
     console.log(`Total Unique .NET Questions: ${allUnique.length} (Single=${allUnique.length - allMulti.length}, Multi=${allMulti.length} | Hard=${allHard.length}, Medium=${allUnique.length - allHard.length - allEasy.length}, Easy=${allEasy.length})`);
-    console.log(`Single-choice answer slot distribution: A=${singleDist[0]}, B=${singleDist[1]}, C=${singleDist[2]}, D=${singleDist[3]}`);
+    console.log(`Single-choice answer slot distribution: A=${singleDist[0]}, B=${singleDist[1]}, C=${singleDist[2]}, D=${singleDist[3]}, E=${singleDist[4]}`);
     console.log('Multi-select answer pattern distribution:', JSON.stringify(multiPatterns));
     for (const qc of quizConfigs) {
       const h = qc.questions.filter(x => x.difficulty === 'hard').length;
@@ -566,7 +547,19 @@ async function main() {
   }
 }
 
-main().catch(err => {
+module.exports = { buildChapterQuestions, sortHardFirst, upsertQuizWithQuestions, preserveAnsweredQuestions, captureHistory, main };
+
+if (require.main === module && process.argv.includes('--dry-run')) {
+  const chapters = buildChapterQuestions();
+  const all = Object.values(chapters).flat();
+  console.log(JSON.stringify({
+    total: all.length,
+    single: all.filter(q => q.questionType === 'single_choice').length,
+    multi: all.filter(q => q.questionType === 'multiple_choice').length,
+    sources: all.reduce((counts, q) => { counts[q.source.kind] = (counts[q.source.kind] || 0) + 1; return counts; }, {}),
+    chapters: Object.fromEntries(Object.entries(chapters).map(([code, qs]) => [code, qs.length]))
+  }, null, 2));
+} else if (require.main === module) main({ rollback: process.argv.includes('--rollback') }).catch(err => {
   console.error('SEED DOTNET FAILED:', err);
   process.exit(1);
 });

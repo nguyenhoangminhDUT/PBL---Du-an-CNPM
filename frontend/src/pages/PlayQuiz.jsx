@@ -1417,8 +1417,8 @@ export default function PlayQuiz() {
         return
       }
 
-      // 1, 2, 3, 4 hoặc a, b, c, d để chọn phương án
-      if (['1', '2', '3', '4'].includes(e.key)) {
+      // 1–5 hoặc A–E để chọn phương án (tùy số lựa chọn của câu hỏi)
+      if (['1', '2', '3', '4', '5'].includes(e.key)) {
         e.preventDefault()
         const optIdx = parseInt(e.key, 10) - 1
         if (currentQ && currentQ.options && optIdx < currentQ.options.length) {
@@ -1428,7 +1428,7 @@ export default function PlayQuiz() {
             selectOption(optIdx)
           }
         }
-      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+      } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
         e.preventDefault()
         const optIdx = key.charCodeAt(0) - 97
         if (currentQ && currentQ.options && optIdx < currentQ.options.length) {

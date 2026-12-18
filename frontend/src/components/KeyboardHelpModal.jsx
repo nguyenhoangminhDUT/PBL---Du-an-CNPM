@@ -36,8 +36,8 @@ export default function KeyboardHelpModal({ isOpen, onClose }) {
     {
       title: 'Phòng thi',
       items: [
-        { key: '1, 2, 3, 4', alt: 'A, B, C, D', desc: 'Chọn phương án trả lời tương ứng' },
-        { key: '↑, ↓', alt: 'Arrow', desc: 'Di chuyển chọn qua lại giữa các phương án A - D' },
+        { key: '1–5', alt: 'A–E', desc: 'Chọn phương án trả lời tương ứng' },
+        { key: '↑, ↓', alt: 'Arrow', desc: 'Di chuyển chọn qua lại giữa các phương án của câu hỏi' },
         { key: '→ hoặc K', alt: 'N', desc: 'Chuyển sang câu hỏi kế tiếp' },
         { key: '← hoặc J', alt: 'P', desc: 'Quay lại câu hỏi phía trước (chế độ tiêu chuẩn)' },
         { key: 'S', alt: 'Skip', desc: 'Bỏ qua câu hỏi hiện tại để làm sau (Deferred Choices)' },

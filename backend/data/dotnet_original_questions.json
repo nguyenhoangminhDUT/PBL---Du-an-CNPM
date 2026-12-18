@@ -1,0 +1,1600 @@
+[
+  {
+    "bankId": "NET1-S001",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 8,
+      "questionNumber": "18"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nclass method1\n{\n   public int fun(int m)\n   {\n     return (m++ % 10);\n   }\n}\nclass Program\n{\n   static void Main(string[] args)\n   {\n      int a = 23, b = 0, c;\n    method1 z = new method1();\n    c = z.fun(++b * --a % 2);\n      int d = (z.fun(c-- + --a));\n     System.Console.Write(c);\n     System.Console.Write(a++);\n     System.Console.Write(d);\n   }\n}\n```",
+    "options": [
+      "-1211",
+      "0220",
+      "Another Answer",
+      "-1220",
+      "0221"
+    ]
+  },
+  {
+    "bankId": "NET1-S002",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 12,
+      "questionNumber": "29"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nusing System.Threading;\n\nnamespace Exam\n{\n   class Program\n   {\n      static void Func(int var_a, ref int var_b, out int var_c)\n       {\n       var_c = 2;\n         for (int i = var_a; i <= var_b * var_b; i++)\n          {\n         var_c *= i;\n          }\n       var_b = var_a + var_c;\n       }\n\n      static void Main(string[] args)\n       {\n          int var_a = 4, var_b = 2, var_c = 1;\n       Func(var_a, ref var_b, out var_c);\n       Console.WriteLine(\"{0} {1} {2}\", var_a, var_b, var_c);\n       }\n   }\n}\n```",
+    "options": [
+      "Another Answer",
+      "5 13 8",
+      "4 12 8",
+      "4 11 7",
+      "5 11 7"
+    ]
+  },
+  {
+    "bankId": "NET1-S003",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 25,
+      "questionNumber": "6"
+    },
+    "questionText": "You are reviewing a C# program for possible inaccuracy in results. You evaluate\nthe following assignments:\n\n```csharp\ndouble p = 4.5;\nobject o1 = p;\nobject o2 = p;\n```\n\n\n\nWhich on the following expressions returns a value of false?",
+    "options": [
+      "o1.Equals(o2)",
+      "o1 == o2",
+      "(double)o1 == (double)o2",
+      "(int)(double)o1 == (int)(double)o2"
+    ]
+  },
+  {
+    "bankId": "NET1-S004",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 42,
+      "questionNumber": "18"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class ClassExam\n   {\n     public double Func(int var_n, params int[] arr)\n       {\n          int var_s = 1;\n         for (int i = 0; i < var_n; i++)\n         var_s *= arr[i];\n        return var_s / var_n;\n       }\n   }\n   class Program\n   {\n      static void Main(string[] args)\n       {\n      ClassExam obj = new ClassExam();\n       Console.WriteLine(obj.Func(4, 1, 3, 2, 3));\n       Console.ReadKey();\n       }\n   }\n}\n```",
+    "options": [
+      "3.5",
+      "4.5",
+      "5",
+      "Another Answer",
+      "4"
+    ]
+  },
+  {
+    "bankId": "NET1-S005",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 29,
+      "questionNumber": "15"
+    },
+    "questionText": "What will be the output of the following code snippet?\n\n```csharp\nusing System;\n\nclass program\n\n{\n\n   static void Main(string[] args)\n\n    {\n\n       int x = 8;\n\n       int b = 16;\n\n       int c = 64;\n\n       x /= c /= b;\n\n       Console.WriteLine(x + \" \" + b+ \" \" +c);\n\n       Console.ReadLine();\n\n    }\n\n}\n```",
+    "options": [
+      "2 16  4",
+      "4  8 16",
+      "2  4  8",
+      "8 16 64"
+    ]
+  },
+  {
+    "bankId": "NET1-S006",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 1,
+      "questionNumber": "1"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nstatic void Main(string[] args)\n{\n    int i = 30;\n    int j = 25 % 25;\n    if (Convert.ToBoolean(Convert.ToInt32(i = j)))\n    {\n        System.Console.WriteLine(\"In if\");\n    }\n    else\n    {\n        System.Console.WriteLine(\"In else\");\n    }\n    System.Console.WriteLine(\"In main\");\n}\n```",
+    "options": [
+      "In if",
+      "In else\nIn main",
+      "In else",
+      "In if\nIn main"
+    ]
+  },
+  {
+    "bankId": "NET1-S007",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 26,
+      "questionNumber": "5"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class Program\n   {\n      static void Func1(int var_n)\n       {\n       var_n += 20;\n       Console.Write(var_n);\n       }\n\n      static void Func2(ref int var_n)\n       {\n       var_n += 20;\n       Console.Write(var_n);\n       }\n\n      static void Main(string[] args)\n       {\n          int var_n = 1;\n       Func1(var_n);\n       Console.Write(var_n);\n       Func2(ref var_n);\n       Console.Write(var_n);\n       }\n   }\n}\n```",
+    "options": [
+      "2112121",
+      "1121211",
+      "2112121",
+      "1111"
+    ]
+  },
+  {
+    "bankId": "NET1-S008",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 3,
+      "questionNumber": "9"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n    class Program\n    {\n        static int Func(int var_a, int var_b, ref int var_c)\n        {\n            var_b = var_a + var_a * var_a;\n            var_c = var_a * var_a + var_b;\n            return 0;\n        }\n        static void Main(string[] args)\n        {\n            int var_a = 5;\n            int var_b = 0, var_c = 0;\n            Func(var_a, ref var_b, ref var_c);\n            Console.Write(\"{0}, {1}\", var_b, var_c);\n        }\n    }\n}\n```",
+    "options": [
+      "30, 55",
+      "55, 30",
+      "Compile Error",
+      "0, 0"
+    ]
+  },
+  {
+    "bankId": "NET1-S009",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 20,
+      "questionNumber": "50"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nstatic void Main(string[] args)\n{\n    int i = 100;\n    for (a = 0; a < 5; a++)\n    {\n        int i = 200;\n        System.Console.WriteLine(a * i);\n    }\n}\n```",
+    "options": [
+      "Runtime Error",
+      "0, 5, 10, 20",
+      "Another Answer",
+      "Compile Error",
+      "5, 10, 15, 20"
+    ]
+  },
+  {
+    "bankId": "NET1-S010",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 13,
+      "questionNumber": "22"
+    },
+    "questionText": "What will be the output of the following C# code snippet?\n\n```csharp\nclass maths\n{\n   public int fact(int n)\n   {\n      int result;\n         if (n == 2)\n        return 1;\n      result = fact(n - 1) * n;\n     return result;\n   }\n}\n\nclass Program\n{\n   static void Main(string[] args)\n   {\n    maths obj = new maths();\n     System.Console.WriteLine(obj.fact(4));\n    System.Console.ReadKey();\n   }\n}\n```",
+    "options": [
+      "0",
+      "12",
+      "24",
+      "1"
+    ]
+  },
+  {
+    "bankId": "NET1-S011",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 29,
+      "questionNumber": "1"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nclass box\n{\n   public int volume;\n   int width;\n   int height;\n   int length;\n\n   public box(int w, int h, int l)\n   {\n     width = w;\n     height = h;\n     length = l;\n   }\n\n   public ~box()                     \n   {\n    volume = width * length * height;\n   }\n}\n\nclass Program\n{\n   static void Main(string[] args)\n   {\n    box b = new box(4, 5, 9);\n     System.Console.WriteLine(b.volume);\n    System.Console.ReadKey();\n   }\n}\n```",
+    "options": [
+      "0",
+      "Compile Error",
+      "None of the mentioned",
+      "180"
+    ]
+  },
+  {
+    "bankId": "NET1-S012",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 28,
+      "questionNumber": "2"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nclass Program\n{\n   static void Main(string[] args)\n   {\n      p();\n     void p()\n       {\n       System.Console.Write(\"hi\");\n       }\n    System.Console.ReadKey();\n   }\n}\n```",
+    "options": [
+      "hi infinite times",
+      "None of the mentioned",
+      "hi",
+      "Compile Error"
+    ]
+  },
+  {
+    "bankId": "NET1-S013",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 19,
+      "questionNumber": "17"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class Program\n   {\n      static void Main(string[] args)\n       {\n          int var_x = 0;\n       while (var_x++ < 5)\n          Console.Write(var_x);\n\n       var_x = 0;\n       while (++var_x < 5)\n          Console.Write(var_x);\n       }\n   }\n}\n```",
+    "options": [
+      "1234512345",
+      "1231234",
+      "123451234",
+      "123412345"
+    ]
+  },
+  {
+    "bankId": "NET1-S014",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 39,
+      "questionNumber": "21"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class Program\n   {\n      static void Main(string[] args)\n       {\n         for (int i = 0; i < 4; i++)\n          {\n           for (int j = 0; j < 3; j++)\n             {\n                       if (i > 1)\n               continue;\n             Console.Write(\"1\");\n             }\n          }\n       }\n   }\n}\n```",
+    "options": [
+      "1111",
+      "Another Answer",
+      "111",
+      "111111",
+      "Prints 1 infinite times"
+    ]
+  },
+  {
+    "bankId": "NET1-S016",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 2,
+      "questionNumber": "4"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nstatic void Main(string[] args)\n{\n   int i = 123;\n   object o = i;\n     i = 456;\n  System.Console.WriteLine(\"The value-type value = {0}\", i);\n  System.Console.WriteLine(\"The object-type value = {0}\", o);\n  System.Console.ReadKey();\n}\n```",
+    "options": [
+      "123, 123",
+      "456, 123",
+      "456, 456",
+      "123, 456"
+    ]
+  },
+  {
+    "bankId": "NET1-S017",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 21,
+      "questionNumber": "12"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class Program\n   {\n      static void Func(ref int[] arr)\n       {\n         for (int i = 0; i < arr.Length; i++)\n          {\n             arr[i] = arr[i] + 5;\n           Console.Write(arr[i]);\n          }\n       }\n      static void Main(string[] args)\n       {\n          int[] arr = new int[] { 1, 2, 3, 4, 5 };\n       Func(ref arr);\n       }\n   }\n}\n```",
+    "options": [
+      "151782920",
+      "15178820",
+      "Syntax error while passing reference of array variable",
+      "678910"
+    ]
+  },
+  {
+    "bankId": "NET1-S019",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 10,
+      "questionNumber": "23"
+    },
+    "questionText": "You are C# developer who is developing a Windows application. You write the\nfollowing code:\n\nobject o;\n\nLater in the code, you need to assign the value in the variable o to an object\nof Rectangle type. You expect that at runtime the value in the variable o is compatible\nwith the Rectangle class. However, you need to make sure that no exceptions are raised\nwhen the value is assigned. Which of the following code should you use?",
+    "options": [
+      "Rectangle r = o is Rectangle;",
+      "Rectangle r = (Rectangle) o;",
+      "Rectangle r = o as Rectangle;",
+      "Rectangle r = o;"
+    ]
+  },
+  {
+    "bankId": "NET1-S020",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 11,
+      "questionNumber": "28"
+    },
+    "questionText": "The expression used in the switch statement can not be one of the following\ntypes?",
+    "options": [
+      "byte",
+      "class",
+      "long",
+      "short"
+    ]
+  },
+  {
+    "bankId": "NET1-S024",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 32,
+      "questionNumber": "6"
+    },
+    "questionText": "You are developing a C# program. You write the following code:\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class Program\n   {\n      static void Main(string[] args)\n       {\n          int var_x = 0;\n       while (var_x < 5)\n          {\n                  if (var_x == 3)\n            break;\n         var_x++;\n          }\n       Console.ReadKey();\n       }\n   }\n}\n```\n\n\n\nHow many times will the control enter the while loop?",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ]
+  },
+  {
+    "bankId": "NET1-S025",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 2,
+      "questionNumber": "5"
+    },
+    "questionText": "By default, code written with the Debug class is stripped out of release builds.",
+    "options": [
+      "Yes",
+      "No"
+    ]
+  },
+  {
+    "bankId": "NET1-S026",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 34,
+      "questionNumber": "8"
+    },
+    "questionText": "What is Code Access Security?",
+    "options": [
+      "None of the above.",
+      "It prevents unauthorized access of source code.",
+      "It prevents unauthorized access of resources and operations, and restricts the code\nto perform particular tasks.",
+      "It prevents unauthorized access of dll and exe."
+    ]
+  },
+  {
+    "bankId": "NET1-S034",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 6,
+      "questionNumber": "16"
+    },
+    "questionText": "Which of the following integral type can hold a value of any size?",
+    "options": [
+      "Int32",
+      "Double",
+      "BigInteger",
+      "Long"
+    ]
+  },
+  {
+    "bankId": "NET1-S038",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 1,
+      "questionNumber": "1"
+    },
+    "questionText": "CLR is the .NET equivalent of _________.",
+    "options": [
+      "Java Virtual Machine",
+      "Common Language Runtime",
+      "Common Type System",
+      "Common Language Specification"
+    ]
+  },
+  {
+    "bankId": "NET1-S039",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 53,
+      "questionNumber": "5"
+    },
+    "questionText": "IL in .Net stands for _____?",
+    "options": [
+      "Intermediate Local",
+      "International Language",
+      "Intermediate Language",
+      "Interoperate Language"
+    ]
+  },
+  {
+    "bankId": "NET1-S041",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 4,
+      "questionNumber": "10"
+    },
+    "questionText": "Which of the following tool is used to manage the GAC?",
+    "options": [
+      "RegSvr.exe",
+      "GacSvr32.exe",
+      "GacUtil.exe",
+      "GacMgr.exe"
+    ]
+  },
+  {
+    "bankId": "NET1-S042",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 5,
+      "questionNumber": "14"
+    },
+    "questionText": "_____ is a special subfolder within the windows folder that stores the shared\n.NET component.",
+    "options": [
+      "Root",
+      "GAC",
+      "/bin"
+    ]
+  },
+  {
+    "bankId": "NET1-S043",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 34,
+      "questionNumber": "25"
+    },
+    "questionText": "Garbage collection includes _____ generations.",
+    "options": [
+      "two",
+      "one",
+      "five",
+      "three"
+    ]
+  },
+  {
+    "bankId": "NET1-S044",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 3,
+      "questionNumber": "6"
+    },
+    "questionText": "Operator used to free the memory when memory is allocated?",
+    "options": [
+      "new",
+      "delete",
+      "None of the mentioned",
+      "free"
+    ]
+  },
+  {
+    "bankId": "NET1-S045",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 16,
+      "questionNumber": "27"
+    },
+    "questionText": "Which of the following components of the .NET framework provide an\nextensible set of classes that can be used by any .NET compliant programming\nlanguage?",
+    "options": [
+      ".NET class libraries",
+      "Common Language Infrastructure",
+      "Common Language Runtime",
+      "Component Object Model",
+      "Common Type System"
+    ]
+  },
+  {
+    "bankId": "NET1-S046",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 8,
+      "questionNumber": "19"
+    },
+    "questionText": "Which information is correct about the reference types?",
+    "options": [
+      "Can be quickly removed from memory once they fall out of the defining scope",
+      "Allocated on the managed heap",
+      "Allocated on the managed data",
+      "Allocated on the stack"
+    ]
+  },
+  {
+    "bankId": "NET1-S047",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 9,
+      "questionNumber": "20"
+    },
+    "questionText": "In C#, what keyword is used to create the object?",
+    "options": [
+      "create",
+      "news",
+      "new",
+      "object"
+    ]
+  },
+  {
+    "bankId": "NET1-S048",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 4,
+      "questionNumber": "10"
+    },
+    "questionText": "What is the conversion a value type into a corresponding reference type by storing the\nvariable in a System.Object called?",
+    "options": [
+      "Wrapper",
+      "UnWrapper",
+      "Boxing",
+      "Unboxing"
+    ]
+  },
+  {
+    "bankId": "NET1-S049",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 23,
+      "questionNumber": "9"
+    },
+    "questionText": "The Default value of Boolean Data Type is?",
+    "options": [
+      "0",
+      "1",
+      "False",
+      "True"
+    ]
+  },
+  {
+    "bankId": "NET1-S050",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 52,
+      "questionNumber": "4"
+    },
+    "questionText": "Which of the following is not a valid data type in .Net?",
+    "options": [
+      "Int16",
+      "Double",
+      "MIME",
+      "Int32"
+    ]
+  },
+  {
+    "bankId": "NET1-S051",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 10,
+      "questionNumber": "24"
+    },
+    "questionText": "You are writing a method named PrintReport that doesn't return a value to the\ncalling code. Which keyword should you use in your method declaration to indicate this\nfact?",
+    "options": [
+      "string",
+      "int",
+      "private",
+      "void"
+    ]
+  },
+  {
+    "bankId": "NET1-S052",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 31,
+      "questionNumber": "3"
+    },
+    "questionText": "You are developing a console-based application by using the C# programming\nlanguage. You need to write code that reads the next character or function key pressed\nby the user. The code should be able to act on the characters as they are pressed. Which\nof the following methods should you use to accomplish this task?",
+    "options": [
+      "Console.OpenStandardInput();",
+      "Console.Read();",
+      "Console.ReadKey();",
+      "Console.ReadLine();"
+    ]
+  },
+  {
+    "bankId": "NET1-S053",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 3,
+      "questionNumber": "7"
+    },
+    "questionText": "You need to provide complex multi-way branching in your C# program. You need\nto make sure that your code is easy to read and understand. Which of the following C#\nstatements should you use?",
+    "options": [
+      "case",
+      "if-else",
+      "switch",
+      "break"
+    ]
+  },
+  {
+    "bankId": "NET1-S054",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 11,
+      "questionNumber": "50"
+    },
+    "questionText": "The ______ parentheses that follow _____ indicate that no information is\npassed to Main ().",
+    "options": [
+      "Empty, class",
+      "Empty, submain",
+      "Empty, Main",
+      "Empty, Namespace"
+    ]
+  },
+  {
+    "bankId": "NET1-S055",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 37,
+      "questionNumber": "30"
+    },
+    "questionText": "Which of the following is the correct result for the given statement in the\nC#.NET statement given below?\n\np = q\n\n\nstruct employee\n{\n   private int employee_id;\n   private string city;\n}\n\n```csharp\nclass Program\n{\n   static void Main(string[] args)\n   {\n    employee q = new employee();\n    employee p;\n    p = q;\n    System.Console.ReadKey();\n   }\n}\n```",
+    "options": [
+      "Once assignment is over, q will go out of scope and hence get exited forever",
+      "Address of first element of q will get copied into p",
+      "Elements of q will be copied into corresponding elements of p",
+      "Address stored in q will get copied into p"
+    ]
+  },
+  {
+    "bankId": "NET1-S056",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 16,
+      "questionNumber": "26"
+    },
+    "questionText": "You are writing a C# program that iterates through a collection such as arrays\nand lists. You need to make sure that you process each item in the collection once. You\nalso need to ensure that your code is easy to read and debug. Which of the following C#\nstatements provide the best solution for this requirement?",
+    "options": [
+      "While",
+      "For",
+      "do-while",
+      "foreach"
+    ]
+  },
+  {
+    "bankId": "NET2-S002",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 7,
+      "questionNumber": "17"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nusing System;\nnamespace Exam\n{\n   class Base\n   {\n     public Base(int var_x = 1)\n       {\n       Console.Write(var_x);\n       }\n     public void FuncBase()\n       {\n        Console.Write(\"2\");\n       }\n   }\n   class Derived : Base\n   {\n     public Derived(int var_x)\n            : base(var_x)\n       {\n       var_x = 3;\n       }\n     public void FuncDerived()\n       {\n       base.FuncBase();\n       }\n   }\n   class Program\n   {\n      static void Main(string[] args)\n       {\n       Derived obj = new Derived(1);\n       obj.FuncDerived();\n       Console.ReadKey();\n       }\n   }\n}\n```",
+    "options": [
+      "12",
+      "Another Answer",
+      "31",
+      "21",
+      "32"
+    ]
+  },
+  {
+    "bankId": "NET2-S003",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 30,
+      "questionNumber": "2"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nabstract class A\n{\n   public int i;\n   public abstract void display();\n}\nclass B : A\n{\n   public int j;\n   public int sum;\n   public override void display()\n   {\n    sum = i + j;\n     System.Console.WriteLine(\"{0}, {1}\", +i, +j);\n     System.Console.WriteLine(sum);\n   }\n}\n\nclass Program\n{\n   static void Main(string[] args)\n   {\n   A obj = new B();\n      obj.i = 2;\n   B obj1 = new B();\n      obj1.j = 10;\n      obj.display();\n     System.Console.ReadLine();\n   }\n}\n```",
+    "options": [
+      "2, 10\n        12",
+      "0, 0\n        0",
+      "0, 10\n       10",
+      "2, 0\n        2"
+    ]
+  },
+  {
+    "bankId": "NET2-S011",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 13,
+      "questionNumber": "30"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nclass sum\n{\n    public int x;\n    public int y;\n    public int add(int a, int b)\n    {\n        x = a + b;\n        y = x + b;\n        return 0;\n    }\n}\nclass Program\n{\n    static void Main(string[] args)\n    {\n        sum obj1 = new sum();\n        sum obj2 = new sum();\n        int a = 2;\n        obj1.add(a, a + 1);\n        obj2.add(5, a);\n        System.Console.WriteLine(\"{0}, {1}\", obj1.x, obj2.y);\n        System.Console.ReadKey();\n    }\n}\n```",
+    "options": [
+      "6, 9",
+      "9, 10",
+      "3, 2",
+      "5, 9"
+    ]
+  },
+  {
+    "bankId": "NET2-S016",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 14,
+      "questionNumber": "23"
+    },
+    "questionText": "You are C# developer who is developing a Windows application. You need to\nprovide derived classes the ability to share common functionality with base classes but\nstill define their own unique behavior. Which object-oriented programming concept\nshould you use to accomplish this functionality?",
+    "options": [
+      "polymorphism",
+      "encapsulation",
+      "abstraction",
+      "inheritance"
+    ]
+  },
+  {
+    "bankId": "NET2-S017",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 14,
+      "questionNumber": "21"
+    },
+    "questionText": "You are writing a C# program that defines a class named Product. The\nclass Product contains a data field, discount, which needs to be available to other\nclasses. When a value is assigned to the discount data field, you need to include code\nfor consistency and  validity check. What should you do  to accomplish  this\nrequirement?",
+    "options": [
+      "Define a property corresponding to the data field, discount. Include the code\n       for consistency and validity check as part of the set accessor of the property",
+      "Control data field initialization in the constructor of the Product class",
+      "Define a static method with code for consistency and validity check",
+      "Create an event that fires when a value is assigned to the discount data field. Use\n     an event handler to check for consistency and validity"
+    ]
+  },
+  {
+    "bankId": "NET2-S018",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 5,
+      "questionNumber": "15"
+    },
+    "questionText": "What will be the output of the following C# code?\n\n```csharp\nclass number\n{\n   int length = 60;\n   public int number1\n   {\n     get\n       {\n        return length;\n       }\n   }\n}\n\nclass Program\n{\n   public static void Main(string[] args)\n   {\n    number p = new number();\n      int l;\n          l = p.number1 + 40;\n      int k = l * 3 / 4;\n     System.Console.WriteLine(k);\n    System.Console.ReadKey();\n   }\n}\n```",
+    "options": [
+      "30",
+      "75",
+      "0",
+      "80"
+    ]
+  },
+  {
+    "bankId": "NET2-S019",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 46,
+      "questionNumber": "12"
+    },
+    "questionText": "If no access modifier for a class is specified, then class accessibility is defined\nas?",
+    "options": [
+      "internal",
+      "protected",
+      "private",
+      "public"
+    ]
+  },
+  {
+    "bankId": "NET2-S020",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 3,
+      "questionNumber": "9"
+    },
+    "questionText": "Which of the following statements is correct about constructors in C#.NET?",
+    "options": [
+      "A constructor cannot be overloaded",
+      "None of the mentioned",
+      "A constructor can be a static constructor",
+      "A constructor cannot be declared as private"
+    ]
+  },
+  {
+    "bankId": "NET2-S024",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 9,
+      "questionNumber": "18"
+    },
+    "questionText": "Which the following are important pieces of information of a delegate type?\n\n    1) The name of the method on which it makes calls.\n\n    2) The arguments (if any) of this method.\n\n    3) The return value of this method must be object type.",
+    "options": [
+      "1, 2",
+      "2, 3",
+      "1, 3",
+      "1, 2, 3"
+    ]
+  },
+  {
+    "bankId": "NET2-S025",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 12,
+      "questionNumber": "29"
+    },
+    "questionText": "Which method is used to invoke each method maintained by the delegate type in a\nsynchronous manner (the caller waits for the call to complete)?",
+    "options": [
+      "Invoke()",
+      "EndInvoke()",
+      "SynInvoke()",
+      "BeginInvoke()"
+    ]
+  },
+  {
+    "bankId": "NET2-S026",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 31,
+      "questionNumber": "4"
+    },
+    "questionText": "You are developing a desktop-based application that manages inventory. When\na new item record is created, the application fires an event. You need to pass the newly\nadded item as part of the event so that the method handling the event can use this\ninformation. What should you do?",
+    "options": [
+      "Create a custom class derived from the EventArgs class. Use an object of this class\nto hold the event related data.",
+      "Use the EventHandler delegate to hold the event related data.",
+      "Use an object of EventArgs class to hold the event related data.",
+      "Use the delegate keyword to define custom event related data."
+    ]
+  },
+  {
+    "bankId": "NET2-S028",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 6,
+      "questionNumber": "13"
+    },
+    "questionText": "You are reviewing the code of a C# application that handles exceptions. Which of the\nfollowing statements are correct about the way exception handling works in the .NET\nFramework?",
+    "options": [
+      "A try block must have at least a catch block or a finally block associated with it",
+      "A try block must have at least a catch block associated with it",
+      "A try block must have at least a finally block associated with it",
+      "A try block must have at least a catch block and a finally block associated with it"
+    ]
+  },
+  {
+    "bankId": "NET2-S029",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 18,
+      "questionNumber": "44"
+    },
+    "questionText": "You need to perform file operations (copy/move/delete) efficiently and possibly\nmultiple operations per file. Which class should you choose?",
+    "options": [
+      "FileSystemInfo",
+      "FileStream",
+      "File",
+      "FileInfo"
+    ]
+  },
+  {
+    "bankId": "NET2-S030",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 22,
+      "questionNumber": "55"
+    },
+    "questionText": "Which among the following is NOT an exception?",
+    "options": [
+      "All of the mentioned",
+      "Stack Overflow",
+      "Arithmetic Overflow or underflow",
+      "Incorrect Arithmetic Expression"
+    ]
+  },
+  {
+    "bankId": "NET2-S035",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 23,
+      "questionNumber": "96"
+    },
+    "questionText": "Classes declared with the sealed keyword cannot be base class.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "bankId": "NET2-S038",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 2,
+      "questionNumber": "3"
+    },
+    "questionText": "Which keyword is used to refer baseclass constructor to subclass constructor?",
+    "options": [
+      "static",
+      "this",
+      "extend",
+      "base"
+    ]
+  },
+  {
+    "bankId": "NET2-S039",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 4,
+      "questionNumber": "11"
+    },
+    "questionText": "Which keyword is used to declare a base class method while performing\noverriding of base class methods?",
+    "options": [
+      "override",
+      "virtual",
+      "extend",
+      "this"
+    ]
+  },
+  {
+    "bankId": "NET2-S041",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 2,
+      "questionNumber": "5"
+    },
+    "questionText": "Choose the incorrect statement about the delegate?",
+    "options": [
+      "Delegates are used to invoke methods that have the same signatures",
+      "Delegates are type safe",
+      "Delegates are of reference types",
+      "Delegate cannot use with event"
+    ]
+  },
+  {
+    "bankId": "NET2-S045",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 21,
+      "questionNumber": "88"
+    },
+    "questionText": "Every class directly or indirectly extends the______class.",
+    "options": [
+      "System",
+      "Object",
+      "Drawing",
+      "Console"
+    ]
+  },
+  {
+    "bankId": "NET2-S046",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 19,
+      "questionNumber": "80"
+    },
+    "questionText": "In the body of a method, C# uses the variable named_____to refer to the\ncurrent object whose method is being invoked",
+    "options": [
+      "call",
+      "this",
+      "do",
+      "that"
+    ]
+  },
+  {
+    "bankId": "NET2-S056",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 22,
+      "questionNumber": "92"
+    },
+    "questionText": "All methods in an abstract base class must be declared abstract.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "bankId": "NET2-S057",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 14,
+      "questionNumber": "61"
+    },
+    "questionText": "Two methods with the same name but with different parameters.",
+    "options": [
+      "Overloading",
+      "Multiplexing",
+      "Duplexing",
+      "Loading"
+    ]
+  },
+  {
+    "bankId": "NET3-S001",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 1,
+      "questionNumber": "2"
+    },
+    "questionText": "You are developing a data-entry application that receives user input in multiple\ndata fields. The application allows users to enter the data either by using a keyboard or\nby using a bar-code scanner. When a code is entered, a picture of the product appears\nonscreen. The application also needs to log its operation to a console window.\nOccasionally, the operator will look at the console window to monitor communication\nwith the scanner. What project should you choose to create such an application?",
+    "options": [
+      "a console application project with the Output type set to Windows Application",
+      "a Windows Forms application project",
+      "a Windows Forms application project with the Output type set to Console\n      Application",
+      "a console application project"
+    ]
+  },
+  {
+    "bankId": "NET3-S004",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 16,
+      "questionNumber": "36"
+    },
+    "questionText": "You are developing a Windows–based application that will be deployed by several\ncustomers. The customers would like to have flexibility in specifying settings such as\nwhere the database is located. You need a solution with minimum coding. Where\nshould you store this setting?",
+    "options": [
+      "Resource file",
+      "XML file deployed with the executable",
+      "web.config",
+      "app.config"
+    ]
+  },
+  {
+    "bankId": "NET3-S009",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 9,
+      "questionNumber": "20"
+    },
+    "questionText": "Which of the following interactive event procedures are true?",
+    "options": [
+      "Delegate – User – Event handling – Update GUI",
+      "User – Event object – Event handling – Update GUI",
+      "User – Event handling – Event object – Update GUI",
+      "Event object – Delegate – Event handling – User – Update GUI"
+    ]
+  },
+  {
+    "bankId": "NET3-S011",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 16,
+      "questionNumber": "37"
+    },
+    "questionText": "Which event is used to initialize variables and perform tasks before a Windows Form\nis displayed to the user?",
+    "options": [
+      "Shown",
+      "Enter",
+      "FormOpen",
+      "Load"
+    ]
+  },
+  {
+    "bankId": "NET3-S012",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 3,
+      "questionNumber": "6"
+    },
+    "questionText": "Which property of form to get or set the button control that will be clicked when\nthe user presses the Esc key?",
+    "options": [
+      "AbortButton",
+      "AcceptButton",
+      "CancelButton",
+      "EscButton"
+    ]
+  },
+  {
+    "bankId": "NET3-S013",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 2,
+      "questionNumber": "4"
+    },
+    "questionText": "Which of the following are possible values for the Checked property of a CheckBox\ncontrol?",
+    "options": [
+      "Checked / Unchecked",
+      "Checked / NotChecked",
+      "True / False",
+      "Indeterminate"
+    ]
+  },
+  {
+    "bankId": "NET3-S014",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 12,
+      "questionNumber": "28"
+    },
+    "questionText": "What advanced control would you use to enter a Social Security number or telephone\nnumber?",
+    "options": [
+      "MaskedTextBox",
+      "ListView",
+      "OpenTextBox",
+      "CheckListBox"
+    ]
+  },
+  {
+    "bankId": "NET3-S015",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 18,
+      "questionNumber": "43"
+    },
+    "questionText": "What common Windows Forms container control is used to contain other controls but\nhas no inherent functionality?",
+    "options": [
+      "Panel",
+      "Groupbox",
+      "TabControl",
+      "SplitContainer"
+    ]
+  },
+  {
+    "bankId": "NET3-S016",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 22,
+      "questionNumber": "10"
+    },
+    "questionText": "What is a system of menus and sub-menus for the user to navigate the\nfunctionality of your application?",
+    "options": [
+      "MenuStrip",
+      "ToolStripContainer",
+      "ContextMenuStrip",
+      "ToolStrip"
+    ]
+  },
+  {
+    "bankId": "NET3-S018",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 3,
+      "questionNumber": "8"
+    },
+    "questionText": "Which control provides a prebuilt file dialog for opening files in the file system?",
+    "options": [
+      "TreeView",
+      "FileViewer",
+      "FileDialog",
+      "OpenFileDialog"
+    ]
+  },
+  {
+    "bankId": "NET3-S023",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 47,
+      "questionNumber": "2"
+    },
+    "questionText": "Which of the following is the incorrect way to add a control to a form at design\ntime?",
+    "options": [
+      "Select a control in the Toolbox and draw the form with the mouse",
+      "Select a control in the Toolbox then press Enter key",
+      "Select the control in the PropertiesBox and drag it to the form",
+      "Double-click the control in the Toolbox"
+    ]
+  },
+  {
+    "bankId": "NET3-S028",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 2,
+      "questionNumber": "3"
+    },
+    "questionText": "What application supports all standard Windows application User Interface\nelements?",
+    "options": [
+      "DLL Forms",
+      "Windows controllers",
+      "WinForms",
+      "Window boxes"
+    ]
+  },
+  {
+    "bankId": "NET3-S029",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 4,
+      "questionNumber": "12"
+    },
+    "questionText": "Which Windows Forms application window shows the hierarchical view of all\nfiles and folders?",
+    "options": [
+      "Program.cs",
+      "Solution Explorer window",
+      "Windows Form Designer",
+      "Properties window"
+    ]
+  },
+  {
+    "bankId": "NET3-S030",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 9,
+      "questionNumber": "19"
+    },
+    "questionText": "Which window is used to modify values for various solutions, project forms, and\ncontrols?",
+    "options": [
+      "Solution Explorer window",
+      "Program.cs",
+      "Properties window",
+      "Windows Form Designer"
+    ]
+  },
+  {
+    "bankId": "NET3-S031",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 20,
+      "questionNumber": "16"
+    },
+    "questionText": "Which basic input control is a read-only text area that provides information to\nthe user?",
+    "options": [
+      "ListBox",
+      "Anchor",
+      "Label",
+      "Textbox"
+    ]
+  },
+  {
+    "bankId": "NET3-S032",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 27,
+      "questionNumber": "3"
+    },
+    "questionText": "Which of the following statements correctly describes ComboBoxes?",
+    "options": [
+      "Only allow data input by textbox",
+      "Allow to select one or more objects from ListBox",
+      "It displays a text box combined with a ListBox",
+      "No drop down list"
+    ]
+  },
+  {
+    "bankId": "NET3-S033",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 47,
+      "questionNumber": "8"
+    },
+    "questionText": "Which advanced input control generates a hierarchical view of information\nsimilar to a file structure?",
+    "options": [
+      "CheckListBox",
+      "ListView",
+      "MaskedTextBox",
+      "TreeView"
+    ]
+  },
+  {
+    "bankId": "NET4-S001",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 6,
+      "questionNumber": "14"
+    },
+    "questionText": "Which of the following statements is correct about the C# code? (All necessary\nnamespaces have already been used; a connection to the database has been established\nsuccessfully through SqlConnection; the database already has a table Student with some\ndata.)\n\nprivate static void GetListStudent(SqlConnection cnn)\n{\n    string query = \"select * from Student\";\n    SqlCommand cmd = new SqlCommand(query, cnn);\n\n\n    SqlDataReader reader;\n\n\n    cnn.Open();\n    reader = cmd.ExecuteNonQuery();\n    while (reader.Read())\n    {\n        for (int i = 0; i < reader.FieldCount; ++i)\n        {\n            Console.Write(\"{0} = {1}\", reader.GetName(i).Trim(),\nreader.GetValue(i).ToString().Trim());\n        }\n        Console.WriteLine();\n    }\n    cnn.Close();\n}",
+    "options": [
+      "The code has a compile error",
+      "The code will throw an exception if it is excuted",
+      "The code will be executed successfully but nothing will be printed out",
+      "The code will be executed successfully and will print the content of the Student table"
+    ]
+  },
+  {
+    "bankId": "NET4-S014",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 5,
+      "questionNumber": "12"
+    },
+    "questionText": "Choose the correct one\n\n```csharp\nint[] numbers = { 5, 4, 11, 3, 9, 8, 6, 7, 2, 0 };\nvar nums = numbers.Skip(4);\nforeach (var n in nums)\n{\n    Console.Write(n + \" \");\n}\n```",
+    "options": [
+      "5 4 11 3 9 8",
+      "5 4 11 3",
+      "Another Answer",
+      "9 8 6 7 2 0"
+    ]
+  },
+  {
+    "bankId": "NET4-S016",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 17,
+      "questionNumber": "39"
+    },
+    "questionText": "When using DataReader, what do you need to provide for the data, in the form of a\ndisplay, variable array, or another table?",
+    "options": [
+      "service",
+      "constraint",
+      "destination",
+      "query"
+    ]
+  },
+  {
+    "bankId": "NET4-S018",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 21,
+      "questionNumber": "52"
+    },
+    "questionText": "What are the steps to create a DataTable programmatically?",
+    "options": [
+      "Instantiate a new DataTable and add DataColumn objects to the DataTable.Columns\ncollection",
+      "Run the Data Source Configuration Wizard",
+      "Instantiate a new DataSet object",
+      "None of the above"
+    ]
+  },
+  {
+    "bankId": "NET4-S033",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 7,
+      "questionNumber": "16"
+    },
+    "questionText": "Which ado.net class provide disconnected environment?",
+    "options": [
+      "Command",
+      "DataSet",
+      "DataReader",
+      "None of the above"
+    ]
+  },
+  {
+    "bankId": "NET4-S034",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 18,
+      "questionNumber": "41"
+    },
+    "questionText": "Which method do you invoke on the SqlDataAdapter control to load your generated\ndataset with data?",
+    "options": [
+      "DataList",
+      "DataBind",
+      "Load()",
+      "Fill()"
+    ]
+  },
+  {
+    "bankId": "NET4-S036",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 17,
+      "questionNumber": "40"
+    },
+    "questionText": "What are the Command Object Methods?",
+    "options": [
+      "ExecuteReader",
+      "ExecuteNonQuery",
+      "All of the above",
+      "ExecuteScalar"
+    ]
+  },
+  {
+    "bankId": "NET4-S037",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 18,
+      "questionNumber": "42"
+    },
+    "questionText": "What are the three main objects of DataSet?",
+    "options": [
+      "DataReader, DataAdapter, and Command",
+      "DataTable, DataColumn, and type",
+      "DataTable, DataRelation, and DataAdapter",
+      "DataTable, DataColumn, and DataRelation"
+    ]
+  },
+  {
+    "bankId": "NET5-S017",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 11,
+      "questionNumber": "25"
+    },
+    "questionText": "\n\n```csharp\nmodelBuilder\n    .Entity<Student>()\n    .HasRequired<Standard>(s => s.Standard)\n    .WithMany(s => s.Students)\n    .HasForeignKey(s => s.StdId);\n```\n\nThe above code configures _____ relationship between Student and Standard.",
+    "options": [
+      "One-to-One",
+      "One-to-many",
+      "One-to-Zero or One",
+      "Many-to-Many"
+    ]
+  },
+  {
+    "bankId": "NET5-S034",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 7,
+      "questionNumber": "15"
+    },
+    "questionText": "Which of the following statement is TRUE?",
+    "options": [
+      "EF cannot execute raw sql queries to the database",
+      "EF can track multiple entities with the same key value",
+      "EF builds and executes INSERT, UPDATE or DELETE commands based on the entity\nstate of an entity",
+      "Database views, table-valued functions cannot be used with EF 6"
+    ]
+  },
+  {
+    "bankId": "NET5-S035",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 3,
+      "questionNumber": "8"
+    },
+    "questionText": "Which of the following is NOT TRUE about the Entity Framework?",
+    "options": [
+      "It automatically generates the classes from the model and updates these classes\ndynamically when the model is changed",
+      "It takes care of database connectivity",
+      "It does not provide any mechanism to track changes to the model’s objects",
+      "It provides query syntax for querying the model"
+    ]
+  },
+  {
+    "bankId": "NET5-S036",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 3,
+      "questionNumber": "7"
+    },
+    "questionText": "Which of the following class provides information about an existing entity in a\ncontext?",
+    "options": [
+      "DbSet",
+      "DbContext",
+      "DbEntityEntry",
+      "DbInfo"
+    ]
+  },
+  {
+    "bankId": "NET5-S046",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 11,
+      "questionNumber": "26"
+    },
+    "questionText": "Is it possible to create an entity model without a pre-existing database?",
+    "options": [
+      "No",
+      "Yes"
+    ]
+  },
+  {
+    "bankId": "NET5-M025",
+    "source": {
+      "kind": "original",
+      "document": "Đề thi cuối kỳ DUT 2025.pdf",
+      "page": 16,
+      "questionNumber": "35"
+    },
+    "questionText": "How many types of db migrations are supported by EF 6 Code-First approach?",
+    "options": [
+      "Code based",
+      "Automated",
+      "Another Answer",
+      "Configuration based"
+    ]
+  },
+  {
+    "bankId": "NET1-R001",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 14,
+      "questionNumber": "60"
+    },
+    "questionText": "A variable which is declared inside a method is called a________variable",
+    "options": [
+      "Local",
+      "Private",
+      "Static",
+      "Serial"
+    ]
+  },
+  {
+    "bankId": "NET2-R005",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 22,
+      "questionNumber": "93"
+    },
+    "questionText": "Methods that are declared abstract in the base class must show\nimplementation at the time of declaration.",
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "bankId": "NET2-R013",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 23,
+      "questionNumber": "97"
+    },
+    "questionText": "A method_____an exception when that method detects that a problem has\noccured.",
+    "options": [
+      "Trys",
+      "Catches",
+      "Throws",
+      "a and b"
+    ]
+  },
+  {
+    "bankId": "NET2-R017",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 21,
+      "questionNumber": "86"
+    },
+    "questionText": "What is the proper header for a class that intends to use an interface.",
+    "options": [
+      "class MyClass IFace",
+      "class MyClass ; IFace",
+      "class MyClass : IFace",
+      "class MyCalss {IFace}",
+      "class MyCalss(IFace)"
+    ]
+  },
+  {
+    "bankId": "NET1-R025",
+    "source": {
+      "kind": "original",
+      "document": "DotNET_GK.pdf",
+      "page": 19,
+      "questionNumber": "18"
+    },
+    "questionText": "Which of the following assemblies can be stored in Global Assembly Cache?",
+    "options": [
+      "Friend Assemblies",
+      "Public Assemblies",
+      "Shared Assemblies",
+      "Protected Assemblies",
+      "Private Assemblies"
+    ]
+  },
+  {
+    "bankId": "NET1-R026",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 13,
+      "questionNumber": "58"
+    },
+    "questionText": "How does assembly versioning in .NET prevent DLL Hell?",
+    "options": [
+      "The runtime checks to see that only one version of an assembly is on the machine at\nany one time.",
+      "The compiler offers compile time checking for backward compatibility.",
+      ".NET allows assemblies to specify the name AND the version of any assemblies\nthey need to run.",
+      "It doesn.t."
+    ]
+  },
+  {
+    "bankId": "NET2-R029",
+    "source": {
+      "kind": "original",
+      "document": "C# Programming Exam Questions (2).pdf",
+      "page": 26,
+      "questionNumber": "4"
+    },
+    "questionText": "Which of the following statements is incorrect about delegate?",
+    "options": [
+      "Delegates are reference types.",
+      "Delegates are object-oriented.",
+      "Delegates are type-safe.",
+      "Only one can be called using a delegate."
+    ]
+  }
+]
