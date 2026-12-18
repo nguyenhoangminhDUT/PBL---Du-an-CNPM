@@ -51,6 +51,7 @@ import {
   CheckCircle2
 } from 'lucide-react'
 import { getSocket } from '../utils/socket'
+import { compareDotnetQuizzes, dotnetSummary, quizSize } from '../utils/dotnetQuizzes'
 
 function DifficultyBadge({ level }) {
   const map = {
@@ -1105,20 +1106,10 @@ export default function Dashboard() {
     )
   }
 
-  const getDotnetOrder = (title) => {
-    const t = (title || '').toLowerCase()
-    if (t.includes('đề 1') || t.includes('tổng hợp') || t.includes('fundamental')) return 1
-    if (t.includes('đề 2') || t.includes('entity framework') || t.includes('linq')) return 2
-    return 3
-  }
-
-  // Danh sách đề .NET toàn cục từ displayedList (để Banner và Tabs luôn có dữ liệu đầy đủ)
   const globalDotnetQuizzes = useMemo(() => {
-    return displayedList.filter(isDotnetQuiz).sort((a, b) => getDotnetOrder(a.title) - getDotnetOrder(b.title))
+    return displayedList.filter(isDotnetQuiz).sort(compareDotnetQuizzes)
   }, [displayedList])
-  const globalDotnetQuiz1 = globalDotnetQuizzes.find(q => q.title.includes('Đề 1') || q.title.includes('Tổng hợp') || q.title.includes('Fundamental')) || globalDotnetQuizzes[0]
-  const globalDotnetQuiz2 = globalDotnetQuizzes.find(q => q.title.includes('Đề 2') || q.title.includes('Entity Framework') || q.title.includes('LINQ')) || globalDotnetQuizzes[1]
-  const globalDotnetTotalCount = globalDotnetQuizzes.reduce((acc, q) => acc + (q.questions?.length || q.questionCount || 0), 0) || 313
+  const { full: fullBank, focus: focusQuiz, ef: efQuiz, count: globalDotnetTotalCount } = dotnetSummary(globalDotnetQuizzes)
 
   const {
     cnpmQuizzes,
@@ -1129,9 +1120,8 @@ export default function Dashboard() {
     midtermQuiz,
     qldaMidtermMaster,
     qldaMidtermTest,
-    dotnetQuiz1,
-    dotnetQuiz2,
-    dotnetTotalQuestions
+    filteredBank,
+    filteredFocus
   } = useMemo(() => {
     const cnpm = []
     const qlda = []
@@ -1148,7 +1138,7 @@ export default function Dashboard() {
         others.push(q)
       }
     })
-    dotnet.sort((a, b) => getDotnetOrder(a.title) - getDotnetOrder(b.title))
+    dotnet.sort(compareDotnetQuizzes)
     cnpm.sort((a, b) => getCnpmOrder(a.title) - getCnpmOrder(b.title))
     qlda.sort((a, b) => getQldaOrder(a.title) - getQldaOrder(b.title))
 
@@ -1164,9 +1154,7 @@ export default function Dashboard() {
     const qldaMidMaster = qlda.find(q => q.title.includes('Tổng Hợp Toàn Diện Ôn Thi Giữa Kỳ')) || qlda[0]
     const qldaMidTest = qlda.find(q => q.title.includes('Đề Ôn Thi Giữa Kỳ Trọng Tâm') && q.title.includes('Đề 1')) || qlda[1] || qlda[0]
 
-    const dQuiz1 = dotnet.find(q => q.title.includes('Đề 1') || q.title.includes('Tổng hợp') || q.title.includes('Fundamental')) || dotnet[0]
-    const dQuiz2 = dotnet.find(q => q.title.includes('Đề 2') || q.title.includes('Entity Framework') || q.title.includes('LINQ')) || dotnet[1]
-    const dTotalQuestions = dotnet.reduce((acc, q) => acc + (q.questions?.length || q.questionCount || 0), 0)
+    const { full, focus } = dotnetSummary(dotnet)
 
     return {
       cnpmQuizzes: cnpm,
@@ -1177,9 +1165,8 @@ export default function Dashboard() {
       midtermQuiz: midterm,
       qldaMidtermMaster: qldaMidMaster,
       qldaMidtermTest: qldaMidTest,
-      dotnetQuiz1: dQuiz1,
-      dotnetQuiz2: dQuiz2,
-      dotnetTotalQuestions: dTotalQuestions
+      filteredBank: full,
+      filteredFocus: focus
     }
   }, [filteredQuizzes])
 
@@ -1605,7 +1592,9 @@ export default function Dashboard() {
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {categories.map((category, index) => {
               const categoryQuizzes = displayedList.filter(quiz => quiz.category === category)
-              const questionCount = categoryQuizzes.reduce((count, quiz) => count + (quiz.questions?.length || quiz.questionCount || 0), 0)
+              const questionCount = category === 'Lập trình .NET' && fullBank
+                ? globalDotnetTotalCount
+                : categoryQuizzes.reduce((count, quiz) => count + quizSize(quiz), 0)
               const isPopularCategory = popularQuizzes[0]?.category === category
 
               return (
@@ -2176,7 +2165,7 @@ export default function Dashboard() {
                       <GraduationCap size={13} /> Ôn Tập Bách Khoa (DUT)
                     </span>
                     <span className="featured-exam__pill">
-                      C# Fundamental • OOP • Exception • Generic • Interface • ADO.NET • Entity Framework
+                      C# • OOP • Generic • Assembly • Delegate • ADO.NET • EF • MVC
                     </span>
                     <span className="featured-exam__pill featured-exam__pill--count">
                       {globalDotnetTotalCount} câu ôn tập · {globalDotnetQuizzes.length} bộ đề
@@ -2186,31 +2175,33 @@ export default function Dashboard() {
                     Ngân hàng câu hỏi ôn tập: Lập trình .NET & C#
                   </h2>
                   <p className="featured-exam__description">
-                    <strong>Chế độ ôn tập ({globalDotnetTotalCount} câu):</strong>
-                    <span> Tự luyện không giới hạn thời gian, xem ngay đáp án Đúng/Sai và giải thích chi tiết sau mỗi câu. Đề 1 tổng hợp toàn diện C#, ADO.NET, Entity Framework & LINQ ({globalDotnetQuiz1?.questions?.length || 303} câu), Đề 2 chuyên sâu Entity Framework & LINQ ({globalDotnetQuiz2?.questions?.length || 10} câu).</span>
+                    Mỗi chủ đề trọng tâm có ba câu chọn một đáp án và một câu chọn nhiều đáp án. Đọc câu hỏi bằng tiếng Anh và xem giải thích bằng tiếng Việt sau khi trả lời.
                   </p>
 
                   {/* Chuyên đề tags .NET */}
                   <div className="featured-exam__topics">
-                    {globalDotnetQuiz1 && (
+                    {fullBank && (
                       <Link
-                        to={`/quiz/play/${globalDotnetQuiz1._id || globalDotnetQuiz1.id}?mode=practice`}
+                        to={`/quiz/play/${fullBank._id || fullBank.id}?mode=practice`}
                         className="featured-exam__topic"
                       >
-                        <span>Đề 1: C#, ADO.NET & EF ({globalDotnetQuiz1.questions?.length || 303} câu)</span>
+                        <span>NET1–NET6 ({quizSize(fullBank)} câu)</span>
                       </Link>
                     )}
-                    {globalDotnetQuiz2 && (
+                    {focusQuiz && (
                       <Link
-                        to={`/quiz/play/${globalDotnetQuiz2._id || globalDotnetQuiz2.id}?mode=practice`}
+                        to={`/quiz/play/${focusQuiz._id || focusQuiz.id}?mode=practice`}
                         className="featured-exam__topic"
                       >
-                        <span>Đề 2: Entity Framework ({globalDotnetQuiz2.questions?.length || 10} câu)</span>
+                        <span>10 chủ đề ({quizSize(focusQuiz)} câu)</span>
                       </Link>
                     )}
-                    <span className="featured-exam__topic"><span>OOP & Interface</span></span>
-                    <span className="featured-exam__topic"><span>Exception & Generics</span></span>
-                    <span className="featured-exam__topic"><span>3-Layers Architecture</span></span>
+                    {efQuiz && (
+                      <Link to={`/quiz/play/${efQuiz._id || efQuiz.id}?mode=practice`} className="featured-exam__topic">
+                        <span>EF &amp; MVC ({quizSize(efQuiz)} câu)</span>
+                      </Link>
+                    )}
+                    <a className="featured-exam__topic" href="/on-thi-dotnet.html"><span>Cẩm nang ôn thi .NET</span></a>
                   </div>
                 </div>
 
@@ -2226,22 +2217,22 @@ export default function Dashboard() {
                     </span>
                   </div>
                   <div className="featured-exam__actions">
-                    {globalDotnetQuiz1 && (
+                    {fullBank && (
                       <Link
-                        to={`/quiz/play/${globalDotnetQuiz1._id || globalDotnetQuiz1.id}?mode=practice`}
+                        to={`/quiz/play/${fullBank._id || fullBank.id}?mode=practice`}
                         className="btn-primary flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold bg-emerald-600 hover:bg-emerald-500 border-emerald-600"
                       >
                         <Lightbulb size={16} />
-                        <span>Vào ôn tập Đề 1 ({globalDotnetQuiz1.questions?.length || 303} câu)</span>
+                        <span>Ôn trọn bộ ({quizSize(fullBank)} câu)</span>
                       </Link>
                     )}
-                    {globalDotnetQuiz2 && (
+                    {focusQuiz && (
                       <Link
-                        to={`/quiz/play/${globalDotnetQuiz2._id || globalDotnetQuiz2.id}?mode=practice`}
+                        to={`/quiz/play/${focusQuiz._id || focusQuiz.id}?mode=practice`}
                         className="btn-secondary flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold"
                       >
                         <BookOpen size={13} />
-                        <span>Vào ôn tập Đề 2 - Entity Framework ({globalDotnetQuiz2.questions?.length || 10} câu)</span>
+                        <span>Luyện 10 chủ đề ({quizSize(focusQuiz)} câu)</span>
                       </Link>
                     )}
                   </div>
@@ -2715,7 +2706,7 @@ export default function Dashboard() {
                 {/* VIEW MODE 1: CARD GRID VIEW */}
                 {viewMode === 'grid' && (
                   <div>
-                    {/* MASTER SUBJECT HUB: LẬP TRÌNH .NET & C# (GỘP TOÀN BỘ 2 BỘ ĐỀ ÔN TẬP CHUẨN DUT) */}
+                    {/* MASTER SUBJECT HUB: LẬP TRÌNH .NET & C# */}
                     {dotnetQuizzes.length > 0 && (
                       <div className="mb-6 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-all hover:border-brand-300 dark:border-slate-700 dark:bg-[var(--card-bg)] dark:hover:border-brand-500">
                         {/* Subject Header */}
@@ -2734,38 +2725,38 @@ export default function Dashboard() {
                                     Chế độ ôn tập
                                   </span>
                                   <span className="px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/25">
-                                    {dotnetTotalQuestions || 75} Câu Độc Bản • {dotnetQuizzes.length} Bộ Đề
+                                    {filteredBank && `${quizSize(filteredBank)} câu • `} {dotnetQuizzes.length} Bộ Đề
                                   </span>
                                 </div>
                                 <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-lg sm:text-xl leading-tight">
                                   Môn Học: Lập Trình .NET & C#
                                 </h3>
                                 <p className="text-slate-600 dark:text-white/70 text-xs sm:text-sm mt-1.5 leading-relaxed max-w-2xl">
-                                  Tổng hợp ngân hàng trắc nghiệm ôn tập chuẩn hóa Đại học Bách Khoa (DUT): C# Fundamental, OOP, Exception, Generic Programming, Interface, ADO.NET, 3-Layers và Chuyên đề Entity Framework. Kèm đáp án chuẩn và lời giải thích chi tiết tức thì cho từng câu.
+                                  Luyện từng chương NET1–NET6, ôn theo 10 chủ đề hoặc chọn riêng các câu nhiều đáp án. <a href="/on-thi-dotnet.html" className="font-semibold underline">Đọc cẩm nang .NET</a>
                                 </p>
                               </div>
                             </div>
 
                             {/* Quick Actions */}
                             <div className="flex flex-wrap items-center gap-2 sm:self-start lg:self-center shrink-0">
-                              {dotnetQuiz1 && (
+                              {filteredBank && (
                                 <Link
-                                  to={`/quiz/play/${dotnetQuiz1._id || dotnetQuiz1.id}?mode=practice`}
+                                  to={`/quiz/play/${filteredBank._id || filteredBank.id}?mode=practice`}
                                   className="btn-primary flex items-center gap-1.5 px-4 py-2.5 text-xs font-bold sm:text-sm bg-emerald-600 hover:bg-emerald-500 border-emerald-600"
-                                  title="Vào luyện Đề 1 tổng hợp 65 câu ở chế độ ôn tập"
+                                  title="Luyện toàn bộ NET1–NET6"
                                 >
                                   <Lightbulb size={15} />
-                                  <span>Vào Ôn Đề 1 ({dotnetQuiz1.questions?.length || 65} Câu)</span>
+                                  <span>Ôn trọn bộ ({quizSize(filteredBank)} câu)</span>
                                 </Link>
                               )}
-                              {dotnetQuiz2 && (
+                              {filteredFocus && (
                                 <Link
-                                  to={`/quiz/play/${dotnetQuiz2._id || dotnetQuiz2.id}?mode=practice`}
+                                  to={`/quiz/play/${filteredFocus._id || filteredFocus.id}?mode=practice`}
                                   className="px-3.5 py-2.5 rounded-xl border border-purple-200 dark:border-purple-500/30 bg-purple-50 dark:bg-purple-950/30 hover:bg-purple-100 text-purple-700 dark:text-purple-300 font-semibold text-xs flex items-center gap-1.5 transition-colors"
-                                  title="Vào luyện Đề 2 chuyên đề Entity Framework 10 câu ở chế độ ôn tập"
+                                  title="Luyện 10 chủ đề trọng tâm"
                                 >
                                   <BookOpen size={13} />
-                                  <span>Ôn Đề 2 - EF ({dotnetQuiz2.questions?.length || 10} Câu)</span>
+                                  <span>10 chủ đề ({quizSize(filteredFocus)} câu)</span>
                                 </Link>
                               )}
                               <button
@@ -2789,7 +2780,7 @@ export default function Dashboard() {
                               <span className="px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold">Exception Handling</span>
                               <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-700 dark:text-blue-300 font-semibold">Generic Programming</span>
                               <span className="px-2 py-0.5 rounded-md bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold">ADO.NET & 3-Layers</span>
-                              <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">Entity Framework & LINQ (Đề 2)</span>
+                              <span className="px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold">EF & ASP.NET MVC</span>
                             </div>
                             <button
                               type="button"
@@ -3473,20 +3464,20 @@ export default function Dashboard() {
                                   <div>
                                     <div className="flex items-center gap-2">
                                       <p className="font-bold text-slate-900 dark:text-white text-xs">
-                                        Môn Học: Lập Trình .NET & C# (Trọn Bộ 2 Đề Ôn Tập DUT)
+                                        Môn Học: Lập Trình .NET & C#
                                       </p>
                                       <span className="badge bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-[10px] font-bold">
                                         Ôn tập
                                       </span>
                                     </div>
                                     <p className="text-slate-500 dark:text-white/50 text-[11px]">
-                                      C# Fundamental • OOP • Exception • Generic • Interface • ADO.NET • Entity Framework
+                                      C# • OOP • Generic • Assembly • Delegate • ADO.NET • EF • MVC
                                     </p>
                                   </div>
                                 </div>
                               </td>
                               <td className="py-3.5 px-4 font-mono font-bold text-purple-600 dark:text-purple-400">
-                                {dotnetTotalQuestions || 75} câu
+                                {filteredBank ? `${quizSize(filteredBank)} câu` : '—'}
                               </td>
                               <td className="py-3.5 px-4 font-mono">
                                 {dotnetQuizzes.reduce((acc, q) => acc + (q.totalAttempts || 0), 0)}
@@ -3496,12 +3487,12 @@ export default function Dashboard() {
                               </td>
                               <td className="py-3.5 px-4 text-right">
                                 <div className="flex items-center justify-end gap-1.5">
-                                  {dotnetQuiz1 && (
+                                  {filteredBank && (
                                     <Link
-                                      to={`/quiz/play/${dotnetQuiz1._id || dotnetQuiz1.id}?mode=practice`}
+                                      to={`/quiz/play/${filteredBank._id || filteredBank.id}?mode=practice`}
                                       className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs"
                                     >
-                                      Ôn Đề 1
+                                      Ôn trọn bộ
                                     </Link>
                                   )}
                                   <button
