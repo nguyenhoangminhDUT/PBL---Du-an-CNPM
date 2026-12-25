@@ -2,6 +2,24 @@ const IResultRepository = require('../../domain/repositories/IResultRepository')
 const QuizResult = require('../../domain/entities/QuizResult');
 const { query, getClient } = require('../database/postgres');
 
+// PlayQuiz gửi tín hiệu mỗi 15 giây. Giữ bản nháp để khôi phục ngay cả khi mất kết nối.
+const LIVE_WINDOW_SECONDS = 45;
+const ACTIVE_EXAM_FROM = `
+  FROM exam_drafts d
+  JOIN quizzes q ON d.quiz_id = q.id
+  JOIN users u ON d.student_id = u.id
+  WHERE d.last_heartbeat > NOW() - $1::int * INTERVAL '1 second'
+    AND d.last_heartbeat <= NOW()
+    AND u.role = 'student' AND u.status = 'active'
+    AND COALESCE(q.quiz_type, 'exam') = 'exam' AND q.is_published
+    AND (q.start_time IS NULL OR q.start_time <= NOW())
+    AND (q.end_time IS NULL OR q.end_time > NOW())
+    AND NOT EXISTS (
+      SELECT 1 FROM quiz_results r
+      WHERE r.quiz_id = d.quiz_id AND r.student_id = d.student_id
+    )
+`;
+
 class PostgresResultRepository extends IResultRepository {
   async create(resultEntity) {
     const client = await getClient();
@@ -351,18 +369,28 @@ class PostgresResultRepository extends IResultRepository {
     }));
   }
 
-  async findActiveExamDrafts(teacherId = null, { withinMinutes = 60 } = {}) {
+  async getActiveExamDraft(quizId, studentId) {
+    const res = await query(`
+      SELECT d.answers, d.elapsed_seconds, d.tab_switch_count
+      ${ACTIVE_EXAM_FROM}
+        AND d.quiz_id = $2 AND d.student_id = $3
+    `, [LIVE_WINDOW_SECONDS, quizId, studentId]);
+    return res.rows[0] || null;
+  }
+
+  async findActiveExamDrafts(teacherId = null) {
     let sql = `
-      SELECT d.*,
+      SELECT d.id, d.quiz_id, d.student_id, d.current_idx, d.elapsed_seconds,
+             d.tab_switch_count, d.last_heartbeat,
+             FLOOR(EXTRACT(EPOCH FROM (
+               LEAST(d.last_heartbeat + $1::int * INTERVAL '1 second', q.end_time) - NOW()
+             )) * 1000)::int AS live_for_ms,
              q.title as quiz_title, q.category as quiz_category, q.difficulty as quiz_difficulty,
              COALESCE(q.quiz_type, 'exam') as quiz_type,
              u.name as student_name, u.email as student_email, u.student_id as student_code
-      FROM exam_drafts d
-      JOIN quizzes q ON d.quiz_id = q.id
-      JOIN users u ON d.student_id = u.id
-      WHERE d.last_heartbeat >= NOW() - ($1::int * INTERVAL '1 minute')
+      ${ACTIVE_EXAM_FROM}
     `;
-    const params = [withinMinutes];
+    const params = [LIVE_WINDOW_SECONDS];
     if (teacherId) {
       sql += `
         AND (
@@ -376,7 +404,7 @@ class PostgresResultRepository extends IResultRepository {
       `;
       params.push(teacherId);
     }
-    sql += ` ORDER BY d.tab_switch_count DESC, d.last_heartbeat DESC LIMIT 50`;
+    sql += ` ORDER BY d.tab_switch_count DESC, d.last_heartbeat DESC`;
 
     const res = await query(sql, params);
     return res.rows.map(row => ({
@@ -387,6 +415,7 @@ class PostgresResultRepository extends IResultRepository {
       elapsedSeconds: row.elapsed_seconds || 0,
       tabSwitchCount: Number(row.tab_switch_count) || 0,
       lastHeartbeat: row.last_heartbeat,
+      liveForMs: row.live_for_ms,
       status: 'in_progress',
       quiz: {
         id: row.quiz_id,

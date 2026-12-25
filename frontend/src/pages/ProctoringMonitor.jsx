@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
@@ -36,6 +36,19 @@ const REASON_LABELS = {
   exit_fullscreen: 'Thoát chế độ toàn màn hình khi đang thi'
 }
 
+// Dùng thời gian còn lại do máy chủ tính để tránh lệch đồng hồ và trừ cả thời gian chờ mạng.
+function getLiveSessions(sessions, requestedAt) {
+  const now = Date.now()
+  return sessions.filter(session => session.quiz?.quizType === 'exam')
+    .map(session => ({
+      ...session,
+      expiresAt: Number.isFinite(session.liveForMs)
+        ? requestedAt + session.liveForMs
+        : Date.parse(session.lastHeartbeat) + 45000
+    }))
+    .filter(session => session.expiresAt > now)
+}
+
 export default function ProctoringMonitor() {
   const { user } = useAuth()
   const [searchParams, setSearchParams] = useSearchParams()
@@ -47,7 +60,8 @@ export default function ProctoringMonitor() {
   const [refreshing, setRefreshing] = useState(false)
   const [error, setError] = useState('')
 
-  // Real-time + persisted recent violation alerts
+  const requests = useRef({ number: 0, lastApplied: 0 })
+
   const [liveAlerts, setLiveAlerts] = useState([])
 
   // Search & Filter
@@ -71,6 +85,9 @@ export default function ProctoringMonitor() {
 
   // Lấy dữ liệu bài nộp, phiên đang thi và danh sách đề thi
   const fetchData = useCallback(async (silent = false) => {
+    const queue = requests.current
+    const request = ++queue.number
+    const requestedAt = Date.now()
     if (silent) {
       setRefreshing(true)
     } else {
@@ -79,29 +96,23 @@ export default function ProctoringMonitor() {
     }
     try {
       const [submissionsRes, quizzesRes] = await Promise.all([
-        api.get('/results/teacher/submissions?limit=200'),
-        api.get(user?.role === 'teacher' ? '/quizzes/my' : '/quizzes').catch(() => ({ data: { quizzes: [] } }))
+        api.get('/results/teacher/submissions?limit=200', { timeout: 15000 }),
+        api.get(user?.role === 'teacher' ? '/quizzes/my' : '/quizzes', { timeout: 7000 }).catch(() => ({ data: { quizzes: [] } }))
       ])
 
+      if (request < queue.lastApplied) return
+      queue.lastApplied = request
+      if (!Array.isArray(submissionsRes.data?.liveSessions)) {
+        throw new Error('Máy chủ chưa trả về trạng thái phòng thi.')
+      }
+      setError('')
       const loadedResults = submissionsRes.data?.results || submissionsRes.data?.submissions || []
-      const loadedLiveSessions = submissionsRes.data?.liveSessions || []
+      const loadedLiveSessions = getLiveSessions(submissionsRes.data.liveSessions, requestedAt)
       const loadedViolations = submissionsRes.data?.recentViolations || []
 
       setSubmissions(loadedResults)
       setLiveSessions(loadedLiveSessions)
-      setLiveAlerts(prev => {
-        const merged = [...prev]
-        for (const item of loadedViolations) {
-          const exists = merged.some(x =>
-            String(x.studentId) === String(item.studentId) &&
-            String(x.quizId) === String(item.quizId) &&
-            Number(x.tabSwitchCount) === Number(item.tabSwitchCount)
-          )
-          if (!exists) merged.push(item)
-        }
-        merged.sort((a, b) => new Date(b.timestamp || 0) - new Date(a.timestamp || 0))
-        return merged.slice(0, 15)
-      })
+      setLiveAlerts(loadedViolations.slice(0, 15))
 
       // Với giảng viên, gộp cả đề tự tạo và đề từ bài nộp lớp học phần để dropdown lọc đủ 100%
       const rawQuizzes = quizzesRes.data?.quizzes || []
@@ -126,23 +137,46 @@ export default function ProctoringMonitor() {
       })
       setQuizzes(Array.from(quizMap.values()))
     } catch (err) {
-      if (!silent) {
-        setError(err.message || 'Không thể tải dữ liệu giám sát phòng thi.')
-      }
+      if (request < queue.lastApplied) return
+      queue.lastApplied = request
+      setLiveSessions([])
+      setError(err.message || 'Không thể tải dữ liệu giám sát phòng thi.')
     } finally {
-      setLoading(false)
-      setRefreshing(false)
+      if (request >= queue.lastApplied) {
+        setLoading(false)
+        setRefreshing(false)
+      }
     }
   }, [user?.role])
 
   useEffect(() => {
+    const queue = requests.current
     fetchData(false)
     // Đồng bộ định kỳ 8 giây để luôn bắt kịp dữ liệu ngay cả khi mở trang sau hoặc mạng chặn WebSocket
     const pollTimer = setInterval(() => {
       fetchData(true)
     }, 8000)
-    return () => clearInterval(pollTimer)
+    return () => {
+      clearInterval(pollTimer)
+      queue.lastApplied = queue.number + 1
+    }
   }, [fetchData])
+
+  // Hết hạn ngay cả khi lần tải kế tiếp bị chậm hoặc mất kết nối.
+  useEffect(() => {
+    if (!liveSessions.length) return
+    const nextExpiry = Math.min(...liveSessions.map(session => session.expiresAt))
+    const expire = () => {
+      const now = Date.now()
+      setLiveSessions(previous => previous.filter(session => session.expiresAt > now))
+    }
+    const timer = setTimeout(expire, Math.max(0, nextExpiry - Date.now()))
+    document.addEventListener('visibilitychange', expire)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', expire)
+    }
+  }, [liveSessions])
 
   // Kết nối Socket.io theo dõi trực tiếp phòng thi
   useEffect(() => {
@@ -155,58 +189,24 @@ export default function ProctoringMonitor() {
     joinRoom()
     socket.on('connect', joinRoom)
 
-    const handleViolationAlert = (alertData) => {
-      setLiveAlerts(prev => {
-        const filtered = prev.filter(x =>
-          !(String(x.studentId) === String(alertData.studentId) &&
-            String(x.quizId) === String(alertData.quizId) &&
-            Number(x.tabSwitchCount) === Number(alertData.tabSwitchCount))
-        )
-        return [alertData, ...filtered].slice(0, 15)
-      })
-
-      // Cập nhật ngay phiên đang làm bài
-      setLiveSessions(prev => {
-        const idx = prev.findIndex(s =>
-          String(s.studentId) === String(alertData.studentId) &&
-          String(s.quizId) === String(alertData.quizId)
-        )
-        if (idx >= 0) {
-          const updated = [...prev]
-          updated[idx] = {
-            ...updated[idx],
-            tabSwitchCount: Math.max(Number(updated[idx].tabSwitchCount) || 0, Number(alertData.tabSwitchCount) || 1),
-            lastHeartbeat: alertData.timestamp || new Date().toISOString()
-          }
-          return updated
-        }
-        return [
-          {
-            id: `live-${alertData.quizId}-${alertData.studentId}`,
-            quizId: alertData.quizId,
-            studentId: alertData.studentId,
-            tabSwitchCount: Number(alertData.tabSwitchCount) || 1,
-            lastHeartbeat: alertData.timestamp || new Date().toISOString(),
-            status: 'in_progress',
-            quiz: { id: alertData.quizId, _id: alertData.quizId, title: alertData.quizTitle || 'Bài kiểm tra' },
-            student: { id: alertData.studentId, name: alertData.studentName || 'Thí sinh', email: alertData.studentEmail || '' }
-          },
-          ...prev
-        ]
-      })
+    // Cảnh báo có thể đến trễ. Chỉ máy chủ xác nhận phiên còn hoạt động và quyền xem.
+    // Gộp các sự kiện đến cùng lúc khi cả lớp nộp bài.
+    let refreshTimer
+    const refreshRoom = () => {
+      if (refreshTimer) return
+      refreshTimer = setTimeout(() => {
+        refreshTimer = null
+        fetchData(true)
+      }, 300)
     }
-
-    const handleLiveSubmission = () => {
-      fetchData(true)
-    }
-
-    socket.on('student_violation_alert', handleViolationAlert)
-    socket.on('live_submission_created', handleLiveSubmission)
+    socket.on('student_violation_alert', refreshRoom)
+    socket.on('live_submission_created', refreshRoom)
 
     return () => {
+      clearTimeout(refreshTimer)
       socket.off('connect', joinRoom)
-      socket.off('student_violation_alert', handleViolationAlert)
-      socket.off('live_submission_created', handleLiveSubmission)
+      socket.off('student_violation_alert', refreshRoom)
+      socket.off('live_submission_created', refreshRoom)
     }
   }, [fetchData])
 
@@ -307,6 +307,7 @@ export default function ProctoringMonitor() {
       await fetchData(true)
     } catch (err) {
       alert(err.message || 'Không thể cưỡng chế thu bài phiên thi này.')
+      await fetchData(true)
     } finally {
       setForcingKey(null)
     }
@@ -397,7 +398,7 @@ export default function ProctoringMonitor() {
               <Radio size={12} className="animate-pulse text-amber-600" /> Giám sát phòng thi trực tuyến
             </span>
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-              WebSockets (Socket.io) + Đồng bộ thời gian thực
+              Tự động cập nhật mỗi 8 giây
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -432,45 +433,18 @@ export default function ProctoringMonitor() {
         </div>
       </div>
 
-      {/* 3A. Nhật ký cảnh báo vi phạm trực tiếp & gần đây */}
-      {liveAlerts.length > 0 && (
-        <div className="mb-6 rounded-2xl border border-red-200 bg-red-50/90 dark:border-red-500/30 dark:bg-red-500/10 p-4 shadow-sm animate-fade-in">
-          <div className="flex items-center justify-between gap-2 mb-2.5">
-            <div className="flex items-center gap-2 text-xs font-bold text-red-700 dark:text-red-400 uppercase tracking-wider">
-              <span className="h-2 w-2 rounded-full bg-red-600 animate-ping" />
-              <span>Nhật ký cảnh báo vi phạm phòng thi ({liveAlerts.length} sự kiện gần nhất):</span>
-            </div>
-            <button
-              onClick={() => setLiveAlerts([])}
-              className="text-xs text-red-600 hover:underline dark:text-red-400"
-            >
-              Ẩn danh sách
-            </button>
-          </div>
-          <div className="flex items-center gap-2.5 overflow-x-auto py-1">
-            {liveAlerts.map((alert, idx) => (
-              <div
-                key={`${alert.studentId || idx}-${alert.quizId || idx}-${alert.tabSwitchCount || idx}`}
-                className="shrink-0 flex flex-col gap-0.5 bg-white dark:bg-slate-800 rounded-xl px-3.5 py-2 border border-red-200 dark:border-red-500/30 text-xs shadow-xs"
-              >
-                <div className="flex items-center gap-1.5">
-                  <AlertTriangle size={13} className="text-red-600 shrink-0" />
-                  <span className="font-bold text-slate-900 dark:text-white">{alert.studentName || 'Thí sinh'}</span>
-                  <span className="px-1.5 py-0.5 rounded-md bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 font-bold text-[11px]">
-                    Vi phạm lần {alert.tabSwitchCount || 1}
-                  </span>
-                </div>
-                <div className="text-[11px] text-slate-600 dark:text-slate-300">
-                  {REASON_LABELS[alert.reason] || 'Rời màn hình phòng thi'} · <span className="text-slate-500">{alert.quizTitle || 'Phòng thi'}</span>
-                </div>
-              </div>
-            ))}
-          </div>
+      {error ? (
+        <p role="alert" className="mb-6 rounded-2xl border border-amber-300 p-4 text-sm text-amber-800 dark:text-amber-300">
+          Chưa thể xác nhận ai đang thi. Hệ thống sẽ tự kết nối lại.
+        </p>
+      ) : !loading && liveSessions.length === 0 ? (
+        <div role="status" className="mb-6 rounded-2xl border border-slate-200 bg-white p-4 dark:border-white/10 dark:bg-slate-900">
+          <p className="text-sm font-semibold text-slate-900 dark:text-white">Hiện không có thí sinh đang thi</p>
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+            Chỉ tính bài thi chính thức có tín hiệu trong 45 giây gần nhất.
+          </p>
         </div>
-      )}
-
-      {/* 3B. Danh sách thí sinh đang làm bài trực tiếp (Active Exam Sessions) */}
-      {liveSessions.length > 0 && (
+      ) : liveSessions.length > 0 && (
         <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50/60 dark:border-amber-500/25 dark:bg-amber-500/5 p-4 shadow-xs">
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300 uppercase tracking-wider">
@@ -478,7 +452,7 @@ export default function ProctoringMonitor() {
               <span>Thí sinh đang trong phòng thi ({liveSessions.length} phiên đang mở)</span>
             </div>
             <span className="text-[11px] text-slate-500 dark:text-slate-400">
-              Tự động cập nhật khi thí sinh chuyển câu hoặc rời tab
+              Chỉ tính bài thi chính thức có tín hiệu trong 45 giây gần nhất
             </span>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -506,6 +480,9 @@ export default function ProctoringMonitor() {
                       <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                         {sess.quiz?.title || 'Đề thi'} · Đang ở câu {(Number(sess.currentIdx) || 0) + 1}
                       </div>
+                      <time dateTime={sess.lastHeartbeat} className="text-[11px] text-slate-500 dark:text-slate-400">
+                        Tín hiệu gần nhất lúc {new Date(sess.lastHeartbeat).toLocaleTimeString('vi-VN')}
+                      </time>
                     </div>
                     {vCount > 0 ? (
                       <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-700 dark:bg-red-500/20 dark:text-red-300">
@@ -513,7 +490,7 @@ export default function ProctoringMonitor() {
                       </span>
                     ) : (
                       <span className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">
-                        Đang thi nghiêm túc
+                        Chưa ghi nhận rời tab
                       </span>
                     )}
                   </div>
@@ -549,6 +526,36 @@ export default function ProctoringMonitor() {
         </div>
       )}
 
+      {liveAlerts.length > 0 && (
+        <details className="mb-6 rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-slate-900 p-4">
+          <summary className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-200">
+            Lịch sử cảnh báo trong 24 giờ qua ({liveAlerts.length} sự kiện gần nhất)
+          </summary>
+          <div className="flex items-center gap-2.5 overflow-x-auto pt-3 pb-1">
+            {liveAlerts.map((alert, idx) => (
+              <div
+                key={`${alert.studentId || idx}-${alert.quizId || idx}-${alert.tabSwitchCount || idx}`}
+                className="shrink-0 flex flex-col gap-0.5 bg-white dark:bg-slate-800 rounded-xl px-3.5 py-2 border border-red-200 dark:border-red-500/30 text-xs shadow-xs"
+              >
+                <div className="flex items-center gap-1.5">
+                  <AlertTriangle size={13} className="text-red-600 shrink-0" />
+                  <span className="font-bold text-slate-900 dark:text-white">{alert.studentName || 'Thí sinh'}</span>
+                  <span className="px-1.5 py-0.5 rounded-md bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-300 font-bold text-[11px]">
+                    Vi phạm lần {alert.tabSwitchCount || 1}
+                  </span>
+                </div>
+                <div className="text-[11px] text-slate-600 dark:text-slate-300">
+                  {REASON_LABELS[alert.reason] || 'Rời màn hình phòng thi'} · <span className="text-slate-500">{alert.quizTitle || 'Phòng thi'}</span>
+                </div>
+                <time dateTime={alert.timestamp} className="text-[11px] text-slate-500 dark:text-slate-400">
+                  {new Date(alert.timestamp).toLocaleString('vi-VN')}
+                </time>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+
       {/* 4. Thống kê nhanh (Metric Chips) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         <div className="card p-4 rounded-2xl bg-white dark:bg-[var(--card-bg)] border border-slate-200 dark:border-white/10 shadow-xs">
@@ -558,7 +565,7 @@ export default function ProctoringMonitor() {
           </div>
           <div className="mt-2 text-2xl font-bold text-slate-900 dark:text-white">{stats.total}</div>
           <div className="mt-1 text-[11px] text-slate-500">
-            {liveSessions.length > 0 ? `${liveSessions.length} thí sinh đang làm bài` : 'Trên toàn bộ đề thi'}
+            {liveSessions.length > 0 ? `${liveSessions.length} phiên đang thi` : 'Trên toàn bộ đề thi'}
           </div>
         </div>
 

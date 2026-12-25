@@ -150,6 +150,75 @@ describe('Proctoring Monitor & End-to-End Business Rules Regression Tests', () =
     expect(payload.recentViolations.length).toBeGreaterThanOrEqual(1);
   });
 
+  it('keeps 24-hour alert history separate from current exam presence', async () => {
+    const findActiveExamDrafts = jest.fn().mockResolvedValue([]);
+    const controller = new ResultController({
+      getTeacherSubmissionsUseCase: { execute: jest.fn().mockResolvedValue([]) },
+      resultRepository: {
+        findActiveExamDrafts,
+        findRecentViolations: jest.fn().mockResolvedValue([])
+      }
+    });
+    const alert = { quizId: 'exam', studentId: 'student', tabSwitchCount: 1 };
+    const spy = jest.spyOn(socketProctoringService, 'getRecentAlerts').mockReturnValue([
+      { ...alert, timestamp: new Date(Date.now() - 60000).toISOString() },
+      { ...alert, tabSwitchCount: 2, timestamp: new Date(Date.now() - 25 * 3600000).toISOString() }
+    ]);
+    try {
+      const res = { json: jest.fn() };
+      await controller.getTeacherSubmissions({ query: {}, user: { role: 'admin' } }, res, jest.fn());
+      expect(findActiveExamDrafts).toHaveBeenCalledWith(null);
+      expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
+        liveSessions: [],
+        recentViolations: [expect.objectContaining(alert)]
+      }));
+    } finally {
+      spy.mockRestore();
+    }
+  });
+
+  it('reports a failed presence query instead of presenting an empty room', async () => {
+    const failure = new Error('unavailable');
+    const findActiveExamDrafts = jest.fn().mockRejectedValue(failure);
+    const controller = new ResultController({
+      getTeacherSubmissionsUseCase: { execute: jest.fn().mockResolvedValue([]) },
+      resultRepository: { findActiveExamDrafts }
+    });
+    const res = { json: jest.fn() };
+    const next = jest.fn();
+    await controller.getTeacherSubmissions({ query: {}, user: { id: 't1', role: 'teacher' } }, res, next);
+    expect(findActiveExamDrafts).toHaveBeenCalledWith('t1');
+    expect(next).toHaveBeenCalledWith(failure);
+    expect(res.json).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['expired or submitted', false, null],
+    ['expired or submitted', true, null],
+    ['incomplete', true, { answers: [] }]
+  ])('rejects force-submit for an %s draft (disqualify=%s)', async (_, disqualify, draft) => {
+    const execute = jest.fn();
+    const deleteDraft = jest.fn();
+    const getActiveExamDraft = jest.fn().mockResolvedValue(draft);
+    const controller = new ResultController({
+      quizRepository: { findById: jest.fn().mockResolvedValue({ createdBy: 't1', questions: [{}] }) },
+      resultRepository: { getActiveExamDraft, deleteDraft },
+      submitQuizUseCase: { execute },
+      invalidateResultUseCase: { execute }
+    });
+    const res = { status: jest.fn().mockReturnThis(), json: jest.fn() };
+    const next = jest.fn();
+    await controller.forceSubmit({
+      user: { role: 'teacher', id: 't1' },
+      body: { quizId: 'exam', studentId: 'student', disqualify }
+    }, res, next);
+    expect(next).not.toHaveBeenCalled();
+    expect(getActiveExamDraft).toHaveBeenCalledWith('exam', 'student');
+    expect(res.status).toHaveBeenCalledWith(409);
+    expect(execute).not.toHaveBeenCalled();
+    expect(deleteDraft).not.toHaveBeenCalled();
+  });
+
   it('ResultController.reportViolation persists draft tabSwitchCount and broadcasts deduplicated alert', async () => {
     const saveDraft = jest.fn().mockResolvedValue({ id: 'd-1' });
     const controller = new ResultController({

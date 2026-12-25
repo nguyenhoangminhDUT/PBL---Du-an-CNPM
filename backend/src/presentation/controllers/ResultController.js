@@ -63,35 +63,29 @@ class ResultController {
         return res.status(403).json({ success: false, message: 'Bạn không có quyền cưỡng chế thu bài đối với đề thi này.' });
       }
 
-      // Đọc bản nháp hiện tại của thí sinh trên máy chủ (đảm bảo thu được bài ngay cả khi thí sinh đã tắt tab/rớt mạng)
-      const draft = typeof this.resultRepository.getDraft === 'function'
-        ? await this.resultRepository.getDraft(quizId, studentId).catch(() => null)
-        : null;
-
-      let existingAttempt = typeof this.resultRepository.findStudentAttempt === 'function'
-        ? await this.resultRepository.findStudentAttempt(quizId, studentId).catch(() => null)
-        : null;
-
-      let finalResultId = existingAttempt?.id || null;
-      if (!existingAttempt) {
-        const qCount = Array.isArray(quiz.questions) ? quiz.questions.length : 0;
-        const draftAnswers = Array.isArray(draft?.answers) && draft.answers.length === qCount
-          ? draft.answers
-          : (quiz.questions || []).map(q => {
-              if (q.questionType === 'multiple_choice') return [];
-              if (q.questionType === 'fill_blank' || q.questionType === 'short_answer') return '';
-              return -1;
-            });
-
-        const submitted = await this.submitQuizUseCase.execute({
-          quizId,
-          currentUser: { id: studentId, role: 'student', status: 'active' },
-          answers: draftAnswers,
-          timeTaken: Number(draft?.elapsed_seconds ?? draft?.elapsedSeconds) || 0,
-          tabSwitchCount: Number(draft?.tab_switch_count ?? draft?.tabSwitchCount) || 0
+      // Phiên có thể đã hết hạn hoặc đã nộp trong lúc giám thị xác nhận.
+      const draft = await this.resultRepository.getActiveExamDraft(quizId, studentId);
+      if (!draft) {
+        return res.status(409).json({
+          success: false,
+          message: 'Phiên thi không còn hoạt động hoặc thí sinh đã nộp bài. Vui lòng làm mới danh sách.'
         });
-        finalResultId = submitted.id || submitted._id;
       }
+      if (!Array.isArray(draft.answers) || draft.answers.length !== quiz.questions?.length) {
+        return res.status(409).json({
+          success: false,
+          message: 'Bản nháp chưa đồng bộ đủ số câu. Vui lòng chờ thí sinh đồng bộ lại trước khi thu bài.'
+        });
+      }
+
+      const submitted = await this.submitQuizUseCase.execute({
+        quizId,
+        currentUser: { id: studentId, role: 'student', status: 'active' },
+        answers: draft.answers,
+        timeTaken: Number(draft.elapsed_seconds) || 0,
+        tabSwitchCount: Number(draft.tab_switch_count) || 0
+      });
+      const finalResultId = submitted.id || submitted._id;
 
       const cleanReason = (reason && String(reason).trim().length >= 5)
         ? String(reason).trim()
@@ -370,9 +364,7 @@ class ResultController {
       const teacherFilterId = req.user.role === 'admin' ? null : req.user.id;
       const [results, liveSessions, dbViolations] = await Promise.all([
         this.getTeacherSubmissionsUseCase.execute(req.user, { limit }),
-        typeof this.resultRepository.findActiveExamDrafts === 'function'
-          ? this.resultRepository.findActiveExamDrafts(teacherFilterId, { withinMinutes: 60 }).catch(() => [])
-          : Promise.resolve([]),
+        this.resultRepository.findActiveExamDrafts(teacherFilterId),
         typeof this.resultRepository.findRecentViolations === 'function'
           ? this.resultRepository.findRecentViolations(teacherFilterId, { limit: 25 }).catch(() => [])
           : Promise.resolve([])
@@ -389,7 +381,9 @@ class ResultController {
         : null;
 
       const mergedViolations = [...dbViolations];
+      const since = Date.now() - 24 * 60 * 60 * 1000;
       for (const m of memAlerts) {
+        if (!(Date.parse(m.timestamp) >= since)) continue;
         if (allowedQuizIds && !allowedQuizIds.has(String(m.quizId))) continue;
         const exists = mergedViolations.some(v =>
           String(v.studentId) === String(m.studentId) &&

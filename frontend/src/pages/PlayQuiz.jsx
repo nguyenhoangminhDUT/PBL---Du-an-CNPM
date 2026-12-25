@@ -146,6 +146,8 @@ export default function PlayQuiz() {
 
   // Danh sách câu hỏi hiển thị sau khi áp dụng đảo thứ tự (Shuffle)
   const [displayQuestions, setDisplayQuestions] = useState([])
+  const [restoredQuizId, setRestoredQuizId] = useState(null)
+  const draftRequest = useRef(0)
 
   // State bài làm
   const [currentIdx, setCurrentIdx] = useState(0)
@@ -375,8 +377,11 @@ export default function PlayQuiz() {
     setCurrentIdx(initIdx)
 
     // 2. Đồng bộ khôi phục bản nháp từ Server (Server-Side Draft Persistence — hỗ trợ cả snake_case từ PostgreSQL)
-    api.get(`/results/draft/${id}`)
+    const request = ++draftRequest.current
+    setRestoredQuizId(null)
+    api.get(`/results/draft/${id}`, { timeout: 10000 })
       .then(res => {
+        if (request !== draftRequest.current) return
         if (res.data?.success && res.data.draft) {
           const sDraft = res.data.draft
           const serverIdx = sDraft.current_idx ?? sDraft.currentIdx
@@ -409,7 +414,10 @@ export default function PlayQuiz() {
         }
       })
       .catch(() => {
-        // Fallback im lặng nếu không có bản nháp trên server
+        // Dùng bản nháp cục bộ khi mất kết nối.
+      })
+      .finally(() => {
+        if (request === draftRequest.current) setRestoredQuizId(id)
       })
   }, [id, user?.id])
 
@@ -1028,33 +1036,37 @@ export default function PlayQuiz() {
     }
   }, [answers, flags, currentIdx, id, user?.id, quiz, loading, submitting, quizLocked, scheduledMessage, alreadySubmittedInfo])
 
-  // Cơ chế chống mất bài thi (Heartbeat & Draft Persistence định kỳ 15 giây)
+  // Lưu sau khi ngừng chỉnh sửa 3 giây, đồng thời duy trì tín hiệu mỗi 15 giây
+  // kể cả khi thí sinh chuyển câu liên tục. Chờ khôi phục xong mới gửi bản nháp.
+  const canSyncDraft = restoredQuizId === id && String(quiz?.id || quiz?._id) === id &&
+    displayQuestions.length > 0 && !loading && !error && !submitting && !quizLocked &&
+    !scheduledMessage && !alreadySubmittedInfo
+  const draftSnapshot = useRef(null)
+  const sendHeartbeat = useCallback(() => {
+    if (!draftSnapshot.current || isSubmittingRef.current) return
+    const currentElapsed = elapsedOffsetRef.current + Math.max(0, Math.round((Date.now() - sessionStartRef.current) / 1000))
+    api.post('/results/draft', {
+      quizId: id,
+      ...draftSnapshot.current,
+      elapsedSeconds: currentElapsed,
+      tabSwitchCount: tabSwitchCountRef.current
+    }).catch(() => {
+      // Lần đồng bộ tiếp theo sẽ gửi lại bản mới nhất.
+    })
+  }, [id])
+
   useEffect(() => {
-    if (!quiz || loading || submitting || quizLocked || scheduledMessage || alreadySubmittedInfo) return
+    if (!canSyncDraft) return
+    draftSnapshot.current = { answers, flags, currentIdx }
+    const timer = setTimeout(sendHeartbeat, 3000)
+    return () => clearTimeout(timer)
+  }, [canSyncDraft, answers, flags, currentIdx, tabSwitchCount, sendHeartbeat])
 
-    const sendHeartbeat = () => {
-      const currentElapsed = elapsedOffsetRef.current + Math.max(0, Math.round((Date.now() - sessionStartRef.current) / 1000))
-      api.post('/results/draft', {
-        quizId: id,
-        answers,
-        flags,
-        currentIdx,
-        elapsedSeconds: currentElapsed,
-        tabSwitchCount: tabSwitchCountRef.current
-      }).catch(() => {
-        // Fallback im lặng khi mất kết nối mạng tạm thời
-      })
-    }
-
-    // Gửi ngay 1 lần sau 3 giây và lặp lại mỗi 15 giây
-    const initialTimer = setTimeout(sendHeartbeat, 3000)
-    const intervalTimer = setInterval(sendHeartbeat, 15000)
-
-    return () => {
-      clearTimeout(initialTimer)
-      clearInterval(intervalTimer)
-    }
-  }, [id, answers, flags, currentIdx, tabSwitchCount, quiz, loading, submitting, quizLocked, scheduledMessage, alreadySubmittedInfo])
+  useEffect(() => {
+    if (!canSyncDraft) return
+    const timer = setInterval(sendHeartbeat, 15000)
+    return () => clearInterval(timer)
+  }, [canSyncDraft, sendHeartbeat])
 
   // Thống kê số câu theo độ khó & danh sách chương có trong bộ đề ôn tập
   const practiceMeta = useMemo(() => {

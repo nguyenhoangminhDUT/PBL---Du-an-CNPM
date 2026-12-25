@@ -336,8 +336,7 @@ describe('University Academic Integrity & Real-World Exam Business Rules', () =>
       invalidateResultUseCase: mockInvalidate,
       quizRepository: { findById: jest.fn().mockResolvedValue(exam) },
       resultRepository: {
-        getDraft: jest.fn().mockResolvedValue({ answers: [0, 1], elapsed_seconds: 120, tab_switch_count: 3 }),
-        findStudentAttempt: jest.fn().mockResolvedValue(null),
+        getActiveExamDraft: jest.fn().mockResolvedValue({ answers: [0, 1], elapsed_seconds: 120, tab_switch_count: 3 }),
         deleteDraft: mockDeleteDraft
       }
     });
