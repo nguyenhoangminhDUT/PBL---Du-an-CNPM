@@ -1,8 +1,11 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import api from '../api'
 import Breadcrumbs from '../components/Breadcrumbs'
 import { Tabs } from '../components/ui'
+import {
+  answerKeywords, compactChoices, keywordText, selectedAnswers, validateQuizQuestion, validateQuizSettings
+} from '../utils/quizValidation'
 import {
   Plus,
   Trash2,
@@ -12,21 +15,15 @@ import {
   CheckCircle2,
   ArrowRight,
   ArrowLeft,
-  BookOpen,
-  Settings,
-  Eye,
   Sliders,
-  HelpCircle,
   FileText,
   AlertCircle,
-  Clock,
   Layers,
   Upload,
   FileUp,
   Database,
   Shuffle,
   KeyRound,
-  Calendar,
   Search,
   Check,
   ShieldAlert,
@@ -55,7 +52,7 @@ const STARTER_TEMPLATES = [
   }
 ]
 
-const createEmptyQuestion = (order = 1) => ({
+const createEmptyQuestion = () => ({
   _id: Math.random().toString(36).slice(2),
   question: '',
   questionType: 'single_choice', // 'single_choice' | 'multiple_choice' | 'true_false' | 'fill_blank' | 'short_answer'
@@ -67,6 +64,105 @@ const createEmptyQuestion = (order = 1) => ({
   explanation: '',
   timeLimitSeconds: 30
 })
+
+function editableOptions(q) {
+  const options = (q.options || []).map(o => typeof o === 'string' ? o : o?.text || o?.optionText || '')
+  if (q.questionType === 'true_false') return ['Đúng', 'Sai']
+  while (options.length < 4) options.push('')
+  return options
+}
+
+function inputProps(field, errors, classes = '') {
+  const invalid = Boolean(errors[field])
+  return {
+    id: `quiz-${field}`,
+    'aria-invalid': invalid || undefined,
+    'aria-describedby': invalid ? `quiz-${field}-error` : undefined,
+    className: `input ${classes} ${invalid ? '!border-red-500 focus:!ring-red-500/25 focus-visible:!outline-red-600 dark:!border-red-400 dark:focus-visible:!outline-red-400' : ''}`
+  }
+}
+
+function FieldError({ field, errors }) {
+  if (!errors[field]) return null
+  return (
+    <p id={`quiz-${field}-error`} className="mt-1.5 flex items-start gap-1.5 text-sm font-medium text-red-700 dark:text-red-300">
+      <AlertCircle size={16} aria-hidden="true" className="mt-0.5 shrink-0" />
+      {errors[field]}
+    </p>
+  )
+}
+
+function ChoiceOptions({ question, errors, update }) {
+  const multiple = question.questionType === 'multiple_choice'
+  const selected = selectedAnswers(question)
+  const selectedButton = multiple ? 'border-purple-500 bg-purple-600 text-white' : 'border-brand-500 bg-brand-600 text-white'
+  const unselectedButton = errors.selection
+    ? 'border-red-500 text-red-700 dark:text-red-300'
+    : 'border-slate-300 text-slate-600 hover:border-brand-400 dark:border-white/25 dark:text-white/70'
+  const selectedInput = multiple
+    ? 'border-purple-500/60 bg-purple-50/40 dark:bg-purple-500/5'
+    : 'border-brand-500/60 bg-brand-50/40 dark:bg-brand-500/5'
+  const select = index => {
+    if (!multiple) {
+      update({ correctAnswer: index, correctAnswers: [index] })
+      return
+    }
+    const correctAnswers = selected.includes(index) ? selected.filter(i => i !== index) : [...selected, index]
+    update({ correctAnswers })
+  }
+
+  return (
+    <fieldset className="min-w-0">
+      <legend className="label">
+        Các phương án trả lời *
+        <span className="ml-1 text-xs font-normal text-slate-600 dark:text-slate-300">
+          {multiple ? 'Tích các ô vuông để chọn đáp án đúng.' : 'Bấm nút tròn để chọn đáp án đúng.'}
+        </span>
+      </legend>
+      <FieldError field="selection" errors={errors} />
+      <div className="mt-2 space-y-3">
+        {question.options.map((option, index) => {
+          const field = `option-${index}`
+          const letter = String.fromCharCode(65 + index)
+          const correct = selected.includes(index)
+          return (
+            <div key={field}>
+              <div className="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  id={index === 0 ? 'quiz-selection' : undefined}
+                  aria-pressed={correct}
+                  aria-label={`Chọn phương án ${letter} làm đáp án đúng`}
+                  aria-invalid={errors.selection ? true : undefined}
+                  aria-describedby={errors.selection ? 'quiz-selection-error' : undefined}
+                  onClick={() => select(index)}
+                  className={`h-8 w-8 shrink-0 border text-xs font-bold transition-colors focus-visible:ring-2 focus-visible:ring-brand-500 ${
+                    multiple ? 'rounded-lg' : 'rounded-full'
+                  } ${correct ? selectedButton : unselectedButton}`}
+                >
+                  {multiple && correct ? '✓' : letter}
+                </button>
+                <input
+                  {...inputProps(field, errors, `min-w-0 text-sm py-2.5 ${correct && !errors[field] ? selectedInput : ''}`)}
+                  type="text"
+                  aria-label={`Phương án ${letter}`}
+                  placeholder={`Phương án ${letter}`}
+                  value={option}
+                  onChange={e => {
+                    const options = [...question.options]
+                    options[index] = e.target.value
+                    update({ options })
+                  }}
+                />
+              </div>
+              <div className="ml-10"><FieldError field={field} errors={errors} /></div>
+            </div>
+          )
+        })}
+      </div>
+    </fieldset>
+  )
+}
 
 export default function CreateQuiz() {
   const navigate = useNavigate()
@@ -96,7 +192,7 @@ export default function CreateQuiz() {
   })
 
   // Questions List
-  const [questions, setQuestions] = useState([createEmptyQuestion(1)])
+  const [questions, setQuestions] = useState([createEmptyQuestion()])
   const [activeQIndex, setActiveQIndex] = useState(0) // Dùng cho Two-Panel Selector
 
   // AI Generator state (Responsive Disclosure & RAG Document Upload)
@@ -106,7 +202,6 @@ export default function CreateQuiz() {
   const [aiCount, setAiCount] = useState(5)
   const [aiLoading, setAiLoading] = useState(false)
   const [aiError, setAiError] = useState('')
-  const [aiSuccess, setAiSuccess] = useState('')
 
   // State cho RAG Upload tài liệu (PDF Slide / Bài giảng)
   const [docFile, setDocFile] = useState(null)
@@ -143,6 +238,16 @@ export default function CreateQuiz() {
   const [showAdvancedOptions, setShowAdvancedOptions] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
+  const [checkSettings, setCheckSettings] = useState(false)
+  const [checkQuestions, setCheckQuestions] = useState(false)
+  const [incompleteDates, setIncompleteDates] = useState({})
+  const [focusRequest, setFocusRequest] = useState(null)
+
+  const checkDateInput = event => {
+    const { name, validity } = event.currentTarget
+    const incomplete = validity.badInput
+    setIncompleteDates(prev => prev[name] === incomplete ? prev : { ...prev, [name]: incomplete })
+  }
 
   const setMet = (field, val) => setMeta(prev => ({ ...prev, [field]: val }))
 
@@ -174,21 +279,23 @@ export default function CreateQuiz() {
           }))
         }
         if (cloneData.questions && cloneData.questions.length > 0) {
-          setQuestions(cloneData.questions.map((q, idx) => ({
+          setQuestions(cloneData.questions.map(q => ({
             _id: Math.random().toString(36).slice(2),
             question: q.questionText || q.question || '',
             questionType: q.questionType || 'single_choice',
-            options: q.options ? q.options.map(o => typeof o === 'string' ? o : o.text || o.optionText) : ['', '', '', ''],
+            options: editableOptions(q),
             correctAnswer: q.correctAnswer || 0,
             correctAnswers: q.correctAnswers || [0],
-            fillBlankKeywords: q.fillBlankKeywords || '',
+            fillBlankKeywords: keywordText(q),
             shortAnswerRubric: q.shortAnswerRubric || 'Độ chính xác khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%)',
             explanation: q.explanation || '',
             timeLimitSeconds: q.timeLimitSeconds || 30
           })))
         }
       }
-    } catch (_) {}
+    } catch {
+      // Nếu dữ liệu nhân bản bị lỗi, vẫn cho phép soạn đề mới.
+    }
   }, [])
 
   useEffect(() => {
@@ -220,7 +327,7 @@ export default function CreateQuiz() {
   }
 
   const addQuestion = () => {
-    const newQ = createEmptyQuestion(questions.length + 1)
+    const newQ = createEmptyQuestion()
     setQuestions(prev => [...prev, newQ])
     setActiveQIndex(questions.length)
   }
@@ -252,7 +359,6 @@ export default function CreateQuiz() {
   const generateAI = async () => {
     setAiLoading(true)
     setAiError('')
-    setAiSuccess('')
 
     try {
       let generated = []
@@ -278,8 +384,8 @@ export default function CreateQuiz() {
 
         generated = (res.data.questions || []).map(q => ({
           _id: Math.random().toString(36).slice(2),
-          question: q.question,
-          options: q.options || ['', '', '', ''],
+          question: q.question || q.questionText || '',
+          options: editableOptions(q),
           correctAnswer: Number.isInteger(q.correctAnswer) ? q.correctAnswer : 0,
           explanation: q.explanation || '',
           difficulty: q.difficulty || docDifficulty,
@@ -291,9 +397,6 @@ export default function CreateQuiz() {
           setMet('title', `Đề kiểm tra trắc nghiệm: ${cleanName}`)
         }
 
-        if (res.data.warning) {
-          setAiSuccess(res.data.warning)
-        }
       }
       // NHÁNH 2: SINH TỪ PROMPT / CHỦ ĐỀ HOẶC MA TRẬN
       else {
@@ -321,8 +424,8 @@ export default function CreateQuiz() {
           for (const res of responses) {
             const qs = (res.data.questions || []).map(q => ({
               _id: Math.random().toString(36).slice(2),
-              question: q.question,
-              options: q.options || ['', '', '', ''],
+              question: q.question || q.questionText || '',
+              options: editableOptions(q),
               correctAnswer: Number.isInteger(q.correctAnswer) ? q.correctAnswer : 0,
               explanation: q.explanation || '',
               difficulty: q.difficulty || 'medium',
@@ -339,8 +442,8 @@ export default function CreateQuiz() {
           })
           generated = (res.data.questions || []).map(q => ({
             _id: Math.random().toString(36).slice(2),
-            question: q.question,
-            options: q.options || ['', '', '', ''],
+            question: q.question || q.questionText || '',
+            options: editableOptions(q),
             correctAnswer: Number.isInteger(q.correctAnswer) ? q.correctAnswer : 0,
             explanation: q.explanation || '',
             difficulty: q.difficulty || meta.difficulty,
@@ -351,16 +454,15 @@ export default function CreateQuiz() {
         if (!meta.title) setMet('title', `Đề kiểm tra trắc nghiệm: ${aiTopic}`)
       }
 
+      if (!generated.length) {
+        setAiError('Chưa tạo được câu hỏi. Hãy kiểm tra nội dung đầu vào và thử lại.')
+        return
+      }
       setQuestions(prev => {
         const clean = prev.filter(q => q.question.trim().length > 0)
         return [...clean, ...generated]
       })
 
-      const successMsg = aiSourceMode === 'document'
-        ? `Đã trích xuất tài liệu "${docFile?.name}" và sinh thành công ${generated.length} câu hỏi bám sát giáo trình!`
-        : `Đã sinh tự động ${generated.length} câu hỏi ${useMatrix ? 'theo ma trận phân bổ ' : ''}thành công!`
-
-      setAiSuccess(successMsg)
       setShowAiModal(false)
       setActiveQIndex(0)
     } catch (e) {
@@ -380,10 +482,10 @@ export default function CreateQuiz() {
     const results = []
     let current = null
 
-    const optRegex = /^([A-Da-d])[\.\:\)]\s*(.*)$/
-    const ansRegex = /^(?:đáp án|câu trả lời đúng|answer|key)[\s\:\-]+([A-Da-d0-9])/i
-    const expRegex = /^(?:giải thích|lời giải|explanation)[\s\:\-]+(.*)/i
-    const qStartRegex = /^(?:câu\s*\d+[\.\:\-]?|\d+[\.\:\)])\s*(.*)/i
+    const optRegex = /^([A-Da-d])[.:)]\s*(.*)$/
+    const ansRegex = /^(?:đáp án|câu trả lời đúng|answer|key)[\s:-]+([A-Da-d0-9])/i
+    const expRegex = /^(?:giải thích|lời giải|explanation)[\s:-]+(.*)/i
+    const qStartRegex = /^(?:câu\s*\d+[.:-]?|\d+[.:)])\s*(.*)/i
 
     for (let rawLine of lines) {
       const line = rawLine.trim()
@@ -606,17 +708,13 @@ export default function CreateQuiz() {
       .filter(q => selectedBankIds.includes(q.id))
       .map(q => {
         const qText = (q.questionText || q.question || '').trim()
-        const rawOpts = Array.isArray(q.options) ? q.options : []
-        const cleanOpts = rawOpts.map(o => typeof o === 'string' ? o : (o.optionText || o.text || ''))
-        while (cleanOpts.length < 4) {
-          cleanOpts.push('')
-        }
         const correctIdx = Number(q.correctAnswerIndex ?? q.correctAnswer ?? 0)
         return {
           _id: Math.random().toString(36).slice(2),
           question: qText,
           questionType: q.questionType || 'single_choice',
-          options: cleanOpts,
+          options: editableOptions(q),
+          fillBlankKeywords: keywordText(q),
           correctAnswer: isNaN(correctIdx) ? 0 : correctIdx,
           correctAnswers: q.correctAnswers || [isNaN(correctIdx) ? 0 : correctIdx],
           explanation: q.explanation || '',
@@ -631,56 +729,70 @@ export default function CreateQuiz() {
         const clean = prev.filter(q => q.question && q.question.trim().length > 0)
         return [...clean, ...toAdd]
       })
-      if (!meta.title.trim()) {
-        setMet('title', `Đề kiểm tra từ Ngân hàng câu hỏi (${toAdd.length} câu)`)
-      }
+      const title = meta.title.trim() || `Đề kiểm tra từ Ngân hàng câu hỏi (${toAdd.length} câu)`
+      setMet('title', title)
       setActiveQIndex(0)
-      setCurrentStep(2)
+      goToStep(2, validateQuizSettings({ ...meta, title }, incompleteDates))
     }
     setShowBankModal(false)
   }
 
-  // Kiểm tra tính hợp lệ trước khi sang bước 3 hoặc lưu
-  const validateQuestions = () => {
-    for (let i = 0; i < questions.length; i++) {
-      const q = questions[i]
-      if (!q.question.trim()) {
-        setError(`Câu hỏi số ${i + 1} chưa có nội dung`)
-        setActiveQIndex(i)
+  // Nút tiếp tục và thanh bước dùng chung quy tắc. Chỉ hiện lỗi sau lần thử đi tiếp.
+  const settingsErrors = useMemo(() => validateQuizSettings(meta, incompleteDates), [meta, incompleteDates])
+  const questionErrors = useMemo(() => questions.map(validateQuizQuestion), [questions])
+  const metaErrors = checkSettings ? settingsErrors : {}
+  const activeErrors = checkQuestions ? questionErrors[activeQIndex] : {}
+  const invalidQuestionCount = checkQuestions ? questionErrors.filter(errors => Object.keys(errors).length).length : 0
+
+  // Đợi React mở đúng bước, câu hỏi và tùy chọn nâng cao trước khi chuyển con trỏ.
+  useLayoutEffect(() => {
+    if (!focusRequest) return
+    const target = document.getElementById(focusRequest.id)
+    target?.focus({ preventScroll: true })
+    target?.scrollIntoView({ block: 'center', behavior: 'instant' })
+  }, [focusRequest])
+
+  const focusError = errors => setFocusRequest({ id: `quiz-${Object.keys(errors)[0]}` })
+
+  const openQuestion = (index, showErrors = checkQuestions) => {
+    setActiveQIndex(index)
+    const errors = questionErrors[index]
+    if (showErrors && Object.keys(errors).length) {
+      if (errors.timeLimitSeconds) setShowAdvancedOptions(true)
+      focusError(errors)
+    }
+  }
+
+  const validateThrough = (step, settings = settingsErrors) => {
+    if (Object.keys(settings).length) {
+      setCheckSettings(true)
+      setCurrentStep(1)
+      focusError(settings)
+      return false
+    }
+    if (step >= 2) {
+      const index = questionErrors.findIndex(errors => Object.keys(errors).length)
+      if (index !== -1) {
+        setCheckQuestions(true)
+        setCurrentStep(2)
+        openQuestion(index, true)
         return false
       }
-      const type = q.questionType || 'single_choice'
-      if (type === 'single_choice' || type === 'multiple_choice') {
-        const validOpts = (q.options || []).filter(o => o.trim())
-        if (validOpts.length < 2) {
-          setError(`Câu hỏi số ${i + 1} cần có tối thiểu 2 phương án trả lời`)
-          setActiveQIndex(i)
-          return false
-        }
-      } else if (type === 'fill_blank') {
-        const kw = (q.fillBlankKeywords || (Array.isArray(q.correctAnswers) ? q.correctAnswers.join(',') : '')).trim()
-        if (!kw) {
-          setError(`Câu hỏi số ${i + 1} cần có ít nhất 1 từ khóa đáp án đúng để đối sánh`)
-          setActiveQIndex(i)
-          return false
-        }
-      }
     }
-    setError('')
     return true
+  }
+
+  const goToStep = (step, settings) => {
+    if (step === currentStep || saving) return
+    setError('')
+    if (step > currentStep && !validateThrough(step - 1, settings)) return
+    setCurrentStep(step)
+    setFocusRequest({ id: `quiz-step-${step}` })
   }
 
   // Lưu đề thi vào Database
   const submitQuiz = async () => {
-    if (!meta.title.trim()) {
-      setError('Tiêu đề đề thi không được để trống')
-      setCurrentStep(1)
-      return
-    }
-    if (!validateQuestions()) {
-      setCurrentStep(2)
-      return
-    }
+    if (!validateThrough(2)) return
 
     setSaving(true)
     setError('')
@@ -698,33 +810,27 @@ export default function CreateQuiz() {
         shuffleQuestions: Boolean(meta.shuffleQuestions),
         shuffleOptions: Boolean(meta.shuffleOptions),
         isAdaptive: Boolean(meta.isAdaptive),
-        minQuestions: Number(meta.minQuestions) || 8,
-        maxQuestions: Number(meta.maxQuestions) || 15,
+        minQuestions: meta.isAdaptive ? Number(meta.minQuestions) : 8,
+        maxQuestions: meta.isAdaptive ? Number(meta.maxQuestions) : 15,
         quizType: meta.quizType || 'exam',
         questions: questions.map(({ _id, ...q }) => {
           const type = q.questionType || 'single_choice'
           let opts = []
+          let correctAnswer = 0
           let correctAnswers = null
 
-          if (type === 'single_choice') {
-            opts = (q.options || []).filter(o => o.trim())
-            correctAnswers = [q.correctAnswer || 0]
-          } else if (type === 'multiple_choice') {
-            opts = (q.options || []).filter(o => o.trim())
-            correctAnswers = Array.isArray(q.correctAnswers) && q.correctAnswers.length > 0
-              ? q.correctAnswers
-              : [q.correctAnswer || 0]
+          if (type === 'single_choice' || type === 'multiple_choice') {
+            const choices = compactChoices(q)
+            opts = choices.options
+            correctAnswer = choices.correctAnswer
+            correctAnswers = choices.correctAnswers
           } else if (type === 'true_false') {
             opts = ['Đúng', 'Sai']
-            correctAnswers = [q.correctAnswer === 1 ? 1 : 0]
+            correctAnswer = q.correctAnswer === 1 ? 1 : 0
+            correctAnswers = [correctAnswer]
           } else if (type === 'fill_blank') {
-            opts = []
-            const kwList = typeof q.fillBlankKeywords === 'string'
-              ? q.fillBlankKeywords.split(/[,;\n]/).map(s => s.trim()).filter(Boolean)
-              : (Array.isArray(q.correctAnswers) ? q.correctAnswers : [])
-            correctAnswers = kwList
+            correctAnswers = answerKeywords(q)
           } else if (type === 'short_answer') {
-            opts = []
             correctAnswers = {
               rubric: q.shortAnswerRubric || q.correctAnswers?.rubric || 'Độ chính xác khái niệm (40%), Ví dụ minh họa (30%), Lập luận logic (30%)',
               sampleAnswer: q.explanation || ''
@@ -735,12 +841,12 @@ export default function CreateQuiz() {
             question: q.question.trim(),
             questionType: type,
             options: opts,
-            correctAnswer: type === 'true_false' ? (q.correctAnswer === 1 ? 1 : 0) : (q.correctAnswer || 0),
+            correctAnswer,
             correctAnswers,
             explanation: q.explanation || '',
             difficulty: q.difficulty || meta.difficulty,
             difficultyRating: Number(q.difficultyRating) || (q.difficulty === 'easy' ? 950 : (q.difficulty === 'hard' ? 1550 : 1200)),
-            timeLimitSeconds: q.timeLimitSeconds || 30
+            timeLimitSeconds: Number(q.timeLimitSeconds)
           }
         })
       }
@@ -748,7 +854,8 @@ export default function CreateQuiz() {
       await api.post('/quizzes', payload)
       navigate('/dashboard')
     } catch (e) {
-      setError(e.message || 'Lỗi khi tạo đề thi')
+      setError(e.message || 'Chưa thể xuất bản đề thi. Hãy thử lại.')
+      setFocusRequest({ id: 'quiz-publish-error' })
     } finally {
       setSaving(false)
     }
@@ -775,22 +882,22 @@ export default function CreateQuiz() {
         <Tabs label="Các bước tạo đề" className="relative mt-6 flex max-w-2xl items-center justify-between">
           <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-slate-200 dark:bg-white/10 -translate-y-1/2 z-0" />
           {[
-            { step: 1, label: 'Thông tin cơ bản', icon: FileText },
-            { step: 2, label: 'Soạn thảo câu hỏi', icon: Layers },
-            { step: 3, label: 'Xem trước & Xuất bản', icon: Eye }
-          ].map(({ step, label, icon: Icon }) => {
+            { step: 1, label: 'Thông tin cơ bản' },
+            { step: 2, label: 'Soạn thảo câu hỏi' },
+            { step: 3, label: 'Xem trước & Xuất bản' }
+          ].map(({ step, label }) => {
             const isActive = currentStep === step
             const isDone = currentStep > step
             return (
               <button
                 key={step}
+                id={`quiz-step-${step}`}
+                aria-label={label}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => {
-                  if (step < currentStep || validateQuestions()) setCurrentStep(step)
-                }}
+                onClick={() => goToStep(step)}
                 className={`relative z-10 flex items-center gap-2.5 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
                   isActive
                     ? 'bg-brand-600 text-white ring-4 ring-brand-500/20 shadow-lg'
@@ -811,16 +918,16 @@ export default function CreateQuiz() {
         </Tabs>
       </div>
 
-      {error && (
-        <div className="card text-red-600 dark:text-red-400 flex items-center gap-2 mb-6 border border-red-200 dark:border-red-500/30 bg-red-50 dark:bg-red-500/10">
-          <AlertCircle size={16} className="flex-shrink-0" />
-          <span>{error}</span>
-        </div>
-      )}
-
       {/* STEP 1: BASIC INFO & TEMPLATES */}
       {currentStep === 1 && (
-        <div className="space-y-6 max-w-3xl animate-fade-in">
+        <form
+          noValidate
+          onSubmit={event => {
+            event.preventDefault()
+            goToStep(2)
+          }}
+          className="space-y-6 max-w-3xl animate-fade-in"
+        >
           {/* Quick Bank Decoupling: Tạo đề nhanh từ Ngân hàng câu hỏi */}
           <div className="card p-5 border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 shadow-sm hover:border-emerald-500/60 transition-all">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -909,13 +1016,10 @@ export default function CreateQuiz() {
 
                 <button
                   type="button"
-                  onClick={() => setMeta(prev => ({
-                    ...prev,
-                    quizType: 'practice',
-                    accessCode: '',
-                    startTime: '',
-                    endTime: ''
-                  }))}
+                  onClick={() => {
+                    setIncompleteDates({})
+                    setMeta(prev => ({ ...prev, quizType: 'practice', accessCode: '', startTime: '', endTime: '' }))
+                  }}
                   className={`p-3.5 rounded-2xl border text-left transition-all flex items-start gap-3 ${
                     meta.quizType === 'practice'
                       ? 'border-brand-500 bg-brand-50/60 dark:bg-brand-500/10 ring-2 ring-brand-500/30'
@@ -940,20 +1044,22 @@ export default function CreateQuiz() {
             </div>
 
             <div>
-              <label className="label">Tiêu đề đề thi *</label>
+              <label htmlFor="quiz-title" className="label">Tiêu đề đề thi *</label>
               <input
                 type="text"
-                className="input"
+                {...inputProps('title', metaErrors)}
                 placeholder="Ví dụ: Kiểm tra Kiến trúc Phần mềm & Clean Architecture"
                 value={meta.title}
                 onChange={e => setMet('title', e.target.value)}
                 required
               />
+              <FieldError field="title" errors={metaErrors} />
             </div>
 
             <div>
-              <label className="label">Mô tả bài kiểm tra</label>
+              <label htmlFor="quiz-description" className="label">Mô tả bài kiểm tra</label>
               <textarea
+                id="quiz-description"
                 className="input resize-none text-sm"
                 rows={3}
                 placeholder="Mô tả phạm vi kiến thức, mục tiêu đánh giá hoặc lưu ý cho sinh viên…"
@@ -964,13 +1070,14 @@ export default function CreateQuiz() {
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
-                <label className="label">Môn học / Thể loại</label>
+                <label htmlFor="quiz-category" className="label">Môn học / Thể loại</label>
                 <input
                   type="text"
-                  className="input text-sm"
+                  {...inputProps('category', metaErrors, 'text-sm')}
                   value={meta.category}
                   onChange={e => setMet('category', e.target.value)}
                 />
+                <FieldError field="category" errors={metaErrors} />
               </div>
 
               <div>
@@ -1014,43 +1121,52 @@ export default function CreateQuiz() {
                 meta.quizType === 'practice' ? 'opacity-50' : ''
               }`}>
                 <div>
-                  <label className="label">Mã PIN phòng thi (Access Code)</label>
+                  <label htmlFor="quiz-accessCode" className="label">Mã PIN phòng thi (Access Code)</label>
                   <input
                     type="text"
-                    className="input text-sm font-mono uppercase tracking-wider"
+                    {...inputProps('accessCode', metaErrors, 'text-sm font-mono uppercase tracking-wider')}
                     placeholder="Ví dụ: DUT2026 (Để trống nếu thi tự do)"
                     value={meta.accessCode}
                     onChange={e => setMet('accessCode', e.target.value.toUpperCase())}
                     disabled={meta.quizType === 'practice'}
                   />
+                  <FieldError field="accessCode" errors={metaErrors} />
                   <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                     Thí sinh phải nhập đúng mã PIN này mới được phát đề.
                   </p>
                 </div>
 
                 <div>
-                  <label className="label">Thời gian mở đề (Start Time)</label>
+                  <label htmlFor="quiz-startTime" className="label">Thời gian mở đề (Start Time)</label>
                   <input
                     type="datetime-local"
-                    className="input text-sm"
+                    {...inputProps('startTime', metaErrors, 'text-sm')}
+                    name="startTime"
+                    onInput={checkDateInput}
+                    onBlur={checkDateInput}
                     value={meta.startTime}
                     onChange={e => setMet('startTime', e.target.value)}
                     disabled={meta.quizType === 'practice'}
                   />
+                  <FieldError field="startTime" errors={metaErrors} />
                   <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                     Hệ thống sẽ khóa đề trước thời điểm này.
                   </p>
                 </div>
 
                 <div>
-                  <label className="label">Thời gian đóng đề (End Time)</label>
+                  <label htmlFor="quiz-endTime" className="label">Thời gian đóng đề (End Time)</label>
                   <input
                     type="datetime-local"
-                    className="input text-sm"
+                    {...inputProps('endTime', metaErrors, 'text-sm')}
+                    name="endTime"
+                    onInput={checkDateInput}
+                    onBlur={checkDateInput}
                     value={meta.endTime}
                     onChange={e => setMet('endTime', e.target.value)}
                     disabled={meta.quizType === 'practice'}
                   />
+                  <FieldError field="endTime" errors={metaErrors} />
                   <p className="text-[11px] text-slate-500 dark:text-white/40 mt-1">
                     Hệ thống sẽ khóa đề sau thời điểm này.
                   </p>
@@ -1092,8 +1208,9 @@ export default function CreateQuiz() {
 
               {/* Chế độ Trắc nghiệm Thích ứng (CAT - Computerized Adaptive Testing) */}
               <div className="p-4 rounded-xl border border-brand-500/30 bg-brand-50/60 dark:bg-brand-950/20 transition-all">
-                <label className="flex items-start gap-3 cursor-pointer">
+                <div className="flex items-start gap-3">
                   <input
+                    id="quiz-adaptive"
                     type="checkbox"
                     checked={meta.isAdaptive}
                     onChange={e => setMet('isAdaptive', e.target.checked)}
@@ -1102,9 +1219,9 @@ export default function CreateQuiz() {
                   <div className="flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <Sparkles size={14} className="text-brand-500 animate-pulse" />
-                      <span className="text-xs font-bold text-slate-900 dark:text-white">
+                      <label htmlFor="quiz-adaptive" className="cursor-pointer text-xs font-bold text-slate-900 dark:text-white">
                         Chế độ Trắc nghiệm Thích ứng (Computerized Adaptive Testing - CAT)
-                      </span>
+                      </label>
                       <span className="px-2 py-0.5 text-[10px] font-bold rounded-full bg-brand-500/15 text-brand-600 dark:text-brand-400">
                         Thuật toán Elo-IRT
                       </span>
@@ -1116,55 +1233,59 @@ export default function CreateQuiz() {
                     {meta.isAdaptive && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3 pt-3 border-t border-brand-500/20">
                         <div>
-                          <label className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối thiểu (Min Questions)</label>
+                          <label htmlFor="quiz-minQuestions" className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối thiểu (Min Questions)</label>
                           <input
                             type="number"
                             min={3}
                             max={30}
+                            required
                             value={meta.minQuestions}
-                            onChange={e => setMet('minQuestions', Number(e.target.value) || 8)}
-                            className="input text-xs mt-1 w-full"
+                            onChange={e => setMet('minQuestions', e.target.value)}
+                            {...inputProps('minQuestions', metaErrors, 'text-xs mt-1 w-full')}
                           />
+                          <FieldError field="minQuestions" errors={metaErrors} />
                           <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Số câu làm trước khi hệ thống bắt đầu xét độ hội tụ.</p>
                         </div>
                         <div>
-                          <label className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối đa (Max Questions)</label>
+                          <label htmlFor="quiz-maxQuestions" className="text-[11px] font-semibold text-slate-700 dark:text-white/80">Số câu tối đa (Max Questions)</label>
                           <input
                             type="number"
                             min={5}
                             max={50}
+                            required
                             value={meta.maxQuestions}
-                            onChange={e => setMet('maxQuestions', Number(e.target.value) || 15)}
-                            className="input text-xs mt-1 w-full"
+                            onChange={e => setMet('maxQuestions', e.target.value)}
+                            {...inputProps('maxQuestions', metaErrors, 'text-xs mt-1 w-full')}
                           />
+                          <FieldError field="maxQuestions" errors={metaErrors} />
                           <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5">Trần số câu hỏi tối đa của bài thi.</p>
                         </div>
                       </div>
                     )}
                   </div>
-                </label>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="flex justify-end pt-2">
+          <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+            {Object.keys(metaErrors).length > 0 && (
+              <p role="alert" className="mr-auto text-sm font-medium text-red-700 dark:text-red-300">
+                Còn {Object.keys(metaErrors).length} mục cần sửa.{' '}
+                <button type="button" className="underline underline-offset-2" onClick={() => focusError(metaErrors)}>
+                  Đến lỗi đầu tiên
+                </button>
+              </p>
+            )}
             <button
-              type="button"
-              onClick={() => {
-                if (!meta.title.trim()) {
-                  setError('Vui lòng nhập tiêu đề đề thi')
-                  return
-                }
-                setError('')
-                setCurrentStep(2)
-              }}
+              type="submit"
               className="btn-primary flex items-center gap-2"
             >
               <span>Tiếp tục soạn câu hỏi</span>
               <ArrowRight size={16} />
             </button>
           </div>
-        </div>
+        </form>
       )}
 
       {/* STEP 2: TWO-PANEL SELECTOR FOR QUESTIONS EDITING */}
@@ -1240,7 +1361,7 @@ export default function CreateQuiz() {
                   return (
                     <div
                       key={q._id}
-                      onClick={() => setActiveQIndex(idx)}
+                      onClick={() => openQuestion(idx)}
                       className={`p-3 rounded-xl border cursor-pointer transition-all flex items-start gap-2.5 group ${
                         isActive
                           ? 'border-brand-500 bg-brand-50 dark:bg-brand-500/15 shadow-sm'
@@ -1253,18 +1374,28 @@ export default function CreateQuiz() {
                         {idx + 1}
                       </span>
 
-                      <div className="flex-1 min-w-0">
-                        <p className={`text-xs truncate ${isActive ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-700 dark:text-white/60'}`}>
+                      <button
+                        type="button"
+                        className="flex-1 min-w-0 text-left"
+                        aria-current={isActive ? 'true' : undefined}
+                        aria-label={`Câu ${idx + 1}${checkQuestions && Object.keys(questionErrors[idx]).length ? ', cần sửa' : ''}`}
+                      >
+                        <span className={`block text-xs truncate ${isActive ? 'text-slate-900 dark:text-white font-semibold' : 'text-slate-700 dark:text-white/60'}`}>
                           {q.question.trim() || 'Câu hỏi chưa đặt tiêu đề…'}
-                        </p>
-                        <p className="text-[10px] text-slate-500 dark:text-white/40 mt-0.5 font-medium">
+                        </span>
+                        <span className="block text-[10px] text-slate-500 dark:text-white/40 mt-0.5 font-medium">
                           {q.questionType === 'multiple_choice' ? 'Nhiều đáp án'
                             : q.questionType === 'true_false' ? (q.correctAnswer === 1 ? 'Đáp án: Sai' : 'Đáp án: Đúng')
                             : q.questionType === 'fill_blank' ? 'Điền khuyết'
                             : q.questionType === 'short_answer' ? 'Tự luận AI'
                             : `Đáp án: ${String.fromCharCode(65 + (q.correctAnswer || 0))}`}
-                        </p>
-                      </div>
+                        </span>
+                        {checkQuestions && Object.keys(questionErrors[idx]).length > 0 && (
+                          <span className="mt-1 flex items-center gap-1 text-xs font-medium text-red-700 dark:text-red-300">
+                            <AlertCircle size={13} aria-hidden="true" /> Cần sửa
+                          </span>
+                        )}
+                      </button>
 
                       {/* HOVER TOOLS: Duplicate & Remove actions on question item */}
                       <div className="flex items-center gap-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
@@ -1302,7 +1433,7 @@ export default function CreateQuiz() {
             </div>
 
             {/* PANEL 2: Active Question Detail Editor (Center Stage Inspector) */}
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-8 min-w-0">
               <div className="card space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-white/10">
                   <div className="flex items-center gap-2">
@@ -1329,30 +1460,26 @@ export default function CreateQuiz() {
                 {/* Question Type & Difficulty Selector */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="label">Dạng câu hỏi (Polymorphic Question Type)</label>
+                    <label htmlFor="quiz-question-type" className="label">Dạng câu hỏi (Polymorphic Question Type)</label>
                     <select
                       className="input text-sm font-medium cursor-pointer"
+                      id="quiz-question-type"
                       value={activeQuestion.questionType || 'single_choice'}
                       onChange={e => {
                         const nextType = e.target.value
-                        let updates = { questionType: nextType }
+                        const updates = { questionType: nextType }
                         if (nextType === 'true_false') {
                           updates.options = ['Đúng', 'Sai']
                           updates.correctAnswer = 0
                           updates.correctAnswers = [0]
-                        } else if (nextType === 'single_choice') {
-                          if (!activeQuestion.options || activeQuestion.options.length < 4) {
+                        } else if (nextType === 'fill_blank') {
+                          updates.fillBlankKeywords = activeQuestion.fillBlankKeywords ?? ''
+                        } else if (nextType === 'single_choice' || nextType === 'multiple_choice') {
+                          if (activeQuestion.questionType === 'true_false' || !activeQuestion.options?.length) {
                             updates.options = ['', '', '', '']
                           }
-                          updates.correctAnswer = 0
-                          updates.correctAnswers = [0]
-                        } else if (nextType === 'multiple_choice') {
-                          if (!activeQuestion.options || activeQuestion.options.length < 4) {
-                            updates.options = ['', '', '', '']
-                          }
-                          updates.correctAnswers = Array.isArray(activeQuestion.correctAnswers) && activeQuestion.correctAnswers.length > 0
-                            ? activeQuestion.correctAnswers
-                            : [0]
+                          updates.correctAnswer = activeQuestion.correctAnswer ?? 0
+                          updates.correctAnswers = [updates.correctAnswer]
                         }
                         updateCurrentQuestion(updates)
                       }}
@@ -1379,29 +1506,33 @@ export default function CreateQuiz() {
                 </div>
 
                 <div>
-                  <label className="label">Nội dung câu hỏi *</label>
+                  <label htmlFor="quiz-question" className="label">Nội dung câu hỏi *</label>
                   <textarea
-                    className="input resize-none text-sm"
+                    {...inputProps('question', activeErrors, 'resize-none text-sm')}
                     rows={3}
                     placeholder="Nhập nội dung câu hỏi…"
+                    required
                     value={activeQuestion.question}
                     onChange={e => updateCurrentQuestion({ question: e.target.value })}
                   />
+                  <FieldError field="question" errors={activeErrors} />
                 </div>
 
                 {/* POLYMORPHIC OPTIONS / ANSWER EDITOR */}
                 {activeQuestion.questionType === 'fill_blank' ? (
                   <div className="space-y-3 p-4 rounded-xl bg-amber-50/50 dark:bg-amber-500/5 border border-amber-200 dark:border-amber-500/20">
-                    <label className="label text-amber-900 dark:text-amber-300">
+                    <label htmlFor="quiz-keywords" className="label text-amber-900 dark:text-amber-300">
                       Từ khóa đáp án đúng được chấp nhận *
                     </label>
                     <input
                       type="text"
-                      className="input text-sm"
+                      {...inputProps('keywords', activeErrors, 'text-sm')}
                       placeholder="Ví dụ: encapsulation, đóng gói, tính đóng gói (phân cách bởi dấu phẩy)"
-                      value={activeQuestion.fillBlankKeywords || (Array.isArray(activeQuestion.correctAnswers) ? activeQuestion.correctAnswers.join(', ') : '')}
+                      required
+                      value={keywordText(activeQuestion)}
                       onChange={e => updateCurrentQuestion({ fillBlankKeywords: e.target.value })}
                     />
+                    <FieldError field="keywords" errors={activeErrors} />
                     <p className="text-[11px] text-slate-500 dark:text-white/40">
                       Khi chấm bài, hệ thống sẽ tự động so khớp không phân biệt chữ hoa, chữ thường với danh sách từ khóa này.
                     </p>
@@ -1459,92 +1590,8 @@ export default function CreateQuiz() {
                       </button>
                     </div>
                   </div>
-                ) : activeQuestion.questionType === 'multiple_choice' ? (
-                  <div>
-                    <label className="label">
-                      Các phương án trả lời <span className="text-purple-600 dark:text-purple-400 font-normal">(tích chọn vào các ô vuông để đánh dấu các đáp án đúng)</span>
-                    </label>
-
-                    <div className="space-y-3">
-                      {activeQuestion.options.map((opt, oi) => {
-                        const curCorrects = Array.isArray(activeQuestion.correctAnswers) ? activeQuestion.correctAnswers : [activeQuestion.correctAnswer || 0]
-                        const isCorrect = curCorrects.includes(oi)
-                        return (
-                          <div key={oi} className="flex items-center gap-2.5">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                const nextCorrects = isCorrect
-                                  ? curCorrects.filter(c => c !== oi)
-                                  : [...curCorrects, oi]
-                                updateCurrentQuestion({ correctAnswers: nextCorrects })
-                              }}
-                              className={`w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-bold font-mono transition-all flex-shrink-0 ${
-                                isCorrect
-                                  ? 'border-purple-500 bg-purple-600 text-white shadow'
-                                  : 'border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 hover:border-purple-400 hover:text-slate-900 dark:hover:text-white'
-                              }`}
-                              title="Tích chọn làm đáp án đúng"
-                            >
-                              {isCorrect ? '✓' : String.fromCharCode(65 + oi)}
-                            </button>
-
-                            <input
-                              type="text"
-                              className={`input text-sm py-2.5 ${isCorrect ? 'border-purple-500/60 bg-purple-50/40 dark:bg-purple-500/5' : ''}`}
-                              placeholder={`Phương án ${String.fromCharCode(65 + oi)}`}
-                              value={opt}
-                              onChange={e => {
-                                const opts = [...activeQuestion.options]
-                                opts[oi] = e.target.value
-                                updateCurrentQuestion({ options: opts })
-                              }}
-                            />
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
                 ) : (
-                  <div>
-                    <label className="label">
-                      Các phương án trả lời <span className="text-slate-500 dark:text-white/40 font-normal">(bấm chọn nút tròn để đánh dấu đáp án đúng)</span>
-                    </label>
-
-                    <div className="space-y-3">
-                      {activeQuestion.options.map((opt, oi) => {
-                        const isCorrect = activeQuestion.correctAnswer === oi
-                        return (
-                          <div key={oi} className="flex items-center gap-2.5">
-                            <button
-                              type="button"
-                              onClick={() => updateCurrentQuestion({ correctAnswer: oi, correctAnswers: [oi] })}
-                              className={`w-7 h-7 rounded-xl border flex items-center justify-center text-xs font-bold font-mono transition-all flex-shrink-0 ${
-                                isCorrect
-                                  ? 'border-brand-500 bg-brand-600 text-white shadow'
-                                  : 'border-slate-300 dark:border-white/15 bg-slate-100 dark:bg-white/5 text-slate-500 dark:text-white/40 hover:border-brand-400 hover:text-slate-900 dark:hover:text-white'
-                              }`}
-                              title="Chọn làm đáp án đúng"
-                            >
-                              {String.fromCharCode(65 + oi)}
-                            </button>
-
-                            <input
-                              type="text"
-                              className={`input text-sm py-2.5 ${isCorrect ? 'border-brand-500/60 bg-brand-50/40 dark:bg-brand-500/5' : ''}`}
-                              placeholder={`Phương án ${String.fromCharCode(65 + oi)}`}
-                              value={opt}
-                              onChange={e => {
-                                const opts = [...activeQuestion.options]
-                                opts[oi] = e.target.value
-                                updateCurrentQuestion({ options: opts })
-                              }}
-                            />
-                          </div>
-                        )
-                      })}
-                    </div>
-                  </div>
+                  <ChoiceOptions question={activeQuestion} errors={activeErrors} update={updateCurrentQuestion} />
                 )}
 
                 {/* EXTRAS ON DEMAND: Accordion Tùy chọn nâng cao */}
@@ -1558,6 +1605,14 @@ export default function CreateQuiz() {
                     <span>{showAdvancedOptions ? 'Thu gọn tùy chọn nâng cao' : 'Mở rộng: Giải thích & Giới hạn thời gian'}</span>
                   </button>
 
+                  {!showAdvancedOptions && activeErrors.timeLimitSeconds && (
+                    <button type="button" className="mt-2 text-sm text-red-700 underline dark:text-red-300" onClick={() => {
+                      setShowAdvancedOptions(true)
+                      focusError({ timeLimitSeconds: activeErrors.timeLimitSeconds })
+                    }}>
+                      Sửa thời gian trả lời câu hỏi
+                    </button>
+                  )}
                   {showAdvancedOptions && (
                     <div className="mt-4 p-4 rounded-xl bg-white/[0.02] border border-white/5 space-y-3 animate-fade-in">
                       <div>
@@ -1572,26 +1627,37 @@ export default function CreateQuiz() {
                       </div>
 
                       <div className="max-w-xs">
-                        <label className="label text-xs">Thời gian trả lời câu này (giây)</label>
+                        <label htmlFor="quiz-timeLimitSeconds" className="label text-xs">Thời gian trả lời câu này (giây)</label>
                         <input
                           type="number"
-                          className="input text-xs py-2"
+                          {...inputProps('timeLimitSeconds', activeErrors, 'text-xs py-2')}
                           min={10}
                           max={300}
-                          value={activeQuestion.timeLimitSeconds || 30}
-                          onChange={e => updateCurrentQuestion({ timeLimitSeconds: Number(e.target.value) })}
+                          required
+                          value={activeQuestion.timeLimitSeconds}
+                          onChange={e => updateCurrentQuestion({ timeLimitSeconds: e.target.value })}
                         />
+                        <FieldError field="timeLimitSeconds" errors={activeErrors} />
                       </div>
                     </div>
                   )}
                 </div>
               </div>
 
+              {invalidQuestionCount > 0 && (
+                <p role="alert" className="mt-4 text-sm font-medium text-red-700 dark:text-red-300">
+                  Còn {invalidQuestionCount} câu hỏi cần sửa.{' '}
+                  <button type="button" className="underline underline-offset-2" onClick={() => goToStep(3)}>
+                    Đến lỗi đầu tiên
+                  </button>
+                </p>
+              )}
+
               {/* Bottom Navigation for Step 2 */}
-              <div className="flex items-center justify-between gap-3 mt-6">
+              <div className="flex flex-wrap items-center justify-between gap-3 mt-6">
                 <button
                   type="button"
-                  onClick={() => setCurrentStep(1)}
+                  onClick={() => goToStep(1)}
                   className="btn-secondary text-sm flex items-center gap-2"
                 >
                   <ArrowLeft size={16} /> Quay lại thông tin
@@ -1599,9 +1665,7 @@ export default function CreateQuiz() {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    if (validateQuestions()) setCurrentStep(3)
-                  }}
+                  onClick={() => goToStep(3)}
                   className="btn-primary text-sm flex items-center gap-2"
                 >
                   <span>Xem trước đề thi</span>
@@ -1643,60 +1707,72 @@ export default function CreateQuiz() {
             <div className="space-y-3 mt-4">
               <h3 className="font-display font-semibold text-slate-900 dark:text-white text-sm">Danh Sách Câu Hỏi ({questions.length})</h3>
               <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
-                {questions.map((q, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs">
-                    <div className="flex items-center gap-2">
-                      <span className="font-semibold text-slate-900 dark:text-white">Câu {idx + 1}:</span>
-                      <span className="text-slate-800 dark:text-white/90">{q.question}</span>
-                      <span className="badge text-[10px] bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white/60 ml-auto">
-                        {q.questionType === 'multiple_choice' ? 'Nhiều đáp án'
-                          : q.questionType === 'true_false' ? 'Đúng / Sai'
-                          : q.questionType === 'fill_blank' ? 'Điền khuyết'
-                          : q.questionType === 'short_answer' ? 'Tự luận AI'
-                          : 'Trắc nghiệm đơn'}
-                      </span>
+                {questions.map((question, idx) => {
+                  const q = ['single_choice', 'multiple_choice'].includes(question.questionType || 'single_choice')
+                    ? { ...question, ...compactChoices(question) }
+                    : question
+                  return (
+                    <div key={q._id} className="p-3 rounded-xl bg-slate-50 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 text-xs">
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-slate-900 dark:text-white">Câu {idx + 1}:</span>
+                        <span className="text-slate-800 dark:text-white/90">{q.question}</span>
+                        <span className="badge text-[10px] bg-slate-200 dark:bg-white/10 text-slate-700 dark:text-white/60 ml-auto">
+                          {q.questionType === 'multiple_choice' ? 'Nhiều đáp án'
+                            : q.questionType === 'true_false' ? 'Đúng / Sai'
+                            : q.questionType === 'fill_blank' ? 'Điền khuyết'
+                            : q.questionType === 'short_answer' ? 'Tự luận AI'
+                            : 'Trắc nghiệm đơn'}
+                        </span>
+                      </div>
+
+                      {q.questionType === 'fill_blank' ? (
+                        <div className="mt-2 p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px]">
+                          <strong>Từ khóa đáp án:</strong> {answerKeywords(q).join(', ')}
+                        </div>
+                      ) : q.questionType === 'short_answer' ? (
+                        <div className="mt-2 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[11px]">
+                          <strong>Rubric AI:</strong> {q.shortAnswerRubric || 'Tiêu chuẩn đánh giá'}
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-2 gap-2 mt-2">
+                          {q.options.map((opt, oi) => {
+                            const isCorrect = q.questionType === 'multiple_choice'
+                              ? (Array.isArray(q.correctAnswers) ? q.correctAnswers.includes(oi) : q.correctAnswer === oi)
+                              : (q.correctAnswer === oi)
+
+                            return (
+                              <span
+                                key={oi}
+                                className={`p-1.5 rounded-lg text-[11px] ${
+                                  isCorrect
+                                    ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30'
+                                    : 'text-slate-600 dark:text-white/50'
+                                }`}
+                              >
+                                {String.fromCharCode(65 + oi)}. {opt}
+                              </span>
+                            )
+                          })}
+                        </div>
+                      )}
                     </div>
-
-                    {q.questionType === 'fill_blank' ? (
-                      <div className="mt-2 p-2 rounded-lg bg-amber-500/10 border border-amber-500/20 text-amber-800 dark:text-amber-300 text-[11px]">
-                        <strong>Từ khóa đáp án:</strong> {q.fillBlankKeywords || (Array.isArray(q.correctAnswers) ? q.correctAnswers.join(', ') : '—')}
-                      </div>
-                    ) : q.questionType === 'short_answer' ? (
-                      <div className="mt-2 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-800 dark:text-emerald-300 text-[11px]">
-                        <strong>Rubric AI:</strong> {q.shortAnswerRubric || 'Tiêu chuẩn đánh giá'}
-                      </div>
-                    ) : (
-                      <div className="grid grid-cols-2 gap-2 mt-2">
-                        {q.options.map((opt, oi) => {
-                          const isCorrect = q.questionType === 'multiple_choice'
-                            ? (Array.isArray(q.correctAnswers) ? q.correctAnswers.includes(oi) : q.correctAnswer === oi)
-                            : (q.correctAnswer === oi)
-
-                          return (
-                            <span
-                              key={oi}
-                              className={`p-1.5 rounded-lg text-[11px] ${
-                                isCorrect
-                                  ? 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 font-semibold border border-emerald-500/30'
-                                  : 'text-slate-600 dark:text-white/50'
-                              }`}
-                            >
-                              {String.fromCharCode(65 + oi)}. {opt}
-                            </span>
-                          )
-                        })}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  )
+                })}
               </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 pt-4">
+          {error && (
+            <div role="alert" id="quiz-publish-error" tabIndex={-1} className="flex items-start gap-2 rounded-xl border border-red-300 bg-red-50 p-4 text-sm text-red-800 dark:border-red-500/40 dark:bg-red-500/10 dark:text-red-300">
+              <AlertCircle size={18} className="shrink-0" aria-hidden="true" />
+              <span>{error}</span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-4">
             <button
               type="button"
-              onClick={() => setCurrentStep(2)}
+              onClick={() => goToStep(2)}
               className="btn-secondary flex items-center gap-2 text-sm"
             >
               <ArrowLeft size={16} /> Quay lại chỉnh sửa
