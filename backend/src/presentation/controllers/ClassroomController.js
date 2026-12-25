@@ -1,5 +1,8 @@
 const SequentialStudentIdGenerator = require('../../domain/services/SequentialStudentIdGenerator');
 
+const { isUuid } = require('../../domain/services/ClassroomValidation');
+const { ValidationError } = require('../../domain/errors/DomainError');
+
 class ClassroomController {
   constructor({
     getClassroomsUseCase,
@@ -138,12 +141,11 @@ class ClassroomController {
 
   async checkConflict(req, res, next) {
     try {
-      const room = req.method === 'GET' ? req.query.room : req.body.room;
-      const schedule = req.method === 'GET' ? req.query.schedule : req.body.schedule;
-      const semester = req.method === 'GET' ? req.query.semester : req.body.semester;
-      const academicYear = req.method === 'GET' ? req.query.academicYear : req.body.academicYear;
-      const teacherId = req.method === 'GET' ? req.query.teacherId : req.body.teacherId;
-      const excludeClassId = req.method === 'GET' ? req.query.excludeClassId : req.body.excludeClassId;
+      const { room, schedule, semester, academicYear, teacherId, excludeClassId } =
+        req.method === 'GET' ? req.query : req.body;
+      if ([teacherId, excludeClassId].some(id => id != null && !isUuid(id))) {
+        throw new ValidationError('Định danh giảng viên hoặc lớp cần kiểm tra không hợp lệ.');
+      }
 
       const result = await this.checkScheduleConflictUseCase.execute({
         room,

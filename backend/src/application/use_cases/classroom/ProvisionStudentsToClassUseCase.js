@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const { ForbiddenError, ValidationError, NotFoundError } = require('../../../domain/errors/DomainError');
 const { query, getClient } = require('../../../infrastructure/database/postgres');
-const SequentialStudentIdGenerator = require('../../../domain/services/SequentialStudentIdGenerator');
+const { validateStudent } = require('../../../domain/services/ClassroomValidation');
 const ScheduleConflictService = require('../../../domain/services/ScheduleConflictService');
 
 class ProvisionStudentsToClassUseCase {
@@ -35,6 +35,7 @@ class ProvisionStudentsToClassUseCase {
       throw new ValidationError('Danh sách sinh viên tải lên hoặc tạo mới không hợp lệ hoặc đang trống');
     }
 
+    ScheduleConflictService.validateSchedule(classroom.schedule);
     const client = await getClient();
     let newProvisionedCount = 0;
     let existingEnrolledCount = 0;
@@ -45,17 +46,15 @@ class ProvisionStudentsToClassUseCase {
       await client.query('BEGIN');
 
       for (let i = 0; i < items.length; i++) {
-        const item = items[i];
-        const studentId = (item.studentId || item.studentCode || item.mssv || item.code || '').toString().trim();
-        const rawFullName = (item.fullName || item.name || '').toString().trim() || null;
-        const email = (item.email || '').toString().trim().toLowerCase() || null;
-        const studentClass = (item.studentClass || item.lop || '22T_DT1').trim();
-
-        // 1. Validate MSSV
-        if (!SequentialStudentIdGenerator.isValidStudentId(studentId)) {
-          errors.push(`Dòng ${i + 1}: MSSV "${studentId}" không hợp lệ (phải từ 8 đến 12 chữ số)`);
+        let item;
+        try {
+          item = validateStudent(items[i]);
+        } catch (error) {
+          if (!(error instanceof ValidationError)) throw error;
+          errors.push(`Dòng ${i + 1} – ${error.message}`);
           continue;
         }
+        const { studentId, fullName: rawFullName, email, studentClass } = item;
 
         // 2. Tìm kiếm sinh viên một cách triệt để (student_id, username, email trường hoặc email cá nhân)
         const dutEmail = `${studentId.toLowerCase()}@sv1.dut.udn.vn`;
@@ -65,10 +64,16 @@ class ProvisionStudentsToClassUseCase {
              OR username = $1 
              OR LOWER(email) = $2
              OR LOWER(email) LIKE $3
+             OR LOWER(email) = $4
           ORDER BY (CASE WHEN student_id = $1 THEN 1 WHEN LOWER(email) = $2 THEN 2 ELSE 3 END)
-          LIMIT 1
-        `, [studentId, dutEmail, `${studentId.toLowerCase()}@%`]);
+        `, [studentId, dutEmail, `${studentId.toLowerCase()}@%`, email]);
         let studentUser = userRes.rows[0];
+
+        if (userRes.rows.length > 1 || (studentUser && studentUser.role !== 'student') ||
+            (studentUser?.student_id && studentUser.student_id !== studentId)) {
+          errors.push(`Dòng ${i + 1} – MSSV và email không khớp với tài khoản sinh viên.`);
+          continue;
+        }
 
         if (!studentUser) {
           // Trường hợp 1: studentId chưa tồn tại -> Tự động cấp phát tài khoản mới
@@ -127,13 +132,6 @@ class ProvisionStudentsToClassUseCase {
         `, [classroomId, studentId, studentUser.id]);
 
         if (alreadyEnrolledRes.rows.length > 0) {
-          // Đã có sẵn trong lớp -> Cập nhật lớp sinh hoạt nếu có, KHÔNG thêm trùng dòng mới
-          await client.query(`
-            UPDATE classroom_students 
-            SET student_code = $1, student_class = $2, status = 'enrolled'
-            WHERE classroom_id = $3 AND student_id = $4
-          `, [studentId, studentClass, classroomId, studentUser.id]);
-
           alreadyInClassCount++;
           errors.push(`MSSV ${studentId}: Sinh viên đã có sẵn trong lớp học phần này`);
           continue;
@@ -165,16 +163,12 @@ class ProvisionStudentsToClassUseCase {
         }
 
         // 5. Ghi danh an toàn vào lớp học phần (Duy nhất 1 sinh viên / MSSV)
-        await client.query(`
+        const enrolled = await client.query(`
           INSERT INTO classroom_students (
             classroom_id, student_id, student_code, student_class, status
           )
           VALUES ($1, $2, $3, $4, 'enrolled')
-          ON CONFLICT (classroom_id, student_code)
-          DO UPDATE SET 
-            student_id = EXCLUDED.student_id,
-            student_class = EXCLUDED.student_class,
-            status = 'enrolled'
+          ON CONFLICT DO NOTHING RETURNING student_id
         `, [
           classroomId,
           studentUser.id,
@@ -182,6 +176,11 @@ class ProvisionStudentsToClassUseCase {
           studentClass
         ]);
 
+        if (!enrolled.rows.length) {
+          alreadyInClassCount++;
+          errors.push(`MSSV ${studentId} đã có trong lớp.`);
+          continue;
+        }
         existingEnrolledCount++;
       }
 

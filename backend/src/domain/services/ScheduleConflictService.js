@@ -9,99 +9,60 @@
  * - Một lớp có thể có 1 hoặc nhiều buổi trong tuần (ngăn cách bởi dấu phẩy, chấm phẩy, hoặc "và")
  */
 
+const { ValidationError } = require('../errors/DomainError');
+const { lastPeriod, maxScheduleLength } = require('./classroomRules.json');
+
+const fold = value => value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd');
+const days = ['hai', 'ba', 'tu', 'nam', 'sau', 'bay'];
+
 class ScheduleConflictService {
-  /**
-   * Bóc tách một chuỗi lịch học thành danh sách các slot thời gian chuẩn hóa
-   * @param {string} scheduleStr - Ví dụ: "Thứ 3 (Tiết 1-3)", "Thứ 2 (1-3), Thứ 5 (7-9)"
-   * @returns {Array<{ dayOfWeek: number, dayName: string, startPeriod: number, endPeriod: number, raw: string }>}
-   */
-  static parseSchedule(scheduleStr) {
-    if (!scheduleStr || typeof scheduleStr !== 'string') return [];
-
-    // Tách các buổi nếu có nhiều buổi (ngăn cách bằng dấu phẩy, chấm phẩy, dấu cộng, xuống dòng, hoặc từ "và")
-    const rawSegments = scheduleStr
-      .split(/[,;\n\+]|\bvà\b|\band\b/i)
-      .map(s => s.trim())
-      .filter(Boolean);
-
-    const slots = [];
-    for (const segment of rawSegments) {
-      const slot = this._parseSingleSlot(segment);
-      if (slot) {
-        slots.push(slot);
-      }
-    }
-    return slots;
+  static _segments(schedule) {
+    return schedule.normalize('NFC').split(/[,;+\n]|\s+(?:và|va|and)\s+/i).map(s => s.trim());
   }
 
-  /**
-   * Parse một phân đoạn đơn lẻ (ví dụ: "Thứ 3 (Tiết 1-3)" hoặc "T5 (7-9)")
-   */
+  // Đọc cả các buổi hợp lệ trong bản ghi cũ bị lỗi để không bỏ lọt trùng lịch.
+  static parseSchedule(schedule) {
+    if (typeof schedule !== 'string') return [];
+    return this._segments(schedule).map(segment => this._parseSingleSlot(segment)).filter(Boolean);
+  }
+
   static _parseSingleSlot(segment) {
-    const text = segment.trim();
-    if (!text) return null;
+    const match = fold(segment).match(/^(?:thu\s*([2-7]|hai|ba|tu|nam|sau|bay)|t([2-7])|chu\s*nhat|cn)(?=\s|\()\s*(.+)$/);
+    if (!match) return null;
+    const day = match[1] || match[2];
+    const dayOfWeek = day ? Number(day) || days.indexOf(day) + 2 : 8;
+    let periods = match[3];
+    if (periods.startsWith('(') && periods.endsWith(')')) periods = periods.slice(1, -1).trim();
+    const range = periods.match(/^(?:tiet\s*)?(\d{1,2})(?:\s*(?:[-–—]|den|to|\.\.)\s*(\d{1,2}))?$/);
+    if (!range) return null;
+    const startPeriod = Number(range[1]);
+    const endPeriod = Number(range[2] ?? range[1]);
+    if (startPeriod < 1 || startPeriod > endPeriod || endPeriod > lastPeriod) return null;
+    const dayName = dayOfWeek === 8 ? 'Chủ Nhật' : 'Thứ ' + dayOfWeek;
+    return { dayOfWeek, dayName, startPeriod, endPeriod, raw: segment };
+  }
 
-    // 1. Nhận diện Thứ trong tuần
-    let dayOfWeek = null;
-    let dayName = '';
-
-    if (/chủ\s*nhật|chu\s*nhat|\bcn\b/i.test(text)) {
-      dayOfWeek = 8;
-      dayName = 'Chủ Nhật';
-    } else if (/thứ\s*2|thu\s*2|\bt2\b|thứ\s*hai|thu\s*hai/i.test(text)) {
-      dayOfWeek = 2;
-      dayName = 'Thứ 2';
-    } else if (/thứ\s*3|thu\s*3|\bt3\b|thứ\s*ba|thu\s*ba/i.test(text)) {
-      dayOfWeek = 3;
-      dayName = 'Thứ 3';
-    } else if (/thứ\s*4|thu\s*4|\bt4\b|thứ\s*tư|thu\s*tu/i.test(text)) {
-      dayOfWeek = 4;
-      dayName = 'Thứ 4';
-    } else if (/thứ\s*5|thu\s*5|\bt5\b|thứ\s*năm|thu\s*nam/i.test(text)) {
-      dayOfWeek = 5;
-      dayName = 'Thứ 5';
-    } else if (/thứ\s*6|thu\s*6|\bt6\b|thứ\s*sáu|thu\s*sau/i.test(text)) {
-      dayOfWeek = 6;
-      dayName = 'Thứ 6';
-    } else if (/thứ\s*7|thu\s*7|\bt7\b|thứ\s*bảy|thu\s*bay/i.test(text)) {
-      dayOfWeek = 7;
-      dayName = 'Thứ 7';
+  // Khi nhập mới, mọi buổi phải hợp lệ và không được chồng tiết lên nhau.
+  static validateSchedule(schedule) {
+    if (typeof schedule !== 'string' || !schedule.trim() || schedule.length > maxScheduleLength) {
+      throw new ValidationError('Vui lòng nhập lịch học hợp lệ.');
     }
-
-    if (!dayOfWeek) {
-      return null;
-    }
-
-    // 2. Nhận diện Tiết học (Start Period - End Period)
-    // Trường hợp: "Tiết 1-3", "Tiết 1 - 3", "(1-3)", "1-3", "Tiết 1 đến 3", "Tiết 1..3"
-    let startPeriod = 1;
-    let endPeriod = 12;
-
-    const periodRangeMatch = text.match(/(?:tiết|tiet)?\s*\(?\s*(\d{1,2})\s*(?:[-–—]|đến|to|\.\.)\s*(\d{1,2})\s*\)?/i);
-    if (periodRangeMatch) {
-      startPeriod = parseInt(periodRangeMatch[1], 10);
-      endPeriod = parseInt(periodRangeMatch[2], 10);
-      if (startPeriod > endPeriod) {
-        const temp = startPeriod;
-        startPeriod = endPeriod;
-        endPeriod = temp;
+    const slots = [];
+    for (const segment of this._segments(schedule.trim())) {
+      const slot = this._parseSingleSlot(segment);
+      if (!slot) {
+        throw new ValidationError('Buổi ' + (slots.length + 1) + ' không hợp lệ. Chọn Thứ 2 đến Thứ 7 hoặc Chủ Nhật, tiết 1–' + lastPeriod + ' theo thứ tự tăng dần. Ví dụ Thứ 2 (Tiết 1-3).');
       }
-    } else {
-      // Trường hợp chỉ có 1 tiết đơn: "Tiết 3"
-      const singlePeriodMatch = text.match(/(?:tiết|tiet)\s*(\d{1,2})/i);
-      if (singlePeriodMatch) {
-        startPeriod = parseInt(singlePeriodMatch[1], 10);
-        endPeriod = startPeriod;
+      if (slots.some(other => this.areSlotsOverlapping(slot, other))) {
+        throw new ValidationError('Các buổi học trong lớp bị trùng tiết vào ' + slot.dayName + '.');
       }
+      slots.push(slot);
     }
-
-    return {
-      dayOfWeek,
-      dayName,
-      startPeriod,
-      endPeriod,
-      raw: text
-    };
+    const canonical = slots.map(s => s.dayName + ' (Tiết ' + s.startPeriod + '-' + s.endPeriod + ')').join(', ');
+    if (canonical.length > maxScheduleLength) {
+      throw new ValidationError('Lịch học sau khi chuẩn hóa vượt quá ' + maxScheduleLength + ' ký tự.');
+    }
+    return canonical;
   }
 
   /**
@@ -139,18 +100,6 @@ class ScheduleConflictService {
       }
     }
 
-    // Fallback: nếu chuỗi giống hệt nhau mà không parse được tiết
-    const cleanA = scheduleStrA.trim().toLowerCase();
-    const cleanB = scheduleStrB.trim().toLowerCase();
-    if (cleanA && cleanB && cleanA === cleanB) {
-      return {
-        isOverlap: true,
-        dayName: scheduleStrA,
-        periodA: scheduleStrA,
-        periodB: scheduleStrB
-      };
-    }
-
     return null;
   }
 
@@ -158,34 +107,19 @@ class ScheduleConflictService {
    * Kiểm tra xem 2 lớp có nằm trong cùng một Học kỳ và Năm học không.
    */
   static isSameSemester(semesterA, academicYearA, semesterB, academicYearB) {
-    if (!semesterA || !semesterB) return true;
-
-    const normalize = (str) => (str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-    const normSemA = normalize(semesterA);
-    const normSemB = normalize(semesterB);
-
-    // Nếu chuỗi học kỳ khớp nhau hoàn toàn
-    if (normSemA === normSemB) return true;
-
-    // So khớp mã học kỳ chính: HK1, HK2, HK3
-    const getHkTag = (s) => {
-      if (s.includes('hk1') || s.includes('hocky1') || s.includes('ky1')) return 'hk1';
-      if (s.includes('hk2') || s.includes('hocky2') || s.includes('ky2')) return 'hk2';
-      if (s.includes('hk3') || s.includes('hocky3') || s.includes('he')) return 'hk3';
-      return s;
+    const term = (semester, year) => {
+      const normalized = fold(semester || '').replace(/\s+/g, '');
+      const tag = normalized.match(/^(?:hk|hocky|ky)([123])/)?.[1] || (/he/.test(normalized) ? '3' : normalized);
+      return { tag, year: normalized.match(/\d{4}-\d{4}/)?.[0] || year };
     };
+    const a = term(semesterA, academicYearA);
+    const b = term(semesterB, academicYearB);
+    if (a.year && b.year && a.year !== b.year) return false;
+    return !a.tag || !b.tag || a.tag === b.tag;
+  }
 
-    const tagA = getHkTag(normSemA);
-    const tagB = getHkTag(normSemB);
-
-    if (tagA !== tagB) return false;
-
-    // Nếu cùng tag học kỳ, kiểm tra thêm năm học nếu cả 2 đều có
-    if (academicYearA && academicYearB) {
-      return normalize(academicYearA) === normalize(academicYearB);
-    }
-
-    return true;
+  static roomKey(room) {
+    return (room || '').toLowerCase().replace(/\s+/g, '');
   }
 
   /**
@@ -236,7 +170,7 @@ class ScheduleConflictService {
     if (!schedule) return result;
 
     const isPhysical = this.isPhysicalRoom(room);
-    const cleanRoom = (room || '').trim().toLowerCase();
+    const cleanRoom = this.roomKey(room);
 
     for (const other of existingClassrooms) {
       if (excludeClassId && String(other.id) === String(excludeClassId)) {
@@ -271,7 +205,7 @@ class ScheduleConflictService {
       }
 
       // 2. Kiểm tra TRÙNG LỊCH PHÒNG HỌC (Cùng phòng vật lý)
-      if (isPhysical && other.room && other.room.trim().toLowerCase() === cleanRoom) {
+      if (isPhysical && other.room && this.roomKey(other.room) === cleanRoom) {
         result.hasConflict = true;
         result.roomConflict = {
           conflictingClass: {

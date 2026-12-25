@@ -1,8 +1,21 @@
 const bcrypt = require('bcryptjs');
 const { ForbiddenError, ValidationError, NotFoundError, ConflictError } = require('../../../domain/errors/DomainError');
-const { query } = require('../../../infrastructure/database/postgres');
+const { query, getClient } = require('../../../infrastructure/database/postgres');
 const AuditService = require('../../../infrastructure/services/AuditService');
 const ScheduleConflictService = require('../../../domain/services/ScheduleConflictService');
+const { isUuid, validateClassroom, validateMeeting, validateStudent } = require('../../../domain/services/ClassroomValidation');
+
+function withScheduleInfo(classroom) {
+  let scheduleSlots = [];
+  try {
+    const schedule = ScheduleConflictService.validateSchedule(classroom.schedule);
+    scheduleSlots = ScheduleConflictService.parseSchedule(schedule);
+  } catch (error) {
+    // Để trống bộ chọn nếu dữ liệu cũ sai, tránh tự gán ngày hoặc tiết khác.
+    if (!(error instanceof ValidationError)) throw error;
+  }
+  return { ...classroom, scheduleSlots };
+}
 
 class GetClassroomsUseCase {
   async execute({ currentUser }) {
@@ -37,9 +50,26 @@ class GetClassroomsUseCase {
     sql += ` GROUP BY c.id, u.name, u.email, s.name, s.code ORDER BY c.created_at DESC`;
 
     const res = await query(sql, params);
-    return res.rows;
+    return res.rows.map(withScheduleInfo);
   }
 }
+
+// Một kết quả cho mỗi sinh viên và đề thi. Đề chính thức lấy lần đầu,
+// đề luyện tập lấy điểm cao nhất. Dùng cùng quy tắc cho cả ba bảng.
+const classResults = `
+  SELECT DISTINCT ON (qr.student_id, qr.quiz_id)
+    qr.student_id, qr.quiz_id, qr.total_questions, qr.is_disqualified, qr.completed_at,
+    CASE WHEN qr.is_disqualified THEN 0 ELSE qr.percentage END AS percentage,
+    CASE WHEN qr.is_disqualified THEN 0 ELSE qr.score END AS score
+  FROM quiz_results qr
+  JOIN classroom_quizzes cq ON cq.quiz_id = qr.quiz_id
+  JOIN classroom_students cs ON cs.classroom_id = cq.classroom_id AND cs.student_id = qr.student_id
+  JOIN quizzes q ON q.id = qr.quiz_id
+  WHERE cq.classroom_id = $1
+  ORDER BY qr.student_id, qr.quiz_id,
+    CASE WHEN q.quiz_type = 'practice' AND NOT qr.is_disqualified THEN qr.percentage ELSE 0 END DESC,
+    qr.completed_at, qr.id
+`;
 
 class GetClassroomDetailUseCase {
   async execute({ classroomId, currentUser }) {
@@ -85,16 +115,15 @@ class GetClassroomDetailUseCase {
         u.name,
         u.email,
         u.avatar,
-        COALESCE(NULLIF(cs.student_code, ''), SUBSTRING(u.email FROM '^[0-9]+'), '123230000') as student_code,
+        COALESCE(NULLIF(cs.student_code, ''), u.student_id, SUBSTRING(u.email FROM '^[0-9]+'), '') as student_code,
         COALESCE(NULLIF(cs.student_class, ''), '22T_DT1') as student_class,
         cs.status,
         cs.joined_at,
-        COUNT(DISTINCT qr.id)::int as quizzes_taken,
+        COUNT(qr.quiz_id)::int as quizzes_taken,
         ROUND(AVG(qr.percentage)::numeric, 1) as average_score
       FROM classroom_students cs
       JOIN users u ON cs.student_id = u.id
-      LEFT JOIN classroom_quizzes cq ON cq.classroom_id = cs.classroom_id
-      LEFT JOIN quiz_results qr ON qr.student_id = u.id AND qr.quiz_id = cq.quiz_id
+      LEFT JOIN (${classResults}) qr ON qr.student_id = u.id
       WHERE cs.classroom_id = $1
       GROUP BY u.id, u.name, u.email, u.avatar, cs.student_code, cs.student_class, cs.status, cs.joined_at
       ORDER BY cs.student_code ASC, u.name ASC
@@ -111,194 +140,154 @@ class GetClassroomDetailUseCase {
         q.is_adaptive,
         cq.assigned_at,
         cq.due_date,
-        COUNT(DISTINCT qr.id)::int as submission_count,
+        COUNT(qr.student_id)::int as submission_count,
         ROUND(AVG(qr.percentage)::numeric, 1) as average_score
       FROM classroom_quizzes cq
       JOIN quizzes q ON cq.quiz_id = q.id
-      LEFT JOIN quiz_results qr
-        ON qr.quiz_id = q.id
-        AND EXISTS (
-          SELECT 1 FROM classroom_students cs
-          WHERE cs.classroom_id = cq.classroom_id AND cs.student_id = qr.student_id
-        )
+      LEFT JOIN (${classResults}) qr ON qr.quiz_id = q.id
       WHERE cq.classroom_id = $1
       GROUP BY q.id, q.title, q.difficulty, q.quiz_type, q.time_limit_minutes, q.is_adaptive, cq.assigned_at, cq.due_date
       ORDER BY cq.assigned_at DESC
     `, [classroomId]);
 
     return {
-      classroom,
-      students: studentsRes.rows,
+      classroom: withScheduleInfo(classroom),
+      students: studentsRes.rows.map(row => {
+        if (currentUser.role !== 'student' || row.student_id === currentUser.id) return row;
+        return { ...row, email: null, quizzes_taken: null, average_score: null };
+      }),
       quizzes: quizzesRes.rows
     };
   }
 }
 
+function requireClassManager(user) {
+  if (!user || !['teacher', 'admin'].includes(user.role)) {
+    throw new ForbiddenError('Chỉ Giảng viên hoặc Quản trị viên mới có quyền quản lý lịch học');
+  }
+}
+
+async function loadManagedClass(run, id, user, lock = false) {
+  const res = await run('SELECT * FROM classrooms WHERE id = $1' + (lock ? ' FOR UPDATE' : ''), [id]);
+  const existing = res.rows[0];
+  if (!existing) throw new NotFoundError('Không tìm thấy lớp học phần');
+  if (user.role !== 'admin' && String(existing.teacher_id) !== String(user.id)) {
+    throw new ForbiddenError('Bạn chỉ có quyền sửa lớp học phần do chính mình phụ trách');
+  }
+  return existing;
+}
+
+async function checkMeetings(run, meeting, teacherId, classroomId = null) {
+  // Khi đổi lịch, kiểm tra cả các lớp khác mà sinh viên đang theo học.
+  const res = await run(
+    `SELECT c.id, c.name, c.code, c.schedule, c.room, c.semester, c.academic_year, c.teacher_id,
+            u.name AS teacher_name, EXISTS (
+              SELECT 1 FROM classroom_students a
+              JOIN classroom_students b ON a.student_id = b.student_id
+              WHERE a.classroom_id = $1 AND b.classroom_id = c.id
+            ) AS shares_students
+     FROM classrooms c JOIN users u ON c.teacher_id = u.id
+     WHERE c.id IS DISTINCT FROM $1`, [classroomId]
+  );
+  const result = ScheduleConflictService.detectClassroomConflicts({
+    ...meeting, teacherId, existingClassrooms: res.rows
+  });
+  if (classroomId) {
+    const conflict = ScheduleConflictService.detectStudentConflict({
+      newSchedule: meeting.schedule, semester: meeting.semester, academicYear: meeting.academicYear,
+      enrolledClasses: res.rows.filter(c => c.shares_students)
+    });
+    if (conflict.hasConflict) {
+      result.hasConflict = true;
+      result.errors.push('Có sinh viên trùng lịch học với lớp ' + conflict.conflictingClass.code + ' vào ' + conflict.conflictingClass.schedule + '.');
+    }
+  }
+  return result;
+}
+
+async function saveClassroom(input, classroomId = null) {
+  const { currentUser } = input;
+  // Kiểm tra đầu vào trước khi mở kết nối cho thao tác tạo mới.
+  let data = classroomId ? null : validateClassroom(input);
+  const client = await getClient();
+  const run = client.query.bind(client);
+  try {
+    await run('BEGIN');
+    let teacherId = currentUser.id;
+    if (classroomId) {
+      const old = await loadManagedClass(run, classroomId, currentUser, true);
+      teacherId = old.teacher_id;
+      const changes = Object.fromEntries(Object.entries(input).filter(([, value]) => value !== undefined));
+      data = validateClassroom({ ...old, subjectId: old.subject_id, academicYear: old.academic_year, ...changes });
+    }
+
+    const { name, code, description, semester, academicYear, subjectId, room, schedule } = data;
+    // Hai thao tác lưu cùng giảng viên/phòng phải kiểm tra lịch lần lượt, kể cả khi cùng bấm lưu.
+    const keys = ['teacher:' + teacherId];
+    if (ScheduleConflictService.isPhysicalRoom(room)) keys.push('room:' + ScheduleConflictService.roomKey(room));
+    for (const key of keys) {
+      await run('SELECT pg_advisory_xact_lock(hashtext($1))', [key]);
+    }
+    const duplicate = await run('SELECT id FROM classrooms WHERE UPPER(TRIM(code)) = $1 AND id IS DISTINCT FROM $2', [code, classroomId]);
+    if (duplicate.rows.length) throw new ConflictError('Mã lớp học phần ' + code + ' đã tồn tại trên hệ thống.');
+
+    const check = await checkMeetings(run, data, teacherId, classroomId);
+    if (check.hasConflict) throw new ConflictError(check.errors.join(' | '));
+
+    const sql = classroomId
+      ? `UPDATE classrooms SET name = $1, code = $2, description = $3, semester = $4, academic_year = $5,
+            subject_id = $6, room = $7, schedule = $8, updated_at = CURRENT_TIMESTAMP WHERE id = $9 RETURNING *`
+      : `INSERT INTO classrooms (name, code, description, semester, academic_year, subject_id, room, schedule, teacher_id)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9) RETURNING *`;
+    const res = await run(sql, [name, code, description, semester, academicYear, subjectId, room, schedule, classroomId || teacherId]);
+    await run('COMMIT');
+    return res.rows[0];
+  } catch (err) {
+    await run('ROLLBACK');
+    if (err.code === '23505') throw new ConflictError('Mã lớp học phần đã tồn tại trên hệ thống.');
+    if (err.code === '23503' && err.constraint === 'classrooms_subject_id_fkey') {
+      throw new ValidationError('Môn học liên kết không tồn tại.');
+    }
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 class CreateClassroomUseCase {
-  async execute({ name, code, description, semester, academicYear, subjectId, room, schedule, currentUser }) {
-    if (!currentUser || (currentUser.role !== 'teacher' && currentUser.role !== 'admin')) {
+  async execute(input) {
+    const { currentUser } = input;
+    if (!currentUser || !['teacher', 'admin'].includes(currentUser.role)) {
       throw new ForbiddenError('Chỉ Giảng viên hoặc Quản trị viên mới có quyền tạo lớp học phần');
     }
-
-    if (!name || !code) {
-      throw new ValidationError('Tên lớp học phần và mã lớp học phần là bắt buộc');
-    }
-
-    const cleanCode = code.toUpperCase().trim();
-    const existing = await query('SELECT id FROM classrooms WHERE code = $1', [cleanCode]);
-    if (existing.rows.length > 0) {
-      throw new ConflictError(`Mã lớp học phần "${cleanCode}" đã tồn tại trên hệ thống`);
-    }
-
-    const cleanRoom = (room || 'F302').trim();
-    const cleanSchedule = (schedule || 'Thứ 3 (Tiết 1-3)').trim();
-    const cleanSemester = (semester || 'HK1 (2026-2027)').trim();
-    const cleanYear = (academicYear || '2026-2027').trim();
-
-    // KIỂM TRA XUNG ĐỘT LỊCH HỌC & LỊCH GIẢNG DẠY
-    const existingClassesRes = await query(`
-      SELECT c.*, u.name as teacher_name 
-      FROM classrooms c 
-      JOIN users u ON c.teacher_id = u.id
-    `);
-
-    const conflictCheck = ScheduleConflictService.detectClassroomConflicts({
-      teacherId: currentUser.id,
-      room: cleanRoom,
-      schedule: cleanSchedule,
-      semester: cleanSemester,
-      academicYear: cleanYear,
-      existingClassrooms: existingClassesRes.rows
-    });
-
-    if (conflictCheck.hasConflict) {
-      throw new ConflictError(conflictCheck.errors.join(' | '));
-    }
-
-    const sql = `
-      INSERT INTO classrooms (name, code, description, semester, academic_year, subject_id, room, schedule, teacher_id)
-      VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
-      RETURNING *
-    `;
-    const res = await query(sql, [
-      name.trim(), 
-      cleanCode, 
-      description || '', 
-      cleanSemester,
-      cleanYear,
-      subjectId || null,
-      cleanRoom,
-      cleanSchedule,
-      currentUser.id
-    ]);
-    const classroom = res.rows[0];
-
+    const classroom = await saveClassroom(input);
+    const { name, code, room, schedule } = classroom;
     await AuditService.log({
       user: currentUser,
       action: 'CREATE_CLASSROOM',
       targetType: 'classroom',
       targetId: classroom.id,
-      details: { name: classroom.name, code: cleanCode, room: cleanRoom, schedule: cleanSchedule }
+      details: { name, code, room, schedule }
     });
-
     return classroom;
   }
 }
 
 class UpdateClassroomUseCase {
-  async execute({ classroomId, name, code, description, semester, academicYear, subjectId, room, schedule, currentUser }) {
-    if (!currentUser || (currentUser.role !== 'teacher' && currentUser.role !== 'admin')) {
-      throw new ForbiddenError('Chỉ Giảng viên hoặc Quản trị viên mới có quyền chỉnh sửa lớp học phần');
-    }
-
-    const classRes = await query('SELECT * FROM classrooms WHERE id = $1', [classroomId]);
-    if (classRes.rows.length === 0) throw new NotFoundError('Không tìm thấy lớp học phần');
-    const existing = classRes.rows[0];
-
-    if (currentUser.role === 'teacher' && String(existing.teacher_id) !== String(currentUser.id)) {
-      throw new ForbiddenError('Bạn chỉ có quyền sửa lớp học phần do chính mình phụ trách');
-    }
-
-    const cleanCode = code ? code.toUpperCase().trim() : existing.code;
-    const cleanRoom = room !== undefined ? (room || '').trim() : existing.room;
-    const cleanSchedule = schedule !== undefined ? (schedule || '').trim() : existing.schedule;
-    const cleanSemester = semester !== undefined ? (semester || '').trim() : existing.semester;
-    const cleanYear = academicYear !== undefined ? (academicYear || '').trim() : existing.academic_year;
-
-    // KIỂM TRA XUNG ĐỘT KHI CẬP NHẬT LỊCH / PHÒNG / HỌC KỲ
-    if (cleanSchedule) {
-      const existingClassesRes = await query(`
-        SELECT c.*, u.name as teacher_name 
-        FROM classrooms c 
-        JOIN users u ON c.teacher_id = u.id
-        WHERE c.id != $1
-      `, [classroomId]);
-
-      const conflictCheck = ScheduleConflictService.detectClassroomConflicts({
-        teacherId: existing.teacher_id,
-        room: cleanRoom,
-        schedule: cleanSchedule,
-        semester: cleanSemester,
-        academicYear: cleanYear,
-        existingClassrooms: existingClassesRes.rows,
-        excludeClassId: classroomId
-      });
-
-      if (conflictCheck.hasConflict) {
-        throw new ConflictError(conflictCheck.errors.join(' | '));
-      }
-    }
-
-    const sql = `
-      UPDATE classrooms
-      SET name = COALESCE($1, name),
-          code = COALESCE($2, code),
-          description = COALESCE($3, description),
-          semester = COALESCE($4, semester),
-          academic_year = COALESCE($5, academic_year),
-          subject_id = $6,
-          room = COALESCE($7, room),
-          schedule = COALESCE($8, schedule),
-          updated_at = CURRENT_TIMESTAMP
-      WHERE id = $9
-      RETURNING *
-    `;
-    const res = await query(sql, [
-      name ? name.trim() : existing.name,
-      cleanCode,
-      description !== undefined ? description : existing.description,
-      cleanSemester,
-      cleanYear,
-      subjectId !== undefined ? subjectId : existing.subject_id,
-      cleanRoom,
-      cleanSchedule,
-      classroomId
-    ]);
-
-    return res.rows[0];
+  async execute(input) {
+    requireClassManager(input.currentUser);
+    if (!input.classroomId) throw new ValidationError('Thiếu định danh lớp học phần.');
+    return saveClassroom(input, input.classroomId);
   }
 }
 
 class CheckScheduleConflictUseCase {
-  async execute({ room, schedule, semester, academicYear, teacherId, excludeClassId, currentUser }) {
-    if (!currentUser) throw new ForbiddenError('Yêu cầu đăng nhập');
-
-    const targetTeacherId = teacherId || currentUser.id;
-    const existingClassesRes = await query(`
-      SELECT c.*, u.name as teacher_name 
-      FROM classrooms c 
-      JOIN users u ON c.teacher_id = u.id
-    `);
-
-    return ScheduleConflictService.detectClassroomConflicts({
-      teacherId: targetTeacherId,
-      room: (room || '').trim(),
-      schedule: (schedule || '').trim(),
-      semester: (semester || 'HK1 (2026-2027)').trim(),
-      academicYear: (academicYear || '2026-2027').trim(),
-      existingClassrooms: existingClassesRes.rows,
-      excludeClassId
-    });
+  async execute({ teacherId, excludeClassId, currentUser, ...input }) {
+    requireClassManager(currentUser);
+    const meeting = validateMeeting(input);
+    const existing = excludeClassId ? await loadManagedClass(query, excludeClassId, currentUser) : null;
+    const targetTeacherId = existing?.teacher_id || (currentUser.role === 'admin' && teacherId) || currentUser.id;
+    return checkMeetings(query, meeting, targetTeacherId, existing?.id);
   }
 }
 
@@ -335,22 +324,16 @@ class AddStudentToClassroomUseCase {
       throw new ForbiddenError('Giảng viên chỉ có quyền thêm sinh viên vào lớp học phần do chính mình phụ trách');
     }
 
-    let targetEmail = (studentEmail || '').trim().toLowerCase();
-    const cleanCode = (studentCode || '').trim();
-
-    if (!targetEmail && cleanCode) {
-      targetEmail = `${cleanCode}@sv1.dut.udn.vn`;
-    }
-
-    if (!targetEmail) {
-      throw new ValidationError('Cần cung cấp Email hoặc Mã số sinh viên (MSSV)');
-    }
+    ScheduleConflictService.validateSchedule(classroom.schedule);
+    const info = validateStudent({ studentCode, studentName, studentEmail, studentClass }, true);
+    const cleanCode = info.studentId;
+    const targetEmail = info.email || `${cleanCode}@sv1.dut.udn.vn`;
 
     // 1. Kiểm tra xem sinh viên đã có trong lớp học phần này chưa
     const existingEnrollment = await query(`
       SELECT * FROM classroom_students
-      WHERE classroom_id = $1 AND (student_code = $2 OR (student_id IN (
-        SELECT id FROM users WHERE student_id = $2 OR username = $2 OR LOWER(email) = LOWER($3)
+      WHERE classroom_id = $1 AND ((student_code = $2 AND $2 != '') OR (student_id IN (
+        SELECT id FROM users WHERE ((student_id = $2 OR username = $2) AND $2 != '') OR LOWER(email) = LOWER($3)
       )))
       LIMIT 1
     `, [classroomId, cleanCode, targetEmail]);
@@ -360,39 +343,40 @@ class AddStudentToClassroomUseCase {
     }
 
     // 2. Kiểm tra xem sinh viên đã có tài khoản trong DB chưa
-    let userRes = await query(`
+    const userRes = await query(`
       SELECT * FROM users 
       WHERE (student_id = $1 AND $1 != '') 
          OR (username = $1 AND $1 != '') 
          OR LOWER(email) = LOWER($2) 
          OR LOWER(email) LIKE $3
       ORDER BY (CASE WHEN student_id = $1 THEN 1 WHEN LOWER(email) = LOWER($2) THEN 2 ELSE 3 END)
-      LIMIT 1
     `, [cleanCode, targetEmail, `${cleanCode}@%`]);
     let student = userRes.rows[0];
+    if (userRes.rows.length > 1 || (student && student.role !== 'student') ||
+        (cleanCode && student?.student_id && student.student_id !== cleanCode)) {
+      throw new ValidationError('MSSV và email không khớp với tài khoản sinh viên.');
+    }
 
     // Nếu chưa có, tự động tạo tài khoản Sinh viên DUT (mật khẩu lần đầu = MSSV theo quy chế)
     if (!student) {
-      const defaultName = (studentName || '').trim() || `Sinh viên DUT (${cleanCode || targetEmail.split('@')[0]})`;
+      if (!cleanCode) throw new ValidationError('Email chưa có tài khoản. Vui lòng cấp phát bằng MSSV.');
+      const defaultName = info.fullName || `Sinh viên DUT (${cleanCode})`;
       const salt = await bcrypt.genSalt(10);
-      const initialPassword = cleanCode || '123456';
-      const passwordHash = await bcrypt.hash(initialPassword, salt);
+      const passwordHash = await bcrypt.hash(cleanCode, salt);
       const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(targetEmail)}`;
 
       const insertRes = await query(`
         INSERT INTO users (name, email, username, student_id, password_hash, role, avatar, status, must_change_password)
         VALUES ($1, $2, $3, $3, $4, 'student', $5, 'active', true)
         RETURNING *
-      `, [defaultName, targetEmail, cleanCode || null, passwordHash, avatarUrl]);
+      `, [defaultName, targetEmail, cleanCode, passwordHash, avatarUrl]);
       student = insertRes.rows[0];
 
-      if (cleanCode) {
-        await query(`
-          INSERT INTO students (user_id, student_id, full_name)
-          VALUES ($1, $2, $3)
-          ON CONFLICT (student_id) DO UPDATE SET full_name = COALESCE(EXCLUDED.full_name, students.full_name)
-        `, [student.id, cleanCode, defaultName]);
-      }
+      await query(`
+        INSERT INTO students (user_id, student_id, full_name)
+        VALUES ($1, $2, $3)
+        ON CONFLICT (student_id) DO UPDATE SET full_name = COALESCE(EXCLUDED.full_name, students.full_name)
+      `, [student.id, cleanCode, defaultName]);
     } else if (cleanCode && !student.student_id) {
       await query(`
         UPDATE users SET student_id = $1, username = COALESCE(username, $1) WHERE id = $2
@@ -424,16 +408,13 @@ class AddStudentToClassroomUseCase {
       }
     }
 
-    // Thêm sinh viên vào lớp học phần (đảm bảo không bao giờ trùng lặp)
-    await query(`
+    const enrolledCode = cleanCode || student.student_id || targetEmail.split('@')[0];
+    const enrolled = await query(`
       INSERT INTO classroom_students (classroom_id, student_id, student_code, student_class, status)
       VALUES ($1, $2, $3, $4, 'enrolled')
-      ON CONFLICT (classroom_id, student_code) 
-      DO UPDATE SET 
-        student_id = EXCLUDED.student_id,
-        student_class = EXCLUDED.student_class,
-        status = 'enrolled'
-    `, [classroomId, student.id, cleanCode || targetEmail.split('@')[0], (studentClass || '22T_DT1').trim()]);
+      ON CONFLICT DO NOTHING RETURNING student_id
+    `, [classroomId, student.id, enrolledCode, info.studentClass]);
+    if (!enrolled.rows.length) throw new ConflictError('Sinh viên đã có trong lớp.');
 
     return {
       success: true,
@@ -442,8 +423,8 @@ class AddStudentToClassroomUseCase {
         id: student.id,
         name: student.name,
         email: student.email,
-        student_code: cleanCode || targetEmail.split('@')[0],
-        student_class: studentClass || '22T_DT1'
+        student_code: enrolledCode,
+        student_class: info.studentClass
       }
     };
   }
@@ -467,116 +448,21 @@ class BatchAddStudentsUseCase {
       throw new ValidationError('Danh sách sinh viên tải lên không hợp lệ hoặc đang trống');
     }
 
-    let addedCount = 0;
+    ScheduleConflictService.validateSchedule(classroom.schedule);
+    const addStudent = new AddStudentToClassroomUseCase();
     const errors = [];
-
-    const defaultSalt = await bcrypt.genSalt(10);
-    const defaultPasswordHash = await bcrypt.hash('123456', defaultSalt);
-
-    for (let i = 0; i < studentsList.length; i++) {
-      const item = studentsList[i];
+    let addedCount = 0;
+    for (const [index, row] of studentsList.entries()) {
       try {
-        let code = (item.studentCode || item.mssv || item.code || '').toString().trim();
-        let email = (item.email || '').trim().toLowerCase();
-        let name = (item.name || item.fullName || '').trim();
-        let sClass = (item.studentClass || item.lop || '22T_DT1').trim();
-
-        if (!email && code) {
-          email = `${code}@sv1.dut.udn.vn`;
-        }
-        if (!code && email) {
-          const match = email.match(/^(\d+)/);
-          code = match ? match[1] : '';
-        }
-
-        if (!email) continue;
-        if (!name) name = `Sinh viên ${code || email.split('@')[0]}`;
-
-        // Kiểm tra hoặc tạo user
-        let userRes = await query(`
-          SELECT * FROM users 
-          WHERE (student_id = $1 AND $1 != '') 
-             OR (username = $1 AND $1 != '') 
-             OR LOWER(email) = LOWER($2) 
-          LIMIT 1
-        `, [code, email]);
-        let student = userRes.rows[0];
-
-        // Kiểm tra xem sinh viên đã có sẵn trong lớp học phần này chưa
-        const existingEnrollment = await query(`
-          SELECT * FROM classroom_students
-          WHERE classroom_id = $1 AND (student_code = $2 OR (student_id = $3 AND $3 IS NOT NULL))
-          LIMIT 1
-        `, [classroomId, code, student?.id]);
-
-        if (existingEnrollment.rows.length > 0) {
-          errors.push(`Dòng ${i + 1} (MSSV ${code}): Sinh viên đã có sẵn trong lớp học phần này`);
-          continue;
-        }
-
-        if (!student) {
-          const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(email)}`;
-          const initialPasswordHash = code ? await bcrypt.hash(code, defaultSalt) : defaultPasswordHash;
-          const insertRes = await query(`
-            INSERT INTO users (name, email, username, student_id, password_hash, role, avatar, status, must_change_password)
-            VALUES ($1, $2, $3, $3, $4, 'student', $5, 'active', true)
-            RETURNING *
-          `, [name, email, code || null, initialPasswordHash, avatarUrl]);
-          student = insertRes.rows[0];
-
-          if (code) {
-            await query(`
-              INSERT INTO students (user_id, student_id, full_name)
-              VALUES ($1, $2, $3)
-              ON CONFLICT (student_id) DO UPDATE SET full_name = COALESCE(EXCLUDED.full_name, students.full_name)
-            `, [student.id, code, name]);
-          }
-        } else if (code && !student.student_id) {
-          await query(`
-            UPDATE users SET student_id = $1, username = COALESCE(username, $1) WHERE id = $2
-          `, [code, student.id]);
-          student.student_id = code;
-        }
-
-        // Kiểm tra trùng lịch học của sinh viên
-        if (classroom.schedule) {
-          const enrolledRes = await query(`
-            SELECT c.id, c.name, c.code, c.schedule, c.room, c.semester, c.academic_year
-            FROM classrooms c
-            JOIN classroom_students cs ON c.id = cs.classroom_id
-            WHERE cs.student_id = $1 AND c.id != $2
-          `, [student.id, classroomId]);
-
-          const studentConflict = ScheduleConflictService.detectStudentConflict({
-            studentId: student.id,
-            studentName: student.name,
-            newSchedule: classroom.schedule,
-            semester: classroom.semester,
-            academicYear: classroom.academic_year,
-            enrolledClasses: enrolledRes.rows,
-            excludeClassId: classroomId
-          });
-
-          if (studentConflict.hasConflict) {
-            errors.push(`Dòng ${i + 1} (${student.name} - ${code}): ${studentConflict.error}`);
-            continue;
-          }
-        }
-
-        // Thêm vào lớp (đảm bảo không trùng lặp MSSV)
-        await query(`
-          INSERT INTO classroom_students (classroom_id, student_id, student_code, student_class, status)
-          VALUES ($1, $2, $3, $4, 'enrolled')
-          ON CONFLICT (classroom_id, student_code)
-          DO UPDATE SET 
-            student_id = EXCLUDED.student_id,
-            student_class = EXCLUDED.student_class,
-            status = 'enrolled'
-        `, [classroomId, student.id, code, sClass]);
-
+        const student = validateStudent(row, true);
+        await addStudent.execute({
+          currentUser, classroomId, studentCode: student.studentId, studentName: student.fullName,
+          studentEmail: student.email, studentClass: student.studentClass
+        });
         addedCount++;
-      } catch (rowErr) {
-        errors.push(`Dòng ${i + 1}: ${rowErr.message}`);
+      } catch (error) {
+        if (!(error instanceof ValidationError || error instanceof ConflictError)) throw error;
+        errors.push(`Dòng ${index + 1} – ${error.message}`);
       }
     }
 
@@ -627,6 +513,12 @@ class AssignQuizToClassroomUseCase {
       throw new ForbiddenError('Bạn chỉ có quyền gán đề thi vào lớp học phần do chính mình phụ trách');
     }
 
+    if (!isUuid(quizId)) {
+      throw new ValidationError('Vui lòng chọn đề thi hợp lệ.');
+    }
+    if (dueDate != null && (typeof dueDate !== 'string' || !Number.isFinite(Date.parse(dueDate)))) {
+      throw new ValidationError('Hạn nộp bài không hợp lệ.');
+    }
     const quizRes = await query('SELECT * FROM quizzes WHERE id = $1', [quizId]);
     if (quizRes.rows.length === 0) throw new NotFoundError('Không tìm thấy đề thi');
 
@@ -705,7 +597,7 @@ class GetClassroomGradebookUseCase {
         u.id as student_id,
         u.name,
         u.email,
-        COALESCE(NULLIF(cs.student_code, ''), SUBSTRING(u.email FROM '^[0-9]+'), '123230000') as student_code,
+        COALESCE(NULLIF(cs.student_code, ''), u.student_id, SUBSTRING(u.email FROM '^[0-9]+'), '') as student_code,
         COALESCE(NULLIF(cs.student_class, ''), '22T_DT1') as student_class
       FROM classroom_students cs
       JOIN users u ON cs.student_id = u.id
@@ -715,29 +607,8 @@ class GetClassroomGradebookUseCase {
     const students = studentsRes.rows;
 
     // 4. Lấy kết quả thi của tất cả sinh viên trong lớp cho các đề thi này
-    const resultsRes = await query(`
-      SELECT qr.student_id, qr.quiz_id, qr.percentage, qr.score, qr.total_questions,
-             qr.is_disqualified, qr.completed_at, COALESCE(q.quiz_type, 'exam') as quiz_type
-      FROM quiz_results qr
-      JOIN classroom_quizzes cq ON qr.quiz_id = cq.quiz_id
-      JOIN quizzes q ON q.id = qr.quiz_id
-      JOIN classroom_students cs ON cs.classroom_id = cq.classroom_id AND cs.student_id = qr.student_id
-      WHERE cq.classroom_id = $1
-      ORDER BY qr.completed_at ASC
-    `, [classroomId]);
-
-    // Quy tắc sổ điểm đại học:
-    // - Đề thi chính thức (exam): Ghi nhận đúng lượt thi chính thức ĐẦU TIÊN (kể cả khi bị đình chỉ 0 điểm, không cho lượt sau ghi đè!)
-    // - Đề tự luyện (practice): Khuyến khích rèn luyện nên lấy điểm cao nhất.
-    const scoreMap = {};
-    for (const r of resultsRes.rows) {
-      const key = `${r.student_id}_${r.quiz_id}`;
-      if (!scoreMap[key]) {
-        scoreMap[key] = r;
-      } else if (r.quiz_type === 'practice' && r.percentage > scoreMap[key].percentage) {
-        scoreMap[key] = r;
-      }
-    }
+    const resultsRes = await query(classResults, [classroomId]);
+    const scoreMap = new Map(resultsRes.rows.map(row => [`${row.student_id}_${row.quiz_id}`, row]));
 
     // Xây dựng ma trận điểm (Grade Matrix — kèm cả Thang điểm 10 chuẩn đại học)
     const gradeMatrix = students.map(st => {
@@ -746,7 +617,7 @@ class GetClassroomGradebookUseCase {
       let completedCount = 0;
 
       quizzes.forEach(q => {
-        const res = scoreMap[`${st.student_id}_${q.id}`];
+        const res = scoreMap.get(`${st.student_id}_${q.id}`);
         if (res) {
           const pct = Number(res.percentage) || 0;
           studentScores[q.id] = {

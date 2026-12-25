@@ -1,4 +1,6 @@
 const express = require('express');
+const { isUuid } = require('../../domain/services/ClassroomValidation');
+const { ValidationError } = require('../../domain/errors/DomainError');
 
 function createClassroomRoutes({ classroomController, authMiddleware }) {
   const router = express.Router();
@@ -6,6 +8,12 @@ function createClassroomRoutes({ classroomController, authMiddleware }) {
 
   // Yêu cầu đăng nhập
   router.use(protect);
+  for (const key of ['id', 'studentId', 'quizId']) {
+    router.param(key, (_req, _res, next, id) => {
+      if (!isUuid(id)) return next(new ValidationError('Định danh không hợp lệ.'));
+      next();
+    });
+  }
 
   // Lấy danh sách lớp học phần (GV: các lớp mình phụ trách, SV: các lớp mình tham gia, Admin: toàn bộ)
   router.get('/', classroomController.getAll);
@@ -14,8 +22,8 @@ function createClassroomRoutes({ classroomController, authMiddleware }) {
   router.post('/', requireRole(['teacher', 'admin']), classroomController.create);
 
   // Kiểm tra xung đột lịch học, lịch giảng dạy (Realtime pre-check)
-  router.get('/check-conflict', classroomController.checkConflict);
-  router.post('/check-conflict', classroomController.checkConflict);
+  router.get('/check-conflict', requireRole(['teacher', 'admin']), classroomController.checkConflict);
+  router.post('/check-conflict', requireRole(['teacher', 'admin']), classroomController.checkConflict);
 
   // Xem trước dải MSSV & SV học lại
   router.post('/generate-preview', requireRole(['teacher', 'admin']), classroomController.generatePreview);

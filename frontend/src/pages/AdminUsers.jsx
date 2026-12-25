@@ -2,12 +2,11 @@ import { useState, useEffect, useCallback } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import api from '../api'
 import { useAuth } from '../context/AuthContext'
+import ClassroomForm from '../components/ClassroomForm'
 import Breadcrumbs from '../components/Breadcrumbs'
 import {
   Users,
   Shield,
-  BookOpen,
-  GraduationCap,
   Search,
   Loader2,
   AlertCircle,
@@ -16,14 +15,12 @@ import {
   UserX,
   ChevronLeft,
   ChevronRight,
-  Filter,
   Plus,
   KeyRound,
   History,
   Settings,
   School,
   RefreshCw,
-  FileText,
   AlertTriangle,
   X,
   UserPlus
@@ -270,9 +267,6 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
   const [classrooms, setClassrooms] = useState([])
   const [classesLoading, setClassesLoading] = useState(false)
   const [showCreateClassModal, setShowCreateClassModal] = useState(false)
-  const [createClassData, setCreateClassData] = useState({ name: '', code: '', description: '' })
-  const [creatingClass, setCreatingClass] = useState(false)
-
   const [showAddStudentModal, setShowAddStudentModal] = useState(false)
   const [targetClassroom, setTargetClassroom] = useState(null)
   const [studentInput, setStudentInput] = useState('')
@@ -297,32 +291,10 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
     }
   }, [activeTab, fetchClassrooms])
 
-  const handleCreateClassroom = async (e) => {
-    e.preventDefault()
-    if (!createClassData.name || !createClassData.code) {
-      setError('Tên lớp và mã lớp là bắt buộc')
-      return
-    }
-    setCreatingClass(true)
-    setError('')
-    try {
-      await api.post('/classrooms', createClassData)
-      setActionSuccess(`Tạo lớp học "${createClassData.name}" (${createClassData.code}) thành công!`)
-      setShowCreateClassModal(false)
-      setCreateClassData({ name: '', code: '', description: '' })
-      fetchClassrooms()
-      setTimeout(() => setActionSuccess(''), 4000)
-    } catch (err) {
-      setError(err.message || 'Không thể tạo lớp học')
-    } finally {
-      setCreatingClass(false)
-    }
-  }
-
   const handleAddStudentToClass = async (e) => {
     e.preventDefault()
     if (!studentInput.trim()) {
-      setError('Vui lòng nhập Email hoặc ID của sinh viên')
+      setError('Vui lòng nhập Email đã đăng ký hoặc MSSV')
       return
     }
     setAddingStudent(true)
@@ -975,6 +947,7 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
 
                     <button
                       onClick={() => {
+                        setError('')
                         setTargetClassroom(c)
                         setStudentInput('')
                         setShowAddStudentModal(true)
@@ -1155,82 +1128,16 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
       {/* MODAL: TẠO LỚP HỌC MỚI */}
       {/* ------------------------------------------------------------- */}
       {showCreateClassModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="card w-full max-w-md p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-2xl animate-scaleUp">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
-                <School size={18} className="text-blue-500" /> Tạo Lớp Học Mới
-              </h3>
-              <button
-                onClick={() => setShowCreateClassModal(false)}
-                className="text-slate-400 hover:text-slate-600 dark:hover:text-white"
-              >
-                <X size={18} />
-              </button>
-            </div>
-
-            <form onSubmit={handleCreateClassroom} className="space-y-3.5 text-xs">
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                  Tên lớp học <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Ví dụ: Công nghệ phần mềm - K21"
-                  value={createClassData.name}
-                  onChange={e => setCreateClassData({ ...createClassData, name: e.target.value })}
-                  className="input w-full py-2"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                  Mã lớp (Duy nhất) <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Ví dụ: CNPM-K21-01"
-                  value={createClassData.code}
-                  onChange={e => setCreateClassData({ ...createClassData, code: e.target.value.toUpperCase() })}
-                  className="input w-full py-2 font-mono uppercase"
-                />
-              </div>
-
-              <div>
-                <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                  Mô tả / Ghi chú
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Mô tả thông tin học phần, giảng viên..."
-                  value={createClassData.description}
-                  onChange={e => setCreateClassData({ ...createClassData, description: e.target.value })}
-                  className="input w-full py-2"
-                />
-              </div>
-
-              <div className="pt-3 flex items-center justify-end gap-2 border-t border-slate-200 dark:border-white/10">
-                <button
-                  type="button"
-                  onClick={() => setShowCreateClassModal(false)}
-                  className="btn-secondary py-2 px-3.5"
-                >
-                  Hủy
-                </button>
-                <button
-                  type="submit"
-                  disabled={creatingClass}
-                  className="btn-primary py-2 px-4 flex items-center gap-1.5"
-                >
-                  {creatingClass && <Loader2 size={14} className="animate-spin" />}
-                  <span>Tạo Lớp</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
+        <ClassroomForm
+          classrooms={classrooms}
+          onClose={() => setShowCreateClassModal(false)}
+          onSaved={created => {
+            setActionSuccess(`Đã tạo lớp học phần ${created.name} (${created.code}).`)
+            setShowCreateClassModal(false)
+            fetchClassrooms()
+            setTimeout(() => setActionSuccess(''), 4000)
+          }}
+        />
       )}
 
       {/* ------------------------------------------------------------- */}
@@ -1255,15 +1162,16 @@ export default function AdminUsers({ isEmbedded = false, initialTab = null }) {
               Lớp: <strong>{targetClassroom.name}</strong> ({targetClassroom.code})
             </p>
 
+            {error && <p role="alert" className="text-sm text-rose-600 mb-2">{error}</p>}
             <form onSubmit={handleAddStudentToClass} className="space-y-3.5 text-xs">
               <div>
                 <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                  Email hoặc ID của sinh viên <span className="text-red-500">*</span>
+                  Email đã đăng ký hoặc MSSV <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
                   required
-                  placeholder="student@example.com hoặc UUID"
+                  placeholder="student@example.com hoặc 102210101"
                   value={studentInput}
                   onChange={e => setStudentInput(e.target.value)}
                   className="input w-full py-2"

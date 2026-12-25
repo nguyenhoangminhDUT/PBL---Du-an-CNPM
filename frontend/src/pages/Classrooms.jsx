@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import api from '../api'
+import ClassroomForm from '../components/ClassroomForm'
+import { parseRoster, downloadRoster, downloadGradebook } from '../utils/classroomFiles'
 import Breadcrumbs from '../components/Breadcrumbs'
 import {
   Users,
@@ -17,22 +19,19 @@ import {
   Download,
   FileSpreadsheet,
   CheckCircle2,
-  AlertCircle,
   AlertTriangle,
-  CalendarX,
   Loader2,
   ArrowLeft,
   ChevronRight,
   UserPlus,
   ClipboardList,
   Sparkles,
-  BarChart2,
-  Award
+  BarChart2
 } from 'lucide-react'
 
 export default function Classrooms() {
   const { user } = useAuth()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const canManage = user?.role === 'teacher' || user?.role === 'admin'
 
   const [classrooms, setClassrooms] = useState([])
@@ -40,16 +39,16 @@ export default function Classrooms() {
   const [error, setError] = useState('')
   const [searchQuery, setSearchQuery] = useState('')
 
-  // Detailed selected classroom
-  const [selectedClassId, setSelectedClassId] = useState(null)
-  const [classDetail, setClassDetail] = useState(null)
-  const [detailLoading, setDetailLoading] = useState(false)
-  const [activeTab, setActiveTab] = useState('students') // 'students' | 'quizzes' | 'gradebook'
+  const [detail, setDetail] = useState(null)
+  const [detailError, setDetailError] = useState('')
+  const [grades, setGrades] = useState(null)
+  const [gradeError, setGradeError] = useState('')
+  const [studentQuery, setStudentQuery] = useState('')
+  const [editing, setEditing] = useState(null)
 
   // Modals state
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [showAddStudentModal, setShowAddStudentModal] = useState(false)
-  const [showBatchModal, setShowBatchModal] = useState(false)
   const [showAssignQuizModal, setShowAssignQuizModal] = useState(false)
 
   // Tab & range state for Student Provisioning
@@ -62,203 +61,95 @@ export default function Classrooms() {
   })
   const [excludedIds, setExcludedIds] = useState([])
 
-  // Form states
-  const [classForm, setClassForm] = useState({
-    name: '',
-    code: '',
-    semester: 'HK1 (2026-2027)',
-    academicYear: '2026-2027',
-    room: 'F302',
-    schedule: 'Thứ 2 (Tiết 1-3)',
-    description: '',
-    subjectId: ''
-  })
-  const [subjects, setSubjects] = useState([])
   const [availableQuizzes, setAvailableQuizzes] = useState([])
-
-  // Quản lý trạng thái xung đột lịch học / lịch giảng dạy realtime
-  const [conflictState, setConflictState] = useState({
-    checking: false,
-    hasConflict: false,
-    errors: [],
-    teacherConflict: null,
-    roomConflict: null
-  })
-
-  // Debounced check xung đột lịch học & lịch giảng dạy khi nhập form
-  useEffect(() => {
-    if (!showCreateModal) {
-      setConflictState({ checking: false, hasConflict: false, errors: [], teacherConflict: null, roomConflict: null })
-      return
-    }
-
-    if (!classForm.schedule || !classForm.schedule.trim()) {
-      setConflictState({ checking: false, hasConflict: false, errors: [], teacherConflict: null, roomConflict: null })
-      return
-    }
-
-    const timer = setTimeout(async () => {
-      try {
-        setConflictState(prev => ({ ...prev, checking: true }))
-        const res = await api.post('/classrooms/check-conflict', {
-          schedule: classForm.schedule,
-          room: classForm.room,
-          semester: classForm.semester,
-          academicYear: classForm.academicYear
-        })
-        const data = res.data?.data || {}
-        setConflictState({
-          checking: false,
-          hasConflict: !!data.hasConflict,
-          errors: data.errors || [],
-          teacherConflict: data.teacherConflict || null,
-          roomConflict: data.roomConflict || null
-        })
-      } catch (err) {
-        setConflictState(prev => ({ ...prev, checking: false }))
-      }
-    }, 350)
-
-    return () => clearTimeout(timer)
-  }, [showCreateModal, classForm.schedule, classForm.room, classForm.semester, classForm.academicYear])
-
-  const [studentForm, setStudentForm] = useState({
-    studentCode: '',
-    studentName: '',
-    studentEmail: '',
-    studentClass: '22T_DT1'
-  })
-
   const [batchText, setBatchText] = useState('')
-  const [batchPreview, setBatchPreview] = useState([])
+  const { items: batchPreview, errors: batchErrors } = parseRoster(batchText)
   const [batchLoading, setBatchLoading] = useState(false)
 
   const [selectedQuizId, setSelectedQuizId] = useState('')
   const [quizDueDate, setQuizDueDate] = useState('')
 
-  const [gradebookData, setGradebookData] = useState(null)
   const [actionLoading, setActionLoading] = useState(false)
 
-  // 1. Tải danh sách lớp học phần
-  const fetchClassrooms = async () => {
+  const fetchClassrooms = useCallback(async () => {
+    setLoading(true)
+    setError('')
     try {
-      setLoading(true)
       const res = await api.get('/classrooms')
-      const data = res.data?.data || []
-      setClassrooms(data)
-
-      // Nếu có query params tab hoặc classId thì tự động mở ngay lớp & tab tương ứng
-      const tabParam = searchParams.get('tab')
-      const classIdParam = searchParams.get('classId')
-      if (tabParam && data.length > 0 && !selectedClassId) {
-        const targetId = classIdParam || data[0].id
-        fetchClassDetail(targetId)
-        if (tabParam === 'gradebook') {
-          fetchGradebook(targetId)
-        }
-      }
+      setClassrooms(res.data.data)
     } catch (err) {
       setError(err.message || 'Không thể tải danh sách lớp học phần')
     } finally {
       setLoading(false)
     }
-  }
-
-  // 2. Tải chi tiết 1 lớp học phần
-  const fetchClassDetail = async (id) => {
-    try {
-      setDetailLoading(true)
-      const res = await api.get(`/classrooms/${id}`)
-      setClassDetail(res.data?.data || null)
-      setSelectedClassId(id)
-    } catch (err) {
-      alert('Lỗi tải chi tiết lớp: ' + err.message)
-    } finally {
-      setDetailLoading(false)
-    }
-  }
-
-  // 3. Tải sổ điểm (gradebook)
-  const fetchGradebook = async (id) => {
-    try {
-      const res = await api.get(`/classrooms/${id}/gradebook`)
-      setGradebookData(res.data?.data || null)
-    } catch (err) {
-      console.warn('Lỗi tải bảng điểm:', err.message)
-    }
-  }
-
-  useEffect(() => {
-    fetchClassrooms()
-    // Tải danh sách môn học
-    api.get('/subjects').then(res => setSubjects(res.data?.data || [])).catch(() => {})
-    // Tải danh sách đề thi để gán
-    api.get('/quizzes').then(res => setAvailableQuizzes(res.data?.data || res.data?.quizzes || [])).catch(() => {})
   }, [])
 
-  // Lắng nghe query parameters (tab=students | tab=gradebook | tab=quizzes | action=create)
-  useEffect(() => {
-    const tabParam = searchParams.get('tab')
-    const classIdParam = searchParams.get('classId')
-    const actionParam = searchParams.get('action')
+  useEffect(() => { fetchClassrooms() }, [fetchClassrooms])
 
-    if (actionParam === 'create') {
-      setShowCreateModal(true)
-    }
-
-    if (tabParam && ['students', 'gradebook', 'quizzes'].includes(tabParam)) {
-      setActiveTab(tabParam)
-      if (classrooms.length > 0 && !selectedClassId) {
-        const targetId = classIdParam || classrooms[0].id
-        fetchClassDetail(targetId)
-        if (tabParam === 'gradebook') {
-          fetchGradebook(targetId)
-        }
-      }
-    }
-  }, [searchParams, classrooms])
-
-  useEffect(() => {
-    if (selectedClassId && activeTab === 'gradebook') {
-      fetchGradebook(selectedClassId)
-    }
-  }, [selectedClassId, activeTab])
-
-  // Xử lý tạo mới lớp học phần
-  const handleCreateClassroom = async (e) => {
-    e.preventDefault()
-    if (!classForm.name || !classForm.code) {
-      alert('Vui lòng nhập tên và mã lớp học phần')
-      return
-    }
-
-    if (conflictState.hasConflict) {
-      alert('Không thể lưu: Phát hiện trùng lịch học hoặc trùng lịch giảng dạy!\n' + conflictState.errors.join('\n'))
-      return
-    }
-
-    setActionLoading(true)
-    try {
-      await api.post('/classrooms', classForm)
-      setShowCreateModal(false)
-      setClassForm({
-        name: '',
-        code: '',
-        semester: 'HK1 (2026-2027)',
-        academicYear: '2026-2027',
-        room: 'F302',
-        schedule: 'Thứ 2 (Tiết 1-3)',
-        description: '',
-        subjectId: ''
-      })
-      await fetchClassrooms()
-    } catch (err) {
-      const msg = err.response?.data?.message || err.message || 'Lỗi tạo lớp học phần'
-      alert('Lỗi: ' + msg)
-    } finally {
-      setActionLoading(false)
-    }
+  const requestedTab = searchParams.get('tab')
+  const hasTab = ['gradebook', 'quizzes', 'students'].includes(requestedTab)
+  const activeTab = hasTab ? requestedTab : 'students'
+  const selectedClassId = searchParams.get('classId') || (hasTab ? classrooms[0]?.id : null)
+  const setActiveTab = tab => setSearchParams({ classId: selectedClassId, tab }, { replace: true })
+  const [revision, setRevision] = useState(0)
+  const refreshClass = () => {
+    setRevision(n => n + 1)
+    fetchClassrooms()
   }
+  const classDetail = detail?.classroom?.id === selectedClassId ? detail : null
+  const gradebookData = grades?.classroom?.id === selectedClassId ? grades : null
+
+  useEffect(() => {
+    if (canManage && searchParams.get('action') === 'create') {
+      setShowCreateModal(true)
+      setSearchParams({}, { replace: true })
+    }
+  }, [canManage, searchParams, setSearchParams])
+
+  useEffect(() => {
+    setStudentQuery('')
+    setDetail(null)
+    setGrades(null)
+    setDetailError('')
+    setShowAddStudentModal(false)
+    setShowAssignQuizModal(false)
+    setEditing(null)
+    setBatchText('')
+    setRangeForm(prev => ({ ...prev, extraText: '' }))
+    setExcludedIds([])
+    setSelectedQuizId('')
+    setQuizDueDate('')
+  }, [selectedClassId])
+
+  useEffect(() => {
+    if (!selectedClassId) return
+    const controller = new AbortController()
+    const { signal } = controller
+    setDetailError('')
+    api.get(`/classrooms/${selectedClassId}`, { signal })
+      .then(res => { if (!signal.aborted) setDetail(res.data.data) })
+      .catch(err => { if (!signal.aborted) setDetailError(err.message) })
+    return () => controller.abort()
+  }, [selectedClassId, revision])
+
+  useEffect(() => {
+    setGrades(null)
+    setGradeError('')
+    if (!selectedClassId || activeTab !== 'gradebook') return
+    const controller = new AbortController()
+    const { signal } = controller
+    api.get(`/classrooms/${selectedClassId}/gradebook`, { signal })
+      .then(res => { if (!signal.aborted) setGrades(res.data.data) })
+      .catch(err => { if (!signal.aborted) setGradeError(err.message) })
+    return () => controller.abort()
+  }, [selectedClassId, activeTab, revision])
+
+  useEffect(() => {
+    if (!showAssignQuizModal || !canManage) return
+    api.get('/quizzes').then(res => setAvailableQuizzes(res.data.quizzes || res.data.data || []))
+      .catch(err => { setAvailableQuizzes([]); alert(err.message) })
+  }, [showAssignQuizModal, canManage])
+
 
   // Xử lý xóa lớp học phần
   const handleDeleteClassroom = async (id, name, e) => {
@@ -266,10 +157,6 @@ export default function Classrooms() {
     if (!window.confirm(`Bạn có chắc chắn muốn xóa lớp học phần "${name}"? Toàn bộ danh sách sinh viên trong lớp sẽ bị gỡ.`)) return
     try {
       await api.delete(`/classrooms/${id}`)
-      if (selectedClassId === id) {
-        setSelectedClassId(null)
-        setClassDetail(null)
-      }
       await fetchClassrooms()
     } catch (err) {
       alert('Lỗi xóa lớp: ' + err.message)
@@ -289,6 +176,7 @@ export default function Classrooms() {
       const seen = new Set()
 
       const startBig = BigInt(cleanStart)
+      if (String(startBig + BigInt(count - 1)).length > 12) return []
       const len = cleanStart.length
 
       for (let i = 0; i < count; i++) {
@@ -315,7 +203,8 @@ export default function Classrooms() {
     }
   }
 
-  const rangePreviewList = computeRangePreview()
+  const invalidExtra = rangeForm.extraText.split(/[,;\s]+/).some(id => id && !/^\d{8,12}$/.test(id))
+  const rangePreviewList = invalidExtra ? [] : computeRangePreview()
 
   const handleRemovePreviewId = (idToRemove) => {
     setExcludedIds(prev => [...prev, idToRemove])
@@ -340,11 +229,10 @@ export default function Classrooms() {
         }))
       }
       const res = await api.post(`/classrooms/${selectedClassId}/students/provision`, payload)
-      alert(res.data.message || 'Cấp phát và thêm sinh viên vào lớp thành công!')
+      alert([res.data.message, ...(res.data.errors || [])].join('\n'))
       setShowAddStudentModal(false)
       setExcludedIds([])
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
+      refreshClass()
     } catch (err) {
       alert('Lỗi cấp phát: ' + (err.response?.data?.message || err.message))
     } finally {
@@ -353,7 +241,7 @@ export default function Classrooms() {
   }
 
   const handleProvisionBatch = async () => {
-    if (batchPreview.length === 0) {
+    if (batchErrors.length > 0 || batchPreview.length === 0) {
       alert('Chưa có danh sách sinh viên hợp lệ để nhập')
       return
     }
@@ -368,110 +256,12 @@ export default function Classrooms() {
         }))
       }
       const res = await api.post(`/classrooms/${selectedClassId}/students/provision`, payload)
-      alert(res.data.message || `Đã nhập và cấp phát ${res.data?.newProvisionedCount || res.data?.addedCount} sinh viên thành công!`)
+      alert([res.data.message, ...(res.data.errors || [])].join('\n'))
       setShowAddStudentModal(false)
-      setShowBatchModal(false)
       setBatchText('')
-      setBatchPreview([])
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
+      refreshClass()
     } catch (err) {
       alert('Lỗi nhập danh sách: ' + (err.response?.data?.message || err.message))
-    } finally {
-      setBatchLoading(false)
-    }
-  }
-
-  // Xử lý thêm 1 sinh viên (fallback)
-  const handleAddStudent = async (e) => {
-    e.preventDefault()
-    if (!studentForm.studentCode && !studentForm.studentEmail) {
-      alert('Vui lòng nhập MSSV hoặc Email sinh viên')
-      return
-    }
-    setActionLoading(true)
-    try {
-      await api.post(`/classrooms/${selectedClassId}/students`, studentForm)
-      setShowAddStudentModal(false)
-      setStudentForm({
-        studentCode: '',
-        studentName: '',
-        studentEmail: '',
-        studentClass: '22T_DT1'
-      })
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
-    } catch (err) {
-      alert('Lỗi thêm sinh viên: ' + err.message)
-    } finally {
-      setActionLoading(false)
-    }
-  }
-
-  // Xử lý phân tích text hàng loạt (Batch Paste)
-  const parseBatchText = (text) => {
-    const lines = text.split('\n').map(l => l.trim()).filter(Boolean)
-    const list = []
-
-    for (const line of lines) {
-      // Tách theo dấu phẩy, tab hoặc chấm phẩy
-      const parts = line.split(/[,;\t]+/).map(p => p.trim())
-      if (parts.length >= 2) {
-        // Định dạng: MSSV, Họ tên, [Email], [Lớp]
-        const code = parts[0]
-        const name = parts[1]
-        const email = parts[2] || (code.match(/^\d+$/) ? `${code}@sv1.dut.udn.vn` : '')
-        const sClass = parts[3] || '22T_DT1'
-        list.push({ studentCode: code, name, email, studentClass: sClass })
-      } else {
-        // Chỉ có 1 trường: MSSV hoặc Email
-        const val = parts[0]
-        if (val.includes('@')) {
-          const match = val.match(/^(\d+)/)
-          list.push({
-            studentCode: match ? match[1] : '',
-            name: `Sinh viên ${match ? match[1] : val.split('@')[0]}`,
-            email: val,
-            studentClass: '22T_DT1'
-          })
-        } else {
-          list.push({
-            studentCode: val,
-            name: `Sinh viên DUT (${val})`,
-            email: `${val}@sv1.dut.udn.vn`,
-            studentClass: '22T_DT1'
-          })
-        }
-      }
-    }
-    return list
-  }
-
-  const handleBatchTextChange = (e) => {
-    const txt = e.target.value
-    setBatchText(txt)
-    setBatchPreview(parseBatchText(txt))
-  }
-
-  // Thực hiện import hàng loạt
-  const handleBatchSubmit = async () => {
-    if (batchPreview.length === 0) {
-      alert('Chưa có danh sách sinh viên hợp lệ để nhập')
-      return
-    }
-    setBatchLoading(true)
-    try {
-      const res = await api.post(`/classrooms/${selectedClassId}/students/batch`, {
-        students: batchPreview
-      })
-      alert(res.data?.message || `Đã nhập ${res.data?.addedCount} sinh viên thành công!`)
-      setShowBatchModal(false)
-      setBatchText('')
-      setBatchPreview([])
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
-    } catch (err) {
-      alert('Lỗi nhập danh sách: ' + err.message)
     } finally {
       setBatchLoading(false)
     }
@@ -482,8 +272,7 @@ export default function Classrooms() {
     if (!window.confirm(`Bạn có chắc muốn xóa sinh viên "${studentName}" khỏi lớp học phần này?`)) return
     try {
       await api.delete(`/classrooms/${selectedClassId}/students/${studentId}`)
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
+      refreshClass()
     } catch (err) {
       alert('Lỗi xóa sinh viên: ' + err.message)
     }
@@ -500,13 +289,12 @@ export default function Classrooms() {
     try {
       await api.post(`/classrooms/${selectedClassId}/quizzes`, {
         quizId: selectedQuizId,
-        dueDate: quizDueDate || null
+        dueDate: quizDueDate ? new Date(quizDueDate).toISOString() : null
       })
       setShowAssignQuizModal(false)
       setSelectedQuizId('')
       setQuizDueDate('')
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
+      refreshClass()
     } catch (err) {
       alert('Lỗi gán đề thi: ' + err.message)
     } finally {
@@ -519,42 +307,15 @@ export default function Classrooms() {
     if (!window.confirm(`Hủy gán đề thi "${quizTitle}" khỏi lớp học phần?`)) return
     try {
       await api.delete(`/classrooms/${selectedClassId}/quizzes/${quizId}`)
-      await fetchClassDetail(selectedClassId)
-      await fetchClassrooms()
+      refreshClass()
     } catch (err) {
       alert('Lỗi hủy gán đề thi: ' + err.message)
     }
   }
 
-  // Xuất file CSV danh sách sinh viên
-  const exportStudentsCSV = () => {
-    if (!classDetail?.students?.length) return
-    const headers = ['STT', 'MSSV', 'Họ và tên', 'Email', 'Lớp sinh hoạt', 'Số bài đã làm', 'Điểm trung bình', 'Trạng thái']
-    const rows = classDetail.students.map((st, idx) => [
-      idx + 1,
-      `"${st.student_code || ''}"`,
-      `"${st.name || ''}"`,
-      `"${st.email || ''}"`,
-      `"${st.student_class || ''}"`,
-      st.quizzes_taken || 0,
-      st.average_score != null ? st.average_score : 'Chưa có',
-      st.status === 'enrolled' ? 'Đang học' : 'Nghỉ'
-    ])
-
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n')
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.setAttribute('download', `DSSV_${classDetail.classroom.code}_${Date.now()}.csv`)
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-  }
-
   // Filter classrooms by search
   const filteredClassrooms = classrooms.filter(c => {
-    const q = searchQuery.toLowerCase()
+    const q = searchQuery.trim().toLowerCase()
     return (
       (c.name || '').toLowerCase().includes(q) ||
       (c.code || '').toLowerCase().includes(q) ||
@@ -565,7 +326,7 @@ export default function Classrooms() {
 
   // Filter students in selected class
   const filteredStudents = classDetail?.students?.filter(st => {
-    const q = searchQuery.toLowerCase()
+    const q = studentQuery.trim().toLowerCase()
     return (
       (st.name || '').toLowerCase().includes(q) ||
       (st.student_code || '').toLowerCase().includes(q) ||
@@ -600,7 +361,7 @@ export default function Classrooms() {
               {selectedClassId && classDetail ? (
                 <div className="flex items-center gap-3">
                   <button
-                    onClick={() => { setSelectedClassId(null); setClassDetail(null); setSearchQuery(''); }}
+                    onClick={() => setSearchParams({})}
                     className="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-white/10 transition-colors text-slate-600 dark:text-white"
                     title="Quay lại danh sách lớp học phần"
                   >
@@ -617,12 +378,17 @@ export default function Classrooms() {
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-white/60 mt-1">
               {selectedClassId && classDetail
-                ? `Học kỳ: ${classDetail.classroom.semester || 'HK1'} | Phòng: ${classDetail.classroom.room || 'F302'} | Lịch: ${classDetail.classroom.schedule || 'Thứ 3 Tiết 1-3'}`
+                ? `Học kỳ: ${classDetail.classroom.semester || 'HK1'} | Phòng: ${classDetail.classroom.room || 'Chưa xếp'} | Lịch: ${classDetail.classroom.schedule || 'Chưa xếp lịch'}`
                 : 'Theo dõi tiến độ học tập, sĩ số lớp, gán đề thi trắc nghiệm & adaptive CAT và xuất bảng điểm chuẩn trường.'}
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            {classDetail && canManage && (
+              <button className="inline-flex items-center gap-2 px-3 py-2 border rounded-xl text-sm" onClick={() => setEditing(classDetail.classroom)}>
+                <Edit size={16} /> Sửa lớp
+              </button>
+            )}
             {!selectedClassId && canManage && (
               <button
                 onClick={() => setShowCreateModal(true)}
@@ -633,7 +399,7 @@ export default function Classrooms() {
               </button>
             )}
 
-            {selectedClassId && canManage && activeTab === 'students' && (
+            {classDetail && canManage && activeTab === 'students' && (
               <>
                 <button
                   onClick={() => { setShowAddStudentModal(true); setStudentModalTab('sequential'); }}
@@ -650,7 +416,8 @@ export default function Classrooms() {
                   <span>📥 Nhập Danh Sách (Excel / CSV)</span>
                 </button>
                 <button
-                  onClick={exportStudentsCSV}
+                  onClick={() => downloadRoster(classDetail)}
+                  disabled={!classDetail.students.length}
                   className="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10 text-slate-700 dark:text-white font-medium text-xs sm:text-sm transition-all"
                   title="Xuất file danh sách sinh viên (.CSV)"
                 >
@@ -660,7 +427,7 @@ export default function Classrooms() {
               </>
             )}
 
-            {selectedClassId && canManage && activeTab === 'quizzes' && (
+            {classDetail && canManage && activeTab === 'quizzes' && (
               <button
                 onClick={() => setShowAssignQuizModal(true)}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition-all"
@@ -671,6 +438,17 @@ export default function Classrooms() {
             )}
           </div>
         </div>
+
+        {(error || detailError) && (
+          <p role="alert" className="my-4 text-rose-600">
+            {detailError || error} <button className="underline" onClick={refreshClass}>Thử lại</button>
+            {selectedClassId && <button className="ml-3 underline" onClick={() => setSearchParams({})}>Về danh sách</button>}
+          </p>
+        )}
+        {selectedClassId && !classDetail && !detailError && <p>Đang tải chi tiết lớp…</p>}
+        {classDetail && !classDetail.classroom.scheduleSlots?.length && (
+          <p className="mb-4 text-sm text-amber-700 dark:text-amber-300">Lịch đã lưu không hợp lệ. {canManage && 'Chọn “Sửa lớp” để cập nhật.'}</p>
+        )}
 
         {/* VIEW 1: DANH SÁCH LỚP HỌC PHẦN */}
         {!selectedClassId && (
@@ -697,6 +475,8 @@ export default function Classrooms() {
                 <Loader2 size={36} className="animate-spin text-brand-500 mx-auto mb-3" />
                 <p className="text-sm text-slate-500">Đang tải danh sách lớp học phần...</p>
               </div>
+            ) : error ? null : classrooms.length && !filteredClassrooms.length ? (
+              <p>Không tìm thấy lớp phù hợp. <button onClick={() => setSearchQuery('')} className="underline">Xóa bộ lọc</button></p>
             ) : filteredClassrooms.length === 0 ? (
               <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/15 rounded-3xl p-12 text-center space-y-4">
                 <GraduationCap size={48} className="mx-auto text-slate-400" />
@@ -722,7 +502,7 @@ export default function Classrooms() {
                 {filteredClassrooms.map((cls) => (
                   <div
                     key={cls.id}
-                    onClick={() => fetchClassDetail(cls.id)}
+                    onClick={() => setSearchParams({ classId: cls.id })}
                     className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 hover:border-brand-500/50 dark:hover:border-brand-500/50 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between"
                   >
                     <div>
@@ -731,13 +511,19 @@ export default function Classrooms() {
                           {cls.code}
                         </span>
                         {canManage && (
-                          <button
-                            onClick={(e) => handleDeleteClassroom(cls.id, cls.name, e)}
-                            className="p-1 rounded-md text-slate-400 hover:text-rose-500 transition-colors"
-                            title="Xóa lớp học phần"
-                          >
-                            <Trash2 size={16} />
-                          </button>
+                          <div className="flex gap-2">
+                            <button className="p-1 text-slate-400 hover:text-brand-600" title="Sửa lớp học phần"
+                              onClick={e => { e.stopPropagation(); setEditing(cls) }}>
+                              <Edit size={16} />
+                            </button>
+                            <button
+                              onClick={(e) => handleDeleteClassroom(cls.id, cls.name, e)}
+                              className="p-1 rounded-md text-slate-400 hover:text-rose-500 transition-colors"
+                              title="Xóa lớp học phần"
+                            >
+                              <Trash2 size={16} />
+                            </button>
+                          </div>
                         )}
                       </div>
 
@@ -758,11 +544,12 @@ export default function Classrooms() {
                         </div>
                         <div className="flex items-center gap-2">
                           <Clock size={13} className="text-slate-400" />
-                          <span>{cls.schedule || 'Thứ 3 (Tiết 1-3)'}</span>
+                          <span>{cls.schedule || 'Chưa xếp lịch'}</span>
+                          {!cls.scheduleSlots?.length && <span className="flex gap-1 items-center text-amber-700 dark:text-amber-300"><AlertTriangle size={14} /> Lịch không hợp lệ</span>}
                         </div>
                         <div className="flex items-center gap-2">
                           <MapPin size={13} className="text-slate-400" />
-                          <span>Phòng: {cls.room || 'F302'}</span>
+                          <span>Phòng: {cls.room || 'Chưa xếp'}</span>
                         </div>
                       </div>
                     </div>
@@ -793,7 +580,7 @@ export default function Classrooms() {
         {selectedClassId && classDetail && (
           <div className="space-y-6">
             {/* Navigation Tabs */}
-            <div className="flex border-b border-slate-200 dark:border-white/10 gap-2">
+            <div className="flex overflow-x-auto border-b border-slate-200 dark:border-white/10 gap-2">
               <button
                 onClick={() => setActiveTab('students')}
                 className={`flex items-center gap-2 px-5 py-3 text-sm font-semibold border-b-2 transition-all ${
@@ -840,8 +627,8 @@ export default function Classrooms() {
                     <input
                       type="text"
                       placeholder="Tìm kiếm MSSV, họ tên, email..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
+                      value={studentQuery}
+                      onChange={(e) => setStudentQuery(e.target.value)}
                       className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
                     />
                   </div>
@@ -854,10 +641,11 @@ export default function Classrooms() {
                   <div className="bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-white/10 rounded-2xl p-12 text-center space-y-3">
                     <Users size={40} className="mx-auto text-slate-400" />
                     <p className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-                      Chưa có sinh viên nào trong lớp học phần này
+                      {studentQuery.trim() ? 'Không tìm thấy sinh viên phù hợp' : 'Chưa có sinh viên nào trong lớp học phần này'}
                     </p>
                     <p className="text-xs text-slate-500 max-w-sm mx-auto">
-                      Nhấn nút "+ Thêm Sinh Viên" hoặc "📥 Nhập Hàng Loạt" để bổ sung danh sách sinh viên từ portal của trường.
+                      {studentQuery.trim() ? <button className="underline" onClick={() => setStudentQuery('')}>Xóa bộ lọc</button> :
+                        canManage && 'Chọn “Cấp Phát Sinh Viên (Dải MSSV)” hoặc “Nhập Danh Sách (Excel / CSV)” để thêm sinh viên.'}
                     </p>
                   </div>
                 ) : (
@@ -882,7 +670,7 @@ export default function Classrooms() {
                             <tr key={st.student_id} className="hover:bg-slate-50/80 dark:hover:bg-white/[0.02] transition-colors">
                               <td className="py-3 px-4 text-center text-slate-400 font-mono text-xs">{idx + 1}</td>
                               <td className="py-3 px-4 font-mono font-bold text-brand-600 dark:text-brand-400">
-                                {st.student_code || '123230197'}
+                                {st.student_code || '—'}
                               </td>
                               <td className="py-3 px-4">
                                 <div className="flex items-center gap-2.5">
@@ -894,10 +682,10 @@ export default function Classrooms() {
                                   <span className="font-semibold text-slate-900 dark:text-white">{st.name}</span>
                                 </div>
                               </td>
-                              <td className="py-3 px-4 text-slate-600 dark:text-white/60 font-mono text-xs">{st.email}</td>
+                              <td className="py-3 px-4 text-slate-600 dark:text-white/60 font-mono text-xs">{st.email || '—'}</td>
                               <td className="py-3 px-4 text-slate-700 dark:text-white/80 font-medium">{st.student_class || '22T_DT1'}</td>
                               <td className="py-3 px-4 text-center font-bold text-slate-700 dark:text-white">
-                                {st.quizzes_taken || 0}
+                                {st.quizzes_taken ?? '—'}
                               </td>
                               <td className="py-3 px-4 text-center">
                                 {st.average_score != null ? (
@@ -997,6 +785,7 @@ export default function Classrooms() {
                             )}
                           </div>
 
+                          {qz.due_date && <p className="text-xs mt-2">Hạn nộp {new Date(qz.due_date).toLocaleString('vi-VN')}</p>}
                           <h4 className="text-base font-bold text-slate-900 dark:text-white mt-2">
                             {qz.title}
                           </h4>
@@ -1033,7 +822,7 @@ export default function Classrooms() {
             {/* TAB 3: BẢNG ĐIỂM QUÁ TRÌNH (GRADEBOOK) */}
             {activeTab === 'gradebook' && (
               <div className="space-y-4">
-                {!gradebookData ? (
+                {gradeError ? <p role="alert">{gradeError} <button className="underline" onClick={refreshClass}>Thử lại</button></p> : !gradebookData ? (
                   <div className="py-12 text-center">
                     <Loader2 size={32} className="animate-spin text-brand-500 mx-auto mb-2" />
                     <p className="text-xs text-slate-500">Đang tổng hợp bảng điểm quá trình...</p>
@@ -1050,7 +839,8 @@ export default function Classrooms() {
                         </p>
                       </div>
                       <button
-                        onClick={exportStudentsCSV}
+                        onClick={() => downloadGradebook(gradebookData).catch(err => alert(err.message))}
+                        disabled={!gradebookData.gradeMatrix.length}
                         className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-medium text-xs transition-all shadow-sm"
                       >
                         <Download size={14} /> Xuất Sổ Điểm Excel
@@ -1133,204 +923,18 @@ export default function Classrooms() {
           </div>
         )}
 
-        {/* MODAL 1: TẠO LỚP HỌC PHẦN MỚI */}
-        {showCreateModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-2xl space-y-6">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <GraduationCap size={22} className="text-brand-600" />
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Tạo Lớp Học Phần Mới (DUT)
-                  </h3>
-                </div>
-                <button
-                  onClick={() => setShowCreateModal(false)}
-                  className="text-slate-400 hover:text-slate-600 dark:hover:text-white"
-                >
-                  ✕
-                </button>
-              </div>
-
-              <form onSubmit={handleCreateClassroom} className="space-y-4 text-xs sm:text-sm">
-                <div>
-                  <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                    Tên Lớp Học Phần <span className="text-rose-500">*</span>
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ví dụ: Công nghệ phần mềm (Nhóm 1)"
-                    value={classForm.name}
-                    onChange={(e) => setClassForm({ ...classForm, name: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                      Mã Lớp Học Phần <span className="text-rose-500">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="Ví dụ: 22.11 hoặc CNPM01"
-                      value={classForm.code}
-                      onChange={(e) => setClassForm({ ...classForm, code: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-mono uppercase"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                      Môn học liên kết
-                    </label>
-                    <select
-                      value={classForm.subjectId}
-                      onChange={(e) => setClassForm({ ...classForm, subjectId: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-                    >
-                      <option value="">-- Chọn môn học --</option>
-                      {subjects.map((s) => (
-                        <option key={s.id} value={s.id}>
-                          {s.code} - {s.name}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                      Học kỳ
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="HK1 (2026-2027)"
-                      value={classForm.semester}
-                      onChange={(e) => setClassForm({ ...classForm, semester: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-                    />
-                  </div>
-                  <div>
-                    <label className="block font-semibold text-slate-700 dark:text-white/80 mb-1">
-                      Phòng học
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="F302 hoặc Lab 4"
-                      value={classForm.room}
-                      onChange={(e) => setClassForm({ ...classForm, room: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500"
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center justify-between mb-1">
-                    <label className="block font-semibold text-slate-700 dark:text-white/80">
-                      Lịch học & Lịch giảng dạy <span className="text-rose-500">*</span>
-                    </label>
-                    {conflictState.checking && (
-                      <span className="text-[11px] text-brand-600 dark:text-brand-400 flex items-center gap-1 font-medium">
-                        <Loader2 size={12} className="animate-spin" /> Đang kiểm tra trùng lịch...
-                      </span>
-                    )}
-                  </div>
-
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ví dụ: Thứ 2 (Tiết 1-3) hoặc Thứ 4 (Tiết 7-9)"
-                    value={classForm.schedule}
-                    onChange={(e) => setClassForm({ ...classForm, schedule: e.target.value })}
-                    className={`w-full px-3.5 py-2.5 rounded-xl border bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 font-medium transition-colors ${
-                      conflictState.hasConflict
-                        ? 'border-rose-400 dark:border-rose-500/50 focus:ring-rose-500'
-                        : 'border-slate-200 dark:border-white/10 focus:ring-brand-500'
-                    }`}
-                  />
-
-                  {/* Gợi ý chọn nhanh buổi học chuẩn DUT */}
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <span className="text-[11px] text-slate-400 font-medium">Chọn nhanh:</span>
-                    {[
-                      'Thứ 2 (Tiết 1-3)',
-                      'Thứ 3 (Tiết 7-9)',
-                      'Thứ 4 (Tiết 1-3)',
-                      'Thứ 5 (Tiết 7-9)',
-                      'Thứ 6 (Tiết 1-3)',
-                      'Thứ 7 (Tiết 7-9)'
-                    ].map((slot) => (
-                      <button
-                        key={slot}
-                        type="button"
-                        onClick={() => setClassForm({ ...classForm, schedule: slot })}
-                        className={`text-[11px] px-2 py-0.5 rounded-lg border transition-all ${
-                          classForm.schedule === slot
-                            ? 'bg-brand-50 dark:bg-brand-500/20 border-brand-300 dark:border-brand-500/40 text-brand-700 dark:text-brand-300 font-semibold'
-                            : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-white/5 text-slate-600 dark:text-slate-400 hover:border-slate-300'
-                        }`}
-                      >
-                        {slot}
-                      </button>
-                    ))}
-                  </div>
-
-                  {/* Hộp cảnh báo xung đột lịch học & lịch giảng dạy realtime */}
-                  {conflictState.hasConflict && (
-                    <div className="mt-3 p-3.5 rounded-2xl bg-rose-50/90 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-xs space-y-2 animate-in fade-in duration-200">
-                      <div className="flex items-center gap-2 font-bold text-rose-800 dark:text-rose-300">
-                        <AlertTriangle size={16} className="text-rose-600 shrink-0" />
-                        <span>Phát hiện trùng lịch thời khóa biểu:</span>
-                      </div>
-                      <ul className="space-y-1.5 pl-1">
-                        {conflictState.errors.map((msg, idx) => (
-                          <li key={idx} className="flex items-start gap-1.5 text-slate-800 dark:text-white/90 leading-relaxed font-medium">
-                            <span className="text-rose-500 shrink-0">•</span>
-                            <span>{msg}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="text-[11px] text-rose-700 dark:text-rose-400 italic">
-                        * Gợi ý: Giảng viên vui lòng đổi sang Thứ khác, Tiết khác hoặc chọn phòng học trống để tránh xung đột lịch.
-                      </p>
-                    </div>
-                  )}
-
-                  {!conflictState.hasConflict && !conflictState.checking && classForm.schedule && (
-                    <div className="mt-2.5 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 flex items-center gap-2">
-                      <CheckCircle2 size={15} className="text-emerald-500 shrink-0" />
-                      <span>Thời khóa biểu hợp lệ — Không bị trùng lịch giảng dạy và phòng học.</span>
-                    </div>
-                  )}
-                </div>
-
-                <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-white/5">
-                  <button
-                    type="button"
-                    onClick={() => setShowCreateModal(false)}
-                    className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white hover:bg-slate-100 dark:hover:bg-white/5 font-semibold text-xs transition-colors"
-                  >
-                    Hủy bỏ
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={actionLoading || conflictState.hasConflict}
-                    className={`px-5 py-2.5 rounded-xl text-white font-semibold text-xs shadow-md transition-all flex items-center gap-2 ${
-                      conflictState.hasConflict
-                        ? 'bg-slate-400 cursor-not-allowed opacity-70'
-                        : 'bg-brand-600 hover:bg-brand-700'
-                    }`}
-                  >
-                    {actionLoading && <Loader2 size={14} className="animate-spin" />}
-                    <span>Lưu Lớp Học Phần</span>
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
+        {canManage && (showCreateModal || editing) && (
+          <ClassroomForm
+            classroom={editing}
+            classrooms={classrooms}
+            onClose={() => { setEditing(null); setShowCreateModal(false) }}
+            onSaved={() => {
+              setEditing(null)
+              setShowCreateModal(false)
+              setSearchQuery('')
+              refreshClass()
+            }}
+          />
         )}
 
         {/* MODAL 2: CẤP PHÁT & THÊM SINH VIÊN VÀO LỚP (2 TABS: DẢI MSSV & EXCEL) */}
@@ -1456,7 +1060,7 @@ export default function Classrooms() {
 
                     {rangePreviewList.length === 0 ? (
                       <p className="text-xs text-slate-400 italic py-2">
-                        Vui lòng nhập MSSV bắt đầu và số lượng hợp lệ để xem trước danh sách...
+                        {invalidExtra ? 'Mỗi MSSV học lại cần 8–12 chữ số.' : 'Kiểm tra MSSV bắt đầu, số lượng và các MSSV đã loại.'}
                       </p>
                     ) : (
                       <div className="max-h-40 overflow-y-auto p-1 flex flex-wrap gap-1.5">
@@ -1521,10 +1125,15 @@ export default function Classrooms() {
 123230198, Lê Thị Quỳnh Thy, 123230198@sv1.dut.udn.vn, 22T_DT1
 123230199, Nguyễn Anh Khoa, 123230199@sv1.dut.udn.vn, 22T_CLC2`}
                     value={batchText}
-                    onChange={handleBatchTextChange}
+                    onChange={e => setBatchText(e.target.value)}
                     className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
                   />
 
+                  {batchErrors.length > 0 && (
+                    <div role="alert" className="max-h-24 overflow-y-auto text-xs text-rose-600 dark:text-rose-300">
+                      {batchErrors.map(msg => <p key={msg}>{msg}</p>)}
+                    </div>
+                  )}
                   {batchPreview.length > 0 && (
                     <div className="space-y-2">
                       <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
@@ -1568,7 +1177,7 @@ export default function Classrooms() {
                     <button
                       type="button"
                       onClick={handleProvisionBatch}
-                      disabled={batchLoading || batchPreview.length === 0}
+                      disabled={batchLoading || batchErrors.length > 0 || batchPreview.length === 0}
                       className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs flex items-center gap-2 disabled:opacity-50 shadow-md shadow-emerald-500/20"
                     >
                       {batchLoading ? <Loader2 size={14} className="animate-spin" /> : <FileSpreadsheet size={15} />}
@@ -1577,96 +1186,6 @@ export default function Classrooms() {
                   </div>
                 </div>
               )}
-            </div>
-          </div>
-        )}
-
-        {/* MODAL 3: NHẬP HÀNG LOẠT (BATCH PASTE / EXCEL) */}
-        {showBatchModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-            <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 max-w-2xl w-full shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between border-b border-slate-100 dark:border-white/5 pb-3">
-                <div className="flex items-center gap-2">
-                  <FileSpreadsheet size={22} className="text-emerald-600" />
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                    Nhập Danh Sách Sinh Viên Hàng Loạt
-                  </h3>
-                </div>
-                <button onClick={() => setShowBatchModal(false)} className="text-slate-400">✕</button>
-              </div>
-
-              <div className="space-y-3 text-xs sm:text-sm">
-                <p className="text-xs text-slate-500">
-                  Dán (Paste) danh sách sinh viên trực tiếp từ Excel của trường. Định dạng hỗ trợ:
-                  <br />
-                  <code className="text-brand-600 dark:text-brand-400 font-mono">MSSV, Họ tên, [Email], [Lớp sinh hoạt]</code> hoặc chỉ cần danh sách MSSV/Email trên từng dòng.
-                </p>
-
-                <textarea
-                  rows={6}
-                  placeholder={`Ví dụ:
-123230197, Nguyễn Hoàng Minh, 123230197@sv1.dut.udn.vn, 22T_DT1
-123230198, Lê Thị Quỳnh Thy, 123230198@sv1.dut.udn.vn, 22T_DT1
-123230199, Nguyễn Anh Khoa, 123230199@sv1.dut.udn.vn, 22T_CLC2`}
-                  value={batchText}
-                  onChange={handleBatchTextChange}
-                  className="w-full p-3.5 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"
-                />
-
-                {batchPreview.length > 0 && (
-                  <div className="space-y-2">
-                    <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                      ✓ Đã nhận diện <strong>{batchPreview.length}</strong> sinh viên:
-                    </div>
-                    <div className="max-h-48 overflow-y-auto border border-slate-200 dark:border-white/10 rounded-xl overflow-hidden">
-                      <table className="w-full text-left text-xs">
-                        <thead className="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-white/70">
-                          <tr>
-                            <th className="p-2">MSSV</th>
-                            <th className="p-2">Họ tên</th>
-                            <th className="p-2">Email</th>
-                            <th className="p-2">Lớp</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-slate-100 dark:divide-white/5">
-                          {batchPreview.slice(0, 8).map((st, i) => (
-                            <tr key={i}>
-                              <td className="p-2 font-mono font-bold text-brand-600">{st.studentCode}</td>
-                              <td className="p-2">{st.name}</td>
-                              <td className="p-2 text-slate-500 font-mono text-[11px]">{st.email}</td>
-                              <td className="p-2">{st.studentClass}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                      {batchPreview.length > 8 && (
-                        <div className="p-2 text-center text-xs text-slate-400 bg-slate-50 dark:bg-slate-800/50">
-                          và {batchPreview.length - 8} sinh viên khác...
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex justify-end gap-2.5 pt-3 border-t border-slate-100 dark:border-white/5">
-                  <button
-                    type="button"
-                    onClick={() => setShowBatchModal(false)}
-                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-white/10 text-slate-600 dark:text-white text-xs"
-                  >
-                    Hủy
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleBatchSubmit}
-                    disabled={batchLoading || batchPreview.length === 0}
-                    className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow-md transition-all flex items-center gap-1.5 disabled:opacity-50"
-                  >
-                    {batchLoading && <Loader2 size={13} className="animate-spin" />}
-                    <span>Xác Nhận Nhập {batchPreview.length} Sinh Viên</span>
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
         )}
@@ -1699,7 +1218,7 @@ export default function Classrooms() {
                     <option value="">-- Chọn đề thi --</option>
                     {availableQuizzes.map((qz) => (
                       <option key={qz.id} value={qz.id}>
-                        {qz.title} ({qz.is_adaptive ? 'Thích ứng CAT' : 'Chuẩn'} - {qz.difficulty})
+                        {qz.title} ({qz.isAdaptive ? 'Thích ứng CAT' : 'Chuẩn'} - {qz.difficulty})
                       </option>
                     ))}
                   </select>

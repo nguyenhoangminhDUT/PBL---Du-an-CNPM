@@ -26,20 +26,26 @@ class SequentialStudentIdGenerator {
    * @returns {Array<{ studentId: string, source: 'sequential' | 'extra' }>}
    */
   static generate({ startStudentId, count, excludedIds = [], extraStudentIds = [] }) {
-    const cleanStart = (startStudentId || '').toString().trim();
+    const cleanStart = ['string', 'number'].includes(typeof startStudentId) ? String(startStudentId).trim() : '';
     if (!this.isValidStudentId(cleanStart)) {
       throw new ValidationError('MSSV bắt đầu không hợp lệ (phải là chuỗi số từ 8 đến 12 chữ số)');
     }
 
     const numCount = Number(count);
-    if (!Number.isInteger(numCount) || numCount < 1 || numCount > 200) {
+    if (!['string', 'number'].includes(typeof count) || !Number.isInteger(numCount) || numCount < 1 || numCount > 200) {
       throw new ValidationError('Số lượng sinh viên tạo theo dải phải từ 1 đến 200');
     }
 
-    const excludedSet = new Set(
-      (excludedIds || []).map(id => (id || '').toString().trim()).filter(Boolean)
-    );
-
+    if (String(BigInt(cleanStart) + BigInt(numCount - 1)).length > 12) {
+      throw new ValidationError('Dải MSSV vượt quá 12 chữ số.');
+    }
+    for (const ids of [excludedIds, extraStudentIds]) {
+      if (!Array.isArray(ids) || ids.some(id =>
+        !['string', 'number'].includes(typeof id) || !this.isValidStudentId(String(id)))) {
+        throw new ValidationError('Mỗi MSSV bổ sung hoặc loại trừ cần từ 8 đến 12 chữ số.');
+      }
+    }
+    const excludedSet = new Set(excludedIds.map(id => String(id).trim()));
     const result = [];
     const seen = new Set();
 
@@ -59,16 +65,11 @@ class SequentialStudentIdGenerator {
     }
 
     // 2. Hợp nhất danh sách sinh viên học lại / ngoài dải
-    if (Array.isArray(extraStudentIds)) {
-      for (const rawExtra of extraStudentIds) {
-        const extraId = (rawExtra || '').toString().trim();
-        if (this.isValidStudentId(extraId) && !excludedSet.has(extraId) && !seen.has(extraId)) {
-          seen.add(extraId);
-          result.push({
-            studentId: extraId,
-            source: 'extra'
-          });
-        }
+    for (const id of extraStudentIds) {
+      const extraId = String(id).trim();
+      if (!excludedSet.has(extraId) && !seen.has(extraId)) {
+        seen.add(extraId);
+        result.push({ studentId: extraId, source: 'extra' });
       }
     }
 
